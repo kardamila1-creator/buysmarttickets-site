@@ -1,0 +1,123 @@
+export type RegionFilter = 'All' | 'Europe' | 'Global';
+
+export type AttractionCategory =
+  | 'Skip-the-Line'
+  | 'Museums'
+  | 'Events & Tours'
+  | 'City Passes';
+
+export type LandmarkArtworkType =
+  | 'madrid'
+  | 'vienna'
+  | 'lisbon'
+  | 'berlin'
+  | 'munich'
+  | 'milan'
+  | 'edinburgh'
+  | 'dublin'
+  | 'budapest'
+  | 'krakow'
+  | 'dubrovnik'
+  | 'copenhagen'
+  | 'seville'
+  | 'newyork'
+  | 'tokyo'
+  | 'dubai'
+  | 'singapore'
+  | 'bangkok'
+  | 'cairo'
+  | 'sydney'
+  | 'rio'
+  | 'marrakech'
+  | 'kyoto'
+  | 'losangeles'
+  | 'toronto';
+
+export type PaymentMethodId = 'card' | 'apple_pay' | 'google_pay' | 'paypal';
+export type CardNetwork = 'Visa' | 'Mastercard' | 'Amex';
+
+export interface AffiliatePartner {
+  id: string;
+  name: string;
+  network:
+    | 'Partnerize'
+    | 'Impact'
+    | 'Awin'
+    | 'CJ Affiliate'
+    | 'Travelpayouts'
+    | 'Commission Factory'
+    | 'Direct';
+  specialty: string;
+  commissionPct: number;
+  cookieDays: number;
+  epcRating: number;
+  deepLinkReady: boolean;
+  signupUrl: string;
+  baseTrackUrl: string;
+  tier: 'Global Aggregator' | 'Regional Specialist' | 'Events & Passes';
+  acceptedCards: CardNetwork[];
+  paymentMethods: PaymentMethodId[];
+}
+
+export interface TicketOffer {
+  partnerId: string;
+  priceEur: number;
+  originalPriceEur?: number;
+  skipTheLine: boolean;
+  instantMobile: boolean;
+  freeCancellation: boolean;
+  availability: 'Available' | 'Selling Fast';
+}
+
+export interface TicketOptionTier {
+  id: string;
+  label: string;
+  summary: string;
+  priceDeltaEur: number;
+  freeCancellation: boolean;
+}
+
+export interface AttractionItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  category: AttractionCategory;
+  duration: string;
+  entryType: string;
+  timeSlots: string[];
+  offers: TicketOffer[];
+  options?: TicketOptionTier[];
+}
+
+export interface CityPalette {
+  bgFrom: string;
+  bgVia: string;
+  bgTo: string;
+  accent: string;
+}
+
+export interface CityData {
+  id: string;
+  rank: number;
+  name: string;
+  country: string;
+  region: 'Europe' | 'Global';
+  landmark: string;
+  tagline: string;
+  image?: string;
+  artworkType?: LandmarkArtworkType;
+  palette: CityPalette;
+  searchAliases: string[];
+  partnerIds: string[]; // Exactly 15 vetted affiliate partner IDs per city
+  attractions: AttractionItem[];
+}
+
+export interface EvaluatedOffer {
+  offer: TicketOffer;
+  partner: AffiliatePartner;
+  ownerScore: number;
+  isLowestPrice: boolean;
+  isSmartPick: boolean;
+  affiliateDeepLink: string;
+}

@@ -1,0 +1,322 @@
+{
+  "entities": {
+    "FunnelEvent": {
+      "title": "FunnelEvent",
+      "description": "Anonymous visitor journey, cookie consent choice, city view, checkout open, and affiliate cookie transfer event.",
+      "type": "object",
+      "properties": {
+        "sessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "page_enter",
+            "consent_accepted",
+            "city_viewed",
+            "checkout_opened",
+            "cookie_transferred"
+          ]
+        },
+        "consentMode": {
+          "type": "string",
+          "enum": ["pending", "all", "essential_affiliate"]
+        },
+        "deviceType": {
+          "type": "string",
+          "enum": ["desktop", "android", "ios", "tablet"]
+        },
+        "isReturning": {
+          "type": "boolean"
+        },
+        "cityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "region": {
+          "type": "string",
+          "enum": ["Europe", "Global"]
+        },
+        "attractionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["Skip-the-Line", "Museums", "Events & Tours", "City Passes"]
+        },
+        "optionTierId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "partnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card", "apple_pay", "google_pay", "paypal"]
+        },
+        "guests": {
+          "type": "integer"
+        },
+        "estimatedOrderEur": {
+          "type": "number"
+        },
+        "estimatedCommissionEur": {
+          "type": "number"
+        },
+        "cookieDays": {
+          "type": "integer"
+        },
+        "referrerSource": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9._:/-]+$"
+        },
+        "subId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "sessionId",
+        "eventType",
+        "consentMode",
+        "deviceType",
+        "isReturning",
+        "createdAt"
+      ]
+    },
+    "ConfirmedConversion": {
+      "title": "ConfirmedConversion",
+      "description": "Owner-verified affiliate partner conversion and commission settlement record.",
+      "type": "object",
+      "properties": {
+        "partnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "cityId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "pending_payout", "declined"]
+        },
+        "matchScope": {
+          "type": "string",
+          "enum": [
+            "exact_attraction",
+            "different_catalog_item",
+            "multi_item_cart"
+          ]
+        },
+        "orderAmountEur": {
+          "type": "number"
+        },
+        "commissionEarnedEur": {
+          "type": "number"
+        },
+        "sourceEventId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "sessionId": {
+          "type": "string",
+          "minLength": 8,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "attractionTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["card", "apple_pay", "google_pay", "paypal"]
+        },
+        "networkRef": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9._-]+$"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "recordedByUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "partnerId",
+        "cityId",
+        "status",
+        "matchScope",
+        "orderAmountEur",
+        "commissionEarnedEur",
+        "recordedByUid",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PublicRoutingConfig": {
+      "title": "PublicRoutingConfig",
+      "description": "Single public-read routing override document containing approved affiliate tracking IDs, paused partner flags, and direct attraction checkout URLs without PII or internal owner notes.",
+      "type": "object",
+      "properties": {
+        "trackingCodes": {
+          "type": "object"
+        },
+        "trackingParams": {
+          "type": "object"
+        },
+        "disabledPartnerIds": {
+          "type": "array"
+        },
+        "attractionLinks": {
+          "type": "object"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trackingCodes", "trackingParams", "disabledPartnerIds", "updatedAt"]
+    },
+    "PartnerAdminStatus": {
+      "title": "PartnerAdminStatus",
+      "description": "Owner-only onboarding status, custom tracking param, and notes per affiliate partner.",
+      "type": "object",
+      "properties": {
+        "partnerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "signupStatus": {
+          "type": "string",
+          "enum": ["not_started", "pending_approval", "active"]
+        },
+        "trackingId": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 80
+        },
+        "customParam": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string",
+          "minLength": 0,
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "partnerId",
+        "signupStatus",
+        "trackingId",
+        "customParam",
+        "enabled",
+        "updatedAt"
+      ]
+    },
+    "OwnerGoLiveChecklist": {
+      "title": "OwnerGoLiveChecklist",
+      "description": "Owner-only launch readiness checklist stored in Firebase.",
+      "type": "object",
+      "properties": {
+        "authorizedDomainAdded": { "type": "boolean" },
+        "primaryAffiliateIdsSaved": { "type": "boolean" },
+        "ownerLoginVerifiedIncognito": { "type": "boolean" },
+        "testClickVerifiedInNetwork": { "type": "boolean" },
+        "sslAndMobileChecked": { "type": "boolean" },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "authorizedDomainAdded",
+        "primaryAffiliateIdsSaved",
+        "ownerLoginVerifiedIncognito",
+        "testClickVerifiedInNetwork",
+        "sslAndMobileChecked",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/funnel_events/{eventId}": {
+      "schema": { "$ref": "#/entities/FunnelEvent" },
+      "description": "Append-only anonymous traffic, cookie consent, and partner handoff events."
+    },
+    "/confirmed_conversions/{conversionId}": {
+      "schema": { "$ref": "#/entities/ConfirmedConversion" },
+      "description": "Private Owner-only affiliate sales, cookie attribution confirmations, and commission payouts."
+    },
+    "/public_config/routing": {
+      "schema": { "$ref": "#/entities/PublicRoutingConfig" },
+      "description": "Single public-get configuration document supplying live approved tracking IDs for affiliate redirects; writable only by Owner."
+    },
+    "/partner_notes/{partnerId}": {
+      "schema": { "$ref": "#/entities/PartnerAdminStatus" },
+      "description": "Private Owner-only affiliate network onboarding status and tracking configuration per partner."
+    },
+    "/owner_settings/go_live": {
+      "schema": { "$ref": "#/entities/OwnerGoLiveChecklist" },
+      "description": "Private Owner-only Go-Live checklist progress."
+    }
+  }
+}

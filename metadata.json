@@ -1,0 +1,8 @@
+{
+  "name": "BuySmartTickets",
+  "description": "Compare and book skip-the-line museum, attraction, and event tickets across 36 top European and global cities at the lowest verified price.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

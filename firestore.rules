@@ -1,0 +1,334 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global safety net: deny all access by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Verified site owner check: requires verified Google email matching the store owner
+    function isOwnerAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.token.email == 'kardamila1@gmail.com';
+    }
+
+    function isValidFunnelEvent(data) {
+      return data.keys().hasAll([
+          'sessionId',
+          'eventType',
+          'consentMode',
+          'deviceType',
+          'isReturning',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'sessionId',
+          'eventType',
+          'consentMode',
+          'deviceType',
+          'isReturning',
+          'cityId',
+          'region',
+          'attractionId',
+          'category',
+          'optionTierId',
+          'partnerId',
+          'paymentMethod',
+          'guests',
+          'estimatedOrderEur',
+          'estimatedCommissionEur',
+          'cookieDays',
+          'referrerSource',
+          'subId',
+          'createdAt'
+        ])
+        && data.sessionId is string
+        && data.sessionId.size() >= 8
+        && data.sessionId.size() <= 64
+        && data.sessionId.matches('^[a-zA-Z0-9_-]+$')
+        && data.eventType in [
+          'page_enter',
+          'consent_accepted',
+          'city_viewed',
+          'checkout_opened',
+          'cookie_transferred'
+        ]
+        && data.consentMode in ['pending', 'all', 'essential_affiliate']
+        && data.deviceType in ['desktop', 'android', 'ios', 'tablet']
+        && data.isReturning is bool
+        && data.createdAt == request.time
+        && (!('cityId' in data) || (data.cityId is string && data.cityId.size() >= 1 && data.cityId.size() <= 64 && data.cityId.matches('^[a-zA-Z0-9_-]+$')))
+        && (!('region' in data) || (data.region in ['Europe', 'Global']))
+        && (!('attractionId' in data) || (data.attractionId is string && data.attractionId.size() >= 1 && data.attractionId.size() <= 96 && data.attractionId.matches('^[a-zA-Z0-9_-]+$')))
+        && (!('category' in data) || (data.category in ['Skip-the-Line', 'Museums', 'Events & Tours', 'City Passes']))
+        && (!('optionTierId' in data) || (data.optionTierId is string && data.optionTierId.size() >= 1 && data.optionTierId.size() <= 64 && data.optionTierId.matches('^[a-zA-Z0-9_-]+$')))
+        && (!('partnerId' in data) || (data.partnerId is string && data.partnerId.size() >= 1 && data.partnerId.size() <= 64 && data.partnerId.matches('^[a-zA-Z0-9_-]+$')))
+        && (!('paymentMethod' in data) || (data.paymentMethod in ['card', 'apple_pay', 'google_pay', 'paypal']))
+        && (!('guests' in data) || (data.guests is int && data.guests >= 1 && data.guests <= 25))
+        && (!('estimatedOrderEur' in data) || ((data.estimatedOrderEur is int || data.estimatedOrderEur is float) && data.estimatedOrderEur >= 0 && data.estimatedOrderEur <= 50000))
+        && (!('estimatedCommissionEur' in data) || ((data.estimatedCommissionEur is int || data.estimatedCommissionEur is float) && data.estimatedCommissionEur >= 0 && data.estimatedCommissionEur <= 10000))
+        && (!('cookieDays' in data) || (data.cookieDays is int && data.cookieDays >= 1 && data.cookieDays <= 365))
+        && (!('referrerSource' in data) || (data.referrerSource is string && data.referrerSource.size() >= 1 && data.referrerSource.size() <= 80 && data.referrerSource.matches('^[a-zA-Z0-9._:/-]+$')))
+        && (!('subId' in data) || (data.subId is string && data.subId.size() >= 1 && data.subId.size() <= 128 && data.subId.matches('^[a-zA-Z0-9_-]+$')));
+    }
+
+    function isValidConfirmedConversion(data) {
+      return data.keys().hasAll([
+          'partnerId',
+          'cityId',
+          'status',
+          'matchScope',
+          'orderAmountEur',
+          'commissionEarnedEur',
+          'recordedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'partnerId',
+          'cityId',
+          'status',
+          'matchScope',
+          'orderAmountEur',
+          'commissionEarnedEur',
+          'sourceEventId',
+          'sessionId',
+          'attractionTitle',
+          'paymentMethod',
+          'networkRef',
+          'notes',
+          'recordedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.partnerId is string
+        && data.partnerId.size() >= 1
+        && data.partnerId.size() <= 64
+        && data.partnerId.matches('^[a-zA-Z0-9_-]+$')
+        && data.cityId is string
+        && data.cityId.size() >= 1
+        && data.cityId.size() <= 64
+        && data.cityId.matches('^[a-zA-Z0-9_-]+$')
+        && data.status in ['confirmed', 'pending_payout', 'declined']
+        && data.matchScope in ['exact_attraction', 'different_catalog_item', 'multi_item_cart']
+        && (data.orderAmountEur is int || data.orderAmountEur is float)
+        && data.orderAmountEur >= 0
+        && data.orderAmountEur <= 100000
+        && (data.commissionEarnedEur is int || data.commissionEarnedEur is float)
+        && data.commissionEarnedEur >= 0
+        && data.commissionEarnedEur <= 25000
+        && data.recordedByUid is string
+        && data.recordedByUid == request.auth.uid
+        && (!('sourceEventId' in data) || (data.sourceEventId is string && data.sourceEventId.size() >= 1 && data.sourceEventId.size() <= 128 && data.sourceEventId.matches('^[a-zA-Z0-9_-]+$')))
+        && (!('sessionId' in data) || (data.sessionId is string && data.sessionId.size() >= 8 && data.sessionId.size() <= 64 && data.sessionId.matches('^[a-zA-Z0-9_-]+$')))
+        && (!('attractionTitle' in data) || (data.attractionTitle is string && data.attractionTitle.size() >= 1 && data.attractionTitle.size() <= 140))
+        && (!('paymentMethod' in data) || (data.paymentMethod in ['card', 'apple_pay', 'google_pay', 'paypal']))
+        && (!('networkRef' in data) || (data.networkRef is string && data.networkRef.size() >= 1 && data.networkRef.size() <= 80 && data.networkRef.matches('^[a-zA-Z0-9._-]+$')))
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 300));
+    }
+
+    function isValidPublicRouting(data) {
+      return data.keys().hasAll([
+          'trackingCodes',
+          'trackingParams',
+          'disabledPartnerIds',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'trackingCodes',
+          'trackingParams',
+          'disabledPartnerIds',
+          'attractionLinks',
+          'updatedAt'
+        ])
+        && data.trackingCodes is map
+        && data.trackingCodes.size() <= 60
+        && data.trackingParams is map
+        && data.trackingParams.size() <= 60
+        && data.disabledPartnerIds is list
+        && data.disabledPartnerIds.size() <= 60
+        && (data.disabledPartnerIds.size() == 0 || (data.disabledPartnerIds[0] is string && data.disabledPartnerIds[0].size() <= 64))
+        && (!('attractionLinks' in data) || (data.attractionLinks is map && data.attractionLinks.size() <= 250))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidPartnerAdminStatus(data, pathPartnerId) {
+      return data.keys().hasAll([
+          'partnerId',
+          'signupStatus',
+          'trackingId',
+          'customParam',
+          'enabled',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'partnerId',
+          'signupStatus',
+          'trackingId',
+          'customParam',
+          'enabled',
+          'notes',
+          'updatedAt'
+        ])
+        && data.partnerId is string
+        && data.partnerId == pathPartnerId
+        && data.partnerId.size() >= 1
+        && data.partnerId.size() <= 64
+        && data.partnerId.matches('^[a-zA-Z0-9_-]+$')
+        && data.signupStatus in ['not_started', 'pending_approval', 'active']
+        && data.trackingId is string
+        && data.trackingId.size() <= 80
+        && (data.trackingId.size() == 0 || data.trackingId.matches('^[a-zA-Z0-9._-]+$'))
+        && data.customParam is string
+        && data.customParam.size() >= 1
+        && data.customParam.size() <= 32
+        && data.customParam.matches('^[a-zA-Z0-9_-]+$')
+        && data.enabled is bool
+        && (!('notes' in data) || (data.notes is string && data.notes.size() <= 300))
+        && data.updatedAt == request.time;
+    }
+
+    function isValidGoLiveChecklist(data) {
+      return data.keys().hasAll([
+          'authorizedDomainAdded',
+          'primaryAffiliateIdsSaved',
+          'ownerLoginVerifiedIncognito',
+          'testClickVerifiedInNetwork',
+          'sslAndMobileChecked',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'authorizedDomainAdded',
+          'primaryAffiliateIdsSaved',
+          'ownerLoginVerifiedIncognito',
+          'testClickVerifiedInNetwork',
+          'sslAndMobileChecked',
+          'updatedAt'
+        ])
+        && data.authorizedDomainAdded is bool
+        && data.primaryAffiliateIdsSaved is bool
+        && data.ownerLoginVerifiedIncognito is bool
+        && data.testClickVerifiedInNetwork is bool
+        && data.sslAndMobileChecked is bool
+        && data.updatedAt == request.time;
+    }
+
+    // Health check endpoint used by startup testConnection()
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // Anonymous append-only funnel analytics events:
+    // Visitors can only create validated telemetry events; only Owner can read or delete.
+    match /funnel_events/{eventId} {
+      allow get: if isOwnerAdmin() && isValidId(eventId);
+      allow list: if isOwnerAdmin();
+      allow create: if isValidId(eventId) && isValidFunnelEvent(incoming());
+      allow update: if false;
+      allow delete: if isOwnerAdmin() && isValidId(eventId);
+    }
+
+    // Private Owner-only affiliate sales & commission settlement ledger
+    match /confirmed_conversions/{conversionId} {
+      allow get: if isOwnerAdmin() && isValidId(conversionId);
+      allow list: if isOwnerAdmin();
+      allow create: if isOwnerAdmin()
+        && isValidId(conversionId)
+        && isValidConfirmedConversion(incoming())
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isOwnerAdmin()
+        && isValidId(conversionId)
+        && isValidConfirmedConversion(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().recordedByUid == existing().recordedByUid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status',
+          'matchScope',
+          'orderAmountEur',
+          'commissionEarnedEur',
+          'attractionTitle',
+          'networkRef',
+          'notes',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(conversionId);
+    }
+
+    // Single public-get routing override config (contains zero PII or owner metadata)
+    match /public_config/routing {
+      allow get: if true;
+      allow list: if false;
+      allow create: if isOwnerAdmin() && isValidPublicRouting(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidPublicRouting(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'trackingCodes',
+          'trackingParams',
+          'disabledPartnerIds',
+          'attractionLinks',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin();
+    }
+
+    // Private Owner-only affiliate onboarding & tracking configuration per partner
+    match /partner_notes/{partnerId} {
+      allow get: if isOwnerAdmin() && isValidId(partnerId);
+      allow list: if isOwnerAdmin();
+      allow create: if isOwnerAdmin()
+        && isValidId(partnerId)
+        && isValidPartnerAdminStatus(incoming(), partnerId);
+      allow update: if isOwnerAdmin()
+        && isValidId(partnerId)
+        && isValidPartnerAdminStatus(incoming(), partnerId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'signupStatus',
+          'trackingId',
+          'customParam',
+          'enabled',
+          'notes',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin() && isValidId(partnerId);
+    }
+
+    // Private Owner-only Go-Live checklist state
+    match /owner_settings/go_live {
+      allow get: if isOwnerAdmin();
+      allow list: if false;
+      allow create: if isOwnerAdmin() && isValidGoLiveChecklist(incoming());
+      allow update: if isOwnerAdmin()
+        && isValidGoLiveChecklist(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'authorizedDomainAdded',
+          'primaryAffiliateIdsSaved',
+          'ownerLoginVerifiedIncognito',
+          'testClickVerifiedInNetwork',
+          'sslAndMobileChecked',
+          'updatedAt'
+        ]);
+      allow delete: if isOwnerAdmin();
+    }
+  }
+}
