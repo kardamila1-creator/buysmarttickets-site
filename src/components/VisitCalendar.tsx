@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Calendar as CalendarIcon, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-react';
 
 export function toLocalDateKey(date: Date): string {
   const y = date.getFullYear();
@@ -12,6 +12,10 @@ export function parseLocalDateKey(key: string): Date {
   const [y, m, d] = key.split('-').map(Number);
   if (!y || !m || !d) return new Date();
   return new Date(y, m - 1, d);
+}
+
+export function getTodayDateKey(): string {
+  return toLocalDateKey(new Date());
 }
 
 export function getTomorrowDateKey(): string {
@@ -51,11 +55,9 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
   onSelectDate,
   onClose,
 }) => {
-  const today = useMemo(() => {
-    const now = new Date();
-    return new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  }, []);
-  const todayKey = useMemo(() => toLocalDateKey(today), [today]);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const todayKey = toLocalDateKey(today);
 
   const initialMonth = useMemo(() => {
     const sel = parseLocalDateKey(selectedDate);
@@ -145,7 +147,23 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
   }, [today]);
 
   return (
-    <div className="w-full min-w-[280px] max-w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-slate-200 bg-white p-4 text-[#0B132B] shadow-2xl">
+    <div className="w-full min-w-[272px] max-w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-slate-200 bg-white p-4 text-[#0B132B] shadow-2xl">
+      {onClose && (
+        <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
+          <span className="font-display text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]">
+            Select Visit Date
+          </span>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close calendar"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
       {/* Month & Year Navigation */}
       <div className="flex items-center justify-between border-b border-slate-100 pb-3">
         <button
@@ -153,7 +171,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
           onClick={handlePrevMonth}
           disabled={!canGoPrev}
           aria-label="Previous month"
-          className={`flex h-10 w-10 items-center justify-center rounded-lg border transition-colors ${
+          className={`flex h-11 w-11 items-center justify-center rounded-lg border transition-colors ${
             canGoPrev
               ? 'cursor-pointer border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
               : 'cursor-not-allowed border-slate-100 bg-slate-50 text-slate-300'
@@ -170,7 +188,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
           type="button"
           onClick={handleNextMonth}
           aria-label="Next month"
-          className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
+          className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -188,7 +206,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
                 onSelectDate(shortcut.key);
                 onClose?.();
               }}
-              className={`cursor-pointer rounded-lg border px-2 py-1.5 text-[11px] font-bold transition-colors whitespace-nowrap ${
+              className={`min-h-[44px] cursor-pointer rounded-lg border px-2 py-2 text-[11px] font-bold transition-colors whitespace-nowrap ${
                 active
                   ? 'border-[#0066FF] bg-[#0066FF] text-white'
                   : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
@@ -216,7 +234,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
       <div className="mt-1 grid grid-cols-7 gap-1">
         {calendarCells.map((cell, idx) => {
           if (!cell) {
-            return <div key={`empty-${idx}`} className="h-9" />;
+            return <div key={`empty-${idx}`} className="h-11" />;
           }
 
           return (
@@ -230,7 +248,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
               }}
               aria-label={formatReadableDate(cell.dateKey)}
               aria-pressed={cell.isSelected}
-              className={`relative flex h-10 w-full items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors tabular-nums ${
+              className={`relative flex h-11 w-full items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors tabular-nums ${
                 cell.disabled
                   ? 'cursor-not-allowed text-slate-300'
                   : cell.isSelected

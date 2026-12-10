@@ -7,7 +7,7 @@ import { LandmarkVisual } from './components/LandmarkArtwork';
 import { LegalModal, type LegalTab } from './components/LegalModal';
 import { OwnerDashboard } from './components/OwnerDashboard';
 import { SeoHead } from './components/SeoHead';
-import { getTomorrowDateKey } from './components/VisitCalendar';
+import { getTodayDateKey } from './components/VisitCalendar';
 import { CITIES } from './data/cities';
 import type { CityData, RegionFilter } from './types';
 import {
@@ -18,6 +18,10 @@ import {
   recordFunnelEvent,
   type StoredConsentState,
 } from './utils/analytics';
+import {
+  formatPartnerAmount,
+  getPartnerCurrency,
+} from './utils/currency';
 import { evaluateOffers } from './utils/routing';
 
 function normalizeQuery(str: string): string {
@@ -89,7 +93,7 @@ export function App() {
   const [notAvailableNotice, setNotAvailableNotice] = useState<string | null>(null);
   const [highlightedCityId, setHighlightedCityId] = useState<string | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [selectedDate] = useState<string>(getTomorrowDateKey);
+  const [selectedDate] = useState<string>(getTodayDateKey);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab | null>(null);
   const [consentChoice, setConsentChoice] = useState<StoredConsentState>(() =>
     getStoredCookieConsent()
@@ -317,13 +321,25 @@ export function App() {
         (a) => a.id === `${ref.cityId}-${ref.slug}` || a.id.endsWith(ref.slug)
       );
       if (!attraction) return null;
-      const best = evaluateOffers(attraction.offers, city.id, attraction.id)[0];
+      const partnerCurrency = getPartnerCurrency(city.region);
+      const best = evaluateOffers(
+        attraction.offers,
+        city.id,
+        attraction.id,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        partnerCurrency
+      )[0];
       const startingPrice = best?.offer.priceEur ?? 18;
       return {
         city,
         attraction,
         shortName: ref.shortName,
         startingPrice,
+        partnerCurrency,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
   }, []);
@@ -625,13 +641,24 @@ export function App() {
               </div>
             </div>
 
-            {/* Responsive 36-City Cards Grid */}
-            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {/* Responsive 36-City Cards Grid: 1 col mobile, 2 cols tablet, 3-4 cols desktop */}
+            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
               {displayedCities.map((city, idx) => {
                 const isHighlighted = highlightedCityId === city.id;
+                const partnerCurrency = getPartnerCurrency(city.region);
                 const lowestStartingPrice = Math.min(
                   ...city.attractions.map((attr) => {
-                    const evals = evaluateOffers(attr.offers, city.id, attr.id);
+                    const evals = evaluateOffers(
+                      attr.offers,
+                      city.id,
+                      attr.id,
+                      undefined,
+                      undefined,
+                      undefined,
+                      undefined,
+                      undefined,
+                      partnerCurrency
+                    );
                     return evals[0]?.offer.priceEur ?? 999;
                   })
                 );
@@ -688,7 +715,7 @@ export function App() {
 
                         <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                           <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums whitespace-nowrap">
-                            From €{lowestStartingPrice}
+                            From {formatPartnerAmount(lowestStartingPrice, partnerCurrency, 0)}
                           </span>
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-nowrap">
                             <span>See Tickets &amp; Availability</span>
@@ -768,8 +795,8 @@ export function App() {
               </p>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {popularAttractions.map(({ city, attraction, shortName, startingPrice }) => (
+            <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency }) => (
                 <article
                   key={attraction.id}
                   className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
@@ -806,13 +833,13 @@ export function App() {
                           Starting from
                         </span>
                         <span className="font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
-                          €{startingPrice}
+                          {formatPartnerAmount(startingPrice, partnerCurrency, 0)}
                         </span>
                       </div>
                       <button
                         type="button"
                         onClick={() => openCity(city.id, attraction.id)}
-                        className="cursor-pointer rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-nowrap shrink-0"
+                        className="min-h-[44px] cursor-pointer rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-nowrap shrink-0"
                       >
                         Book Tickets
                       </button>
@@ -886,7 +913,11 @@ export function App() {
       {/* Legal Disclaimer, Privacy, Cookies & Terms Footer */}
       <footer
         id="legal-footer"
-        className="border-t border-slate-200 bg-white py-10"
+        className={`border-t border-slate-200 bg-white pt-10 ${
+          consentChoice === null || cookieSettingsOpen
+            ? 'pb-44 sm:pb-32 lg:pb-24'
+            : 'pb-10'
+        }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">

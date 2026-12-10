@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { CITIES } from '../data/cities';
 import type { CityData } from '../types';
+import { getPartnerCurrency } from '../utils/currency';
 import { evaluateOffers } from '../utils/routing';
 
 interface SeoHeadProps {
@@ -66,10 +67,17 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
 
     const schemaItems = activeCity
       ? activeCity.attractions.map((attraction, idx) => {
+          const partnerCurrency = getPartnerCurrency(activeCity.region);
           const evaluated = evaluateOffers(
             attraction.offers,
             activeCity.id,
-            attraction.id
+            attraction.id,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            undefined,
+            partnerCurrency
           );
           const bestOffer = evaluated[0];
           const isTour = attraction.category === 'Events & Tours';
@@ -95,7 +103,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
                   },
                 },
                 provider: {
-                  '@type': 'Organization',
+                  '@type': 'TravelAgency',
                   name: 'BuySmartTickets',
                   url: baseUrl,
                 },
@@ -103,7 +111,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
                   ? {
                       offers: {
                         '@type': 'Offer',
-                        priceCurrency: 'EUR',
+                        priceCurrency: partnerCurrency,
                         price: String(bestOffer.offer.priceEur),
                         availability: 'https://schema.org/InStock',
                         url: bestOffer.affiliateDeepLink,
@@ -132,7 +140,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
                 ? {
                     offers: {
                       '@type': 'Offer',
-                      priceCurrency: 'EUR',
+                      priceCurrency: partnerCurrency,
                       price: String(bestOffer.offer.priceEur),
                       availability: 'https://schema.org/InStock',
                       url: bestOffer.affiliateDeepLink,
@@ -144,8 +152,19 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
         })
       : CITIES.slice(0, 12).map((city, idx) => {
           const primaryAttr = city.attractions[0];
+          const partnerCurrency = getPartnerCurrency(city.region);
           const bestOffer = primaryAttr
-            ? evaluateOffers(primaryAttr.offers, city.id, primaryAttr.id)[0]
+            ? evaluateOffers(
+                primaryAttr.offers,
+                city.id,
+                primaryAttr.id,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                undefined,
+                partnerCurrency
+              )[0]
             : undefined;
           return {
             '@type': 'ListItem',
@@ -164,7 +183,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
                 ? {
                     offers: {
                       '@type': 'Offer',
-                      priceCurrency: 'EUR',
+                      priceCurrency: partnerCurrency,
                       price: String(bestOffer.offer.priceEur),
                       availability: 'https://schema.org/InStock',
                       url: bestOffer.affiliateDeepLink,
@@ -179,6 +198,18 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
       '@context': 'https://schema.org',
       '@graph': [
         {
+          '@type': 'WebSite',
+          name: 'BuySmartTickets',
+          url: baseUrl,
+          description: pageDescription,
+        },
+        {
+          '@type': 'TravelAgency',
+          name: 'BuySmartTickets',
+          url: baseUrl,
+          description: pageDescription,
+        },
+        {
           '@type': 'WebPage',
           name: pageTitle,
           description: pageDescription,
@@ -188,7 +219,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
           '@type': 'ItemList',
           name: activeCity
             ? `${activeCity.name} Skip-the-Line Museum Tickets & Attraction Passes`
-            : 'Skip-the-Line Museum Tickets & European Attraction Passes',
+            : 'Skip-the-Line Museum Tickets & Worldwide Attraction Passes',
           numberOfItems: schemaItems.length,
           itemListElement: schemaItems,
         },

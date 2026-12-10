@@ -11,6 +11,8 @@ import type {
   TicketOptionTier,
 } from '../types';
 
+import type { PartnerCurrency } from './currency';
+
 export { CUSTOM_ATTRACTION_AFFILIATE_LINKS, CUSTOM_PARTNER_BASE_URLS };
 
 /**
@@ -47,12 +49,15 @@ export function getAttractionOptions(attraction: AttractionItem): TicketOptionTi
           freeCancellation: true,
         },
       ];
-    case 'Museums':
+    case 'Museums': {
+      const isFlexibleMuseum = attraction.entryMode === 'flexible';
       return [
         {
-          id: 'timed-entry',
-          label: 'Timed Mobile Entry',
-          summary: 'Guaranteed entry slot with instant QR code',
+          id: isFlexibleMuseum ? 'open-entry' : 'timed-entry',
+          label: isFlexibleMuseum ? 'Flexible Open Entry' : 'Timed Mobile Entry',
+          summary: isFlexibleMuseum
+            ? 'Enter any time within opening hours with instant QR code'
+            : 'Guaranteed entry slot with instant QR code',
           priceDeltaEur: 0,
           freeCancellation: true,
         },
@@ -71,6 +76,7 @@ export function getAttractionOptions(attraction: AttractionItem): TicketOptionTi
           freeCancellation: true,
         },
       ];
+    }
     case 'Events & Tours':
       return [
         {
@@ -167,7 +173,8 @@ export function evaluateOffers(
   visitDate?: string,
   guests?: number,
   paymentMethod?: PaymentMethodId,
-  timeSlot?: string
+  timeSlot?: string,
+  partnerCurrency: PartnerCurrency = 'EUR'
 ): EvaluatedOffer[] {
   if (!offers.length) return [];
 
@@ -245,9 +252,9 @@ export function evaluateOffers(
         const trackingSuffix = hasTrackingParam
           ? ''
           : `&${encodeURIComponent(customParam)}=${encodeURIComponent(trackingCode)}`;
-        affiliateDeepLink = `${pastedAttractionUrl}${sep}sub_id=${cityId}_${attractionId}${tierSlug}${dateParam}${timeParam}${guestsParam}${payParam}&currency=EUR${trackingSuffix}`;
+        affiliateDeepLink = `${pastedAttractionUrl}${sep}sub_id=${cityId}_${attractionId}${tierSlug}${dateParam}${timeParam}${guestsParam}${payParam}&currency=${partnerCurrency}${trackingSuffix}`;
       } else {
-        affiliateDeepLink = `${basePartnerUrl}?q=${query}${dateParam}${timeParam}${guestsParam}${payParam}&currency=EUR&utm_source=buysmarttickets.com&${encodeURIComponent(customParam)}=${encodeURIComponent(trackingCode)}&sub_id=${cityId}_${attractionId}${tierSlug}`;
+        affiliateDeepLink = `${basePartnerUrl}?q=${query}${dateParam}${timeParam}${guestsParam}${payParam}&currency=${partnerCurrency}&utm_source=buysmarttickets.com&${encodeURIComponent(customParam)}=${encodeURIComponent(trackingCode)}&sub_id=${cityId}_${attractionId}${tierSlug}`;
       }
 
       return {

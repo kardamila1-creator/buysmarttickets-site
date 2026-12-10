@@ -77,6 +77,13 @@ export interface TicketOptionTier {
   freeCancellation: boolean;
 }
 
+export type EntryMode = 'timed' | 'flexible';
+
+export interface FlexibleOpeningHours {
+  openUntil: string;
+  lastEntry: string;
+}
+
 export interface AttractionItem {
   id: string;
   title: string;
@@ -85,7 +92,12 @@ export interface AttractionItem {
   category: AttractionCategory;
   duration: string;
   entryType: string;
+  entryMode: EntryMode;
+  openingHours?: FlexibleOpeningHours;
   timeSlots: string[];
+  unavailableSlots?: string[];
+  closedWeekdays?: number[];
+  unavailableDates?: string[];
   offers: TicketOffer[];
   options?: TicketOptionTier[];
 }

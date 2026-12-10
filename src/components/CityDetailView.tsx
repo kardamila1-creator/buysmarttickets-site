@@ -8,9 +8,12 @@ import {
   Info,
   Minus,
   Plus,
+  Search,
   ShieldCheck,
   SlidersHorizontal,
+  Smartphone,
   Ticket,
+  X,
 } from 'lucide-react';
 import type {
   AttractionCategory,
@@ -21,6 +24,14 @@ import type {
   TicketOptionTier,
 } from '../types';
 import { recordFunnelEvent } from '../utils/analytics';
+import {
+  CURRENCY_OPTIONS,
+  type DisplayCurrency,
+  formatApproxConverted,
+  formatPartnerAmount,
+  getPartnerCurrency,
+  toEurForAnalytics,
+} from '../utils/currency';
 import { evaluateOffers, getAttractionOptions } from '../utils/routing';
 import { LandmarkVisual } from './LandmarkArtwork';
 import type { LegalTab } from './LegalModal';
@@ -29,6 +40,7 @@ import {
   formatShortDate,
   MonthCalendarGrid,
   parseLocalDateKey,
+  toLocalDateKey,
 } from './VisitCalendar';
 
 interface CityDetailViewProps {
@@ -57,43 +69,190 @@ function formatSupportedPayments(methods: PaymentMethodId[]): string {
   return methods.map((m) => labels[m]).join(' · ');
 }
 
+function toMinutesOfDay(hhmm: string): number {
+  const [h, m] = hhmm.split(':').map(Number);
+  if (Number.isNaN(h) || Number.isNaN(m)) return 0;
+  return h * 60 + m;
+}
+
+function isMultiDayValidity(duration: string): boolean {
+  const lower = duration.toLowerCase();
+  return (
+    lower.includes('day') &&
+    !lower.includes('full day') &&
+    !lower.includes('half day')
+  ) || lower.includes('48 hours') || lower.includes('72 hours') || lower.includes('year');
+}
+
+export interface SlotAvailabilityItem {
+  slot: string;
+  available: boolean;
+}
+
+function isFlexibleUnavailableOnDate(
+  attraction: AttractionItem,
+  dateKey: string,
+  now: Date
+): { available: boolean; reason?: string } {
+  const dateObj = parseLocalDateKey(dateKey);
+  const weekday = dateObj.getDay();
+  if (attraction.closedWeekdays?.includes(weekday)) {
+    const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
+    return { available: false, reason: `Venue closed on ${dayName}s` };
+  }
+  if (attraction.unavailableDates?.includes(dateKey)) {
+    return { available: false, reason: 'Sold out for this date' };
+  }
+  const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+  const todayKey = toLocalDateKey(now);
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  if (
+    dateKey === todayKey &&
+    !isMultiDayValidity(attraction.duration) &&
+    nowMinutes >= toMinutesOfDay(lastEntry)
+  ) {
+    return {
+      available: false,
+      reason: `Last entry for today (${lastEntry}) has passed`,
+    };
+  }
+  return { available: true };
+}
+
+function findNextAvailableFlexibleDate(
+  attraction: AttractionItem,
+  fromDateKey: string,
+  now: Date
+): string {
+  const base = parseLocalDateKey(fromDateKey);
+  for (let offset = 1; offset <= 14; offset++) {
+    const candidate = new Date(
+      base.getFullYear(),
+      base.getMonth(),
+      base.getDate() + offset
+    );
+    const key = toLocalDateKey(candidate);
+    if (isFlexibleUnavailableOnDate(attraction, key, now).available) {
+      return key;
+    }
+  }
+  const fallback = new Date(
+    base.getFullYear(),
+    base.getMonth(),
+    base.getDate() + 1
+  );
+  return toLocalDateKey(fallback);
+}
+
 function getDateAvailabilitySummary(
   attraction: AttractionItem,
   dateKey: string,
-  baseAvailability: 'Available' | 'Selling Fast'
+  baseAvailability: 'Available' | 'Selling Fast',
+  now: Date
 ): {
   statusText: string;
   isSellingFast: boolean;
+  slots: SlotAvailabilityItem[];
   availableSlots: string[];
+  allPassedToday: boolean;
+  flexibleAvailable: boolean;
+  flexibleUnavailableReason?: string;
 } {
+  if (attraction.entryMode === 'flexible') {
+    const openUntil = attraction.openingHours?.openUntil ?? '18:00';
+    const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+    const flexCheck = isFlexibleUnavailableOnDate(attraction, dateKey, now);
+    const isSellingFast = baseAvailability === 'Selling Fast' || !flexCheck.available;
+    return {
+      statusText: flexCheck.available
+        ? `Flexible Entry • Open until ${openUntil} (Last entry: ${lastEntry})`
+        : 'No availability for this date',
+      isSellingFast,
+      slots: [],
+      availableSlots: [],
+      allPassedToday: false,
+      flexibleAvailable: flexCheck.available,
+      flexibleUnavailableReason: flexCheck.reason,
+    };
+  }
+
   const dateObj = parseLocalDateKey(dateKey);
+  const todayKey = toLocalDateKey(now);
+  const isToday = dateKey === todayKey;
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
   const dayOfWeek = dateObj.getDay();
   const isWeekend = dayOfWeek === 0 || dayOfWeek === 5 || dayOfWeek === 6;
-  const isSellingFast = baseAvailability === 'Selling Fast' || isWeekend;
+  const isHighDemand =
+    isWeekend ||
+    baseAvailability === 'Selling Fast' ||
+    attraction.category === 'Skip-the-Line';
 
-  const hash =
-    dateObj.getDate() + dateObj.getMonth() * 31 + attraction.id.length;
-  const filteredSlots = attraction.timeSlots.filter((_, idx) => {
-    if (attraction.timeSlots.length <= 2) return true;
-    if (
-      isWeekend &&
-      attraction.timeSlots.length >= 4 &&
-      idx === hash % attraction.timeSlots.length
+  // Rule 2: Always hide time slots that have already passed for today's date
+  const visibleTimeSlots = isToday
+    ? attraction.timeSlots.filter((slot) => toMinutesOfDay(slot) > nowMinutes)
+    : attraction.timeSlots;
+
+  const idSeed = attraction.id
+    .split('')
+    .reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+  const hash = dateObj.getDate() + dateObj.getMonth() * 31 + idSeed;
+
+  const unavailableSet = new Set<string>(attraction.unavailableSlots || []);
+  const totalCount = attraction.timeSlots.length;
+
+  if (totalCount >= 4) {
+    if (isWeekend) {
+      unavailableSet.add(attraction.timeSlots[hash % totalCount]);
+      if (attraction.category === 'Skip-the-Line' && totalCount >= 5) {
+        unavailableSet.add(attraction.timeSlots[(hash + 2) % totalCount]);
+      }
+    } else if (
+      attraction.category === 'Skip-the-Line' ||
+      baseAvailability === 'Selling Fast' ||
+      hash % 3 === 0
     ) {
-      return false;
+      unavailableSet.add(attraction.timeSlots[hash % totalCount]);
     }
-    return true;
-  });
+  }
 
-  const availableSlots =
-    filteredSlots.length > 0 ? filteredSlots : attraction.timeSlots;
+  // On today's date, if a high-demand attraction has 2+ future slots remaining and none
+  // of the remaining slots were caught by the base hash, mark the soonest slot sold out.
+  if (
+    isToday &&
+    visibleTimeSlots.length >= 2 &&
+    (attraction.category === 'Skip-the-Line' || isWeekend) &&
+    !visibleTimeSlots.some((slot) => unavailableSet.has(slot))
+  ) {
+    unavailableSet.add(visibleTimeSlots[0]);
+  }
+
+  const slots: SlotAvailabilityItem[] = visibleTimeSlots.map((slot) => ({
+    slot,
+    available: !unavailableSet.has(slot),
+  }));
+
+  const availableSlots = slots
+    .filter((item) => item.available)
+    .map((item) => item.slot);
+  const soldOutCount = slots.length - availableSlots.length;
+  const isSellingFast = isHighDemand || soldOutCount > 0;
+  const allPassedToday = isToday && slots.length === 0;
+  const noOpenSlots = availableSlots.length === 0;
 
   return {
-    statusText: isSellingFast
-      ? `Selling Fast on ${formatShortDate(dateKey)} · ${availableSlots.length} times left`
-      : `Available on ${formatShortDate(dateKey)} · ${availableSlots.length} times open`,
-    isSellingFast,
+    statusText: allPassedToday
+      ? `No slots remaining today (${formatShortDate(dateKey)})`
+      : noOpenSlots
+        ? `Sold out on ${formatShortDate(dateKey)}`
+        : isSellingFast
+          ? `Selling Fast on ${formatShortDate(dateKey)} · ${availableSlots.length} open${soldOutCount > 0 ? ` · ${soldOutCount} sold out` : ''}`
+          : `Available on ${formatShortDate(dateKey)} · ${availableSlots.length} times open`,
+    isSellingFast: isSellingFast || noOpenSlots,
+    slots,
     availableSlots,
+    allPassedToday,
+    flexibleAvailable: true,
   };
 }
 
@@ -107,15 +266,40 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   const [categoryFilter, setCategoryFilter] = useState<'All' | AttractionCategory>(
     'All'
   );
+  const [attractionSearch, setAttractionSearch] = useState('');
   const [selectedSlots, setSelectedSlots] = useState<Record<string, string>>({});
   const [selectedOptions, setSelectedOptions] = useState<Record<string, string>>({});
   const [cardDates, setCardDates] = useState<Record<string, string>>({});
   const [cardGuests, setCardGuests] = useState<Record<string, number>>({});
   const [openCardCalendarId, setOpenCardCalendarId] = useState<string | null>(null);
   const [openedPartners, setOpenedPartners] = useState<Record<string, string>>({});
+  const [now, setNow] = useState<Date>(() => new Date());
+
+  const partnerCurrency = getPartnerCurrency(city.region);
+  const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>(() =>
+    city.region === 'Europe' ? 'USD' : 'EUR'
+  );
+
+  useEffect(() => {
+    setDisplayCurrency(city.region === 'Europe' ? 'USD' : 'EUR');
+  }, [city.region]);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setNow(new Date());
+    }, 30000);
+    return () => window.clearInterval(timer);
+  }, []);
+
+  const todayKey = useMemo(() => toLocalDateKey(now), [now]);
+  const tomorrowKey = useMemo(() => {
+    const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+    return toLocalDateKey(d);
+  }, [now]);
 
   useEffect(() => {
     setCategoryFilter('All');
+    setAttractionSearch('');
     setOpenedPartners({});
     setCardDates({});
     setCardGuests({});
@@ -160,9 +344,23 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   }, [city.attractions]);
 
   const filteredAttractions = useMemo(() => {
-    if (categoryFilter === 'All') return city.attractions;
-    return city.attractions.filter((a) => a.category === categoryFilter);
-  }, [city.attractions, categoryFilter]);
+    const q = attractionSearch
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+    return city.attractions.filter((a) => {
+      if (categoryFilter !== 'All' && a.category !== categoryFilter) {
+        return false;
+      }
+      if (!q) return true;
+      const haystack = `${a.title} ${a.subtitle} ${a.description} ${a.category}`
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      return haystack.includes(q);
+    });
+  }, [city.attractions, categoryFilter, attractionSearch]);
 
   const handleAffiliateClick = (
     attraction: AttractionItem,
@@ -175,7 +373,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       [attraction.id]: offerEval.partner.name,
     }));
 
-    const estOrder = Number((offerEval.offer.priceEur * guestCount).toFixed(2));
+    const partnerOrderAmount = offerEval.offer.priceEur * guestCount;
+    const estOrder = toEurForAnalytics(partnerOrderAmount, partnerCurrency);
     const estCommission = Number(
       ((estOrder * offerEval.partner.commissionPct) / 100).toFixed(2)
     );
@@ -200,17 +399,58 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
   return (
     <main className="min-h-screen bg-[#FAFAF9]">
+      {/* Sticky City Top Navigation & Instant Landmark Search Bar */}
+      <div className="sticky top-16 z-30 border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={onBack}
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-extrabold text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0 sm:text-sm"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
+              <span>All 36 Cities</span>
+            </button>
+            <span className="text-xs font-bold text-slate-500 sm:hidden">
+              {filteredAttractions.length}/{city.attractions.length} in {city.name}
+            </span>
+          </div>
+
+          <div className="flex flex-1 items-center gap-2 sm:max-w-md lg:max-w-lg">
+            <div className="relative flex flex-1 items-center rounded-xl border border-slate-300 bg-white focus-within:border-[#0066FF] focus-within:ring-2 focus-within:ring-[#0066FF]/20">
+              <Search
+                className="pointer-events-none ml-3 h-4 w-4 text-[#0066FF] shrink-0"
+                aria-hidden="true"
+              />
+              <input
+                type="search"
+                value={attractionSearch}
+                onChange={(e) => setAttractionSearch(e.target.value)}
+                placeholder={`Search landmark in ${city.name}...`}
+                aria-label={`Search landmark or attraction in ${city.name}`}
+                className="min-h-[44px] w-full bg-transparent px-2.5 py-2 text-sm font-medium text-[#0B132B] placeholder:text-slate-400 focus:outline-none"
+              />
+              {attractionSearch && (
+                <button
+                  type="button"
+                  onClick={() => setAttractionSearch('')}
+                  aria-label="Clear landmark search"
+                  className="mr-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
+            <span className="hidden text-xs font-bold text-slate-500 whitespace-nowrap sm:inline">
+              {filteredAttractions.length} of {city.attractions.length}
+            </span>
+          </div>
+        </div>
+      </div>
+
       {/* Bright Sunlit City Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B6B] via-[#0055E6] to-[#0088FF] text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-          <button
-            type="button"
-            onClick={onBack}
-            className="mb-6 inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-semibold text-white/95 hover:text-amber-300 hover:underline underline-offset-4 transition-colors"
-          >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
-            <span>Back to all 36 cities</span>
-          </button>
 
           <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
             <div className="flex flex-col justify-center lg:col-span-7">
@@ -325,11 +565,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           {filteredAttractions.length === 0 ? (
             <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
               <p className="text-base font-semibold text-slate-700">
-                No experiences found in this category.
+                {attractionSearch.trim()
+                  ? `No attractions matching "${attractionSearch.trim()}" in ${city.name}.`
+                  : 'No experiences found in this category.'}
               </p>
               <button
                 type="button"
-                onClick={() => setCategoryFilter('All')}
+                onClick={() => {
+                  setCategoryFilter('All');
+                  setAttractionSearch('');
+                }}
                 className="mt-4 min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-5 py-2.5 text-sm font-semibold text-white"
               >
                 Show All Experiences
@@ -344,20 +589,26 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 optionTiers.find((opt) => opt.id === activeOptionId) ||
                 optionTiers[0];
 
-              const activeDate = cardDates[attraction.id] || selectedDate;
+              const rawDate = cardDates[attraction.id] || selectedDate;
+              const activeDate = rawDate < todayKey ? todayKey : rawDate;
               const cardGuestCount = cardGuests[attraction.id] ?? 2;
               const isCardCalendarOpen = openCardCalendarId === attraction.id;
+              const isFlexible = attraction.entryMode === 'flexible';
+              const openUntil = attraction.openingHours?.openUntil ?? '18:00';
+              const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
 
               const baseAvailability =
                 attraction.offers[0]?.availability || 'Available';
               const dateAvailability = getDateAvailabilitySummary(
                 attraction,
                 activeDate,
-                baseAvailability
+                baseAvailability,
+                now
               );
               const storedSlot = selectedSlots[attraction.id];
-              const activeSlot =
-                storedSlot && dateAvailability.availableSlots.includes(storedSlot)
+              const activeSlot = isFlexible
+                ? undefined
+                : storedSlot && dateAvailability.availableSlots.includes(storedSlot)
                   ? storedSlot
                   : dateAvailability.availableSlots[0];
 
@@ -369,19 +620,32 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 activeDate,
                 cardGuestCount,
                 'card',
-                activeSlot
+                activeSlot,
+                partnerCurrency
               );
               const winner = evaluated[0];
               if (!winner) return null;
 
-              const totalPrice = (winner.offer.priceEur * cardGuestCount).toFixed(2);
+              const totalNumeric = Number(
+                (winner.offer.priceEur * cardGuestCount).toFixed(2)
+              );
+              const formattedTotalPrice = formatPartnerAmount(
+                totalNumeric,
+                partnerCurrency
+              );
               const originalTotal = winner.offer.originalPriceEur
-                ? (winner.offer.originalPriceEur * cardGuestCount).toFixed(2)
+                ? formatPartnerAmount(
+                    winner.offer.originalPriceEur * cardGuestCount,
+                    partnerCurrency
+                  )
                 : null;
               const supportsConcessionNotice =
                 attraction.category === 'Skip-the-Line' ||
                 attraction.category === 'Museums';
               const revealedPartnerName = openedPartners[attraction.id];
+              const nextFlexibleDateKey = isFlexible
+                ? findNextAvailableFlexibleDate(attraction, activeDate, now)
+                : tomorrowKey;
 
               return (
                 <article
@@ -441,7 +705,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 attraction.id,
                                 tier,
                                 activeDate,
-                                cardGuestCount
+                                cardGuestCount,
+                                'card',
+                                activeSlot,
+                                partnerCurrency
                               )[0];
                               const tierPrice = tierEval?.offer.priceEur ?? 0;
                               const isSelected = activeOption.id === tier.id;
@@ -466,11 +733,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                     <span className="text-xs font-bold leading-snug">
                                       {tier.label}
                                     </span>
-                                    <span className="font-mono text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">
-                                      €{tierPrice.toFixed(0)}/adult
+                                    <span className="font-mono text-[11px] font-medium text-slate-400 tabular-nums shrink-0">
+                                      {formatPartnerAmount(tierPrice, partnerCurrency, 0)}/adult
                                     </span>
                                   </div>
-                                  <span className="mt-1 text-[10px] font-medium text-slate-500">
+                                  <span className="mt-1 text-[10px] font-semibold text-slate-500">
                                     Standard Adult Ticket
                                   </span>
                                 </button>
@@ -479,21 +746,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           </div>
                         </div>
 
-                        {/* (b) Date & (c) Adults Selection Boxes */}
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                          {/* (b) Date Picker Box */}
+                        {/* (b) Date & Time Selection Box + (c) Adults Selection Box */}
+                        <div className="grid grid-cols-1 gap-3 md:grid-cols-12">
+                          {/* (b) Date & Entry Time Box */}
                           <div
                             data-card-calendar={attraction.id}
-                            className={`relative rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 ${
+                            className={`relative rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 sm:p-4 md:col-span-7 ${
                               isCardCalendarOpen ? 'z-40' : ''
                             }`}
                           >
-                            <div className="mb-2 flex items-center justify-between text-xs">
+                            <div className="mb-2 flex items-center justify-between gap-2 text-xs">
                               <span className="font-bold text-[#0F2B6B]">
-                                2. Date
+                                {isFlexible ? '2. Date & Opening Hours' : '2. Date & Entry Time'}
                               </span>
                               <span className="text-[11px] font-medium text-slate-500">
-                                Daily availability
+                                {isFlexible ? 'Flexible entry' : 'Live slots'}
                               </span>
                             </div>
                             <button
@@ -526,7 +793,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             </button>
 
                             {isCardCalendarOpen && (
-                              <div className="absolute left-0 top-full z-50 mt-2">
+                              <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-xs md:absolute md:inset-auto md:left-0 md:top-full md:block md:bg-transparent md:p-0 md:pt-2 md:backdrop-blur-none">
                                 <MonthCalendarGrid
                                   selectedDate={activeDate}
                                   onSelectDate={(dateKey) => {
@@ -539,110 +806,227 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 />
                               </div>
                             )}
+
+                            {/* Time Slots (Timed Entry) OR Opening Hours Notice (Flexible / Open Entry) */}
+                            <div className="mt-3 border-t border-blue-200/70 pt-3">
+                              {isFlexible ? (
+                                dateAvailability.flexibleAvailable ? (
+                                  <div className="rounded-lg border border-emerald-200 bg-emerald-50/90 px-3 py-2.5">
+                                    <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                                      <div className="flex items-center gap-2 font-bold text-emerald-900">
+                                        <Clock className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
+                                        <span>
+                                          Flexible Entry • Open until {openUntil} (Last entry: {lastEntry})
+                                        </span>
+                                      </div>
+                                      <span className="text-[11px] font-semibold text-emerald-700">
+                                        No fixed time slot required
+                                      </span>
+                                    </div>
+                                  </div>
+                                ) : (
+                                  <div
+                                    role="status"
+                                    className="rounded-lg border border-rose-200 bg-rose-50/90 px-3 py-2.5 text-xs text-rose-950"
+                                  >
+                                    <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
+                                      <span>No availability for this date</span>
+                                      <span className="text-[11px] font-semibold text-rose-700">
+                                        Open until {openUntil} (Last entry: {lastEntry})
+                                      </span>
+                                    </div>
+                                    {dateAvailability.flexibleUnavailableReason && (
+                                      <p className="mt-1 text-[11px] font-medium text-rose-800">
+                                        {dateAvailability.flexibleUnavailableReason}.
+                                      </p>
+                                    )}
+                                    <button
+                                      type="button"
+                                      onClick={() =>
+                                        setCardDates((prev) => ({
+                                          ...prev,
+                                          [attraction.id]: nextFlexibleDateKey,
+                                        }))
+                                      }
+                                      className="mt-2 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-xs font-bold text-white hover:bg-[#0066FF] transition-colors sm:w-auto"
+                                    >
+                                      Select Next Available Date ({formatShortDate(nextFlexibleDateKey)})
+                                    </button>
+                                  </div>
+                                )
+                              ) : (
+                                <>
+                                  <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                                    <div className="flex items-center gap-1.5 font-semibold text-slate-600">
+                                      <Clock className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
+                                      <span>
+                                        Entry times on{' '}
+                                        <strong className="text-[#0F2B6B]">
+                                          {formatReadableDate(activeDate)}
+                                        </strong>
+                                        :
+                                      </span>
+                                    </div>
+                                    <span
+                                      className={`text-[11px] font-bold ${
+                                        dateAvailability.allPassedToday ||
+                                        dateAvailability.availableSlots.length === 0
+                                          ? 'text-rose-700'
+                                          : dateAvailability.isSellingFast
+                                            ? 'text-amber-700'
+                                            : 'text-emerald-700'
+                                      }`}
+                                    >
+                                      {dateAvailability.statusText}
+                                    </span>
+                                  </div>
+
+                                  {dateAvailability.slots.length > 0 && (
+                                    <div className="flex flex-wrap gap-2">
+                                      {dateAvailability.slots.map(({ slot, available }) => {
+                                        if (!available) {
+                                          return (
+                                            <button
+                                              key={slot}
+                                              type="button"
+                                              disabled
+                                              aria-disabled="true"
+                                              aria-label={`${slot} — No availability`}
+                                              title="Sold out — No availability for this time slot"
+                                              className="flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/90 px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 tabular-nums"
+                                            >
+                                              <span className="line-through">{slot}</span>
+                                              <span className="font-sans text-[11px] font-bold text-rose-600/85">
+                                                — No availability
+                                              </span>
+                                            </button>
+                                          );
+                                        }
+
+                                        const selected = activeSlot === slot;
+                                        return (
+                                          <button
+                                            key={slot}
+                                            type="button"
+                                            onClick={() =>
+                                              setSelectedSlots((prev) => ({
+                                                ...prev,
+                                                [attraction.id]: slot,
+                                              }))
+                                            }
+                                            className={`min-h-[44px] cursor-pointer rounded-lg border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors tabular-nums ${
+                                              selected
+                                                ? 'border-[#0066FF] bg-[#0066FF] text-white'
+                                                : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
+                                            }`}
+                                          >
+                                            {slot}
+                                          </button>
+                                        );
+                                      })}
+                                    </div>
+                                  )}
+
+                                  {dateAvailability.availableSlots.length === 0 && (
+                                    <div
+                                      role="status"
+                                      className={`flex flex-col gap-2.5 rounded-xl border border-amber-200 bg-amber-50/90 px-3.5 py-3 text-xs font-semibold text-amber-950 sm:flex-row sm:items-center sm:justify-between ${
+                                        dateAvailability.slots.length > 0 ? 'mt-2.5' : ''
+                                      }`}
+                                    >
+                                      <span>
+                                        {activeDate === todayKey
+                                          ? 'No remaining time slots today — please select another date'
+                                          : `No remaining time slots on ${formatShortDate(activeDate)} — please select another date`}
+                                      </span>
+                                      <button
+                                        type="button"
+                                        onClick={() =>
+                                          setCardDates((prev) => ({
+                                            ...prev,
+                                            [attraction.id]:
+                                              activeDate === todayKey
+                                                ? tomorrowKey
+                                                : toLocalDateKey(
+                                                    new Date(
+                                                      parseLocalDateKey(activeDate).getFullYear(),
+                                                      parseLocalDateKey(activeDate).getMonth(),
+                                                      parseLocalDateKey(activeDate).getDate() + 1
+                                                    )
+                                                  ),
+                                          }))
+                                        }
+                                        className="min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#0066FF] transition-colors shrink-0"
+                                      >
+                                        {activeDate === todayKey
+                                          ? `Select Tomorrow (${formatShortDate(tomorrowKey)})`
+                                          : 'Select Next Day'}
+                                      </button>
+                                    </div>
+                                  )}
+                                </>
+                              )}
+                            </div>
                           </div>
 
                           {/* (c) Adults Stepper Box */}
-                          <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-3.5">
-                            <div className="mb-2 flex items-center justify-between text-xs">
-                              <span className="font-bold text-[#0F2B6B]">
-                                3. Adults
-                              </span>
-                              <span className="text-[11px] font-medium text-slate-500">
-                                Standard Adult Ticket
-                              </span>
-                            </div>
-                            <div className="flex min-h-[46px] items-center justify-between rounded-lg border border-amber-200/90 bg-white px-3 py-1.5">
-                              <span className="text-xs font-bold text-[#0B132B]">
-                                Adults
-                              </span>
-                              <div className="flex items-center gap-2">
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setCardGuests((prev) => ({
-                                      ...prev,
-                                      [attraction.id]: Math.max(
-                                        1,
-                                        (prev[attraction.id] ?? 2) - 1
-                                      ),
-                                    }))
-                                  }
-                                  aria-label={`Decrease adults for ${attraction.title}`}
-                                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
-                                >
-                                  <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-                                </button>
-                                <span className="w-7 text-center font-mono text-sm font-extrabold text-[#0B132B] tabular-nums">
-                                  {cardGuestCount}
+                          <div className="flex flex-col justify-between rounded-xl border border-amber-200 bg-amber-50/55 p-3.5 sm:p-4 md:col-span-5">
+                            <div>
+                              <div className="mb-2 flex items-center justify-between text-xs">
+                                <span className="font-bold text-[#0F2B6B]">
+                                  3. Adults
                                 </span>
-                                <button
-                                  type="button"
-                                  onClick={() =>
-                                    setCardGuests((prev) => ({
-                                      ...prev,
-                                      [attraction.id]: Math.min(
-                                        12,
-                                        (prev[attraction.id] ?? 2) + 1
-                                      ),
-                                    }))
-                                  }
-                                  aria-label={`Increase adults for ${attraction.title}`}
-                                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
-                                >
-                                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                                </button>
+                                <span className="text-[11px] font-medium text-slate-500">
+                                  Standard Adult Ticket
+                                </span>
+                              </div>
+                              <div className="flex min-h-[46px] items-center justify-between rounded-lg border border-amber-200/90 bg-white px-3 py-1.5">
+                                <span className="text-xs font-bold text-[#0B132B]">
+                                  Adults
+                                </span>
+                                <div className="flex items-center gap-2">
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setCardGuests((prev) => ({
+                                        ...prev,
+                                        [attraction.id]: Math.max(
+                                          1,
+                                          (prev[attraction.id] ?? 2) - 1
+                                        ),
+                                      }))
+                                    }
+                                    aria-label={`Decrease adults for ${attraction.title}`}
+                                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
+                                  >
+                                    <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </button>
+                                  <span className="w-7 text-center font-mono text-sm font-extrabold text-[#0B132B] tabular-nums">
+                                    {cardGuestCount}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() =>
+                                      setCardGuests((prev) => ({
+                                        ...prev,
+                                        [attraction.id]: Math.min(
+                                          12,
+                                          (prev[attraction.id] ?? 2) + 1
+                                        ),
+                                      }))
+                                    }
+                                    aria-label={`Increase adults for ${attraction.title}`}
+                                    className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
+                                  >
+                                    <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                  </button>
+                                </div>
                               </div>
                             </div>
+                            <p className="mt-2.5 text-[11px] leading-snug text-slate-600">
+                              All adults receive {attraction.entryType.toLowerCase()} in {partnerCurrency}.
+                            </p>
                           </div>
-                        </div>
-                      </div>
-
-                      {/* Time Slots & Selected Date Availability */}
-                      <div className="mt-4">
-                        <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
-                          <div className="flex items-center gap-1.5 font-semibold text-slate-600">
-                            <Clock className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
-                            <span>
-                              Entry times on{' '}
-                              <strong className="text-[#0F2B6B]">
-                                {formatReadableDate(activeDate)}
-                              </strong>
-                              :
-                            </span>
-                          </div>
-                          <span
-                            className={`text-[11px] font-bold ${
-                              dateAvailability.isSellingFast
-                                ? 'text-amber-700'
-                                : 'text-emerald-700'
-                            }`}
-                          >
-                            {dateAvailability.statusText}
-                          </span>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                          {dateAvailability.availableSlots.map((slot) => {
-                            const selected = activeSlot === slot;
-                            return (
-                              <button
-                                key={slot}
-                                type="button"
-                                onClick={() =>
-                                  setSelectedSlots((prev) => ({
-                                    ...prev,
-                                    [attraction.id]: slot,
-                                  }))
-                                }
-                                className={`min-h-[44px] cursor-pointer rounded-lg border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors tabular-nums ${
-                                  selected
-                                    ? 'border-[#0066FF] bg-[#0066FF] text-white'
-                                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
-                                }`}
-                              >
-                                {slot}
-                              </button>
-                            );
-                          })}
                         </div>
                       </div>
 
@@ -664,16 +1048,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           <span className="text-xs font-semibold text-emerald-700">
                             Lowest Verified Price
                           </span>
-                          <div className="flex items-baseline gap-1.5 text-xs text-slate-500 tabular-nums">
-                            <span className="font-mono font-semibold text-slate-500">
-                              €{winner.offer.priceEur.toFixed(2)}
+                          <div className="flex items-baseline gap-1.5 text-xs text-slate-400 tabular-nums">
+                            <span className="font-mono font-medium text-slate-500">
+                              {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
                             </span>
                             {winner.offer.originalPriceEur && (
                               <span className="font-mono text-[11px] text-slate-400 line-through">
-                                €{winner.offer.originalPriceEur.toFixed(2)}
+                                {formatPartnerAmount(winner.offer.originalPriceEur, partnerCurrency)}
                               </span>
                             )}
-                            <span className="text-slate-400">/ adult</span>
+                            <span>/ adult</span>
                           </div>
                         </div>
 
@@ -705,13 +1089,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             <div className="flex items-start justify-between gap-3 py-2">
                               <div>
                                 <dt className="text-[11px] font-medium text-slate-500">
-                                  Date &amp; Time
+                                  {isFlexible ? 'Visit Date & Entry' : 'Date & Time'}
                                 </dt>
                                 <dd className="mt-0.5 font-mono font-bold text-[#0B132B] tabular-nums">
-                                  {formatShortDate(activeDate)} · {activeSlot}
+                                  {isFlexible
+                                    ? dateAvailability.flexibleAvailable
+                                      ? `${formatShortDate(activeDate)} · Flexible (Last entry ${lastEntry})`
+                                      : `${formatShortDate(activeDate)} · No availability for this date`
+                                    : activeSlot
+                                      ? `${formatShortDate(activeDate)} · ${activeSlot}`
+                                      : activeDate === todayKey
+                                        ? `${formatShortDate(activeDate)} · No slots left today`
+                                        : `${formatShortDate(activeDate)} · No availability`}
                                 </dd>
                               </div>
-                              <div className="text-right">
+                              <div className="text-right shrink-0">
                                 <dt className="text-[11px] font-medium text-slate-500">
                                   Adults
                                 </dt>
@@ -723,64 +1115,166 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             </div>
                           </dl>
 
-                          {/* Prominent Total Price Highlight */}
+                          {/* Prominent Total Price Highlight in Official Partner Currency + Currency Converter */}
                           <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50/80 px-3.5 py-3">
-                            <div className="flex items-end justify-between gap-3">
+                            <div className="flex items-end justify-between gap-2">
                               <div>
                                 <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
                                   Total Price
                                 </div>
                                 <div className="mt-0.5 text-[11px] font-medium text-slate-500 tabular-nums">
                                   {cardGuestCount}{' '}
-                                  {cardGuestCount === 1 ? 'Adult' : 'Adults'} × €
-                                  {winner.offer.priceEur.toFixed(2)}
+                                  {cardGuestCount === 1 ? 'Adult' : 'Adults'} ×{' '}
+                                  {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
+                                </div>
+                                <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF]">
+                                  {partnerCurrency} · Charged in Partner Currency
                                 </div>
                               </div>
-                              <div className="text-right">
+                              <div className="text-right shrink-0">
                                 {originalTotal && (
                                   <div className="font-mono text-xs text-slate-400 line-through tabular-nums">
-                                    €{originalTotal}
+                                    {originalTotal}
                                   </div>
                                 )}
                                 <div className="font-mono text-3xl font-extrabold leading-none tracking-tight text-[#0B132B] tabular-nums">
-                                  €{totalPrice}
+                                  {formattedTotalPrice}
                                 </div>
                               </div>
                             </div>
+
+                            {/* Subtle Currency Converter Selector & Indicative Estimate */}
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-blue-200/80 pt-2.5">
+                              <label
+                                htmlFor={`currency-select-${attraction.id}`}
+                                className="text-[11px] font-semibold text-slate-600"
+                              >
+                                Estimate in:
+                              </label>
+                              <select
+                                id={`currency-select-${attraction.id}`}
+                                value={displayCurrency}
+                                onChange={(e) =>
+                                  setDisplayCurrency(e.target.value as DisplayCurrency)
+                                }
+                                aria-label={`Convert total price currency for ${attraction.title}`}
+                                className="min-h-[36px] cursor-pointer rounded-md border border-blue-200 bg-white px-2 py-1 font-mono text-xs font-bold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
+                              >
+                                {CURRENCY_OPTIONS.map((curr) => (
+                                  <option key={curr.code} value={curr.code}>
+                                    {curr.optionLabel}
+                                  </option>
+                                ))}
+                              </select>
+                            </div>
+                            <div className="mt-1.5 text-right font-mono text-xs font-bold text-[#0F2B6B] tabular-nums">
+                              {formatApproxConverted(
+                                totalNumeric,
+                                partnerCurrency,
+                                displayCurrency
+                              )}
+                            </div>
                           </div>
+
+                          {/* Partner Checkout Currency & Indicative Rate Note */}
+                          <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
+                            Payment is processed in our partner&apos;s checkout currency. Converted amounts are indicative and the final price on our partner&apos;s page may vary slightly due to live exchange rates or local taxes.
+                          </p>
                         </div>
 
-                        <div className="mt-3 text-xs text-slate-500">
-                          {winner.offer.freeCancellation
-                            ? 'Free cancellation up to 24h before'
-                            : 'Instant QR ticket on your phone'}
-                        </div>
-
-                        <div className="mt-1 text-[11px] font-medium text-slate-500">
+                        <div className="mt-3 text-[11px] font-medium text-slate-500">
                           Direct Partner Checkout: {formatSupportedPayments(winner.partner.paymentMethods)}
                         </div>
                       </div>
 
                       <div className="mt-4">
-                        <a
-                          href={winner.affiliateDeepLink}
-                          target="_blank"
-                          rel="nofollow sponsored noopener"
-                          onClick={() =>
-                            handleAffiliateClick(
-                              attraction,
-                              winner,
-                              activeOption,
-                              cardGuestCount
-                            )
-                          }
-                          className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap"
-                        >
-                          <span>
-                            Continue to Payment · €{totalPrice}
-                          </span>
-                          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                        </a>
+                        {isFlexible && !dateAvailability.flexibleAvailable ? (
+                          <div className="space-y-2">
+                            <button
+                              type="button"
+                              disabled
+                              aria-disabled="true"
+                              className="flex min-h-[50px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-200 px-4 py-3 text-center text-sm font-extrabold text-slate-500"
+                            >
+                              No availability for this date
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() =>
+                                setCardDates((prev) => ({
+                                  ...prev,
+                                  [attraction.id]: nextFlexibleDateKey,
+                                }))
+                              }
+                              className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-[#0066FF] transition-colors"
+                            >
+                              Select {formatShortDate(nextFlexibleDateKey)} to Book
+                            </button>
+                          </div>
+                        ) : !isFlexible && dateAvailability.availableSlots.length === 0 ? (
+                          <button
+                            type="button"
+                            onClick={() => {
+                              const nextKey =
+                                activeDate === todayKey
+                                  ? tomorrowKey
+                                  : toLocalDateKey(
+                                      new Date(
+                                        parseLocalDateKey(activeDate).getFullYear(),
+                                        parseLocalDateKey(activeDate).getMonth(),
+                                        parseLocalDateKey(activeDate).getDate() + 1
+                                      )
+                                    );
+                              setCardDates((prev) => ({
+                                ...prev,
+                                [attraction.id]: nextKey,
+                              }));
+                            }}
+                            className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F2B6B] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#0066FF] transition-colors"
+                          >
+                            <span>
+                              {activeDate === todayKey
+                                ? `Select Tomorrow (${formatShortDate(tomorrowKey)}) to Book`
+                                : 'Select Next Day to Book'}
+                            </span>
+                          </button>
+                        ) : (
+                          <a
+                            href={winner.affiliateDeepLink}
+                            target="_blank"
+                            rel="nofollow sponsored noopener"
+                            onClick={() =>
+                              handleAffiliateClick(
+                                attraction,
+                                winner,
+                                activeOption,
+                                cardGuestCount
+                              )
+                            }
+                            className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors"
+                          >
+                            <span>
+                              Continue to Payment · {formattedTotalPrice}
+                            </span>
+                            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                          </a>
+                        )}
+
+                        {/* 3 Trust Badges Below Payment Button */}
+                        <ul className="mt-3 space-y-1.5 border-t border-slate-200/80 pt-3 text-[11px] font-semibold text-slate-600">
+                          <li className="flex items-center gap-2">
+                            <Smartphone className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
+                            <span>Instant Digital Ticket (Email &amp; Smartphone)</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <ShieldCheck className="h-3.5 w-3.5 text-[#0F2B6B] shrink-0" aria-hidden="true" />
+                            <span>Official Partner Checkout</span>
+                          </li>
+                          <li className="flex items-center gap-2">
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
+                            <span>Free Cancellation up to 24h (where applicable)</span>
+                          </li>
+                        </ul>
                       </div>
 
                       {revealedPartnerName && (

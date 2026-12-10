@@ -31,26 +31,26 @@ export const LegalModal: React.FC<LegalModalProps> = ({
       aria-labelledby="legal-modal-heading"
     >
       <div className="flex max-h-[88vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
-        {/* Modal Header */}
-        <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
+        {/* Sticky Modal Header with Prominent Top-Right Close Button */}
+        <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6">
           <h2
             id="legal-modal-heading"
-            className="font-display text-lg font-extrabold text-[#0F2B6B]"
+            className="font-display text-base font-extrabold text-[#0F2B6B] sm:text-lg"
           >
-            BuySmartTickets.com — Legal & Compliance Policies
+            BuySmartTickets.com — Legal &amp; Compliance Policies
           </h2>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close legal policies"
-            className="cursor-pointer rounded-lg p-1.5 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
+            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 shrink-0"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
         {/* Policy Tabs */}
-        <div className="flex flex-wrap gap-1 border-b border-slate-200 bg-slate-50 px-6 py-2.5">
+        <div className="flex flex-col gap-1.5 border-b border-slate-200 bg-slate-50 px-4 py-2.5 sm:flex-row sm:flex-wrap sm:px-6">
           {TABS.map((tab) => {
             const active = tab.id === activeTab;
             return (
@@ -58,7 +58,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 key={tab.id}
                 type="button"
                 onClick={() => onSelectTab(tab.id)}
-                className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors whitespace-nowrap ${
+                className={`min-h-[44px] cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold transition-colors sm:text-center whitespace-nowrap ${
                   active
                     ? 'bg-[#0F2B6B] text-white'
                     : 'text-slate-600 hover:bg-slate-200/70 hover:text-[#0B132B]'
@@ -134,8 +134,8 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 <strong>Performance &amp; Experience Analytics Cookies:</strong> Help us understand city demand, device usability (iOS, Android, Desktop), and preferred payment wallets without storing personal identity or card details.
               </p>
               <p>
-                You can choose between <strong>All Cookies</strong> or{' '}
-                <strong>Essential &amp; Affiliate Routing Cookies Only</strong> at any time via Cookie Settings in the footer. Access to curated ticket selections requires Essential &amp; Affiliate Routing cookies to remain active.
+                You can choose between <strong>Accept &amp; Continue</strong> or{' '}
+                <strong>Essential Only</strong> at any time via Cookie Settings in the footer. Essential cookies preserve your selected date, currency estimate, and partner attribution.
               </p>
             </>
           )}
@@ -159,12 +159,12 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* Footer */}
-        <div className="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-6 py-3.5 text-xs text-slate-500">
+        <div className="flex flex-col gap-3 border-t border-slate-200 bg-slate-50 px-4 py-3.5 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
           <span>Effective: December 2026 · buysmarttickets.com</span>
           <button
             type="button"
             onClick={onClose}
-            className="cursor-pointer rounded-lg bg-[#FF5A1F] px-4 py-1.5 font-bold text-white hover:bg-[#E04812]"
+            className="min-h-[44px] w-full cursor-pointer rounded-lg bg-[#FF5A1F] px-5 py-2.5 font-bold text-white hover:bg-[#E04812] sm:w-auto"
           >
             Close
           </button>
