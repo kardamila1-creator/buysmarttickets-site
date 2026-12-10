@@ -5,7 +5,6 @@ import { evaluateOffers } from '../utils/routing';
 
 interface SeoHeadProps {
   activeCity: CityData | null;
-  selectedDate: string;
 }
 
 function upsertMetaTag(
@@ -34,7 +33,13 @@ function upsertCanonicalLink(href: string) {
   link.setAttribute('href', href);
 }
 
-export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity, selectedDate }) => {
+function resolveImageUrl(imagePath?: string): string {
+  const path =
+    imagePath || '/src/assets/images/hero_europe_travel_1796381221040.jpg';
+  return new URL(path, window.location.origin).href;
+}
+
+export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
   useEffect(() => {
     const baseUrl = window.location.origin + window.location.pathname;
     const pageTitle = activeCity
@@ -67,21 +72,20 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity, selectedDate }) =>
             attraction.id
           );
           const bestOffer = evaluated[0];
-          const isEvent = attraction.category === 'Events & Tours';
+          const isTour = attraction.category === 'Events & Tours';
+          const cityImageUrl = resolveImageUrl(activeCity.image);
 
-          if (isEvent) {
+          if (isTour) {
             return {
               '@type': 'ListItem',
               position: idx + 1,
               item: {
-                '@type': 'Event',
+                '@type': 'TouristTrip',
                 name: attraction.title,
                 description: attraction.description,
-                startDate: `${selectedDate}T09:00:00`,
-                eventAttendanceMode:
-                  'https://schema.org/OfflineEventAttendanceMode',
-                eventStatus: 'https://schema.org/EventScheduled',
-                location: {
+                image: cityImageUrl,
+                touristType: attraction.category,
+                itinerary: {
                   '@type': 'Place',
                   name: `${attraction.title}, ${activeCity.name}`,
                   address: {
@@ -89,6 +93,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity, selectedDate }) =>
                     addressLocality: activeCity.name,
                     addressCountry: activeCity.country,
                   },
+                },
+                provider: {
+                  '@type': 'Organization',
+                  name: 'BuySmartTickets',
+                  url: baseUrl,
                 },
                 ...(bestOffer
                   ? {
@@ -112,6 +121,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity, selectedDate }) =>
               '@type': 'TouristAttraction',
               name: attraction.title,
               description: attraction.description,
+              image: cityImageUrl,
               touristType: attraction.category,
               address: {
                 '@type': 'PostalAddress',
@@ -144,6 +154,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity, selectedDate }) =>
               '@type': 'TouristAttraction',
               name: primaryAttr ? primaryAttr.title : city.landmark,
               description: `Skip-the-line museum tickets and attraction passes for ${city.landmark} in ${city.name}.`,
+              image: resolveImageUrl(city.image),
               address: {
                 '@type': 'PostalAddress',
                 addressLocality: city.name,
@@ -194,7 +205,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity, selectedDate }) =>
       document.head.appendChild(script);
     }
     script.textContent = JSON.stringify(structuredData);
-  }, [activeCity, selectedDate]);
+  }, [activeCity]);
 
   return null;
 };

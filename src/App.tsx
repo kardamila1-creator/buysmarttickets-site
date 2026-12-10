@@ -342,7 +342,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-[#0B132B]">
-      <SeoHead activeCity={activeCity} selectedDate={selectedDate} />
+      <SeoHead activeCity={activeCity} />
       <Header
         selectedCityId={selectedCityId}
         onNavigateHome={navigateHome}
