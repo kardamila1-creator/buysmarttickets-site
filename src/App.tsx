@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowRight, ChevronDown, ChevronUp, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
+import { ArrowRight, ChevronDown, ChevronUp, Clock, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
 import { CityDetailView } from './components/CityDetailView';
 import { CookieConsentGate } from './components/CookieConsentGate';
 import { Header } from './components/Header';
@@ -816,21 +816,27 @@ export function App() {
 
                   <div className="flex flex-1 flex-col justify-between p-4">
                     <div>
-                      <div className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF]">
-                        {city.name}
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF]">
+                          {city.name}
+                        </span>
+                        <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
+                          <Clock className="h-3 w-3 text-[#0066FF]" aria-hidden="true" />
+                          <span>{attraction.durationBadge}</span>
+                        </span>
                       </div>
-                      <h3 className="font-display mt-1 text-base font-extrabold leading-snug text-[#0B132B]">
+                      <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B]">
                         {shortName}
                       </h3>
-                      <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                        {attraction.subtitle}
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {attraction.description}
                       </p>
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                       <div>
-                        <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                          Starting from
+                        <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                          From · per adult
                         </span>
                         <span className="font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
                           {formatPartnerAmount(startingPrice, partnerCurrency, 0)}
