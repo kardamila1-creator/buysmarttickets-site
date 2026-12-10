@@ -392,10 +392,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   }`}
                 >
                   <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:justify-between">
-                    {/* Left Attraction Details, Access Options + Calendar & Availability */}
+                    {/* Left Attraction Details, Separated Ticket Type / Date / Adults Controls & Time Slots */}
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-slate-500">
                         <span className="text-[#0066FF]">{attraction.category}</span>
+                        <span aria-hidden="true">·</span>
+                        <span className="font-bold text-[#0F2B6B]">Standard Adult Ticket</span>
                         <span aria-hidden="true">·</span>
                         <span>Duration: {attraction.duration}</span>
                         <span aria-hidden="true">·</span>
@@ -414,17 +416,24 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         {attraction.description}
                       </p>
 
-                      {/* Ticket Options + Calendar Picker side by side */}
-                      <div className="mt-5">
-                        <div className="mb-2 flex flex-col gap-1 text-xs font-bold text-[#0F2B6B] sm:flex-row sm:items-center sm:justify-between">
-                          <span>Choose Your Ticket Option &amp; Check Availability:</span>
-                          <span className="font-normal text-slate-500">
-                            {activeOption.summary}
-                          </span>
-                        </div>
+                      {/* Visually Separated Controls: (1) Ticket Type, (2) Date, (3) Adults */}
+                      <div className="mt-5 space-y-3">
+                        {/* (a) Ticket Type Selection Box */}
+                        <div className="rounded-xl border border-slate-200 bg-slate-50/85 p-3.5 sm:p-4">
+                          <div className="mb-2.5 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+                            <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-[#0F2B6B]">
+                              <span>1. Ticket Type</span>
+                              <span aria-hidden="true" className="text-slate-300">·</span>
+                              <span className="font-semibold text-[#0066FF]">
+                                Standard Adult Ticket
+                              </span>
+                            </div>
+                            <span className="text-xs text-slate-500">
+                              {activeOption.summary}
+                            </span>
+                          </div>
 
-                        <div className="flex flex-col gap-2.5 md:flex-row md:items-stretch">
-                          <div className="grid flex-1 grid-cols-1 gap-2 sm:grid-cols-3">
+                          <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
                             {optionTiers.map((tier) => {
                               const tierEval = evaluateOffers(
                                 attraction.offers,
@@ -447,28 +456,46 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                       [attraction.id]: tier.id,
                                     }))
                                   }
-                                  className={`flex min-h-[48px] cursor-pointer items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+                                  className={`flex min-h-[52px] cursor-pointer flex-col justify-between rounded-lg border px-3.5 py-2.5 text-left transition-colors ${
                                     isSelected
-                                      ? 'border-[#0066FF] bg-[#0066FF]/8 text-[#0F2B6B] ring-1 ring-[#0066FF]'
-                                      : 'border-slate-200 bg-slate-50/70 text-slate-700 hover:border-slate-300'
+                                      ? 'border-[#0066FF] bg-white text-[#0F2B6B] ring-2 ring-[#0066FF]/25 shadow-xs'
+                                      : 'border-slate-200 bg-white/75 text-slate-700 hover:border-slate-300 hover:bg-white'
                                   }`}
                                 >
-                                  <span className="pr-2 text-xs font-bold leading-snug">
-                                    {tier.label}
-                                  </span>
-                                  <span className="font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums shrink-0">
-                                    €{tierPrice.toFixed(0)}
+                                  <div className="flex w-full items-start justify-between gap-2">
+                                    <span className="text-xs font-bold leading-snug">
+                                      {tier.label}
+                                    </span>
+                                    <span className="font-mono text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">
+                                      €{tierPrice.toFixed(0)}/adult
+                                    </span>
+                                  </div>
+                                  <span className="mt-1 text-[10px] font-medium text-slate-500">
+                                    Standard Adult Ticket
                                   </span>
                                 </button>
                               );
                             })}
                           </div>
+                        </div>
 
-                          {/* Calendar Date Picker next to the Ticket Options */}
+                        {/* (b) Date & (c) Adults Selection Boxes */}
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          {/* (b) Date Picker Box */}
                           <div
                             data-card-calendar={attraction.id}
-                            className="relative shrink-0 md:w-48"
+                            className={`relative rounded-xl border border-blue-200 bg-blue-50/60 p-3.5 ${
+                              isCardCalendarOpen ? 'z-40' : ''
+                            }`}
                           >
+                            <div className="mb-2 flex items-center justify-between text-xs">
+                              <span className="font-bold text-[#0F2B6B]">
+                                2. Date
+                              </span>
+                              <span className="text-[11px] font-medium text-slate-500">
+                                Daily availability
+                              </span>
+                            </div>
                             <button
                               type="button"
                               onClick={() =>
@@ -477,11 +504,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 )
                               }
                               aria-expanded={isCardCalendarOpen}
-                              aria-label={`Open calendar to check availability for ${attraction.title}`}
-                              className={`flex h-full min-h-[48px] w-full cursor-pointer items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+                              aria-label={`Select visit date for ${attraction.title}`}
+                              className={`flex min-h-[46px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border bg-white px-3 py-2 text-left transition-colors ${
                                 isCardCalendarOpen
-                                  ? 'border-[#0066FF] bg-blue-50 ring-2 ring-[#0066FF]/30'
-                                  : 'border-[#0066FF]/50 bg-blue-50/50 hover:border-[#0066FF] hover:bg-blue-50'
+                                  ? 'border-[#0066FF] ring-2 ring-[#0066FF]/25'
+                                  : 'border-blue-200 hover:border-[#0066FF]'
                               }`}
                             >
                               <span className="flex min-w-0 items-center gap-2">
@@ -489,22 +516,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                   className="h-4 w-4 text-[#0066FF] shrink-0"
                                   aria-hidden="true"
                                 />
-                                <span className="flex min-w-0 flex-col">
-                                  <span className="text-[10px] font-bold uppercase tracking-wide text-[#0F2B6B]/75">
-                                    Check Date
-                                  </span>
-                                  <span className="truncate font-mono text-xs font-extrabold text-[#0F2B6B]">
-                                    {formatShortDate(activeDate)}
-                                  </span>
+                                <span className="truncate font-mono text-xs font-bold text-[#0F2B6B]">
+                                  {formatReadableDate(activeDate)}
                                 </span>
                               </span>
-                              <span className="rounded-md bg-white px-2 py-0.5 text-[11px] font-bold text-[#FF5A1F] shadow-xs shrink-0">
+                              <span className="text-xs font-bold text-[#FF5A1F] shrink-0">
                                 Change ▾
                               </span>
                             </button>
 
                             {isCardCalendarOpen && (
-                              <div className="absolute left-0 top-full z-50 mt-2 md:left-auto md:right-0">
+                              <div className="absolute left-0 top-full z-50 mt-2">
                                 <MonthCalendarGrid
                                   selectedDate={activeDate}
                                   onSelectDate={(dateKey) => {
@@ -517,6 +539,60 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 />
                               </div>
                             )}
+                          </div>
+
+                          {/* (c) Adults Stepper Box */}
+                          <div className="rounded-xl border border-amber-200 bg-amber-50/55 p-3.5">
+                            <div className="mb-2 flex items-center justify-between text-xs">
+                              <span className="font-bold text-[#0F2B6B]">
+                                3. Adults
+                              </span>
+                              <span className="text-[11px] font-medium text-slate-500">
+                                Standard Adult Ticket
+                              </span>
+                            </div>
+                            <div className="flex min-h-[46px] items-center justify-between rounded-lg border border-amber-200/90 bg-white px-3 py-1.5">
+                              <span className="text-xs font-bold text-[#0B132B]">
+                                Adults
+                              </span>
+                              <div className="flex items-center gap-2">
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setCardGuests((prev) => ({
+                                      ...prev,
+                                      [attraction.id]: Math.max(
+                                        1,
+                                        (prev[attraction.id] ?? 2) - 1
+                                      ),
+                                    }))
+                                  }
+                                  aria-label={`Decrease adults for ${attraction.title}`}
+                                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
+                                >
+                                  <Minus className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                                <span className="w-7 text-center font-mono text-sm font-extrabold text-[#0B132B] tabular-nums">
+                                  {cardGuestCount}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    setCardGuests((prev) => ({
+                                      ...prev,
+                                      [attraction.id]: Math.min(
+                                        12,
+                                        (prev[attraction.id] ?? 2) + 1
+                                      ),
+                                    }))
+                                  }
+                                  aria-label={`Increase adults for ${attraction.title}`}
+                                  className="flex h-10 w-10 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
+                                >
+                                  <Plus className="h-3.5 w-3.5" aria-hidden="true" />
+                                </button>
+                              </div>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -557,7 +633,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                     [attraction.id]: slot,
                                   }))
                                 }
-                                className={`min-h-[40px] cursor-pointer rounded-lg border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors tabular-nums ${
+                                className={`min-h-[44px] cursor-pointer rounded-lg border px-3.5 py-1.5 font-mono text-xs font-semibold transition-colors tabular-nums ${
                                   selected
                                     ? 'border-[#0066FF] bg-[#0066FF] text-white'
                                     : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300'
@@ -574,93 +650,107 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         <p className="mt-3.5 flex items-start gap-1.5 text-xs leading-relaxed text-slate-500">
                           <Info className="mt-0.5 h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden="true" />
                           <span>
-                            Online rate covers guaranteed Adult / Standard entry. Reduced student or disability concessions (where offered at the venue) require official photo ID, Student Card, or Disability Certificate upon arrival.
+                            Online rate covers guaranteed Standard Adult Ticket entry. Reduced student or disability concessions (where offered at the venue) require official photo ID, Student Card, or Disability Certificate upon arrival.
                           </span>
                         </p>
                       )}
                     </div>
 
-                    {/* Right Contiguous Ticket Price, +- Stepper & Direct External Affiliate Links */}
-                    <div className="flex w-full flex-col justify-between rounded-xl border border-slate-200 bg-slate-50 p-5 lg:w-80 shrink-0">
+                    {/* Right Order Summary & Prominent Total Price Checkout Box */}
+                    <div className="flex w-full flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/90 p-5 lg:w-[350px] xl:w-[370px] shrink-0">
                       <div>
-                        <div className="text-xs font-bold text-emerald-700">
-                          Best Value Selected · {activeOption.label}
-                        </div>
-
-                        <div className="mt-2 flex items-baseline gap-2.5">
-                          <span className="font-mono text-3xl font-extrabold text-[#0B132B] tabular-nums">
-                            €{winner.offer.priceEur.toFixed(2)}
+                        {/* Subdued Helper Unit Price (/ adult) */}
+                        <div className="flex items-baseline justify-between gap-2 border-b border-slate-200 pb-3">
+                          <span className="text-xs font-semibold text-emerald-700">
+                            Lowest Verified Price
                           </span>
-                          {winner.offer.originalPriceEur && (
-                            <span className="font-mono text-sm text-slate-400 line-through tabular-nums">
-                              €{winner.offer.originalPriceEur.toFixed(2)}
+                          <div className="flex items-baseline gap-1.5 text-xs text-slate-500 tabular-nums">
+                            <span className="font-mono font-semibold text-slate-500">
+                              €{winner.offer.priceEur.toFixed(2)}
                             </span>
-                          )}
-                          <span className="text-xs text-slate-500">/ guest</span>
-                        </div>
-
-                        <div className="mt-3 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs">
-                          <span className="font-semibold text-slate-500">Selected Date</span>
-                          <span className="font-mono font-bold text-[#0F2B6B]">
-                            {formatShortDate(activeDate)} · {activeSlot}
-                          </span>
-                        </div>
-
-                        {/* Inline +- People & Tickets Stepper inside every card */}
-                        <div className="mt-2.5 flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2">
-                          <span className="text-xs font-bold text-[#0F2B6B]">
-                            Tickets / Guests
-                          </span>
-                          <div className="flex items-center gap-2">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setCardGuests((prev) => ({
-                                  ...prev,
-                                  [attraction.id]: Math.max(
-                                    1,
-                                    (prev[attraction.id] ?? 2) - 1
-                                  ),
-                                }))
-                              }
-                              aria-label={`Decrease tickets for ${attraction.title}`}
-                              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-slate-50 font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
-                            >
-                              <Minus className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
-                            <span className="w-6 text-center font-mono text-sm font-extrabold text-[#0B132B] tabular-nums">
-                              {cardGuestCount}
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setCardGuests((prev) => ({
-                                  ...prev,
-                                  [attraction.id]: Math.min(
-                                    12,
-                                    (prev[attraction.id] ?? 2) + 1
-                                  ),
-                                }))
-                              }
-                              aria-label={`Increase tickets for ${attraction.title}`}
-                              className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-slate-200 bg-white font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
-                            >
-                              <Plus className="h-3.5 w-3.5" aria-hidden="true" />
-                            </button>
+                            {winner.offer.originalPriceEur && (
+                              <span className="font-mono text-[11px] text-slate-400 line-through">
+                                €{winner.offer.originalPriceEur.toFixed(2)}
+                              </span>
+                            )}
+                            <span className="text-slate-400">/ adult</span>
                           </div>
                         </div>
 
-                        <div className="mt-3 text-xs font-bold text-[#0F2B6B] tabular-nums">
-                          Total ({cardGuestCount}{' '}
-                          {cardGuestCount === 1 ? 'ticket' : 'tickets'}): €{totalPrice}
-                          {originalTotal ? (
-                            <span className="ml-1.5 font-normal text-slate-400 line-through">
-                              €{originalTotal}
-                            </span>
-                          ) : null}
+                        {/* Distinct Order Summary Box */}
+                        <div className="mt-3.5 rounded-xl border-2 border-[#0F2B6B]/20 bg-white p-4 shadow-xs">
+                          <div className="text-[11px] font-extrabold uppercase tracking-wider text-[#0F2B6B]">
+                            Order Summary
+                          </div>
+
+                          <dl className="mt-2.5 divide-y divide-slate-100 text-xs">
+                            <div className="py-2">
+                              <dt className="text-[11px] font-medium text-slate-500">
+                                Attraction / Experience
+                              </dt>
+                              <dd className="mt-0.5 font-display text-sm font-bold leading-snug text-[#0B132B]">
+                                {attraction.title}
+                              </dd>
+                            </div>
+
+                            <div className="py-2">
+                              <dt className="text-[11px] font-medium text-slate-500">
+                                Ticket Type
+                              </dt>
+                              <dd className="mt-0.5 font-bold text-[#0F2B6B]">
+                                Standard Adult Ticket · {activeOption.label}
+                              </dd>
+                            </div>
+
+                            <div className="flex items-start justify-between gap-3 py-2">
+                              <div>
+                                <dt className="text-[11px] font-medium text-slate-500">
+                                  Date &amp; Time
+                                </dt>
+                                <dd className="mt-0.5 font-mono font-bold text-[#0B132B] tabular-nums">
+                                  {formatShortDate(activeDate)} · {activeSlot}
+                                </dd>
+                              </div>
+                              <div className="text-right">
+                                <dt className="text-[11px] font-medium text-slate-500">
+                                  Adults
+                                </dt>
+                                <dd className="mt-0.5 font-mono font-bold text-[#0B132B] tabular-nums">
+                                  {cardGuestCount}{' '}
+                                  {cardGuestCount === 1 ? 'Adult' : 'Adults'}
+                                </dd>
+                              </div>
+                            </div>
+                          </dl>
+
+                          {/* Prominent Total Price Highlight */}
+                          <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50/80 px-3.5 py-3">
+                            <div className="flex items-end justify-between gap-3">
+                              <div>
+                                <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
+                                  Total Price
+                                </div>
+                                <div className="mt-0.5 text-[11px] font-medium text-slate-500 tabular-nums">
+                                  {cardGuestCount}{' '}
+                                  {cardGuestCount === 1 ? 'Adult' : 'Adults'} × €
+                                  {winner.offer.priceEur.toFixed(2)}
+                                </div>
+                              </div>
+                              <div className="text-right">
+                                {originalTotal && (
+                                  <div className="font-mono text-xs text-slate-400 line-through tabular-nums">
+                                    €{originalTotal}
+                                  </div>
+                                )}
+                                <div className="font-mono text-3xl font-extrabold leading-none tracking-tight text-[#0B132B] tabular-nums">
+                                  €{totalPrice}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
                         </div>
 
-                        <div className="mt-1.5 text-xs text-slate-500">
+                        <div className="mt-3 text-xs text-slate-500">
                           {winner.offer.freeCancellation
                             ? 'Free cancellation up to 24h before'
                             : 'Instant QR ticket on your phone'}
@@ -671,7 +761,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         </div>
                       </div>
 
-                      <div className="mt-5">
+                      <div className="mt-4">
                         <a
                           href={winner.affiliateDeepLink}
                           target="_blank"
@@ -684,11 +774,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                               cardGuestCount
                             )
                           }
-                          className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors"
+                          className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap"
                         >
                           <span>
-                            Continue to Payment · {cardGuestCount}{' '}
-                            {cardGuestCount === 1 ? 'Ticket' : 'Tickets'}
+                            Continue to Payment · €{totalPrice}
                           </span>
                           <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                         </a>

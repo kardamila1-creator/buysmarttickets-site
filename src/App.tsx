@@ -399,7 +399,7 @@ export function App() {
                 </h1>
 
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
-                  Pick your city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at the lowest verified price.
+                  Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at the lowest verified price.
                 </p>
 
                 {/* Primary Destination & Attraction Search Bar */}
@@ -847,7 +847,7 @@ export function App() {
                     01.
                   </div>
                   <h3 className="font-display mt-2 text-lg font-bold">
-                    Pick Your City &amp; Date First
+                    Pick Your City First
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/90">
                     Search or select any of our 36 top tourist cities worldwide to view its most famous landmarks, museums, events, and passes.
