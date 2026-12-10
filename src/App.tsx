@@ -847,7 +847,7 @@ export function App() {
                     01.
                   </div>
                   <h3 className="font-display mt-2 text-lg font-bold">
-                    Pick Your City First
+                    Pick Your Destination City First
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/90">
                     Search or select any of our 36 top tourist cities worldwide to view its most famous landmarks, museums, events, and passes.
@@ -859,10 +859,10 @@ export function App() {
                     02.
                   </div>
                   <h3 className="font-display mt-2 text-lg font-bold">
-                    Select Available Ticket Type &amp; Style
+                    Pick Your Date, Ticket Type &amp; Guests
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-                    Filter by what is available in that city, then choose Skip-the-Line Fast-Track, Audio Guide, or Live Guided Tour at the lowest price.
+                    Choose your visit date, select Skip-the-Line Fast-Track, Audio Guide, or Live Guided Tour (Standard Adult Tickets), and set the number of adults.
                   </p>
                 </div>
 
