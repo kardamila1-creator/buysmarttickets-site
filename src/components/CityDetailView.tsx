@@ -591,7 +591,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
               const rawDate = cardDates[attraction.id] || selectedDate;
               const activeDate = rawDate < todayKey ? todayKey : rawDate;
-              const cardGuestCount = cardGuests[attraction.id] ?? 2;
+              const cardGuestCount = cardGuests[attraction.id] ?? 1;
               const isCardCalendarOpen = openCardCalendarId === attraction.id;
               const isFlexible = attraction.entryMode === 'flexible';
               const openUntil = attraction.openingHours?.openUntil ?? '18:00';
@@ -733,13 +733,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                     <span className="text-xs font-bold leading-snug">
                                       {tier.label}
                                     </span>
-                                    <span className="font-mono text-[11px] font-medium text-slate-400 tabular-nums shrink-0">
-                                      {formatPartnerAmount(tierPrice, partnerCurrency, 0)}/adult
+                                  </div>
+                                  <div className="mt-2 flex w-full items-baseline justify-between gap-2 border-t border-slate-100 pt-1.5">
+                                    <span className="text-[11px] font-semibold text-slate-600">
+                                      Standard Adult Ticket
+                                    </span>
+                                    <span
+                                      className={`font-mono text-sm font-semibold tabular-nums shrink-0 sm:text-[15px] ${
+                                        isSelected ? 'text-[#0F2B6B]' : 'text-[#0B132B]'
+                                      }`}
+                                    >
+                                      {formatPartnerAmount(tierPrice, partnerCurrency, 0)} / adult
                                     </span>
                                   </div>
-                                  <span className="mt-1 text-[10px] font-semibold text-slate-500">
-                                    Standard Adult Ticket
-                                  </span>
                                 </button>
                               );
                             })}
@@ -992,7 +998,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                         ...prev,
                                         [attraction.id]: Math.max(
                                           1,
-                                          (prev[attraction.id] ?? 2) - 1
+                                          (prev[attraction.id] ?? 1) - 1
                                         ),
                                       }))
                                     }
@@ -1011,7 +1017,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                         ...prev,
                                         [attraction.id]: Math.min(
                                           12,
-                                          (prev[attraction.id] ?? 2) + 1
+                                          (prev[attraction.id] ?? 1) + 1
                                         ),
                                       }))
                                     }
@@ -1043,21 +1049,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {/* Right Order Summary & Prominent Total Price Checkout Box */}
                     <div className="flex w-full flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/90 p-5 lg:w-[350px] xl:w-[370px] shrink-0">
                       <div>
-                        {/* Subdued Helper Unit Price (/ adult) */}
+                        {/* Helper Unit Price (/ adult) */}
                         <div className="flex items-baseline justify-between gap-2 border-b border-slate-200 pb-3">
                           <span className="text-xs font-semibold text-emerald-700">
                             Lowest Verified Price
                           </span>
-                          <div className="flex items-baseline gap-1.5 text-xs text-slate-400 tabular-nums">
-                            <span className="font-mono font-medium text-slate-500">
+                          <div className="flex items-baseline gap-1.5 text-sm font-semibold text-[#0B132B] tabular-nums">
+                            <span className="font-mono">
                               {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
                             </span>
                             {winner.offer.originalPriceEur && (
-                              <span className="font-mono text-[11px] text-slate-400 line-through">
+                              <span className="font-mono text-xs font-normal text-slate-400 line-through">
                                 {formatPartnerAmount(winner.offer.originalPriceEur, partnerCurrency)}
                               </span>
                             )}
-                            <span>/ adult</span>
+                            <span className="text-xs font-semibold text-slate-700">/ adult</span>
                           </div>
                         </div>
 
@@ -1117,15 +1123,22 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                           {/* Prominent Total Price Highlight in Official Partner Currency + Currency Converter */}
                           <div className="mt-3 rounded-lg border border-blue-200 bg-blue-50/80 px-3.5 py-3">
+                            {/* Clear dark per-adult calculation breakdown directly above Total Price */}
+                            <div className="mb-2 flex items-center justify-between gap-2 border-b border-blue-200/80 pb-2 text-sm font-semibold text-[#0B132B] tabular-nums">
+                              <span className="font-mono">
+                                {cardGuestCount}{' '}
+                                {cardGuestCount === 1 ? 'Adult' : 'Adults'} ×{' '}
+                                {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
+                              </span>
+                              <span className="text-xs font-bold text-[#0F2B6B]">
+                                = {formattedTotalPrice}
+                              </span>
+                            </div>
+
                             <div className="flex items-end justify-between gap-2">
                               <div>
                                 <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
                                   Total Price
-                                </div>
-                                <div className="mt-0.5 text-[11px] font-medium text-slate-500 tabular-nums">
-                                  {cardGuestCount}{' '}
-                                  {cardGuestCount === 1 ? 'Adult' : 'Adults'} ×{' '}
-                                  {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
                                 </div>
                                 <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF]">
                                   {partnerCurrency} · Charged in Partner Currency
