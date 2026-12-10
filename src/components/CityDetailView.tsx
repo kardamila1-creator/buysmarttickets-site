@@ -14,6 +14,7 @@ import {
   SlidersHorizontal,
   Smartphone,
   Ticket,
+  Users,
   X,
 } from 'lucide-react';
 import type {
@@ -794,13 +795,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]"
                 >
                   <Ticket className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <span>STEP 2 • CHOOSE TICKET &amp; ADULTS</span>
+                  <span>STEP 2 • CHOOSE TICKET TYPE</span>
                 </h3>
                 <span className="text-xs font-semibold text-slate-600">
                   {activeOption.summary}
                 </span>
               </div>
 
+              {/* 3 Ticket Option Cards */}
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {optionTiers.map((tier) => {
                   const tierEval = evaluateOffers(
@@ -852,58 +854,80 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   );
                 })}
               </div>
+            </section>
 
-              {/* Adults Stepper Row Inside Step 2 (Default 1 Adult) */}
-              <div className="mt-3.5 flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/80 px-3.5 py-2.5 sm:flex-row sm:items-center sm:justify-between">
-                <div>
-                  <div className="text-xs font-extrabold text-[#0B132B]">
-                    Adults (Standard Adult Ticket)
-                  </div>
-                  <div className="text-[11px] font-medium text-slate-600">
-                    All adults receive {attraction.entryType.toLowerCase()} in {partnerCurrency}.
-                  </div>
+            {/* STANDALONE CONTAINER: NUMBER OF ADULTS (Visually distinct pale slate-blue panel) */}
+            <section
+              aria-labelledby="adults-counter-heading"
+              className="rounded-xl border border-slate-300/90 bg-[#EDF2F8] p-4 shadow-xs sm:p-5"
+            >
+              <div className="flex flex-col gap-3.5 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <h3
+                    id="adults-counter-heading"
+                    className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-[#0F2B6B]"
+                  >
+                    <Users className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
+                    <span>Number of Adults</span>
+                  </h3>
+                  <p className="mt-1 text-xs font-medium text-slate-600">
+                    Standard Adult Ticket · {attraction.entryType} in {partnerCurrency}
+                  </p>
                 </div>
-                <div className="flex items-center justify-between gap-3 sm:justify-end">
-                  <span className="text-xs font-semibold text-slate-600 sm:hidden">
-                    Guests:
-                  </span>
-                  <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCardGuests((prev) => ({
-                          ...prev,
-                          [attraction.id]: Math.max(
-                            1,
-                            (prev[attraction.id] ?? 1) - 1
-                          ),
-                        }))
-                      }
-                      aria-label={`Decrease adults for ${attraction.title}`}
-                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
-                    >
-                      <Minus className="h-4 w-4" aria-hidden="true" />
-                    </button>
-                    <span className="w-8 text-center font-mono text-sm font-extrabold text-[#0B132B] tabular-nums">
+
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-300/80 bg-white px-2.5 py-2 shadow-xs sm:justify-end">
+                  <button
+                    type="button"
+                    disabled={cardGuestCount <= 1}
+                    onClick={() =>
+                      setCardGuests((prev) => ({
+                        ...prev,
+                        [attraction.id]: Math.max(
+                          1,
+                          (prev[attraction.id] ?? 1) - 1
+                        ),
+                      }))
+                    }
+                    aria-label={`Decrease adults for ${attraction.title}`}
+                    className={`flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border text-[#0F2B6B] transition-colors ${
+                      cardGuestCount <= 1
+                        ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
+                        : 'cursor-pointer border-slate-300 bg-slate-50 hover:border-[#0066FF] hover:bg-blue-50 active:scale-95'
+                    }`}
+                  >
+                    <Minus className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+                  </button>
+
+                  <div className="flex min-w-[92px] items-baseline justify-center gap-1.5 px-2">
+                    <span className="font-mono text-2xl font-extrabold leading-none text-[#0B132B] tabular-nums">
                       {cardGuestCount}
                     </span>
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setCardGuests((prev) => ({
-                          ...prev,
-                          [attraction.id]: Math.min(
-                            12,
-                            (prev[attraction.id] ?? 1) + 1
-                          ),
-                        }))
-                      }
-                      aria-label={`Increase adults for ${attraction.title}`}
-                      className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white font-bold text-[#0F2B6B] hover:bg-slate-100 active:scale-95 transition-transform"
-                    >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
-                    </button>
+                    <span className="text-sm font-bold text-[#0F2B6B]">
+                      {cardGuestCount === 1 ? 'Adult' : 'Adults'}
+                    </span>
                   </div>
+
+                  <button
+                    type="button"
+                    disabled={cardGuestCount >= 12}
+                    onClick={() =>
+                      setCardGuests((prev) => ({
+                        ...prev,
+                        [attraction.id]: Math.min(
+                          12,
+                          (prev[attraction.id] ?? 1) + 1
+                        ),
+                      }))
+                    }
+                    aria-label={`Increase adults for ${attraction.title}`}
+                    className={`flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border transition-colors ${
+                      cardGuestCount >= 12
+                        ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
+                        : 'cursor-pointer border-[#0F2B6B] bg-[#0F2B6B] text-white hover:bg-[#0066FF] hover:border-[#0066FF] active:scale-95'
+                    }`}
+                  >
+                    <Plus className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
             </section>
