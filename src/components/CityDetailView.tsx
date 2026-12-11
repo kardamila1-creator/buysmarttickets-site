@@ -41,6 +41,7 @@ import {
 } from '../utils/routing';
 import { LandmarkVisual } from './LandmarkArtwork';
 import type { LegalTab } from './LegalModal';
+import { TicketFaqAccordion } from './TicketFaqAccordion';
 import {
   formatReadableDate,
   formatShortDate,
@@ -1460,6 +1461,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           </div>
         )}
       </section>
+
+      <TicketFaqAccordion />
 
       {renderBookingModal()}
     </main>

@@ -3,6 +3,7 @@ import { CITIES } from '../data/cities';
 import type { CityData } from '../types';
 import { getPartnerCurrency } from '../utils/currency';
 import { getAttractionLowestOffer } from '../utils/routing';
+import { TICKET_FAQ_ITEMS } from './TicketFaqAccordion';
 
 interface SeoHeadProps {
   activeCity: CityData | null;
@@ -206,6 +207,21 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
           numberOfItems: schemaItems.length,
           itemListElement: schemaItems,
         },
+        ...(activeCity
+          ? [
+              {
+                '@type': 'FAQPage',
+                mainEntity: TICKET_FAQ_ITEMS.map((item) => ({
+                  '@type': 'Question',
+                  name: item.question,
+                  acceptedAnswer: {
+                    '@type': 'Answer',
+                    text: item.answer,
+                  },
+                })),
+              },
+            ]
+          : []),
       ],
     };
 
