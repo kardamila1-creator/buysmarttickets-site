@@ -55,6 +55,7 @@ interface CityDetailViewProps {
   selectedDate: string;
   focusAttractionId?: string | null;
   onBack: () => void;
+  onAttractionChange?: (attractionId: string | null) => void;
   onOpenLegal: (tab: LegalTab) => void;
 }
 
@@ -269,6 +270,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   selectedDate,
   focusAttractionId,
   onBack,
+  onAttractionChange,
   onOpenLegal,
 }) => {
   const [categoryFilter, setCategoryFilter] = useState<'All' | AttractionCategory>(
@@ -319,18 +321,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     setCardDates({});
     setCardGuests({});
     setIsModalCalendarOpen(false);
-    setActiveModalAttractionId(
-      focusAttractionId &&
-        city.attractions.some((a) => a.id === focusAttractionId)
-        ? focusAttractionId
-        : null
-    );
-  }, [city.id, city.attractions, focusAttractionId]);
+  }, [city.id]);
 
   useEffect(() => {
-    if (!focusAttractionId) return;
-    if (city.attractions.some((a) => a.id === focusAttractionId)) {
+    if (
+      focusAttractionId &&
+      city.attractions.some((a) => a.id === focusAttractionId)
+    ) {
       setActiveModalAttractionId(focusAttractionId);
+      setIsModalCalendarOpen(false);
+    } else {
+      setActiveModalAttractionId(null);
       setIsModalCalendarOpen(false);
     }
   }, [city.attractions, focusAttractionId]);
@@ -346,6 +347,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           setIsModalCalendarOpen(false);
         } else {
           setActiveModalAttractionId(null);
+          onAttractionChange?.(null);
         }
       }
     };
@@ -354,16 +356,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeModalAttractionId, isModalCalendarOpen]);
+  }, [activeModalAttractionId, isModalCalendarOpen, onAttractionChange]);
 
   const openAttractionModal = (attractionId: string) => {
     setIsModalCalendarOpen(false);
     setActiveModalAttractionId(attractionId);
+    onAttractionChange?.(attractionId);
   };
 
   const closeAttractionModal = () => {
     setIsModalCalendarOpen(false);
     setActiveModalAttractionId(null);
+    onAttractionChange?.(null);
   };
 
   const categoryCounts = useMemo(() => {
@@ -1194,14 +1198,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       <div className="sticky top-16 z-30 border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
-            <button
-              type="button"
-              onClick={onBack}
+            <a
+              href="/"
+              onClick={(e) => {
+                e.preventDefault();
+                onBack();
+              }}
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-extrabold text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0 sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>All 36 Cities</span>
-            </button>
+            </a>
             <span className="text-xs font-bold text-slate-500 sm:hidden">
               {filteredAttractions.length}/{city.attractions.length} in {city.name}
             </span>
@@ -1410,16 +1417,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </span>
                     </div>
 
-                    {/* Title Button + Clamped Description for Uniform Height */}
-                    <button
-                      type="button"
-                      onClick={() => openAttractionModal(attraction.id)}
-                      className="mt-3 cursor-pointer text-left focus:outline-none focus-visible:underline"
+                    {/* Title Link + Clamped Description for Uniform Height */}
+                    <a
+                      href={`/city/${city.id}/${attraction.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openAttractionModal(attraction.id);
+                      }}
+                      className="mt-3 block cursor-pointer text-left focus:outline-none focus-visible:underline"
                     >
                       <h3 className="font-display line-clamp-2 min-h-[3.25rem] text-lg font-bold leading-snug text-[#0B132B] group-hover:text-[#0F2B6B]">
                         {attraction.title}
                       </h3>
-                    </button>
+                    </a>
 
                     <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#0F2B6B]/75">
                       {attraction.subtitle}
@@ -1446,14 +1456,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </div>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={() => openAttractionModal(attraction.id)}
+                    <a
+                      href={`/city/${city.id}/${attraction.id}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openAttractionModal(attraction.id);
+                      }}
                       className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-nowrap shrink-0"
                     >
                       <span>Select Tickets</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
+                    </a>
                   </div>
                 </article>
               );

@@ -127,12 +127,18 @@ export function App() {
         const raw = hash.replace('#city/', '');
         const [slug, attrSlug] = raw.split('/');
         const city = CITIES.find((c) => c.id === slug);
-        setSelectedCityId(city ? city.id : null);
-        if (city && attrSlug && city.attractions.some((a) => a.id === attrSlug)) {
-          setFocusAttractionId(attrSlug);
-        } else {
-          setFocusAttractionId(null);
+        const validAttr =
+          city && attrSlug && city.attractions.some((a) => a.id === attrSlug)
+            ? attrSlug
+            : null;
+        if (city) {
+          const cleanPath = validAttr
+            ? `/city/${encodeURIComponent(city.id)}/${encodeURIComponent(validAttr)}`
+            : `/city/${encodeURIComponent(city.id)}`;
+          window.history.replaceState(null, '', cleanPath);
         }
+        setSelectedCityId(city ? city.id : null);
+        setFocusAttractionId(validAttr);
         return;
       }
 
@@ -193,7 +199,12 @@ export function App() {
   }, []);
 
   const openCity = (cityId: string, attractionId?: string) => {
-    window.location.hash = `city/${cityId}`;
+    const targetPath = attractionId
+      ? `/city/${encodeURIComponent(cityId)}/${encodeURIComponent(attractionId)}`
+      : `/city/${encodeURIComponent(cityId)}`;
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
     setSelectedCityId(cityId);
     setFocusAttractionId(attractionId || null);
     if (!attractionId) {
@@ -201,11 +212,21 @@ export function App() {
     }
   };
 
+  const handleAttractionRouteChange = (attractionId: string | null) => {
+    if (!selectedCityId) return;
+    const targetPath = attractionId
+      ? `/city/${encodeURIComponent(selectedCityId)}/${encodeURIComponent(attractionId)}`
+      : `/city/${encodeURIComponent(selectedCityId)}`;
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
+    setFocusAttractionId(attractionId);
+  };
+
   const navigateHome = () => {
-    if (window.location.pathname.startsWith('/city/')) {
+    if (window.location.pathname !== '/' || window.location.hash) {
       window.history.pushState(null, '', '/');
     }
-    window.location.hash = '';
     setSelectedCityId(null);
     setFocusAttractionId(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -213,8 +234,11 @@ export function App() {
 
   const scrollToSection = (sectionId: string) => {
     if (selectedCityId) {
-      window.location.hash = '';
+      if (window.location.pathname !== '/' || window.location.hash) {
+        window.history.pushState(null, '', '/');
+      }
       setSelectedCityId(null);
+      setFocusAttractionId(null);
       window.setTimeout(() => {
         const targetId =
           sectionId === 'europe-filter' ? 'cities-section' : sectionId;
@@ -306,6 +330,14 @@ export function App() {
     [selectedCityId]
   );
 
+  const activeAttraction = useMemo(
+    () =>
+      activeCity && focusAttractionId
+        ? activeCity.attractions.find((a) => a.id === focusAttractionId) || null
+        : null,
+    [activeCity, focusAttractionId]
+  );
+
   useEffect(() => {
     if (
       activeCity &&
@@ -377,7 +409,7 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-[#0B132B]">
-      <SeoHead activeCity={activeCity} />
+      <SeoHead activeCity={activeCity} activeAttraction={activeAttraction} />
       <Header
         selectedCityId={selectedCityId}
         onNavigateHome={navigateHome}
@@ -390,6 +422,7 @@ export function App() {
           selectedDate={selectedDate}
           focusAttractionId={focusAttractionId}
           onBack={navigateHome}
+          onAttractionChange={handleAttractionRouteChange}
           onOpenLegal={setLegalModalTab}
         />
       ) : (
@@ -681,7 +714,7 @@ export function App() {
                     }`}
                   >
                     <a
-                      href={`#city/${city.id}`}
+                      href={`/city/${city.id}`}
                       onClick={(e) => {
                         e.preventDefault();
                         openCity(city.id);
@@ -845,13 +878,16 @@ export function App() {
                           {formatPartnerAmount(startingPrice, partnerCurrency, Number.isInteger(startingPrice) ? 0 : 2)}
                         </span>
                       </div>
-                      <button
-                        type="button"
-                        onClick={() => openCity(city.id, attraction.id)}
-                        className="min-h-[44px] cursor-pointer rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-nowrap shrink-0"
+                      <a
+                        href={`/city/${city.id}/${attraction.id}`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openCity(city.id, attraction.id);
+                        }}
+                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-nowrap shrink-0"
                       >
                         Book Tickets
-                      </button>
+                      </a>
                     </div>
                   </div>
                 </article>

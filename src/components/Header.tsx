@@ -15,13 +15,16 @@ export const Header: React.FC<HeaderProps> = ({
     <header className="sticky top-0 z-40 h-16 border-b border-slate-200/90 bg-white/95 shadow-xs backdrop-blur-md">
       <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-3 px-4 sm:gap-6 sm:px-6 lg:px-8">
         {/* Zone 1: Single clean text wordmark */}
-        <button
-          type="button"
-          onClick={onNavigateHome}
-          className="font-display min-h-[44px] cursor-pointer text-left text-lg font-extrabold tracking-tight text-[#0F2B6B] whitespace-nowrap shrink-0 sm:text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+        <a
+          href="/"
+          onClick={(e) => {
+            e.preventDefault();
+            onNavigateHome();
+          }}
+          className="font-display inline-flex min-h-[44px] cursor-pointer items-center text-left text-lg font-extrabold tracking-tight text-[#0F2B6B] whitespace-nowrap shrink-0 sm:text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
         >
           BuySmartTickets<span className="text-[#FF5A1F]">.com</span>
-        </button>
+        </a>
 
         {/* Zone 2: 4 concise single-line nav links */}
         <nav
