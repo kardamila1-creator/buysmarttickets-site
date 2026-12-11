@@ -22,7 +22,10 @@ import {
   formatPartnerAmount,
   getPartnerCurrency,
 } from './utils/currency';
-import { evaluateOffers } from './utils/routing';
+import {
+  getAttractionLowestOffer,
+  getCityLowestStartingPrice,
+} from './utils/routing';
 
 function normalizeQuery(str: string): string {
   return str
@@ -100,7 +103,7 @@ export function App() {
   );
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [ownerViewOpen, setOwnerViewOpen] = useState(false);
-  const [, setRoutingConfigLoaded] = useState(false);
+  const [routingConfigLoaded, setRoutingConfigLoaded] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const entryLoggedRef = useRef(false);
@@ -299,12 +302,6 @@ export function App() {
     });
   };
 
-  const openOwnerDashboard = () => {
-    window.location.hash = 'owner';
-    setOwnerViewOpen(true);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
-
   const europeCount = useMemo(
     () => CITIES.filter((c) => c.region === 'Europe').length,
     []
@@ -322,18 +319,8 @@ export function App() {
       );
       if (!attraction) return null;
       const partnerCurrency = getPartnerCurrency(city.region);
-      const best = evaluateOffers(
-        attraction.offers,
-        city.id,
-        attraction.id,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        undefined,
-        partnerCurrency
-      )[0];
-      const startingPrice = best?.offer.priceEur ?? 18;
+      const best = getAttractionLowestOffer(city, attraction, partnerCurrency);
+      const startingPrice = best?.offer.priceEur ?? 0;
       return {
         city,
         attraction,
@@ -342,7 +329,7 @@ export function App() {
         partnerCurrency,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
-  }, []);
+  }, [routingConfigLoaded]);
 
   if (ownerViewOpen) {
     return (
@@ -646,21 +633,9 @@ export function App() {
               {displayedCities.map((city, idx) => {
                 const isHighlighted = highlightedCityId === city.id;
                 const partnerCurrency = getPartnerCurrency(city.region);
-                const lowestStartingPrice = Math.min(
-                  ...city.attractions.map((attr) => {
-                    const evals = evaluateOffers(
-                      attr.offers,
-                      city.id,
-                      attr.id,
-                      undefined,
-                      undefined,
-                      undefined,
-                      undefined,
-                      undefined,
-                      partnerCurrency
-                    );
-                    return evals[0]?.offer.priceEur ?? 999;
-                  })
+                const lowestStartingPrice = getCityLowestStartingPrice(
+                  city,
+                  partnerCurrency
                 );
 
                 return (
@@ -705,17 +680,13 @@ export function App() {
                       </div>
 
                       <div className="flex flex-1 flex-col justify-between p-4">
-                        <div className="flex items-center gap-2 text-xs text-slate-600">
-                          <span className="font-semibold">
-                            {city.attractions.length} Top Attractions
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span>3 Entry Options</span>
-                        </div>
+                        <p className="text-xs leading-relaxed text-slate-600">
+                          {city.tagline}
+                        </p>
 
                         <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                           <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums whitespace-nowrap">
-                            From {formatPartnerAmount(lowestStartingPrice, partnerCurrency, 0)}
+                            From {formatPartnerAmount(lowestStartingPrice, partnerCurrency, Number.isInteger(lowestStartingPrice) ? 0 : 2)}
                           </span>
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-nowrap">
                             <span>See Tickets &amp; Availability</span>
@@ -839,7 +810,7 @@ export function App() {
                           From · per adult
                         </span>
                         <span className="font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
-                          {formatPartnerAmount(startingPrice, partnerCurrency, 0)}
+                          {formatPartnerAmount(startingPrice, partnerCurrency, Number.isInteger(startingPrice) ? 0 : 2)}
                         </span>
                       </div>
                       <button
@@ -975,7 +946,7 @@ export function App() {
 
               <nav
                 aria-label="Legal and compliance policies"
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-[#0F2B6B]"
+                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-[#0F2B6B] md:justify-end"
               >
                 <button
                   type="button"
@@ -1011,13 +982,6 @@ export function App() {
                   className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   Cookie Settings
-                </button>
-                <button
-                  type="button"
-                  onClick={openOwnerDashboard}
-                  className="cursor-pointer text-slate-400 underline underline-offset-4 hover:text-[#0F2B6B]"
-                >
-                  Owner Access
                 </button>
               </nav>
             </div>

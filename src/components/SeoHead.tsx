@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 import { CITIES } from '../data/cities';
 import type { CityData } from '../types';
 import { getPartnerCurrency } from '../utils/currency';
-import { evaluateOffers } from '../utils/routing';
+import { getAttractionLowestOffer } from '../utils/routing';
 
 interface SeoHeadProps {
   activeCity: CityData | null;
@@ -48,8 +48,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
       : 'BuySmartTickets | Skip-the-Line Museum Tickets & Passes';
 
     const pageDescription = activeCity
-      ? `Book our researched selection of skip-the-line museum tickets, top tours, and attraction passes in ${activeCity.name}, ${activeCity.country} at the lowest verified price.`
-      : 'Book curated skip-the-line museum tickets and European attraction passes across 36 cities at the lowest verified price.';
+      ? `${activeCity.tagline} Compare verified lowest prices in ${activeCity.name}, ${activeCity.country}.`
+      : 'Book curated skip-the-line museum tickets and worldwide attraction passes across 36 top cities at the lowest verified price.';
 
     const pageUrl = activeCity ? `${baseUrl}#city/${activeCity.id}` : baseUrl;
 
@@ -68,18 +68,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
     const schemaItems = activeCity
       ? activeCity.attractions.map((attraction, idx) => {
           const partnerCurrency = getPartnerCurrency(activeCity.region);
-          const evaluated = evaluateOffers(
-            attraction.offers,
-            activeCity.id,
-            attraction.id,
-            undefined,
-            undefined,
-            undefined,
-            undefined,
-            undefined,
+          const bestOffer = getAttractionLowestOffer(
+            activeCity,
+            attraction,
             partnerCurrency
           );
-          const bestOffer = evaluated[0];
           const isTour = attraction.category === 'Events & Tours';
           const cityImageUrl = resolveImageUrl(activeCity.image);
 
@@ -154,17 +147,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
           const primaryAttr = city.attractions[0];
           const partnerCurrency = getPartnerCurrency(city.region);
           const bestOffer = primaryAttr
-            ? evaluateOffers(
-                primaryAttr.offers,
-                city.id,
-                primaryAttr.id,
-                undefined,
-                undefined,
-                undefined,
-                undefined,
-                undefined,
-                partnerCurrency
-              )[0]
+            ? getAttractionLowestOffer(city, primaryAttr, partnerCurrency)
             : undefined;
           return {
             '@type': 'ListItem',
@@ -172,7 +155,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
             item: {
               '@type': 'TouristAttraction',
               name: primaryAttr ? primaryAttr.title : city.landmark,
-              description: `Skip-the-line museum tickets and attraction passes for ${city.landmark} in ${city.name}.`,
+              description: city.tagline,
               image: resolveImageUrl(city.image),
               address: {
                 '@type': 'PostalAddress',

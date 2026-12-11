@@ -5,13 +5,14 @@ import {
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
 import type {
   AttractionItem,
+  CityData,
   EvaluatedOffer,
   PaymentMethodId,
   TicketOffer,
   TicketOptionTier,
 } from '../types';
 
-import type { PartnerCurrency } from './currency';
+import { getPartnerCurrency, type PartnerCurrency } from './currency';
 
 export { CUSTOM_ATTRACTION_AFFILIATE_LINKS, CUSTOM_PARTNER_BASE_URLS };
 
@@ -280,4 +281,52 @@ export function evaluateOffers(
   }
 
   return scored;
+}
+
+export function getAttractionLowestOffer(
+  city: CityData,
+  attraction: AttractionItem,
+  partnerCurrency: PartnerCurrency = getPartnerCurrency(city.region)
+): EvaluatedOffer | undefined {
+  const optionTiers = getAttractionOptions(attraction);
+  let lowestOffer: EvaluatedOffer | undefined;
+
+  for (const tier of optionTiers) {
+    const winner = evaluateOffers(
+      attraction.offers,
+      city.id,
+      attraction.id,
+      tier,
+      undefined,
+      1,
+      'card',
+      undefined,
+      partnerCurrency
+    )[0];
+    if (
+      winner &&
+      (!lowestOffer || winner.offer.priceEur < lowestOffer.offer.priceEur)
+    ) {
+      lowestOffer = winner;
+    }
+  }
+
+  return lowestOffer;
+}
+
+export function getCityLowestStartingPrice(
+  city: CityData,
+  partnerCurrency: PartnerCurrency = getPartnerCurrency(city.region)
+): number {
+  const prices = city.attractions
+    .map(
+      (attr) =>
+        getAttractionLowestOffer(city, attr, partnerCurrency)?.offer.priceEur
+    )
+    .filter(
+      (price): price is number =>
+        typeof price === 'number' && Number.isFinite(price)
+    );
+
+  return prices.length > 0 ? Math.min(...prices) : 0;
 }

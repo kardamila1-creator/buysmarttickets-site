@@ -119,6 +119,7 @@ export interface CityData {
   region: 'Europe' | 'Global';
   landmark: string;
   tagline: string;
+  cityPageIntro: string;
   image?: string;
   artworkType?: LandmarkArtworkType;
   palette: CityPalette;

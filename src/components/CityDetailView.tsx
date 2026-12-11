@@ -34,7 +34,11 @@ import {
   getPartnerCurrency,
   toEurForAnalytics,
 } from '../utils/currency';
-import { evaluateOffers, getAttractionOptions } from '../utils/routing';
+import {
+  evaluateOffers,
+  getAttractionLowestOffer,
+  getAttractionOptions,
+} from '../utils/routing';
 import { LandmarkVisual } from './LandmarkArtwork';
 import type { LegalTab } from './LegalModal';
 import {
@@ -1255,7 +1259,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </h1>
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
-                {city.tagline} We feature only {city.name}’s most important attractions and events—selected through our own research so you never get overwhelmed—and connect you directly with the single best-value ticket option.
+                {city.tagline} {city.cityPageIntro}
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/95">
@@ -1367,18 +1371,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
             {filteredAttractions.map((attraction) => {
-              const optionTiers = getAttractionOptions(attraction);
-              const lowestEval = evaluateOffers(
-                attraction.offers,
-                city.id,
-                attraction.id,
-                optionTiers[0],
-                selectedDate,
-                1,
-                'card',
-                undefined,
+              const lowestEval = getAttractionLowestOffer(
+                city,
+                attraction,
                 partnerCurrency
-              )[0];
+              );
               const adultPrice = lowestEval?.offer.priceEur ?? 0;
               const isFlexible = attraction.entryMode === 'flexible';
 
@@ -1440,7 +1437,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </div>
                       <div className="mt-0.5 flex items-baseline gap-1 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
                         <span>
-                          {formatPartnerAmount(adultPrice, partnerCurrency, 0)}
+                          {formatPartnerAmount(adultPrice, partnerCurrency, Number.isInteger(adultPrice) ? 0 : 2)}
                         </span>
                         <span className="font-sans text-xs font-semibold text-slate-700">
                           / adult
