@@ -114,7 +114,7 @@ export function App() {
   }, []);
 
   useEffect(() => {
-    const syncFromHash = () => {
+    const syncFromLocation = () => {
       const hash = window.location.hash;
       if (hash === '#owner') {
         setOwnerViewOpen(true);
@@ -122,17 +122,46 @@ export function App() {
         return;
       }
       setOwnerViewOpen(false);
+
       if (hash.startsWith('#city/')) {
-        const slug = hash.replace('#city/', '');
-        const exists = CITIES.some((c) => c.id === slug);
-        setSelectedCityId(exists ? slug : null);
-      } else {
-        setSelectedCityId(null);
+        const raw = hash.replace('#city/', '');
+        const [slug, attrSlug] = raw.split('/');
+        const city = CITIES.find((c) => c.id === slug);
+        setSelectedCityId(city ? city.id : null);
+        if (city && attrSlug && city.attractions.some((a) => a.id === attrSlug)) {
+          setFocusAttractionId(attrSlug);
+        } else {
+          setFocusAttractionId(null);
+        }
+        return;
       }
+
+      const pathMatch = window.location.pathname.match(
+        /^\/city\/([^/]+)(?:\/([^/]+))?\/?$/
+      );
+      if (pathMatch) {
+        const slug = decodeURIComponent(pathMatch[1]);
+        const attrSlug = pathMatch[2] ? decodeURIComponent(pathMatch[2]) : undefined;
+        const city = CITIES.find((c) => c.id === slug);
+        setSelectedCityId(city ? city.id : null);
+        if (city && attrSlug && city.attractions.some((a) => a.id === attrSlug)) {
+          setFocusAttractionId(attrSlug);
+        } else {
+          setFocusAttractionId(null);
+        }
+        return;
+      }
+
+      setSelectedCityId(null);
+      setFocusAttractionId(null);
     };
-    syncFromHash();
-    window.addEventListener('hashchange', syncFromHash);
-    return () => window.removeEventListener('hashchange', syncFromHash);
+    syncFromLocation();
+    window.addEventListener('hashchange', syncFromLocation);
+    window.addEventListener('popstate', syncFromLocation);
+    return () => {
+      window.removeEventListener('hashchange', syncFromLocation);
+      window.removeEventListener('popstate', syncFromLocation);
+    };
   }, []);
 
   useEffect(() => {
@@ -173,6 +202,9 @@ export function App() {
   };
 
   const navigateHome = () => {
+    if (window.location.pathname.startsWith('/city/')) {
+      window.history.pushState(null, '', '/');
+    }
     window.location.hash = '';
     setSelectedCityId(null);
     setFocusAttractionId(null);

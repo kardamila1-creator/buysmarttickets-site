@@ -43,7 +43,8 @@ function resolveImageUrl(imagePath?: string): string {
 
 export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
   useEffect(() => {
-    const baseUrl = window.location.origin + window.location.pathname;
+    const origin = window.location.origin;
+    const baseUrl = `${origin}/`;
     const pageTitle = activeCity
       ? `${activeCity.name} Skip-the-Line Tickets & Passes | BuySmartTickets`
       : 'BuySmartTickets | Skip-the-Line Museum Tickets & Passes';
@@ -52,7 +53,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
       ? `${activeCity.tagline} Compare verified lowest prices in ${activeCity.name}, ${activeCity.country}.`
       : 'Book curated skip-the-line museum tickets and worldwide attraction passes across 36 top cities at the lowest verified price.';
 
-    const pageUrl = activeCity ? `${baseUrl}#city/${activeCity.id}` : baseUrl;
+    const pageUrl = activeCity
+      ? `${origin}/city/${encodeURIComponent(activeCity.id)}`
+      : baseUrl;
 
     document.title = pageTitle;
     upsertMetaTag('name', 'description', pageDescription);
@@ -64,7 +67,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({ activeCity }) => {
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', pageTitle);
     upsertMetaTag('name', 'twitter:description', pageDescription);
-    upsertCanonicalLink(baseUrl);
+    upsertCanonicalLink(pageUrl);
 
     const schemaItems = activeCity
       ? activeCity.attractions.map((attraction, idx) => {
