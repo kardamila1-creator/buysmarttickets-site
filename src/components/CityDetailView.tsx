@@ -31,6 +31,7 @@ import type {
   TicketOptionTier,
 } from '../types';
 import { recordFunnelEvent } from '../utils/analytics';
+import { trackGa4AffiliateCheckoutClick } from '../utils/ga4';
 import {
   CURRENCY_OPTIONS,
   type DisplayCurrency,
@@ -485,7 +486,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     attraction: AttractionItem,
     offerEval: EvaluatedOffer,
     optionTier: TicketOptionTier,
-    guestCount: number
+    guestCount: number,
+    visitDate: string
   ) => {
     setOpenedPartners((prev) => ({
       ...prev,
@@ -498,6 +500,20 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       ((estOrder * offerEval.partner.commissionPct) / 100).toFixed(2)
     );
     const preferredMethod = offerEval.partner.paymentMethods[0] || 'card';
+
+    trackGa4AffiliateCheckoutClick({
+      attractionName: attraction.title,
+      attractionId: attraction.id,
+      cityName: city.name,
+      cityId: city.id,
+      language: locale,
+      visitDate,
+      ticketCount: guestCount,
+      partnerName: offerEval.partner.name,
+      optionLabel: optionTier.label,
+      estimatedOrderEur: estOrder,
+      currency: partnerCurrency,
+    });
 
     void recordFunnelEvent({
       eventType: 'cookie_transferred',
@@ -1275,7 +1291,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         attraction,
                         winner,
                         activeOption,
-                        cardGuestCount
+                        cardGuestCount,
+                        activeDate
                       );
                       setRedirectPending({
                         partnerName: winner.partner.name,

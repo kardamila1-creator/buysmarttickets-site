@@ -412,7 +412,7 @@ export const FR_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Préférences de cookies',
     message:
-      'Nous utilisons des cookies pour afficher les disponibilités en direct et les meilleurs tarifs partenaires officiels.',
+      'Nous utilisons des cookies essentiels et de parrainage pour assurer le bon fonctionnement du site et afficher les meilleurs tarifs partenaires.',
     cookiePolicy: 'Politique de Cookies',
     privacyPolicy: 'Confidentialité',
     cookieSettingsBtn: 'Paramètres des Cookies',
@@ -420,20 +420,20 @@ export const FR_UI: LocaleUi = {
     acceptContinue: 'Tout Accepter',
     modalTitle: 'Paramètres des Cookies',
     modalSubtitle:
-      'Gérez vos préférences de confidentialité pour BuySmartTickets.com. Les cookies essentiels restent toujours actifs pour conserver votre destination, date et sélection de billets.',
+      'Gérez vos préférences de confidentialité pour BuySmartTickets.com. Les cookies strictement nécessaires et de suivi partenaire restent toujours actifs.',
     closeSettingsAriaLabel: 'Fermer les paramètres des cookies',
-    essentialTitle: 'Cookies Essentiels',
+    essentialTitle: 'Cookies Strictement Nécessaires',
     essentialAlwaysActive: 'Toujours Actifs',
     essentialDescription:
-      'Indispensables pour la navigation principale, la langue choisie, la date de visite, le nombre de billets et la sécurité.',
-    analyticsTitle: 'Cookies Statistiques / Analytics',
+      'Indispensables au fonctionnement du site (langue, date, sélection de billets, sécurité) et au suivi technique de parrainage (referral tracking) vers notre partenaire officiel.',
+    analyticsTitle: 'Cookies Statistiques / Analytics (Optionnels)',
     analyticsDescription:
-      'Nous aident à comprendre de manière anonyme la demande par ville, la compatibilité des appareils et la performance du site.',
-    affiliateTitle: 'Cookies Promotionnels / Affiliation',
+      'Utilisés via Google Analytics 4 (Consent Mode v2). Lorsqu’ils sont désactivés, GA4 fonctionne uniquement en mode anonyme sans stocker de cookies personnels.',
+    affiliateTitle: 'Suivi de Parrainage / Affiliation',
     affiliateDescription:
-      'Permettent le suivi anonyme des recommandations vers nos partenaires officiels afin d’afficher les tarifs les plus bas sans frais de dossier.',
+      'Inclus dans les cookies strictement nécessaires : indispensables au fonctionnement du site et à la redirection technique de votre réservation vers le partenaire officiel.',
     toggleOnLabel: 'Activé',
-    toggleOffLabel: 'Désactivé',
+    toggleOffLabel: 'Mode anonyme',
     acceptAllBtn: 'Tout Accepter',
     savePreferencesBtn: 'Enregistrer mes Choix',
   },

@@ -315,28 +315,28 @@ export const EN_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Cookie preferences',
     message:
-      'We use cookies to show live ticket availability and lowest official partner rates.',
+      'We use essential & referral cookies to keep booking links working and show live official partner rates.',
     cookiePolicy: 'Cookie Policy',
     privacyPolicy: 'Privacy Policy',
     cookieSettingsBtn: 'Cookie Settings',
     essentialOnly: 'Essential Only',
-    acceptContinue: 'Accept & Continue',
+    acceptContinue: 'Accept All',
     modalTitle: 'Cookie Settings',
     modalSubtitle:
-      'Manage your privacy preferences for BuySmartTickets.com. Essential cookies remain active to preserve your destination, visit date, and ticket selection.',
+      'Manage your privacy preferences for BuySmartTickets.com. Strictly necessary and partner referral cookies are always active to preserve site functionality and official checkout routing.',
     closeSettingsAriaLabel: 'Close cookie settings',
-    essentialTitle: 'Essential Cookies',
+    essentialTitle: 'Strictly Necessary Cookies',
     essentialAlwaysActive: 'Always Active',
     essentialDescription:
-      'Required for core site navigation, language selection, selected visit date, ticket count, and security.',
-    analyticsTitle: 'Analytics & Statistics Cookies',
+      'Essential for core site functionality (language, visit date, ticket selection, security) and technical affiliate referral tracking to our official ticketing partners.',
+    analyticsTitle: 'Statistics & Analytics Cookies (Optional)',
     analyticsDescription:
-      'Help us understand anonymous city demand, device compatibility, and performance to improve the platform.',
-    affiliateTitle: 'Marketing & Affiliate Cookies',
+      'Used via Google Analytics 4 (Consent Mode v2) to measure city demand and page performance. When turned off, GA4 operates strictly in anonymous cookieless ping mode with zero personal cookies stored.',
+    affiliateTitle: 'Affiliate & Partner Referral Tracking',
     affiliateDescription:
-      'Enable anonymous partner referral attribution so we can show official partner rates with zero booking fees.',
+      'Included under Strictly Necessary: required for technical booking referral attribution to our official partner checkout at zero extra cost to you.',
     toggleOnLabel: 'Enabled',
-    toggleOffLabel: 'Disabled',
+    toggleOffLabel: 'Anonymous mode',
     acceptAllBtn: 'Accept All',
     savePreferencesBtn: 'Save Preferences',
   },

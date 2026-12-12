@@ -25,6 +25,7 @@ import {
   type PublicRoutingConfig,
   setPublicRoutingConfig,
 } from './routing';
+import { updateGa4Consent } from './ga4';
 
 export type CookieConsentChoice = 'all' | 'essential_affiliate';
 export type StoredConsentState = CookieConsentChoice | null;
@@ -177,14 +178,11 @@ export function getStoredCookiePreferences(): CookiePreferences {
     const raw = window.localStorage.getItem(CONSENT_PREFS_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<CookiePreferences>;
-      if (
-        typeof parsed.analytics === 'boolean' &&
-        typeof parsed.affiliate === 'boolean'
-      ) {
+      if (typeof parsed.analytics === 'boolean') {
         return {
           essential: true,
           analytics: parsed.analytics,
-          affiliate: parsed.affiliate,
+          affiliate: true,
         };
       }
     }
@@ -195,7 +193,7 @@ export function getStoredCookiePreferences(): CookiePreferences {
   return {
     essential: true,
     analytics: stored === 'all',
-    affiliate: stored === 'all',
+    affiliate: true,
   };
 }
 
@@ -203,28 +201,27 @@ export function persistCookiePreferences(
   prefs: CookiePreferences
 ): CookieConsentChoice {
   const maxAgeSeconds = 60 * 60 * 24 * 180; // 180 days
-  const choice: CookieConsentChoice = prefs.analytics
+  const analyticsGranted = Boolean(prefs.analytics);
+  const choice: CookieConsentChoice = analyticsGranted
     ? 'all'
     : 'essential_affiliate';
   try {
     document.cookie = `${CONSENT_COOKIE_KEY}=${choice}; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
-    if (prefs.affiliate) {
-      document.cookie = `bst_aff_tracking=active; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
-    } else {
-      document.cookie = 'bst_aff_tracking=; path=/; max-age=0; SameSite=Lax';
-    }
+    // Affiliate referral attribution is strictly necessary and always active
+    document.cookie = `bst_aff_tracking=active; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
     window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
     window.localStorage.setItem(
       CONSENT_PREFS_STORAGE_KEY,
       JSON.stringify({
         essential: true,
-        analytics: Boolean(prefs.analytics),
-        affiliate: Boolean(prefs.affiliate),
+        analytics: analyticsGranted,
+        affiliate: true,
       })
     );
   } catch {
     // Fallback gracefully
   }
+  updateGa4Consent(analyticsGranted);
   return choice;
 }
 
@@ -233,7 +230,7 @@ export function persistCookieConsent(choice: CookieConsentChoice): void {
   persistCookiePreferences({
     essential: true,
     analytics: isAll,
-    affiliate: isAll,
+    affiliate: true,
   });
 }
 

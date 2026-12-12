@@ -412,7 +412,7 @@ export const IT_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Preferenze cookie',
     message:
-      'Utilizziamo i cookie per mostrare la disponibilità in tempo reale e le tariffe partner ufficiali più basse.',
+      'Utilizziamo cookie essenziali e di riferimento per garantire il funzionamento del sito e mostrare le tariffe partner ufficiali più basse.',
     cookiePolicy: 'Cookie Policy',
     privacyPolicy: 'Privacy Policy',
     cookieSettingsBtn: 'Impostazioni Cookie',
@@ -420,20 +420,20 @@ export const IT_UI: LocaleUi = {
     acceptContinue: 'Accetta Tutti',
     modalTitle: 'Impostazioni Cookie',
     modalSubtitle:
-      'Gestisci le tue preferenze sulla privacy per BuySmartTickets.com. I cookie essenziali restano sempre attivi per mantenere destinazione, data e selezione biglietti.',
+      'Gestisci le tue preferenze sulla privacy per BuySmartTickets.com. I cookie strettamente necessari e di tracciamento partner restano sempre attivi.',
     closeSettingsAriaLabel: 'Chiudi impostazioni cookie',
-    essentialTitle: 'Cookie Essenziali',
+    essentialTitle: 'Cookie Strettamente Necessari',
     essentialAlwaysActive: 'Sempre Attivi',
     essentialDescription:
-      'Necessari per la navigazione principale, la lingua selezionata, la data della visita, il numero di biglietti e la sicurezza.',
-    analyticsTitle: 'Cookie Statistici / Analytics',
+      'Necessari per la funzionalità del sito (lingua, data, selezione biglietti, sicurezza) e per il tracciamento tecnico di riferimento (referral tracking) verso il partner ufficiale.',
+    analyticsTitle: 'Cookie Statistici / Analytics (Opzionali)',
     analyticsDescription:
-      'Ci aiutano a comprendere in modo anonimo la richiesta per città, la compatibilità dei dispositivi e le prestazioni del sito.',
-    affiliateTitle: 'Cookie Promozionali / Affiliazione',
+      'Utilizzati tramite Google Analytics 4 (Consent Mode v2). Se disattivati, GA4 opera esclusivamente in modalità anonima senza salvare cookie personali sul dispositivo.',
+    affiliateTitle: 'Tracciamento Affiliazione / Referral',
     affiliateDescription:
-      'Consentono l’attribuzione anonima verso i partner ufficiali per mostrare le tariffe più basse senza commissioni di prenotazione.',
+      'Incluso nei Cookie Strettamente Necessari: indispensabile per il funzionamento del sito e per l’attribuzione tecnica della prenotazione al partner ufficiale senza costi aggiuntivi.',
     toggleOnLabel: 'Attivo',
-    toggleOffLabel: 'Disattivo',
+    toggleOffLabel: 'Modalità anonima',
     acceptAllBtn: 'Accetta Tutti',
     savePreferencesBtn: 'Salva Preferenze',
   },

@@ -29,6 +29,7 @@ import {
   recordFunnelEvent,
   type StoredConsentState,
 } from './utils/analytics';
+import { initGa4, trackGa4PageView } from './utils/ga4';
 import {
   formatPartnerAmount,
   getPartnerCurrency,
@@ -113,17 +114,59 @@ const POPULAR_ATTRACTION_REFS = [
   { cityId: 'dubai', slug: 'burj-khalifa-124', shortName: 'Burj Khalifa At the Top' },
 ] as const;
 
+function resolveRouteStateFromLocation(): {
+  lang: LocaleCode;
+  cityId: string | null;
+  attractionId: string | null;
+  isOwner: boolean;
+  shouldReplaceUrl: boolean;
+} {
+  if (window.location.hash === '#owner') {
+    return {
+      lang: parseLocalizedRoute(window.location.pathname, '').lang,
+      cityId: null,
+      attractionId: null,
+      isOwner: true,
+      shouldReplaceUrl: false,
+    };
+  }
+  const parsed = parseLocalizedRoute(
+    window.location.pathname,
+    window.location.hash
+  );
+  const city = parsed.citySlug ? RAW_CITIES_BY_ID[parsed.citySlug] : undefined;
+  const validAttr =
+    city &&
+    parsed.attractionSlug &&
+    city.attractions.some((a) => a.id === parsed.attractionSlug)
+      ? parsed.attractionSlug
+      : null;
+  return {
+    lang: parsed.lang,
+    cityId: city ? city.id : null,
+    attractionId: validAttr,
+    isOwner: false,
+    shouldReplaceUrl: parsed.shouldReplaceUrl,
+  };
+}
+
 export function App() {
+  const initialRouteRef = useRef<ReturnType<typeof resolveRouteStateFromLocation> | null>(null);
+  if (!initialRouteRef.current) {
+    initialRouteRef.current = resolveRouteStateFromLocation();
+  }
   const [locale, setLocale] = useState<LocaleCode>(
-    () => parseLocalizedRoute(window.location.pathname, window.location.hash).lang
+    () => initialRouteRef.current!.lang
   );
   const [loadedBundle, setLoadedBundle] = useState<LocaleBundle | null>(() =>
-    getCachedLocaleBundle(
-      parseLocalizedRoute(window.location.pathname, window.location.hash).lang
-    )
+    getCachedLocaleBundle(initialRouteRef.current!.lang)
   );
-  const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
-  const [focusAttractionId, setFocusAttractionId] = useState<string | null>(null);
+  const [selectedCityId, setSelectedCityId] = useState<string | null>(
+    () => initialRouteRef.current!.cityId
+  );
+  const [focusAttractionId, setFocusAttractionId] = useState<string | null>(
+    () => initialRouteRef.current!.attractionId
+  );
   const [regionFilter, setRegionFilter] = useState<RegionFilter>('All');
   const [showAllCities, setShowAllCities] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
@@ -139,14 +182,18 @@ export function App() {
     getStoredCookiePreferences()
   );
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
-  const [ownerViewOpen, setOwnerViewOpen] = useState(false);
+  const [ownerViewOpen, setOwnerViewOpen] = useState(
+    () => initialRouteRef.current!.isOwner
+  );
   const [routingConfigLoaded, setRoutingConfigLoaded] = useState(false);
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const entryLoggedRef = useRef(false);
   const lastCityLoggedRef = useRef<string | null>(null);
+  const lastGaPageViewKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
+    initGa4(cookiePrefs.analytics);
     void loadPublicRoutingConfig().then(() => setRoutingConfigLoaded(true));
   }, []);
 
@@ -173,36 +220,27 @@ export function App() {
 
   useEffect(() => {
     const syncFromLocation = () => {
-      const hash = window.location.hash;
-      if (hash === '#owner') {
+      const next = resolveRouteStateFromLocation();
+      if (next.isOwner) {
         setOwnerViewOpen(true);
         setSelectedCityId(null);
+        setFocusAttractionId(null);
         return;
       }
       setOwnerViewOpen(false);
+      setLocale(next.lang);
 
-      const parsed = parseLocalizedRoute(window.location.pathname, hash);
-      setLocale(parsed.lang);
-
-      const city = parsed.citySlug ? RAW_CITIES_BY_ID[parsed.citySlug] : undefined;
-      const validAttr =
-        city &&
-        parsed.attractionSlug &&
-        city.attractions.some((a) => a.id === parsed.attractionSlug)
-          ? parsed.attractionSlug
-          : null;
-
-      if (parsed.shouldReplaceUrl) {
+      if (next.shouldReplaceUrl) {
         const cleanPath = buildLocalizedPath(
-          parsed.lang,
-          city ? city.id : null,
-          validAttr
+          next.lang,
+          next.cityId,
+          next.attractionId
         );
         window.history.replaceState(null, '', cleanPath);
       }
 
-      setSelectedCityId(city ? city.id : null);
-      setFocusAttractionId(validAttr);
+      setSelectedCityId(next.cityId);
+      setFocusAttractionId(next.attractionId);
     };
     syncFromLocation();
     window.addEventListener('hashchange', syncFromLocation);
@@ -212,6 +250,29 @@ export function App() {
       window.removeEventListener('popstate', syncFromLocation);
     };
   }, []);
+
+  useEffect(() => {
+    if (ownerViewOpen) return;
+    if (locale !== 'en' && loadedBundle?.code !== locale) return;
+
+    const pagePath = buildLocalizedPath(
+      locale,
+      selectedCityId,
+      focusAttractionId
+    );
+    const trackingKey = `${pagePath}|${locale}`;
+    if (lastGaPageViewKeyRef.current === trackingKey) return;
+    lastGaPageViewKeyRef.current = trackingKey;
+
+    trackGa4PageView({
+      pagePath,
+      pageLocation: `${window.location.origin}${pagePath}`,
+      pageTitle: document.title,
+      language: locale,
+      cityId: selectedCityId,
+      attractionId: focusAttractionId,
+    });
+  }, [locale, loadedBundle, selectedCityId, focusAttractionId, ownerViewOpen]);
 
   useEffect(() => {
     if (

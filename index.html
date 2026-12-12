@@ -166,6 +166,24 @@
         rel="stylesheet"
       />
     </noscript>
+    <!-- Google Consent Mode v2 Default (Privacy-first EEA mode: cookieless analytics pings when denied) -->
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        window.dataLayer.push(arguments);
+      }
+      window.gtag = gtag;
+      gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500,
+      });
+      gtag('set', 'url_passthrough', true);
+    </script>
   </head>
   <body class="bg-[#FAFAF9] text-[#0B132B] antialiased selection:bg-[#FF5A1F] selection:text-white">
     <div id="root"></div>

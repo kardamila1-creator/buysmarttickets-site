@@ -415,7 +415,7 @@ export const ES_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Preferencias de cookies',
     message:
-      'Usamos cookies para mostrar disponibilidad en tiempo real y las tarifas oficiales más bajas de nuestros socios.',
+      'Usamos cookies esenciales y de referencia para garantizar la navegación y mostrar las tarifas oficiales más bajas de nuestros socios.',
     cookiePolicy: 'Política de Cookies',
     privacyPolicy: 'Política de Privacidad',
     cookieSettingsBtn: 'Configuración de Cookies',
@@ -423,20 +423,20 @@ export const ES_UI: LocaleUi = {
     acceptContinue: 'Aceptar Todas',
     modalTitle: 'Configuración de Cookies',
     modalSubtitle:
-      'Gestiona tus preferencias de privacidad en BuySmartTickets.com. Las cookies esenciales permanecen activas para conservar tu destino, fecha y selección de entradas.',
+      'Gestiona tus preferencias de privacidad en BuySmartTickets.com. Las cookies estrictamente necesarias y de referencia de socios están siempre activas.',
     closeSettingsAriaLabel: 'Cerrar configuración de cookies',
-    essentialTitle: 'Cookies Esenciales',
+    essentialTitle: 'Cookies Estrictamente Necesarias',
     essentialAlwaysActive: 'Siempre Activas',
     essentialDescription:
-      'Necesarias para la navegación básica, el idioma seleccionado, la fecha de visita, el número de entradas y la seguridad.',
-    analyticsTitle: 'Cookies de Estadísticas / Analytics',
+      'Imprescindibles para la funcionalidad del sitio (idioma, fecha, selección de entradas, seguridad) y el seguimiento técnico de referencia hacia el socio oficial.',
+    analyticsTitle: 'Cookies de Estadísticas / Analytics (Opcionales)',
     analyticsDescription:
-      'Nos ayudan a entender de forma anónima la demanda por ciudad, compatibilidad de dispositivos y rendimiento de la plataforma.',
-    affiliateTitle: 'Cookies de Promoción / Afiliación',
+      'Se utilizan mediante Google Analytics 4 (Consent Mode v2). Si las desactivas, GA4 funciona en modo anónimo sin guardar cookies personales en tu dispositivo.',
+    affiliateTitle: 'Seguimiento de Afiliados / Referencia',
     affiliateDescription:
-      'Permiten la atribución anónima con nuestros socios oficiales para mostrar las tarifas más bajas sin comisiones de reserva.',
+      'Incluido en Estrictamente Necesarias: indispensable para la funcionalidad del sitio y la atribución técnica de tu reserva al socio oficial sin cargos extra.',
     toggleOnLabel: 'Activadas',
-    toggleOffLabel: 'Desactivadas',
+    toggleOffLabel: 'Modo anónimo',
     acceptAllBtn: 'Aceptar Todas',
     savePreferencesBtn: 'Guardar Opciones',
   },

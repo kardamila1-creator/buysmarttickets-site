@@ -29,16 +29,12 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
   const [analyticsEnabled, setAnalyticsEnabled] = useState(
     preferences.analytics
   );
-  const [affiliateEnabled, setAffiliateEnabled] = useState(
-    preferences.affiliate
-  );
 
   useEffect(() => {
     if (settingsOpen) {
       setAnalyticsEnabled(preferences.analytics);
-      setAffiliateEnabled(preferences.affiliate);
     }
-  }, [settingsOpen, preferences.analytics, preferences.affiliate]);
+  }, [settingsOpen, preferences.analytics]);
 
   useEffect(() => {
     if (!settingsOpen) return;
@@ -87,11 +83,11 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
               </div>
             </div>
 
-            <div className="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-center shrink-0">
+            <div className="flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:items-center shrink-0">
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="min-h-[44px] cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 hover:text-[#0F2B6B] transition-colors whitespace-nowrap"
+                className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors whitespace-nowrap"
               >
                 {labels.cookieSettingsBtn}
               </button>
@@ -100,11 +96,11 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                 onClick={() =>
                   onSavePreferences({
                     essential: true,
+                    affiliate: true,
                     analytics: false,
-                    affiliate: false,
                   })
                 }
-                className="min-h-[44px] cursor-pointer rounded-xl border border-[#0F2B6B]/30 bg-slate-50 px-4 py-2.5 text-xs font-bold text-[#0F2B6B] hover:bg-slate-100 transition-colors whitespace-nowrap"
+                className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors whitespace-nowrap"
               >
                 {labels.essentialOnly}
               </button>
@@ -113,11 +109,11 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                 onClick={() =>
                   onSavePreferences({
                     essential: true,
-                    analytics: true,
                     affiliate: true,
+                    analytics: true,
                   })
                 }
-                className="min-h-[44px] cursor-pointer rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap sm:text-sm"
+                className="min-h-[46px] cursor-pointer rounded-xl bg-[#FF5A1F] px-6 py-2.5 text-sm font-extrabold text-white shadow-md hover:bg-[#E04812] transition-colors whitespace-nowrap"
               >
                 {labels.acceptContinue}
               </button>
@@ -168,12 +164,12 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
               </button>
             </div>
 
-            {/* Cookie Categories & Toggles */}
+            {/* Cookie Categories */}
             <div className="overflow-y-auto px-5 py-4 space-y-3 sm:px-6">
-              {/* 1. Essential Cookies (Locked ON) */}
+              {/* 1. Strictly Necessary Cookies (Essential + Locked Affiliate Referral Tracking) */}
               <div className="rounded-xl border border-emerald-200 bg-emerald-50/45 p-4">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
                     <ShieldCheck
                       className="h-4 w-4 text-emerald-700 shrink-0"
                       aria-hidden="true"
@@ -181,30 +177,35 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                     <span className="font-display text-sm font-bold text-[#0B132B]">
                       {labels.essentialTitle}
                     </span>
-                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800">
-                      <Lock className="h-3 w-3" aria-hidden="true" />
-                      {labels.essentialAlwaysActive}
-                    </span>
                   </div>
 
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked="true"
-                    aria-disabled="true"
-                    disabled
-                    aria-label={`${labels.essentialTitle} — ${labels.essentialAlwaysActive}`}
-                    className="relative inline-flex h-7 w-12 shrink-0 cursor-not-allowed items-center rounded-full bg-emerald-600 opacity-90 transition-colors"
-                  >
-                    <span className="inline-block h-5 w-5 translate-x-6 rounded-full bg-white shadow-sm" />
-                  </button>
+                  <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800 select-none">
+                    <Lock className="h-3 w-3" aria-hidden="true" />
+                    {labels.essentialAlwaysActive}
+                  </span>
                 </div>
                 <p className="mt-2 text-xs leading-relaxed text-slate-600">
                   {labels.essentialDescription}
                 </p>
+
+                {/* Affiliate / Referral Tracking locked inside Strictly Necessary */}
+                <div className="mt-3 rounded-lg border border-emerald-200/80 bg-white/80 p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="text-xs font-bold text-[#0F2B6B]">
+                      {labels.affiliateTitle}
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 select-none">
+                      <Lock className="h-3 w-3" aria-hidden="true" />
+                      {labels.essentialAlwaysActive}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
+                    {labels.affiliateDescription}
+                  </p>
+                </div>
               </div>
 
-              {/* 2. Analytics / Statistics Cookies */}
+              {/* 2. Optional Statistics / Analytics Cookies (Consent Mode v2) */}
               <div className="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-2">
@@ -244,46 +245,6 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                 </p>
               </div>
 
-              {/* 3. Marketing / Affiliate Cookies */}
-              <div className="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300">
-                <div className="flex items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-sm font-bold text-[#0B132B]">
-                      {labels.affiliateTitle}
-                    </span>
-                    <span
-                      className={`text-[11px] font-bold ${
-                        affiliateEnabled ? 'text-[#0F2B6B]' : 'text-slate-500'
-                      }`}
-                    >
-                      {affiliateEnabled
-                        ? labels.toggleOnLabel
-                        : labels.toggleOffLabel}
-                    </span>
-                  </div>
-
-                  <button
-                    type="button"
-                    role="switch"
-                    aria-checked={affiliateEnabled}
-                    aria-label={labels.affiliateTitle}
-                    onClick={() => setAffiliateEnabled((prev) => !prev)}
-                    className={`relative inline-flex h-7 w-12 shrink-0 cursor-pointer items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2B6B] ${
-                      affiliateEnabled ? 'bg-[#0F2B6B]' : 'bg-slate-300'
-                    }`}
-                  >
-                    <span
-                      className={`inline-block h-5 w-5 rounded-full bg-white shadow-sm transition-transform ${
-                        affiliateEnabled ? 'translate-x-6' : 'translate-x-1'
-                      }`}
-                    />
-                  </button>
-                </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  {labels.affiliateDescription}
-                </p>
-              </div>
-
               <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-slate-500">
                 <button
                   type="button"
@@ -303,44 +264,46 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
               </div>
             </div>
 
-            {/* Modal Footer with 3 Action Buttons */}
-            <div className="flex flex-col-reverse gap-2.5 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-end sm:px-6">
+            {/* Modal Footer: Primary "Accept All" + Secondary "Save Preferences" & "Essential Only" */}
+            <div className="flex flex-col-reverse gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSavePreferences({
+                      essential: true,
+                      affiliate: true,
+                      analytics: false,
+                    })
+                  }
+                  className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-nowrap"
+                >
+                  {labels.essentialOnly}
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSavePreferences({
+                      essential: true,
+                      affiliate: true,
+                      analytics: analyticsEnabled,
+                    })
+                  }
+                  className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-nowrap"
+                >
+                  {labels.savePreferencesBtn}
+                </button>
+              </div>
               <button
                 type="button"
                 onClick={() =>
                   onSavePreferences({
                     essential: true,
-                    analytics: false,
-                    affiliate: false,
-                  })
-                }
-                className="min-h-[44px] cursor-pointer rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-100 hover:text-[#0B132B] transition-colors whitespace-nowrap"
-              >
-                {labels.essentialOnly}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onSavePreferences({
-                    essential: true,
-                    analytics: analyticsEnabled,
-                    affiliate: affiliateEnabled,
-                  })
-                }
-                className="min-h-[44px] cursor-pointer rounded-xl border border-[#0F2B6B] bg-white px-4 py-2.5 text-xs font-bold text-[#0F2B6B] hover:bg-[#0F2B6B]/5 transition-colors whitespace-nowrap"
-              >
-                {labels.savePreferencesBtn}
-              </button>
-              <button
-                type="button"
-                onClick={() =>
-                  onSavePreferences({
-                    essential: true,
-                    analytics: true,
                     affiliate: true,
+                    analytics: true,
                   })
                 }
-                className="min-h-[44px] cursor-pointer rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-xs font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap sm:text-sm"
+                className="min-h-[46px] cursor-pointer rounded-xl bg-[#FF5A1F] px-6 py-2.5 text-sm font-extrabold text-white shadow-md hover:bg-[#E04812] transition-colors whitespace-nowrap"
               >
                 {labels.acceptAllBtn}
               </button>

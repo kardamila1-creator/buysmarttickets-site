@@ -412,7 +412,7 @@ export const DE_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Cookie-Einstellungen',
     message:
-      'Wir verwenden Cookies, um aktuelle Ticketverfügbarkeiten und die günstigsten offiziellen Partnertarife anzuzeigen.',
+      'Wir verwenden notwendige Funktions- und Partner-Cookies, um Buchungslinks bereitzustellen und die günstigsten offiziellen Tarife anzuzeigen.',
     cookiePolicy: 'Cookie-Richtlinie',
     privacyPolicy: 'Datenschutz',
     cookieSettingsBtn: 'Cookie-Einstellungen',
@@ -420,20 +420,20 @@ export const DE_UI: LocaleUi = {
     acceptContinue: 'Alle Akzeptieren',
     modalTitle: 'Cookie-Einstellungen',
     modalSubtitle:
-      'Verwalten Sie Ihre Datenschutzeinstellungen für BuySmartTickets.com. Notwendige Cookies bleiben aktiv, um Reiseziel, Besuchsdatum und Ticketauswahl zu speichern.',
+      'Verwalten Sie Ihre Datenschutzeinstellungen für BuySmartTickets.com. Unbedingt erforderliche Cookies sowie Partner-Weiterleitungs-Cookies sind stets aktiv.',
     closeSettingsAriaLabel: 'Cookie-Einstellungen schließen',
-    essentialTitle: 'Notwendige Cookies',
+    essentialTitle: 'Unbedingt Erforderliche Cookies',
     essentialAlwaysActive: 'Immer Aktiv',
     essentialDescription:
-      'Erforderlich für grundlegende Navigation, Sprachauswahl, Besuchsdatum, Ticketanzahl und Sicherheit.',
-    analyticsTitle: 'Statistik- & Analytics-Cookies',
+      'Erforderlich für die Website-Funktionalität (Sprache, Besuchsdatum, Ticketauswahl, Sicherheit) sowie das technische Referral-Tracking zum offiziellen Partner.',
+    analyticsTitle: 'Statistik- & Analytics-Cookies (Optional)',
     analyticsDescription:
-      'Helfen uns, die Nachfrage pro Stadt, Gerätekompatibilität und Website-Performance anonym zu verstehen.',
-    affiliateTitle: 'Marketing- & Affiliate-Cookies',
+      'Werden über Google Analytics 4 (Consent Mode v2) eingesetzt. Bei Deaktivierung sendet GA4 nur anonyme Pings ohne Speicherung persönlicher Cookies.',
+    affiliateTitle: 'Affiliate- & Referral-Tracking',
     affiliateDescription:
-      'Ermöglichen die anonyme Partnerzuordnung, um offizielle Partnertarife ohne Buchungsgebühren anzuzeigen.',
+      'Teil der unbedingt erforderlichen Cookies: notwendig für den technischen Betrieb und die Weiterleitung Ihrer Buchung an den offiziellen Partner ohne Aufpreis.',
     toggleOnLabel: 'Aktiviert',
-    toggleOffLabel: 'Deaktiviert',
+    toggleOffLabel: 'Anonymer Modus',
     acceptAllBtn: 'Alle Akzeptieren',
     savePreferencesBtn: 'Auswahl Speichern',
   },

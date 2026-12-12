@@ -417,7 +417,7 @@ export const EL_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Προτιμήσεις cookies',
     message:
-      'Χρησιμοποιούμε cookies για να εμφανίζουμε ζωντανή διαθεσιμότητα εισιτηρίων και τις χαμηλότερες επίσημες τιμές συνεργατών.',
+      'Χρησιμοποιούμε απαραίτητα cookies παραπομπής για τη λειτουργία κρατήσεων και την προβολή των χαμηλότερων επίσημων τιμών συνεργατών.',
     cookiePolicy: 'Πολιτική Cookies',
     privacyPolicy: 'Πολιτική Απορρήτου',
     cookieSettingsBtn: 'Ρυθμίσεις Cookies',
@@ -425,20 +425,20 @@ export const EL_UI: LocaleUi = {
     acceptContinue: 'Αποδοχή όλων',
     modalTitle: 'Ρυθμίσεις Cookies',
     modalSubtitle:
-      'Διαχειριστείτε τις προτιμήσεις απορρήτου σας για το BuySmartTickets.com. Τα απαραίτητα cookies παραμένουν πάντα ενεργά για την ασφαλή πλοήγηση και την επιλογή εισιτηρίων.',
+      'Διαχειριστείτε τις προτιμήσεις απορρήτου σας για το BuySmartTickets.com. Τα απαραίτητα cookies και τα cookies παραπομπής συνεργατών παραμένουν πάντα ενεργά.',
     closeSettingsAriaLabel: 'Κλείσιμο ρυθμίσεων cookies',
-    essentialTitle: 'Απαραίτητα Cookies',
-    essentialAlwaysActive: 'Πάντα ενεργά',
+    essentialTitle: 'Απαραίτητα Cookies (Strictly Necessary)',
+    essentialAlwaysActive: 'Πάντα Ενεργά',
     essentialDescription:
-      'Αναγκαία για τη βασική πλοήγηση, την επιλογή γλώσσας, την ημερομηνία επίσκεψης, τον αριθμό εισιτηρίων και την ασφάλεια.',
-    analyticsTitle: 'Cookies Στατιστικών / Analytics',
+      'Απαραίτητα για τη λειτουργικότητα του site (γλώσσα, ημερομηνία, επιλογή εισιτηρίων, ασφάλεια) και την τεχνική παραπομπή (referral tracking) της κράτησης στον επίσημο συνεργάτη.',
+    analyticsTitle: 'Cookies Στατιστικών / Analytics (Προαιρετικά)',
     analyticsDescription:
-      'Μας βοηθούν να κατανοούμε ανώνυμα τη ζήτηση ανά πόλη, τη συμβατότητα συσκευών και την απόδοση του ιστότοπου.',
-    affiliateTitle: 'Cookies Προώθησης / Affiliate',
+      'Χρησιμοποιούνται μέσω Google Analytics 4 (Consent Mode v2) για τη μέτρηση επισκεψιμότητας. Όταν είναι ανενεργά, στέλνονται μόνο ανώνυμα σήματα χωρίς αποθήκευση προσωπικών cookies.',
+    affiliateTitle: 'Cookies Παραπομπής / Συνεργατών (Affiliate / Referral Tracking)',
     affiliateDescription:
-      'Επιτρέπουν ανώνυμη αναγνώριση παραπομπής προς τους επίσημους συνεργάτες μας ώστε να εμφανίζονται οι χαμηλότερες τιμές χωρίς χρεώσεις κράτησης.',
+      'Εντάσσονται στα Απαραίτητα: είναι αναγκαία για τη λειτουργικότητα του site και την τεχνική παραπομπή της κράτησης στον επίσημο συνεργάτη χωρίς καμία επιπλέον χρέωση.',
     toggleOnLabel: 'Ενεργό',
-    toggleOffLabel: 'Ανενεργό',
+    toggleOffLabel: 'Ανώνυμη λειτουργία',
     acceptAllBtn: 'Αποδοχή όλων',
     savePreferencesBtn: 'Αποθήκευση επιλογών',
   },
