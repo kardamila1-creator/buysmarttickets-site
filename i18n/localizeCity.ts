@@ -1,0 +1,154 @@
+import type { AttractionItem, CityData } from '../types';
+import type { LocaleBundle, LocaleCode, LocaleUi } from './types';
+
+export function formatTemplate(
+  template: string,
+  vars: Record<string, string | number>
+): string {
+  let out = template;
+  for (const [key, value] of Object.entries(vars)) {
+    out = out.split(`{${key}}`).join(String(value));
+  }
+  return out;
+}
+
+function ensureSentenceEnd(text: string): string {
+  const trimmed = text.trim();
+  if (!trimmed) return '';
+  return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}.`;
+}
+
+function isMultiDayPassValidity(rawDuration: string): boolean {
+  const lower = rawDuration.toLowerCase();
+  return (
+    lower.includes('valid') ||
+    lower.includes('24 hours') ||
+    lower.includes('48 hours') ||
+    lower.includes('72 hours')
+  );
+}
+
+function buildLocalizedDescription(
+  ui: LocaleUi,
+  cityName: string,
+  attraction: AttractionItem,
+  idx: number,
+  translatedSubtitle: string,
+  translatedBaseDescription: string
+): string {
+  const tmpl = ui.descriptionTemplates;
+  const baseDesc = ensureSentenceEnd(translatedBaseDescription);
+  const subClean = translatedSubtitle.trim().replace(/[.!?]+$/, '');
+  const hash =
+    idx +
+    attraction.id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
+
+  const highlightSentence = subClean
+    ? formatTemplate(
+        tmpl.highlightsInclude[hash % tmpl.highlightsInclude.length],
+        { subtitle: subClean, city: cityName }
+      )
+    : formatTemplate(tmpl.idealForGuests, { city: cityName });
+
+  const rangePhrase =
+    tmpl.rangePhrases[attraction.duration] ||
+    ui.cityDetail.durations[attraction.duration] ||
+    attraction.duration;
+  const openUntil = attraction.openingHours?.openUntil ?? '18:00';
+  const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+
+  let logisticsSentence: string;
+  if (attraction.entryMode === 'flexible') {
+    if (isMultiDayPassValidity(attraction.duration)) {
+      const arr = tmpl.passValidity;
+      logisticsSentence = formatTemplate(arr[hash % arr.length], {
+        range: rangePhrase,
+        city: cityName,
+        lastEntry,
+        openUntil,
+      });
+    } else {
+      const arr = tmpl.flexibleOpen;
+      logisticsSentence = formatTemplate(arr[hash % arr.length], {
+        range: rangePhrase,
+        lastEntry,
+        openUntil,
+      });
+    }
+  } else if (attraction.category === 'Events & Tours') {
+    const arr = tmpl.eventsAndTours;
+    logisticsSentence = formatTemplate(arr[hash % arr.length], {
+      range: rangePhrase,
+    });
+  } else {
+    const arr = tmpl.timedEntry;
+    logisticsSentence = formatTemplate(arr[hash % arr.length], {
+      range: rangePhrase,
+    });
+  }
+
+  return `${baseDesc} ${highlightSentence} ${logisticsSentence}`;
+}
+
+export function localizeCityData(
+  city: CityData,
+  lang: LocaleCode,
+  bundle: LocaleBundle | null
+): CityData {
+  if (lang === 'en' || !bundle || bundle.code !== lang) {
+    return city;
+  }
+
+  const cityTrans = bundle.cities[city.id];
+  const localizedCityName = cityTrans?.name || city.name;
+
+  const localizedAttractions = city.attractions.map((attraction, idx) => {
+    const attrTrans = bundle.attractions[attraction.id];
+    const translatedDuration =
+      bundle.ui.cityDetail.durations[attraction.duration] ||
+      attraction.duration;
+    const translatedBadge =
+      bundle.ui.cityDetail.durationBadgeMap[attraction.duration] ||
+      translatedDuration;
+    const translatedEntryType =
+      bundle.ui.cityDetail.entryTypes[attraction.entryType] ||
+      attraction.entryType;
+
+    const title = attrTrans?.title || attraction.title;
+    const subtitle = attrTrans?.subtitle || attraction.subtitle;
+    const baseDescription = attrTrans?.description || attraction.description;
+
+    const description = attrTrans
+      ? buildLocalizedDescription(
+          bundle.ui,
+          localizedCityName,
+          attraction,
+          idx,
+          subtitle,
+          baseDescription
+        )
+      : attraction.description;
+
+    return {
+      ...attraction,
+      title,
+      subtitle,
+      description,
+      duration: translatedDuration,
+      rawDuration: attraction.duration,
+      durationBadge: translatedBadge,
+      suggestedDuration: `${bundle.ui.cityDetail.suggestedDurationPrefix} ${translatedDuration}`,
+      entryType: translatedEntryType,
+    };
+  });
+
+  return {
+    ...city,
+    name: localizedCityName,
+    country: cityTrans?.country || city.country,
+    landmark: cityTrans?.landmark || city.landmark,
+    tagline: cityTrans?.tagline || city.tagline,
+    cityPageIntro: cityTrans?.cityPageIntro || city.cityPageIntro,
+    attractions: localizedAttractions,
+  };
+}

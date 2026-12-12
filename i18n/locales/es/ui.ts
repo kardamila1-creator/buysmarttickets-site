@@ -1,0 +1,918 @@
+import type { LocaleUi, TranslatedCitySeed } from '../../types';
+
+export const ES_UI: LocaleUi = {
+  seo: {
+    homeTitle:
+      'BuySmartTickets | Entradas Sin Colas a Museos y Pases Turísticos',
+    homeDescription:
+      'Compara entradas sin colas a museos, pases turísticos y visitas guiadas en 36 grandes ciudades del mundo al precio verificado más bajo.',
+    cityTitleTemplate:
+      '{city}: Entradas Sin Colas y Pases Turísticos | BuySmartTickets',
+    cityDescriptionTemplate:
+      '{tagline} Reserva {topSpots} al precio verificado más bajo.',
+    attractionTitleTemplate:
+      'Entradas {attraction} – Acceso Rápido Sin Colas | BuySmartTickets',
+    attractionDescriptionTemplate:
+      '{description} {entryType} · {duration} en {city}. Reserva entrada rápida al mejor precio.',
+    cityItemListTemplate:
+      '{city}: Entradas Sin Colas a Museos y Pases Turísticos',
+    homeItemListName:
+      'Entradas Sin Colas a Museos y Pases Turísticos Mundiales',
+    ticketsSuffix: 'Entradas',
+    breadcrumbHome: 'Inicio',
+    productReviewBody:
+      'Confirmación instantánea, entrada sin colas con código QR en el móvil y el precio más bajo verificado entre socios oficiales.',
+    productReviewAuthor: 'Viajero Verificado',
+  },
+  header: {
+    navAriaLabel: 'Navegación principal',
+    citiesLink: '36 Ciudades',
+    europeLink: 'Europa',
+    howItWorksLink: 'Cómo Funciona',
+    legalLink: 'Aviso Legal y Privacidad',
+    allCitiesCta: 'Las 36 Ciudades',
+    exploreCitiesCta: 'Explorar Ciudades',
+    languageMenuLabel: 'Seleccionar idioma',
+  },
+  hero: {
+    topWorldCities: '36 Grandes Ciudades del Mundo',
+    includesAttractions:
+      'Incluye los Monumentos, Museos y Eventos Más Famosos de Cada Ciudad',
+    lowestVerified: 'Precios Más Bajos Verificados',
+    headline:
+      'Entradas Sin Colas a Museos y Pases Turísticos Mundiales al Precio Más Bajo.',
+    subheadline:
+      'Elige primero tu ciudad de destino. Explora nuestra selección curada de entradas sin colas para museos, grandes monumentos, eventos y pases urbanos — con Acceso Rápido, Audioguía o Visita Guiada al precio verificado más bajo.',
+    searchPlaceholder:
+      'Busca ciudad o atracción (ej. Roma, París, Coliseo, Acrópolis)...',
+    searchAriaLabel: 'Buscar ciudad de destino o atracción',
+    clearSearchAriaLabel: 'Borrar búsqueda',
+    findCityBtn: 'Buscar Ciudad',
+    cityNotAvailable: 'Ciudad no disponible por el momento',
+    browseAllCities: 'Ver las {count} ciudades disponibles ↓',
+    jumpToCity: 'Ir a la ciudad ↓',
+    quickJumpLabel:
+      '1. Salta directamente a una ciudad popular — 2. Elige tus tipos de entrada dentro:',
+    quickSpots: {
+      athens: 'Acrópolis',
+      istanbul: 'Santa Sofía',
+      london: 'Big Ben y Torre',
+      paris: 'Torre Eiffel y Louvre',
+      rome: 'Coliseo y Vaticano',
+      barcelona: 'Sagrada Família',
+      'new-york': 'Empire State y Libertad',
+      tokyo: 'Shibuya y teamLab',
+    },
+  },
+  citiesGrid: {
+    affiliateDisclosureLabel: 'Divulgación de afiliados',
+    affiliateDisclosureStrong: 'Divulgación de Afiliados:',
+    affiliateDisclosureBodyPre:
+      'BuySmartTickets.com puede recibir una comisión por reservas cualificadas mediante nuestros enlaces oficiales de socios, sin',
+    affiliateDisclosureBodyStrong: 'ningún coste adicional para ti',
+    readFullDisclosure: 'Leer divulgación completa',
+    kicker: '36 Destinos Turísticos Mundiales · Atracciones Más Famosas Incluidas',
+    heading:
+      'Elige tu Ciudad para Entradas Sin Colas a Museos y Pases Turísticos',
+    subheading:
+      'Abre cualquier destino para ver los monumentos imprescindibles seleccionados, entradas sin colas a museos, eventos y pases turísticos al precio verificado más bajo.',
+    filterAriaLabel: 'Filtrar ciudades por región',
+    regionAll: 'Todas',
+    regionEurope: 'Europa',
+    regionGlobal: 'Mundial',
+    fromPricePrefix: 'Desde',
+    seeTicketsCta: 'Ver Entradas y Disponibilidad',
+    showLess: 'Mostrar Menos',
+    showAllDestinations: 'Ver Todos los Destinos ({count})',
+  },
+  popular: {
+    trustPartnerTickets: 'Entradas de Socios Oficiales',
+    trustInstantMobile: 'Entrega Móvil Instantánea',
+    trustFreeCancellation: 'Cancelación Gratuita',
+    kicker: 'Monumentos Icónicos Mundiales · Acceso Móvil Prioritario',
+    heading: 'Atracciones Más Populares',
+    subheading:
+      'Accede directamente a entradas sin colas para los monumentos y museos más visitados del mundo.',
+    fromPerAdult: 'Desde · por adulto',
+    bookTickets: 'Reservar Entradas',
+  },
+  howItWorks: {
+    kicker: 'Tu Elección al Precio Más Bajo',
+    heading: 'Cómo Funciona BuySmartTickets para Viajeros',
+    step1Title: 'Elige Primero tu Ciudad de Destino',
+    step1Body:
+      'Busca o selecciona cualquiera de nuestras 36 ciudades mundiales para ver sus monumentos, museos, eventos y pases más famosos.',
+    step2Title: 'Elige Fecha, Tipo de Entrada y Adultos',
+    step2Body:
+      'Selecciona la fecha de visita, elige Acceso Rápido Sin Colas, Audioguía o Visita Guiada (Tarifa Estándar de Adulto) y el número de personas.',
+    step3Title: 'Reserva Directamente en Socios Oficiales',
+    step3Body:
+      'Haz clic en Continuar al Pago para abrir la pasarela del socio seleccionado con el precio más bajo y pagar con Tarjeta, Apple Pay, Google Pay o PayPal con código QR al instante.',
+  },
+  footer: {
+    affiliateDisclosureStrong: 'Divulgación de Afiliados:',
+    affiliateDisclosureBody:
+      'BuySmartTickets.com puede obtener una comisión por reservas cualificadas realizadas a través de enlaces de socios en este sitio sin coste extra para ti.',
+    legalDisclaimerStrong: 'Aviso Legal:',
+    legalDisclaimerBody:
+      'BuySmartTickets.com opera exclusivamente como guía independiente de selección y referencia afiliada. No organizamos eventos, no operamos visitas ni procesamos pagos. La plena responsabilidad legal y operativa por la organización, acceso, emisión de entradas y reembolsos recae únicamente en el proveedor autorizado que gestiona el cobro.',
+    contactPrompt: '¿Necesitas ayuda o tienes consultas de colaboración? Escríbenos a',
+    respondWithin: '— Respondemos en menos de 24 horas.',
+    voucherNote:
+      'Para modificaciones o cancelaciones de entradas existentes, contacta con el proveedor indicado en tu bono de confirmación.',
+    lowestPriceFirst: 'Siempre al Menor Precio',
+    instantMobileEntry: 'Entrada Móvil Instantánea',
+    legalNavAriaLabel: 'Políticas legales y cumplimiento',
+    legalDisclaimerLink: 'Aviso Legal',
+    privacyPolicyLink: 'Política de Privacidad (RGPD)',
+    cookiePolicyLink: 'Política de Cookies',
+    termsOfUseLink: 'Condiciones de Uso',
+    cookieSettingsLink: 'Configuración de Cookies',
+    copyright:
+      '© 2026 BuySmartTickets.com · Todos los derechos reservados · 36 Destinos Mundiales',
+  },
+  cityDetail: {
+    allCitiesBtn: 'Las 36 Ciudades',
+    experiencesInCityShort: '{filtered}/{total} en {city}',
+    experiencesOfTotal: '{filtered} de {total}',
+    searchPlaceholder: 'Buscar monumento en {city}...',
+    searchAriaLabel: 'Buscar monumento o atracción en {city}',
+    clearSearchAriaLabel: 'Borrar búsqueda de monumento',
+    experiencesAvailable: '{count} Experiencias Disponibles',
+    heroHeading:
+      '{city}: Entradas Sin Colas a Museos y Pases Turísticos',
+    bulletOptions: 'Elige Estándar, Audioguía o Visita Guiada',
+    bulletLowestPrice: 'Precio más bajo garantizado',
+    bulletInstantQr: 'Entradas QR móviles al instante',
+    availableTicketTypesIn: 'Tipos de entrada disponibles en {city}:',
+    curatedHeading:
+      'Selección Esencial en {city} · Mejor Entrada al Precio Más Bajo',
+    curatedBodyPrefix:
+      'Haz clic en cualquier experiencia abajo para elegir fecha, hora de entrada, opción de billete y adultos.',
+    affiliateDisclosureStrong: 'Divulgación de Afiliados:',
+    curatedBodyDisclosure:
+      'Podemos recibir una comisión por reservas cualificadas mediante nuestros enlaces salientes sin coste adicional para ti.',
+    readDisclosureBtn: 'Leer Divulgación',
+    noAttractionsMatch: 'No hay atracciones que coincidan con "{query}" en {city}.',
+    noExperiencesCategory: 'No se encontraron experiencias en esta categoría.',
+    showAllExperiencesBtn: 'Ver Todas las Experiencias',
+    flexibleEntryLabel: 'Entrada Flexible',
+    timedEntryLabel: 'Hora Reservada',
+    standardAdultTicket: 'Entrada Estándar Adulto',
+    perAdultUnit: '/ adulto',
+    selectTicketsBtn: 'Elegir Entradas',
+    categories: {
+      All: 'Todas',
+      'Skip-the-Line': 'Sin Colas',
+      Museums: 'Museos',
+      'Events & Tours': 'Eventos y Tours',
+      'City Passes': 'Pases de Ciudad',
+    },
+    entryTypes: {
+      'Skip-the-Line Mobile Ticket': 'Entrada Móvil Sin Colas',
+      'Timed Mobile Entry': 'Entrada Móvil con Hora Fija',
+      'Flexible Open-Entry Ticket': 'Entrada Flexible de Horario Abierto',
+      'Flexible Digital Pass': 'Pase Digital Flexible',
+      'Timed Multi-Attraction Pass': 'Pase Multi-Atracción con Hora',
+    },
+    durations: {
+      '30 mins': '30 min',
+      '40 mins': '40 min',
+      '45 mins': '45 min',
+      '1 hour': '1 hora',
+      '1.2 hours': '1,2 horas',
+      '1.5 hours': '1,5 horas',
+      '2 hours': '2 horas',
+      '2.5 hours': '2,5 horas',
+      '3 hours': '3 horas',
+      '3.5 hours': '3,5 horas',
+      '4 hours': '4 horas',
+      '4.5 hours': '4,5 horas',
+      '5 hours': '5 horas',
+      '5.5 hours': '5,5 horas',
+      '6 hours': '6 horas',
+      '7 hours': '7 horas',
+      '7.5 hours': '7,5 horas',
+      '8 hours': '8 horas',
+      '8.5 hours': '8,5 horas',
+      '9 hours': '9 horas',
+      '9.5 hours': '9,5 horas',
+      '10 hours': '10 horas',
+      '10.5 hours': '10,5 horas',
+      '11 hours': '11 horas',
+      '12 hours': '12 horas',
+      'Half day': 'Medio día',
+      'Full day': 'Día completo',
+      '24 hours': '24 horas',
+      '48 hours': '48 horas',
+      '72 hours': '72 horas',
+      '1 day valid': 'Válido 1 día',
+      '2 days valid': 'Válido 2 días',
+      '3 days valid': 'Válido 3 días',
+      '5 days valid': 'Válido 5 días',
+      '9 days valid': 'Válido 9 días',
+      '60 days valid': 'Válido 60 días',
+      '1 year valid': 'Válido 1 año',
+    },
+    durationBadgeMap: {
+      '30 mins': '30 min',
+      '40 mins': '40 min',
+      '45 mins': '45 min',
+      '1 hour': '1 hora',
+      '1.2 hours': '1,2 horas',
+      '1.5 hours': '1,5 horas',
+      '2 hours': '2 horas',
+      '2.5 hours': '2,5 horas',
+      '3 hours': '3 horas',
+      '3.5 hours': '3,5 horas',
+      '4 hours': '4 horas',
+      '4.5 hours': '4,5 horas',
+      '5 hours': '5 horas',
+      '5.5 hours': '5,5 horas',
+      '6 hours': '6 horas',
+      '7 hours': '7 horas',
+      '7.5 hours': '7,5 horas',
+      '8 hours': '8 horas',
+      '8.5 hours': '8,5 horas',
+      '9 hours': '9 horas',
+      '9.5 hours': '9,5 horas',
+      '10 hours': '10 horas',
+      '10.5 hours': '10,5 horas',
+      '11 hours': '11 horas',
+      '12 hours': '12 horas',
+      'Half day': 'Medio día',
+      'Full day': 'Día completo',
+      '24 hours': '24 horas',
+      '48 hours': '48 horas',
+      '72 hours': '72 horas',
+      '1 day valid': '1 día válido',
+      '2 days valid': '2 días válido',
+      '3 days valid': '3 días válido',
+      '5 days valid': '5 días válido',
+      '9 days valid': '9 días válido',
+      '60 days valid': '60 días válido',
+      '1 year valid': '1 año válido',
+    },
+    suggestedDurationPrefix: 'Duración sugerida:',
+  },
+  modal: {
+    closeAriaLabel: 'Cerrar selección de entradas para {title}',
+    concessionNotice:
+      'La tarifa online cubre la Entrada Estándar de Adulto garantizada. Los descuentos para estudiantes o personas con discapacidad (donde el recinto los ofrezca) requieren documento de identidad o carné acreditativo válido en la entrada.',
+    step1Heading: 'PASO 1 • ELIGE FECHA Y HORA',
+    flexibleOpenHourEntry: 'Entrada flexible dentro del horario',
+    timedEntrySlots: 'Horarios de entrada disponibles',
+    selectVisitDateAria: 'Seleccionar fecha de visita para {title}',
+    hideCalendar: 'Ocultar Calendario ▴',
+    changeDate: 'Cambiar Fecha ▾',
+    flexibleEntryStatus:
+      'Entrada Flexible • Abierto hasta las {openUntil} (Última entrada: {lastEntry})',
+    noFixedSlotRequired: 'No requiere franja horaria fija',
+    noAvailabilityDate: 'Sin disponibilidad para esta fecha',
+    openUntilLabel: 'Abierto hasta las {openUntil} (Última entrada: {lastEntry})',
+    closedWeekdayReason: 'Recinto cerrado los {dayName}',
+    soldOutDateReason: 'Agotado para esta fecha',
+    lastEntryPassedReason:
+      'La última entrada de hoy ({lastEntry}) ya ha pasado',
+    selectNextAvailableDate: 'Elegir Próxima Fecha Disponible ({date})',
+    availableTimesOn: 'Horarios disponibles el',
+    noSlotsRemainingTodayBadge: 'Sin turnos restantes hoy ({date})',
+    soldOutOnBadge: 'Agotado el {date}',
+    sellingFastBadge: 'Últimas plazas el {date} · {open} disponibles{soldOutSuffix}',
+    soldOutSuffix: ' · {count} agotados',
+    availableSlotsBadge: 'Disponible el {date} · {open} horarios',
+    noAvailabilitySlot: '— Sin disponibilidad',
+    soldOutSlotTitle: 'Agotado — No hay plazas disponibles en esta hora',
+    noRemainingSlotsTodayMsg:
+      'No quedan turnos hoy — elige otra fecha',
+    noRemainingSlotsDateMsg:
+      'No quedan turnos el {date} — elige otra fecha',
+    selectTomorrowBtn: 'Elegir Mañana ({date})',
+    selectNextDayBtn: 'Elegir Día Siguiente',
+    step2Heading: 'PASO 2 • ELIGE TIPO DE ENTRADA',
+    perAdultShort: '/ adulto',
+    numberOfAdultsHeading: 'Número de Adultos',
+    adultsSubtitle: 'Entrada Estándar Adulto · {entryType} en {currency}',
+    decreaseAdultsAria: 'Reducir adultos para {title}',
+    increaseAdultsAria: 'Aumentar adultos para {title}',
+    adultSingular: 'Adulto',
+    adultPlural: 'Adultos',
+    orderSummaryHeading: 'Resumen del Pedido',
+    lowestVerifiedPrice: 'Precio Más Bajo Verificado:',
+    ticketTypeLabel: 'Tipo de Entrada',
+    visitDateAndEntryLabel: 'Fecha y Acceso',
+    dateAndTimeLabel: 'Fecha y Hora',
+    flexibleShort: 'Flexible (Últ. entrada {lastEntry})',
+    noSlotsLeftTodayShort: 'Sin horarios hoy',
+    noAvailabilityShort: 'Sin disponibilidad',
+    adultsLabel: 'Adultos',
+    totalPriceLabel: 'Precio Total',
+    chargedInPartnerCurrency: '{currency} · Cobrado en moneda del socio',
+    estimateInLabel: 'Estimación en:',
+    convertCurrencyAria: 'Cambiar moneda estimada para {title}',
+    approxPrefix: 'Aprox.',
+    currencyDisclaimer:
+      'El pago se procesa en la moneda de la pasarela de nuestro socio. Los importes convertidos son orientativos y el precio final puede variar ligeramente según el tipo de cambio o impuestos locales.',
+    directPartnerCheckout: 'Pago Directo en Socio Oficial:',
+    paymentMethods: {
+      card: 'Tarjeta',
+      apple_pay: 'Apple Pay',
+      google_pay: 'Google Pay',
+      paypal: 'PayPal',
+    },
+    selectDateToBook: 'Elegir {date} para Reservar',
+    selectTomorrowToBook: 'Elegir Mañana ({date}) para Reservar',
+    selectNextDayToBook: 'Elegir Día Siguiente para Reservar',
+    continueToPayment: 'Continuar al Pago · {price}',
+    redirectTitle: 'Redirección al Pago Seguro del Socio',
+    redirectResponsibilityMessage:
+      'Estás siendo redirigido a la página de pago segura de nuestro socio oficial. El procesamiento del pago y la responsabilidad de la transacción corresponden exclusivamente al proveedor asociado.',
+    redirectCountdownNote:
+      'Redirección automática en {seconds} s — o pulsa Continuar.',
+    redirectReadyNote: 'El entorno de pago seguro del socio está listo.',
+    redirectContinueBtn: 'Continuar',
+    redirectCancelBtn: 'Cancelar',
+    trustInstantTicket: 'Entrada Digital Instantánea',
+    trustOfficialCheckout: 'Pasarela Oficial del Socio',
+    trustFreeCancellation: 'Cancelación Gratuita (24h)',
+    authorizedMerchantNotice:
+      'Comercio Autorizado: {partner}. El procesamiento del pago, emisión de entradas, cancelaciones y reembolsos los gestiona directamente {partner}.',
+    options: {
+      fastTrackLabel: 'Entrada Sin Colas',
+      fastTrackSummary: 'Ticket QR móvil directo sin colas en taquilla',
+      fastTrackAudioLabel: 'Sin Colas + Audioguía',
+      fastTrackAudioSummary:
+        'Acceso rápido más audioguía autoguiada en tu teléfono',
+      fastTrackGuidedLabel: 'Sin Colas + Guía en Vivo',
+      fastTrackGuidedSummary:
+        'Acceso prioritario en grupo liderado por un historiador local',
+      openEntryLabel: 'Entrada Abierta Flexible',
+      openEntrySummary:
+        'Accede en cualquier momento dentro del horario con QR instantáneo',
+      timedEntryLabel: 'Entrada Móvil con Hora',
+      timedEntrySummary: 'Franja horaria garantizada con código QR al instante',
+      entryAudioLabel: 'Entrada + Audioguía Digital',
+      entryAudioSummary: 'Comentarios destacados seleccionados en tu smartphone',
+      smallGroupLabel: 'Visita Guiada en Grupo Reducido',
+      smallGroupSummary:
+        'Entrada sin colas con experto en historia y arte en directo',
+      standardAccessLabel: 'Acceso Estándar',
+      standardAccessSummary:
+        'Plaza reservada al precio verificado más bajo',
+      flexibleRescheduleLabel: 'Cambio de Hora Flexible',
+      flexibleRescheduleSummary:
+        'Cambia la fecha u hora hasta 2 horas antes del inicio',
+      priorityVipLabel: 'Prioritario / Mejor Vista',
+      priorityVipSummary: 'Asientos mejorados o embarque prioritario',
+      standardPassLabel: 'Pase Digital Estándar',
+      standardPassSummary: 'Pase QR instantáneo válido en los monumentos incluidos',
+      passPlusTransitLabel: 'Pase + Audioguía Urbana',
+      passPlusTransitSummary:
+        'Incluye rutas a pie digitales y mapas offline de la ciudad',
+      extendedPassLabel: 'Validez Ampliada (+1 Día)',
+      extendedPassSummary: 'Un día completo adicional para explorar sin prisas',
+    },
+  },
+  calendar: {
+    weekdays: ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'],
+    selectVisitDateHeading: 'Seleccionar Fecha de Visita',
+    closeCalendarAria: 'Cerrar calendario',
+    previousMonthAria: 'Mes anterior',
+    nextMonthAria: 'Mes siguiente',
+    today: 'Hoy',
+    tomorrow: 'Mañana',
+    nextSaturday: 'Próximo Sábado',
+    selectedLabel: 'Seleccionada:',
+    selectVisitDateInCity: 'Fecha de Visita en {city}:',
+    hideCalendar: 'Ocultar Calendario',
+    fullCalendar: 'Calendario Completo',
+  },
+  faq: {
+    heading: 'Preguntas Frecuentes',
+    items: [
+      {
+        question: '¿Cómo funciona BuySmartTickets.com para los viajeros?',
+        answer: 'Primero eliges tu ciudad de destino entre 36 ciudades clave y luego tu atracción. Tras nuestra investigación, destacamos siempre la Entrada Estándar de Adulto más barata verificada de socios autorizados. Al hacer clic en "Continuar al Pago", pasas directamente al checkout oficial del socio para recibir tu entrada QR al instante.',
+      },
+      {
+        question: '¿Compro las entradas directamente en BuySmartTickets.com?',
+        answer: 'No. BuySmartTickets.com actúa exclusivamente como web independiente de comparación y afiliación. No procesamos pagos ni emitimos billetes directamente: la compra se realiza siempre en la web segura del socio oficial con Tarjeta, Apple Pay, Google Pay o PayPal.',
+      },
+      {
+        question: '¿Cómo encuentran el precio más bajo para cada atracción?',
+        answer: 'Comparamos socios autorizados para cada museo, monumento, evento y pase, mostrando la tarifa de adulto verificada más baja disponible para que veas al momento la opción más económica.',
+      },
+      {
+        question: '¿Hay comisiones ocultas por usar BuySmartTickets?',
+        answer: 'No. Usar BuySmartTickets.com es 100% gratuito. Podemos percibir una comisión de afiliado cuando completas una compra desde nuestros enlaces sin ningún recargo sobre el precio de tu entrada.',
+      },
+      {
+        question: '¿Qué pasa con entradas de estudiante, accesibilidad y cancelaciones?',
+        answer: 'Las tarifas online mostradas corresponden a Entradas Estándar de Adulto. Las reducciones para estudiantes o personas con discapacidad requieren documento acreditativo válido en taquilla. Las condiciones de cancelación y cambios se muestran antes de pagar en la página del socio.',
+      },
+    ],
+  },
+  cookies: {
+    ariaLabel: 'Preferencias de cookies',
+    message:
+      'Usamos cookies esenciales y de referencia para garantizar la navegación y mostrar las tarifas oficiales más bajas de nuestros socios.',
+    cookiePolicy: 'Política de Cookies',
+    privacyPolicy: 'Política de Privacidad',
+    cookieSettingsBtn: 'Configuración de Cookies',
+    essentialOnly: 'Solo Esenciales',
+    acceptContinue: 'Aceptar Todas',
+    modalTitle: 'Configuración de Cookies',
+    modalSubtitle:
+      'Gestiona tus preferencias de privacidad en BuySmartTickets.com. Las cookies estrictamente necesarias y de referencia de socios están siempre activas.',
+    closeSettingsAriaLabel: 'Cerrar configuración de cookies',
+    essentialTitle: 'Cookies Estrictamente Necesarias',
+    essentialAlwaysActive: 'Siempre Activas',
+    essentialDescription:
+      'Imprescindibles para la funcionalidad del sitio (idioma, fecha, selección de entradas, seguridad) y el seguimiento técnico de referencia hacia el socio oficial.',
+    analyticsTitle: 'Cookies de Estadísticas / Analytics (Opcionales)',
+    analyticsDescription:
+      'Se utilizan mediante Google Analytics 4 (Consent Mode v2). Si las desactivas, GA4 funciona en modo anónimo sin guardar cookies personales en tu dispositivo.',
+    affiliateTitle: 'Seguimiento de Afiliados / Referencia',
+    affiliateDescription:
+      'Incluido en Estrictamente Necesarias: indispensable para la funcionalidad del sitio y la atribución técnica de tu reserva al socio oficial sin cargos extra.',
+    toggleOnLabel: 'Activadas',
+    toggleOffLabel: 'Modo anónimo',
+    acceptAllBtn: 'Aceptar Todas',
+    savePreferencesBtn: 'Guardar Opciones',
+  },
+  legal: {
+    modalHeading: 'BuySmartTickets.com — Políticas Legales y Cumplimiento',
+    closeAriaLabel: 'Cerrar políticas legales',
+    closeBtn: 'Cerrar',
+    effectiveDate: 'Vigente: Diciembre 2026 · buysmarttickets.com',
+    tabs: {
+      disclaimer: 'Aviso Legal y de Afiliados',
+      privacy: 'Política de Privacidad (RGPD)',
+      cookies: 'Política de Cookies',
+      terms: 'Condiciones de Uso',
+    },
+    disclaimer: {
+      heading: 'Rol Exclusivo de Afiliación y Responsabilidad de Terceros',
+      p1Lead: 'BuySmartTickets.com opera',
+      p1Body:
+        'exclusivamente como guía independiente de selección y referencia de afiliados. Mediante investigación propia seleccionamos las mejores entradas sin colas, pases y tours, conectando a los viajeros directamente con pasarelas autorizadas al mejor precio.',
+      p2Strong: 'Transparencia de Selección (Directiva UE Omnibus):',
+      p2Body:
+        'Para cada experiencia mostramos la tarifa verificada más baja entre nuestros socios autorizados. Cuando varios socios coinciden en el mismo precio mínimo, se prioriza la fiabilidad del pago, flexibilidad de cancelación y acuerdos comerciales, sin coste adicional.',
+      p3Strong: 'Sin Venta Directa ni Organización de Eventos:',
+      p3Body:
+        'BuySmartTickets.com no vende entradas directamente, no organiza eventos ni procesa pagos. Toda reserva se formaliza exclusivamente entre tú y el proveedor autorizado identificado en el pago.',
+      p4Strong: 'Responsabilidad Exclusiva del Proveedor:',
+      p4Mid:
+        'La plena responsabilidad legal y operativa de la organización, acceso, horarios, validez de entradas, atención al cliente, cancelaciones y reembolsos corresponde',
+      p4End:
+        'únicamente al proveedor de entradas y al organizador, nunca a BuySmartTickets.com.',
+      p5Strong: 'Divulgación de Comisión de Afiliación:',
+      p5Body:
+        'BuySmartTickets.com percibe una tarifa de referencia cuando completas una reserva a través de nuestros enlaces salientes, sin ningún recargo en tu entrada.',
+      trademarkNote:
+        'Todas las marcas, nombres de monumentos y títulos pertenecen a sus respectivos propietarios.',
+    },
+    privacy: {
+      heading: 'Política de Privacidad y Cumplimiento RGPD',
+      intro:
+        'Respetamos tu privacidad y solo tratamos los datos técnicos mínimos para el funcionamiento del sitio. BuySmartTickets.com no recopila ni almacena tarjetas de crédito, pasaportes o direcciones de facturación.',
+      p1Strong: '1. Datos Recopilados:',
+      p1Body:
+        'Al buscar una ciudad o seleccionar fecha y viajeros, esas preferencias permanecen localmente en tu navegador.',
+      p2Strong: '2. Pasarela de Terceros:',
+      p2Body:
+        'Al continuar hacia la página de pago del socio verificado, tus datos pasan a regirse por la Política de Privacidad y normativa PCI-DSS de dicho socio.',
+      p3Strong: '3. Tus Derechos RGPD:',
+      p3Body:
+        'Según el Reglamento General de Protección de Datos (RGPD), tienes derecho de acceso, rectificación, limitación y supresión. Para consultas de privacidad escribe a',
+    },
+    cookies: {
+      heading: 'Política de Cookies y Atribución Requerida',
+      p1Strong: 'Cookies Esenciales de Sesión y Atribución (Obligatorias):',
+      p1Body:
+        'Estrictamente necesarias para conservar tu destino, fecha, número de entradas y un identificador anónimo de referencia (28–45 días) para mantener el servicio 100% gratuito.',
+      p2Strong: 'Cookies Analíticas de Rendimiento:',
+      p2Body:
+        'Nos ayudan a mejorar la usabilidad y la demanda por ciudad sin almacenar datos personales ni bancarios.',
+      p3Start: 'Puedes elegir entre',
+      p3Accept: 'Aceptar y Continuar',
+      p3Or: 'o',
+      p3Essential: 'Solo Esenciales',
+      p3End:
+        'en cualquier momento desde Configuración de Cookies en el pie de página.',
+    },
+    terms: {
+      heading: 'Condiciones de Uso, Precios y Cancelaciones',
+      p1Strong: '1. Exactitud de Precios y Disponibilidad:',
+      p1Body:
+        'Los precios mostrados reflejan las tarifas mínimas verificadas en nuestra última revisión. La disponibilidad final y horarios se confirman en vivo antes de pagar en la web del socio.',
+      p2Strong: '2. Cancelaciones y Reembolsos:',
+      p2Body:
+        'Los plazos de cancelación (como cancelación gratuita 24h) los fija cada operador y aparecen claramente en la pantalla de pago del socio.',
+      p3Strong: '3. Organización y Limitación de Responsabilidad:',
+      p3Body:
+        'BuySmartTickets.com actúa estrictamente como servicio de referencia. Toda responsabilidad operativa, cierres de recintos o cancelaciones meteorológicas recae en el proveedor y organizador local.',
+    },
+  },
+  descriptionTemplates: {
+    idealForGuests:
+      'Ideal para viajeros que buscan entrada móvil garantizada y acceso sencillo en {city}.',
+    visitLetsYou:
+      'Tu visita te permite disfrutar de {subtitle} sin esperar en las colas habituales de taquilla.',
+    bookAhead:
+      'Reserva con antelación para recorrer {subtitle} a tu ritmo durante tu estancia en {city}.',
+    highlightsInclude: [
+      'Entre lo más destacado se incluye {subtitle} para descubrir lo mejor de {city}.',
+      'Disfruta de vistas y momentos memorables con {subtitle}.',
+      'Esta opción cubre {subtitle} con acceso QR inmediato en tu móvil.',
+      'Diseñada en torno a {subtitle}, una parada imprescindible en tu viaje a {city}.',
+    ],
+    passValidity: [
+      'Actívalo digitalmente en tu móvil durante {range} y visita los espacios incluidos en {city} a tu ritmo antes de las {lastEntry}.',
+      'Disfruta de entrada abierta flexible válida durante {range} (abierto hasta las {openUntil}) sin horario rígido de salida.',
+    ],
+    flexibleOpen: [
+      'Presenta tu ticket QR en cualquier momento dentro del horario hasta las {openUntil} (última entrada {lastEntry}) y calcula unos {range} en el recinto.',
+      'La entrada abierta flexible te permite llegar cuando prefieras antes de las {lastEntry}, con una duración media de {range}.',
+      'Sin horario fijo: escanea tu entrada en el acceso hasta las {lastEntry} y dedica {range} a tu propio ritmo.',
+    ],
+    eventsAndTours: [
+      'Selecciona tu hora de salida preferida para el registro móvil y reserva alrededor de {range} para la experiencia completa.',
+      'Asegura tu franja horaria por adelantado con confirmación instantánea; la actividad suele durar {range}.',
+      'Tu bono digital garantiza la hora de salida y punto de encuentro, con una duración aproximada de {range}.',
+    ],
+    timedEntry: [
+      'Elegir una hora reservada agiliza la llegada evitando colas en taquilla; la mayoría dedica {range} en el interior.',
+      'Calcula aproximadamente {range} para tu visita y presenta tu código QR directamente en el acceso con hora.',
+      'La entrada con hora reservada mantiene un acceso fluido; dedica unos {range} para recorrer las secciones principales.',
+      'La entrega inmediata en el móvil te permite ir directo a la fila de tu turno y disfrutar {range} sin prisas.',
+    ],
+    rangePhrases: {
+      '30 mins': '30 minutos',
+      '40 mins': '40 minutos',
+      '45 mins': '45 minutos',
+      '1 hour': '1 hora',
+      '1.2 hours': '1 hora y 15 minutos',
+      '1.5 hours': '1,5 horas',
+      '2 hours': '2 horas',
+      '2.5 hours': '2,5 horas',
+      '3 hours': '3 horas',
+      '3.5 hours': '3,5 horas',
+      '4 hours': '4 horas',
+      '4.5 hours': '4,5 horas',
+      '5 hours': '5 horas',
+      '5.5 hours': '5,5 horas',
+      '6 hours': '6 horas',
+      '7 hours': '7 horas',
+      '7.5 hours': '7,5 horas',
+      '8 hours': '8 horas',
+      '8.5 hours': '8,5 horas',
+      '9 hours': '9 horas',
+      '9.5 hours': '9,5 horas',
+      '10 hours': '10 horas',
+      '10.5 hours': '10,5 horas',
+      '11 hours': '11 horas',
+      '12 hours': '12 horas',
+      'Half day': 'medio día',
+      'Full day': 'un día completo',
+      '24 hours': '24 horas',
+      '48 hours': '48 horas',
+      '72 hours': '72 horas',
+      '1 day valid': '1 día de validez',
+      '2 days valid': '2 días de validez',
+      '3 days valid': '3 días de validez',
+      '5 days valid': '5 días de validez',
+      '9 days valid': '9 días de validez',
+      '60 days valid': '60 días de validez',
+      '1 year valid': '1 año de validez',
+    },
+  },
+};
+
+export const ES_CITIES: Record<string, TranslatedCitySeed> = {
+  athens: {
+    name: 'Atenas',
+    country: 'Grecia',
+    landmark: 'Acrópolis y Partenón',
+    tagline:
+      'Evita las colas en la Acrópolis y el Partenón, explora el Museo de la Acrópolis y el Ágora Antigua o combina monumentos con el Athens Combo Pass.',
+    cityPageIntro:
+      'Desde templos de mármol clásicos y tesoros micénicos hasta puestas de sol en Cabo Sunión y excursiones a Delfos, compara entradas móviles en 16 experiencias en Atenas.',
+  },
+  istanbul: {
+    name: 'Estambul',
+    country: 'Turquía',
+    landmark: 'Santa Sofía y Bósforo',
+    tagline:
+      'Reserva acceso prioritario a Santa Sofía, la Cisterna Basílica y el Palacio Topkapi o desbloquea más de 100 lugares con el Istanbul 3-Day City Pass.',
+    cityPageIntro:
+      'Descubre mosaicos bizantinos, palacios otomanos, ceremonias de derviches giróvagos y cruceros al atardecer por el Bósforo al precio verificado más bajo.',
+  },
+  london: {
+    name: 'Londres',
+    country: 'Reino Unido',
+    landmark: 'Big Ben y Puente de Westminster',
+    tagline:
+      'Consigue acceso rápido para el London Eye, la Torre de Londres, la Abadía de Westminster y cruceros por el Támesis o ahorra con el London Go City Pass.',
+    cityPageIntro:
+      'Combina palacios reales, el mirador de The Shard a 310m y el Museo Británico con tours de Harry Potter y excursiones a Windsor al mejor precio.',
+  },
+  paris: {
+    name: 'París',
+    country: 'Francia',
+    landmark: 'Torre Eiffel y Louvre',
+    tagline:
+      'Salta las colas en el Museo del Louvre, la cima de la Torre Eiffel, el Museo de Orsay y el Palacio de Versalles o agrupa más de 50 monumentos con el Paris Museum Pass.',
+    cityPageIntro:
+      'Combina entradas con hora a museos, las vidrieras de Sainte-Chapelle, cruceros nocturnos por el Sena y Disneyland París con entrega instantánea en tu móvil.',
+  },
+  rome: {
+    name: 'Roma',
+    country: 'Italia',
+    landmark: 'Coliseo y Vaticano',
+    tagline:
+      'Evita las filas en el Coliseo, Museos Vaticanos y Capilla Sixtina, Panteón y Galería Borghese o combina atracciones con el Pase de Roma y Vaticano 72h.',
+    cityPageIntro:
+      'Desde recorridos subterráneos por el Foro Romano y la Cúpula de San Pedro hasta el Ara Pacis y Tívoli, reserva entradas en Roma al precio más bajo.',
+  },
+  barcelona: {
+    name: 'Barcelona',
+    country: 'España',
+    landmark: 'Sagrada Família y Park Güell',
+    tagline:
+      'Reserva entrada con hora a la Sagrada Família, Park Güell y Casa Batlló o combina monumentos y metro con el Barcelona 3-Day City Pass.',
+    cityPageIntro:
+      'Explora obras maestras de Picasso, el teleférico de Montjuïc, excursiones a Montserrat y el Museo del FC Barcelona con acceso QR móvil.',
+  },
+  amsterdam: {
+    name: 'Ámsterdam',
+    country: 'Países Bajos',
+    landmark: 'Rijksmuseum y Canales',
+    tagline:
+      'Reserva acceso con hora al Museo Van Gogh, Rijksmuseum, Palacio Real y Heineken Experience o navega por los canales con el Amsterdam All-Inclusive Pass.',
+    cityPageIntro:
+      'Combina maestros holandeses del Siglo de Oro y arte callejero en Moco con cruceros nocturnos acristalados y molinos de Zaanse Schans.',
+  },
+  venice: {
+    name: 'Venecia',
+    country: 'Italia',
+    landmark: 'Gran Canal y San Marcos',
+    tagline:
+      'Evita colas en el Palacio Ducal y la Basílica de San Marcos, pasea en góndola por el Gran Canal o viaja libremente con el Pase Vaporetto y Turbopass.',
+    cityPageIntro:
+      'Explora las galerías de la Accademia, el teatro La Fenice y las islas de Murano, Burano y Torcello con entradas móviles instantáneas.',
+  },
+  florence: {
+    name: 'Florencia',
+    country: 'Italia',
+    landmark: 'Duomo y Galería Uffizi',
+    tagline:
+      'Disfruta de entrada prioritaria a la Galería Uffizi, la Academia (David de Miguel Ángel) y la Cúpula de Brunelleschi o accede a todo con el Pase Digital de Florencia.',
+    cityPageIntro:
+      'Visita el Palacio Pitti, los Jardines de Bóboli, Santa Croce y las Capillas de los Médici o descubre la Toscana con catas de vino en Chianti.',
+  },
+  madrid: {
+    name: 'Madrid',
+    country: 'España',
+    landmark: 'Museo del Prado y Palacio Real',
+    tagline:
+      'Salta las colas en el Museo del Prado, Palacio Real de Madrid y Reina Sofía o recorre el Triángulo del Arte con el Pase Paseo del Arte.',
+    cityPageIntro:
+      'Combina obras maestras de Goya, Velázquez y Picasso con el Tour Bernabéu, espectáculos de flamenco y excursiones a Toledo y Segovia.',
+  },
+  vienna: {
+    name: 'Viena',
+    country: 'Austria',
+    landmark: 'Palacio Schönbrunn y Belvedere',
+    tagline:
+      'Accede al Palacio de Schönbrunn, Belvedere Superior (El Beso de Klimt) y Museo de Sisi en Hofburg o visita más de 90 lugares con la Vienna PASS 2 Días.',
+    cityPageIntro:
+      'Disfruta conciertos de Mozart y Strauss en el Musikverein, Albertina, la Noria del Prater y escapadas al valle del Wachau con e-tickets.',
+  },
+  prague: {
+    name: 'Praga',
+    country: 'República Checa',
+    landmark: 'Castillo de Praga y Puente de Carlos',
+    tagline:
+      'Consigue acceso prioritario al Castillo de Praga, Reloj Astronómico y Barrio Judío o combina cruceros y transporte con el Prague Visitor Pass.',
+    cityPageIntro:
+      'Camina por el Puente de Carlos tras una cena en barco por el Moldava, visita el Palacio Lobkowicz y el Museo Mucha o viaja a Český Krumlov.',
+  },
+  lisbon: {
+    name: 'Lisboa',
+    country: 'Portugal',
+    landmark: 'Torre de Belém y Jerónimos',
+    tagline:
+      'Explora el Monasterio de los Jerónimos, la Torre de Belém, el Oceanário de Lisboa y el Palacio da Pena en Sintra o viaja gratis con la Lisboa Card 48h.',
+    cityPageIntro:
+      'Combina arquitectura manuelina UNESCO, el Museo del Azulejo, veleros al atardecer por el Tajo y noches de Fado en Alfama al mejor precio.',
+  },
+  berlin: {
+    name: 'Berlín',
+    country: 'Alemania',
+    landmark: 'Puerta de Brandeburgo e Isla de los Museos',
+    tagline:
+      'Sube a la Torre de TV de Berlín, recorre los museos UNESCO de la Isla de los Museos y desbloquea transporte con la Berlin WelcomeCard 72h.',
+    cityPageIntro:
+      'Admira el busto de Nefertiti en el Neues Museum, el Museo de la RDA, cruceros por el Spree y el Palacio de Sanssouci en Potsdam.',
+  },
+  munich: {
+    name: 'Múnich',
+    country: 'Alemania',
+    landmark: 'Neuschwanstein y Residenz',
+    tagline:
+      'Reserva tours al Castillo de Neuschwanstein, la Residenz de Múnich, Palacio de Nymphenburg y Allianz Arena o agrupa todo con el Munich Turbopass.',
+    cityPageIntro:
+      'Explora tesoros reales bávaros, el Deutsches Museum, visitas al Memorial de Dachau y vistas desde la Torre Olímpica al mejor precio.',
+  },
+  milan: {
+    name: 'Milán',
+    country: 'Italia',
+    landmark: 'Duomo de Milán y Última Cena',
+    tagline:
+      'Sube a las terrazas del Duomo de Milán, contempla La Última Cena de Da Vinci y visita San Siro o combina metro y museos con el Pase Milán 48h.',
+    cityPageIntro:
+      'Descubre el Teatro alla Scala, la Pinacoteca Ambrosiana, aperitivos en los canales Navigli y cruceros por el Lago de Como.',
+  },
+  edinburgh: {
+    name: 'Edimburgo',
+    country: 'Escocia, RU',
+    landmark: 'Castillo de Edimburgo y Royal Mile',
+    tagline:
+      'Garantiza tu entrada al Castillo de Edimburgo, Palacio de Holyroodhouse y el Yate Real Britannia o combínalos con el Royal Edinburgh 48h Ticket.',
+    cityPageIntro:
+      'Explora las Bóvedas Subterráneas, destilerías de whisky escocés en la Royal Mile o escapadas a las Tierras Altas y el Lago Ness.',
+  },
+  dublin: {
+    name: 'Dublín',
+    country: 'Irlanda',
+    landmark: 'Book of Kells y Guinness',
+    tagline:
+      'Reserva tu hora en la Guinness Storehouse, el Libro de Kells en Trinity College y la Destilería Jameson o ahorra en 35+ sitios con el Dublin Go City Pass.',
+    cityPageIntro:
+      'Explora el Castillo de Dublín, la Catedral de San Patricio, el Museo EPIC y excursiones a los Acantilados de Moher con tickets QR.',
+  },
+  budapest: {
+    name: 'Budapest',
+    country: 'Hungría',
+    landmark: 'Parlamento y Balneario Széchenyi',
+    tagline:
+      'Relájate en los baños termales Széchenyi y Gellért, visita el Parlamento Húngaro y navega por el Danubio con la Budapest Card Oficial.',
+    cityPageIntro:
+      'Combina el Bastión de los Pescadores, la cúpula de San Esteban y el Castillo de Buda con cenas en barco por el Danubio iluminado.',
+  },
+  krakow: {
+    name: 'Cracovia',
+    country: 'Polonia',
+    landmark: 'Castillo de Wawel y Minas de Sal',
+    tagline:
+      'Reserva tours sin colas a las Minas de Sal de Wieliczka, la Fábrica de Schindler y el Castillo Real de Wawel o accede a 35+ museos con el Kraków City Pass.',
+    cityPageIntro:
+      'Combina la Basílica de Santa María, visitas guiadas a Auschwitz-Birkenau, cruceros por el Vístula y excursiones a Zakopane.',
+  },
+  santorini: {
+    name: 'Santorini',
+    country: 'Grecia',
+    landmark: 'Caldera de Oia y Akrotiri',
+    tagline:
+      'Explora la antigua Akrotiri, navega por la Caldera en catamarán al atardecer y cata vinos volcánicos con el Pase Patrimonial de 3 Sitios.',
+    cityPageIntro:
+      'Descubre frescos de la Edad del Bronce, aguas termales volcánicas, miradores de Oia y bodegas cicládicas con reserva móvil instantánea.',
+  },
+  dubrovnik: {
+    name: 'Dubrovnik',
+    country: 'Croacia',
+    landmark: 'Murallas y Teleférico',
+    tagline:
+      'Recorre las icónicas Murallas de Dubrovnik, sube en el teleférico del Monte Srđ y visita el Palacio del Rector con el Dubrovnik City Pass.',
+    cityPageIntro:
+      'Navega en kayak alrededor de la isla de Lokrum, visita el Fuerte Lovrijenac, las islas Elafiti o realiza excursiones por la costa adriática.',
+  },
+  copenhagen: {
+    name: 'Copenhague',
+    country: 'Dinamarca',
+    landmark: 'Jardines Tivoli y Nyhavn',
+    tagline:
+      'Disfruta acceso rápido en los Jardines de Tivoli, las Joyas de la Corona en Rosenborg y canales de Nyhavn con la Copenhagen Card Discover.',
+    cityPageIntro:
+      'Visita el Palacio de Christiansborg, el Museo Louisiana de Arte Moderno, Glyptoteket y el Castillo de Kronborg con entradas digitales.',
+  },
+  seville: {
+    name: 'Sevilla',
+    country: 'España',
+    landmark: 'Real Alcázar y Catedral',
+    tagline:
+      'Salta las colas en el Real Alcázar, la Catedral de Sevilla y La Giralda y Setas de Sevilla o combina monumentos con el Seville Digital Pass.',
+    cityPageIntro:
+      'Vive espectáculos íntimos de flamenco en Triana, Casa de Pilatos, cruceros por el Guadalquivir y excursiones a la Mezquita de Córdoba.',
+  },
+  'new-york': {
+    name: 'Nueva York',
+    country: 'Estados Unidos',
+    landmark: 'Empire State y MoMA',
+    tagline:
+      'Acceso rápido al Empire State Building, SUMMIT One Vanderbilt, Top of the Rock y Estatua de la Libertad o ahorra hasta un 40% con New York CityPASS.',
+    cityPageIntro:
+      'Combina MoMA, The Met y el Museo del 11-S con Edge Hudson Yards, paseos por Central Park y musicales de Broadway al mejor precio.',
+  },
+  tokyo: {
+    name: 'Tokio',
+    country: 'Japón',
+    landmark: 'Shibuya Sky y teamLab',
+    tagline:
+      'Reserva entradas con hora para teamLab Planets, SHIBUYA SKY, Tokyo Skytree y Tokyo DisneySea o viaja sin límites con el Tokyo Subway 72h Pass.',
+    cityPageIntro:
+      'Explora teamLab Borderless, paseos culturales por Sensō-ji, el Museo Nacional de Tokio y excursiones al Monte Fuji con bonos digitales.',
+  },
+  dubai: {
+    name: 'Dubái',
+    country: 'EAU',
+    landmark: 'Burj Khalifa y Museo del Futuro',
+    tagline:
+      'Sube a Burj Khalifa At the Top, entra al Museo del Futuro y Dubai Frame o agrupa safaris por el desierto con el Dubai Go City Explorer Pass.',
+    cityPageIntro:
+      'Combina The View at The Palm, el parque acuático Aquaventure, Miracle Garden y cenas en barco por Dubai Marina al precio más bajo.',
+  },
+  singapore: {
+    name: 'Singapur',
+    country: 'Singapur',
+    landmark: 'Gardens by the Bay y Marina Bay',
+    tagline:
+      'Visita Cloud Forest en Gardens by the Bay, Marina Bay Sands SkyPark y Universal Studios o más de 40 atracciones con el Singapore Go City Pass.',
+    cityPageIntro:
+      'Disfruta del Night Safari en tranvía, teleféricos de Sentosa, S.E.A. Aquarium y la Galería Nacional de Singapur con QR instantáneo.',
+  },
+  bangkok: {
+    name: 'Bangkok',
+    country: 'Tailandia',
+    landmark: 'Gran Palacio y Wat Arun',
+    tagline:
+      'Visita el Gran Palacio y Buda Esmeralda, camina sobre Mahanakhon SkyWalk y navega por el Chao Phraya con el Bangkok Go City Pass.',
+    cityPageIntro:
+      'Descubre el Mercado Flotante Damnoen Saduak, el templo Wat Arun, veladas de Muay Thai y ruinas de Ayutthaya con entradas móviles.',
+  },
+  cairo: {
+    name: 'El Cairo',
+    country: 'Egipto',
+    landmark: 'Pirámides de Guiza y GEM',
+    tagline:
+      'Reserva acceso prioritario a las Pirámides de Guiza, la Esfinge y el Gran Museo Egipcio o combínalo con cruceros por el Nilo con el Pase Todo en Uno.',
+    cityPageIntro:
+      'Explora las momias reales, la Ciudadela de Saladino, bazares islámicos y la Pirámide Escalonada de Saqqara con confirmación inmediata.',
+  },
+  sydney: {
+    name: 'Sídney',
+    country: 'Australia',
+    landmark: 'Ópera de Sídney y Harbour Bridge',
+    tagline:
+      'Visita el interior de la Ópera de Sídney, sube al Harbour Bridge y cruza en ferry al Zoo de Taronga con el Sydney Go City Explorer Pass.',
+    cityPageIntro:
+      'Combina miradores en Sydney Tower Eye, acuario SEA LIFE, senderos costeros en Bondi y excursiones a las Montañas Azules.',
+  },
+  'rio-de-janeiro': {
+    name: 'Río de Janeiro',
+    country: 'Brasil',
+    landmark: 'Cristo Redentor y Pan de Azúcar',
+    tagline:
+      'Sube en el tren del Corcovado al Cristo Redentor, asciende al Pan de Azúcar y recorre el Maracaná con el Pase Lo Mejor de Río.',
+    cityPageIntro:
+      'Explora el Museo del Mañana, la Escalinata Selarón, rutas en jeep por Tijuca y veleros por la Bahía de Guanabara con QR móvil.',
+  },
+  marrakech: {
+    name: 'Marrakech',
+    country: 'Marruecos',
+    landmark: 'Jardín Majorelle y Palacio Bahía',
+    tagline:
+      'Salta las colas en el Jardín Majorelle, Museo YSL, Palacio Bahía y Madraza Ben Youssef o agrupa monumentos con el Pase Palacios y Jardines.',
+    cityPageIntro:
+      'Combina Le Jardin Secret, el museo Dar El Bacha, paseos en camello por el desierto de Agafay y excursiones al Alto Atlas.',
+  },
+  kyoto: {
+    name: 'Kioto',
+    country: 'Japón',
+    landmark: 'Fushimi Inari y Kinkaku-ji',
+    tagline:
+      'Reserva acceso prioritario al Castillo Nijō, el tren panorámico Sagano y tours por Fushimi Inari o viaja con el Pase Ferroviario Kioto y Kansai 2 Días.',
+    cityPageIntro:
+      'Disfruta paseos por Gion, ceremonias auténticas de té matcha, el bosque de bambú de Arashiyama y el Parque de los Ciervos en Nara.',
+  },
+  'los-angeles': {
+    name: 'Los Ángeles',
+    country: 'Estados Unidos',
+    landmark: 'Universal Studios y Getty',
+    tagline:
+      'Evita colas en Universal Studios Hollywood, Warner Bros. Studio Tour y el Academy Museum o agrupa parques con el Los Angeles Go City Pass.',
+    cityPageIntro:
+      'Explora el Observatorio Griffith, SoFi Stadium, Museo Automotriz Petersen, Getty Center y Santa Mónica con entradas digitales.',
+  },
+  toronto: {
+    name: 'Toronto',
+    country: 'Canadá',
+    landmark: 'CN Tower y Museo Real de Ontario',
+    tagline:
+      'Disfruta las vistas desde el suelo de cristal de la CN Tower, Ripley’s Aquarium, Casa Loma y el ROM o ahorra un 38% con Toronto CityPASS.',
+    cityPageIntro:
+      'Combina cruceros por Harbourfront, el Salón de la Fama del Hockey y excursiones de día completo a las Cataratas del Niágara.',
+  },
+};

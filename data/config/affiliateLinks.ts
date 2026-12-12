@@ -1,0 +1,33 @@
+/**
+ * ============================================================================
+ * BUYSMARTTICKETS.COM — AFFILIATE LINK CONFIGURATION
+ * ============================================================================
+ * Paste your own approved affiliate URLs directly below for any attraction ID
+ * (for example: from GetYourGuide, Tiqets, Viator, Headout, or Travelpayouts).
+ *
+ * How it works:
+ * 1. Find the attraction ID (e.g. 'athens-acropolis-parthenon', 'paris-louvre-museum',
+ *    'rome-colosseum-arena', 'london-tower-of-london', 'barcelona-sagrada-familia').
+ * 2. Uncomment or add a line with your full affiliate tracking URL inside quotes.
+ * 3. Any attraction NOT listed below automatically builds a tracked partner deep-link
+ *    using your live Affiliate Partner IDs saved in the Owner Dashboard.
+ * ============================================================================
+ */
+export const CUSTOM_ATTRACTION_AFFILIATE_LINKS: Record<string, string> = {
+  // Example:
+  // 'athens-acropolis-parthenon': 'https://www.getyourguide.com/athens-l91/acropolis-skip-the-line-t12345/?partner_id=YOUR_ID',
+  // 'paris-louvre-museum': 'https://www.tiqets.com/en/paris-attractions-c66746/louvre-museum-p974234/?partner=YOUR_ID',
+  // 'rome-colosseum-arena': 'https://www.viator.com/tours/Rome/Colosseum-Skip-the-Line/d511-12345?pid=YOUR_ID',
+  // 'barcelona-sagrada-familia': 'https://www.headout.com/sagrada-familia-tickets/?affiliate_id=YOUR_ID',
+  // 'london-tower-of-london': 'https://www.getyourguide.com/london-l57/tower-of-london-t12345/?partner_id=YOUR_ID',
+};
+
+/**
+ * Optional fallback affiliate URLs per partner program (overrides default search base URL).
+ * Useful if a network (e.g., Awin, Impact, CJ, Partnerize) gives you a single tracking wrapper URL.
+ */
+export const CUSTOM_PARTNER_BASE_URLS: Record<string, string> = {
+  // Example:
+  // getyourguide: 'https://www.getyourguide.com/s/',
+  // tiqets: 'https://www.tiqets.com/en/search/',
+};
