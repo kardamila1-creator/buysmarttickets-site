@@ -26,11 +26,12 @@ declare global {
     dataLayer?: unknown[];
     gtag?: (...args: unknown[]) => void;
     __bstGa4Initialized?: boolean;
+    __bstGa4ConfigId?: string;
   }
 }
 
 export const GA_MEASUREMENT_ID =
-  (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim() || 'G-XXXXXXXXXX';
+  (import.meta.env.VITE_GA_MEASUREMENT_ID || '').trim() || 'G-DWDF78BFES';
 
 function ensureGtag(): ((...args: unknown[]) => void) | null {
   if (typeof window === 'undefined') return null;
@@ -62,10 +63,10 @@ export function initGa4(analyticsGranted: boolean): void {
   const gtag = ensureGtag();
   if (!gtag) return;
 
+  updateGa4Consent(analyticsGranted);
+
   if (!window.__bstGa4Initialized) {
     window.__bstGa4Initialized = true;
-
-    updateGa4Consent(analyticsGranted);
 
     const scriptSelector = `script[data-ga4-id="${GA_MEASUREMENT_ID}"]`;
     if (!document.head.querySelector(scriptSelector)) {
@@ -78,13 +79,13 @@ export function initGa4(analyticsGranted: boolean): void {
       document.head.appendChild(script);
     }
 
-    gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID, {
-      send_page_view: false,
-      anonymize_ip: true,
-    });
-  } else {
-    updateGa4Consent(analyticsGranted);
+    if (window.__bstGa4ConfigId !== GA_MEASUREMENT_ID) {
+      window.__bstGa4ConfigId = GA_MEASUREMENT_ID;
+      gtag('js', new Date());
+      gtag('config', GA_MEASUREMENT_ID, {
+        send_page_view: false,
+      });
+    }
   }
 }
 
