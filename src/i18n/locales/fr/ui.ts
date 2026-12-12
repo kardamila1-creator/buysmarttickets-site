@@ -415,8 +415,27 @@ export const FR_UI: LocaleUi = {
       'Nous utilisons des cookies pour afficher les disponibilités en direct et les meilleurs tarifs partenaires officiels.',
     cookiePolicy: 'Politique de Cookies',
     privacyPolicy: 'Confidentialité',
+    cookieSettingsBtn: 'Paramètres des Cookies',
     essentialOnly: 'Essentiels Uniquement',
-    acceptContinue: 'Accepter & Continuer',
+    acceptContinue: 'Tout Accepter',
+    modalTitle: 'Paramètres des Cookies',
+    modalSubtitle:
+      'Gérez vos préférences de confidentialité pour BuySmartTickets.com. Les cookies essentiels restent toujours actifs pour conserver votre destination, date et sélection de billets.',
+    closeSettingsAriaLabel: 'Fermer les paramètres des cookies',
+    essentialTitle: 'Cookies Essentiels',
+    essentialAlwaysActive: 'Toujours Actifs',
+    essentialDescription:
+      'Indispensables pour la navigation principale, la langue choisie, la date de visite, le nombre de billets et la sécurité.',
+    analyticsTitle: 'Cookies Statistiques / Analytics',
+    analyticsDescription:
+      'Nous aident à comprendre de manière anonyme la demande par ville, la compatibilité des appareils et la performance du site.',
+    affiliateTitle: 'Cookies Promotionnels / Affiliation',
+    affiliateDescription:
+      'Permettent le suivi anonyme des recommandations vers nos partenaires officiels afin d’afficher les tarifs les plus bas sans frais de dossier.',
+    toggleOnLabel: 'Activé',
+    toggleOffLabel: 'Désactivé',
+    acceptAllBtn: 'Tout Accepter',
+    savePreferencesBtn: 'Enregistrer mes Choix',
   },
   legal: {
     modalHeading: 'BuySmartTickets.com — Mentions Légales & Conformité',

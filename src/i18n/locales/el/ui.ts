@@ -420,8 +420,27 @@ export const EL_UI: LocaleUi = {
       'Χρησιμοποιούμε cookies για να εμφανίζουμε ζωντανή διαθεσιμότητα εισιτηρίων και τις χαμηλότερες επίσημες τιμές συνεργατών.',
     cookiePolicy: 'Πολιτική Cookies',
     privacyPolicy: 'Πολιτική Απορρήτου',
-    essentialOnly: 'Μόνο Απαραίτητα',
-    acceptContinue: 'Αποδοχή & Συνέχεια',
+    cookieSettingsBtn: 'Ρυθμίσεις Cookies',
+    essentialOnly: 'Μόνο τα απαραίτητα',
+    acceptContinue: 'Αποδοχή όλων',
+    modalTitle: 'Ρυθμίσεις Cookies',
+    modalSubtitle:
+      'Διαχειριστείτε τις προτιμήσεις απορρήτου σας για το BuySmartTickets.com. Τα απαραίτητα cookies παραμένουν πάντα ενεργά για την ασφαλή πλοήγηση και την επιλογή εισιτηρίων.',
+    closeSettingsAriaLabel: 'Κλείσιμο ρυθμίσεων cookies',
+    essentialTitle: 'Απαραίτητα Cookies',
+    essentialAlwaysActive: 'Πάντα ενεργά',
+    essentialDescription:
+      'Αναγκαία για τη βασική πλοήγηση, την επιλογή γλώσσας, την ημερομηνία επίσκεψης, τον αριθμό εισιτηρίων και την ασφάλεια.',
+    analyticsTitle: 'Cookies Στατιστικών / Analytics',
+    analyticsDescription:
+      'Μας βοηθούν να κατανοούμε ανώνυμα τη ζήτηση ανά πόλη, τη συμβατότητα συσκευών και την απόδοση του ιστότοπου.',
+    affiliateTitle: 'Cookies Προώθησης / Affiliate',
+    affiliateDescription:
+      'Επιτρέπουν ανώνυμη αναγνώριση παραπομπής προς τους επίσημους συνεργάτες μας ώστε να εμφανίζονται οι χαμηλότερες τιμές χωρίς χρεώσεις κράτησης.',
+    toggleOnLabel: 'Ενεργό',
+    toggleOffLabel: 'Ανενεργό',
+    acceptAllBtn: 'Αποδοχή όλων',
+    savePreferencesBtn: 'Αποθήκευση επιλογών',
   },
   legal: {
     modalHeading: 'BuySmartTickets.com — Νομικές Πολιτικές & Συμμόρφωση',

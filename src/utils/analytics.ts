@@ -28,6 +28,11 @@ import {
 
 export type CookieConsentChoice = 'all' | 'essential_affiliate';
 export type StoredConsentState = CookieConsentChoice | null;
+export interface CookiePreferences {
+  essential: true;
+  analytics: boolean;
+  affiliate: boolean;
+}
 export type DeviceCategory = 'desktop' | 'android' | 'ios' | 'tablet';
 export type FunnelEventType =
   | 'page_enter'
@@ -86,6 +91,7 @@ export interface ConfirmedConversionRecord {
 
 const CONSENT_COOKIE_KEY = 'bst_cookie_consent';
 const CONSENT_STORAGE_KEY = 'bst_cookie_consent_v1';
+const CONSENT_PREFS_STORAGE_KEY = 'bst_cookie_prefs_v1';
 const VISITOR_FLAG_KEY = 'bst_returning_visitor_v1';
 const SESSION_ID_KEY = 'bst_session_id_v1';
 
@@ -166,15 +172,69 @@ export function getStoredCookieConsent(): StoredConsentState {
   return null;
 }
 
-export function persistCookieConsent(choice: CookieConsentChoice): void {
+export function getStoredCookiePreferences(): CookiePreferences {
+  try {
+    const raw = window.localStorage.getItem(CONSENT_PREFS_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<CookiePreferences>;
+      if (
+        typeof parsed.analytics === 'boolean' &&
+        typeof parsed.affiliate === 'boolean'
+      ) {
+        return {
+          essential: true,
+          analytics: parsed.analytics,
+          affiliate: parsed.affiliate,
+        };
+      }
+    }
+  } catch {
+    // Fallback to legacy stored choice
+  }
+  const stored = getStoredCookieConsent();
+  return {
+    essential: true,
+    analytics: stored === 'all',
+    affiliate: stored === 'all',
+  };
+}
+
+export function persistCookiePreferences(
+  prefs: CookiePreferences
+): CookieConsentChoice {
   const maxAgeSeconds = 60 * 60 * 24 * 180; // 180 days
+  const choice: CookieConsentChoice = prefs.analytics
+    ? 'all'
+    : 'essential_affiliate';
   try {
     document.cookie = `${CONSENT_COOKIE_KEY}=${choice}; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
-    document.cookie = `bst_aff_tracking=active; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
+    if (prefs.affiliate) {
+      document.cookie = `bst_aff_tracking=active; path=/; max-age=${maxAgeSeconds}; SameSite=Lax`;
+    } else {
+      document.cookie = 'bst_aff_tracking=; path=/; max-age=0; SameSite=Lax';
+    }
     window.localStorage.setItem(CONSENT_STORAGE_KEY, choice);
+    window.localStorage.setItem(
+      CONSENT_PREFS_STORAGE_KEY,
+      JSON.stringify({
+        essential: true,
+        analytics: Boolean(prefs.analytics),
+        affiliate: Boolean(prefs.affiliate),
+      })
+    );
   } catch {
     // Fallback gracefully
   }
+  return choice;
+}
+
+export function persistCookieConsent(choice: CookieConsentChoice): void {
+  const isAll = choice === 'all';
+  persistCookiePreferences({
+    essential: true,
+    analytics: isAll,
+    affiliate: isAll,
+  });
 }
 
 export function checkAndMarkReturningVisitor(): boolean {

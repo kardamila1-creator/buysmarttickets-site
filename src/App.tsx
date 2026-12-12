@@ -21,10 +21,11 @@ import {
 import { buildLocalizedPath, parseLocalizedRoute } from './i18n/routing';
 import type { CityData, RegionFilter } from './types';
 import {
-  type CookieConsentChoice,
+  type CookiePreferences,
   getStoredCookieConsent,
+  getStoredCookiePreferences,
   loadPublicRoutingConfig,
-  persistCookieConsent,
+  persistCookiePreferences,
   recordFunnelEvent,
   type StoredConsentState,
 } from './utils/analytics';
@@ -133,6 +134,9 @@ export function App() {
   const [legalModalTab, setLegalModalTab] = useState<LegalTab | null>(null);
   const [consentChoice, setConsentChoice] = useState<StoredConsentState>(() =>
     getStoredCookieConsent()
+  );
+  const [cookiePrefs, setCookiePrefs] = useState<CookiePreferences>(() =>
+    getStoredCookiePreferences()
   );
   const [cookieSettingsOpen, setCookieSettingsOpen] = useState(false);
   const [ownerViewOpen, setOwnerViewOpen] = useState(false);
@@ -438,8 +442,9 @@ export function App() {
     }
   }, [activeCity, ownerViewOpen, consentChoice]);
 
-  const handleAcceptCookies = (choice: CookieConsentChoice) => {
-    persistCookieConsent(choice);
+  const handleSaveCookiePreferences = (prefs: CookiePreferences) => {
+    const choice = persistCookiePreferences(prefs);
+    setCookiePrefs(prefs);
     setConsentChoice(choice);
     setCookieSettingsOpen(false);
     void recordFunnelEvent({
@@ -1082,7 +1087,7 @@ export function App() {
       <footer
         id="legal-footer"
         className={`border-t border-slate-200 bg-white pt-10 ${
-          consentChoice === null || cookieSettingsOpen
+          consentChoice === null && !cookieSettingsOpen
             ? 'pb-44 sm:pb-32 lg:pb-24'
             : 'pb-10'
         }`}
@@ -1187,9 +1192,13 @@ export function App() {
       </footer>
 
       <CookieConsentGate
-        open={consentChoice === null || cookieSettingsOpen}
+        bannerOpen={consentChoice === null && !cookieSettingsOpen}
+        settingsOpen={cookieSettingsOpen}
+        preferences={cookiePrefs}
         labels={ui.cookies}
-        onAccept={handleAcceptCookies}
+        onOpenSettings={() => setCookieSettingsOpen(true)}
+        onCloseSettings={() => setCookieSettingsOpen(false)}
+        onSavePreferences={handleSaveCookiePreferences}
         onOpenLegal={setLegalModalTab}
       />
 

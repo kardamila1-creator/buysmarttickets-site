@@ -342,8 +342,23 @@ export interface LocaleUi {
     message: string;
     cookiePolicy: string;
     privacyPolicy: string;
+    cookieSettingsBtn: string;
     essentialOnly: string;
     acceptContinue: string;
+    modalTitle: string;
+    modalSubtitle: string;
+    closeSettingsAriaLabel: string;
+    essentialTitle: string;
+    essentialAlwaysActive: string;
+    essentialDescription: string;
+    analyticsTitle: string;
+    analyticsDescription: string;
+    affiliateTitle: string;
+    affiliateDescription: string;
+    toggleOnLabel: string;
+    toggleOffLabel: string;
+    acceptAllBtn: string;
+    savePreferencesBtn: string;
   };
   legal: {
     modalHeading: string;
