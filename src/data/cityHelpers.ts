@@ -96,7 +96,6 @@ const FLEXIBLE_ATTRACTION_HOURS: Record<string, FlexibleOpeningHours> = {
   'cairo-tower': { openUntil: '23:00', lastEntry: '22:30' },
   'kyoto-tower-deck': { openUntil: '21:00', lastEntry: '20:30' },
   'dubai-frame': { openUntil: '21:00', lastEntry: '20:30' },
-  'dubai-frame-skip': { openUntil: '21:00', lastEntry: '20:30' },
   'kosciuszko-mound-panoramic': { openUntil: '20:00', lastEntry: '19:30' },
 
   // Zoos, Aquariums, Gardens & Open-Air Archaeological Sites
@@ -104,7 +103,6 @@ const FLEXIBLE_ATTRACTION_HOURS: Record<string, FlexibleOpeningHours> = {
   'oceanario-lisboa': { openUntil: '19:00', lastEntry: '18:00' },
   'national-aquarium': { openUntil: '18:00', lastEntry: '17:00' },
   'dubai-aquarium': { openUntil: '22:00', lastEntry: '21:00' },
-  'dubai-aquarium-underwater': { openUntil: '22:00', lastEntry: '21:00' },
   'sea-aquarium-sentosa': { openUntil: '19:00', lastEntry: '18:00' },
   'sea-life-sydney': { openUntil: '18:00', lastEntry: '17:00' },
   'wild-life-sydney': { openUntil: '18:00', lastEntry: '17:00' },
@@ -112,7 +110,6 @@ const FLEXIBLE_ATTRACTION_HOURS: Record<string, FlexibleOpeningHours> = {
   'bioparque-rio': { openUntil: '17:00', lastEntry: '16:00' },
   'aquarium-of-pacific': { openUntil: '18:00', lastEntry: '17:00' },
   'barcelona-aquarium': { openUntil: '20:00', lastEntry: '19:00' },
-  'barcelona-aquarium-vell': { openUntil: '20:00', lastEntry: '19:00' },
   'sea-life-munich': { openUntil: '18:00', lastEntry: '17:00' },
   'sea-life-bangkok': { openUntil: '20:00', lastEntry: '19:00' },
   'edinburgh-zoo-wildlife': { openUntil: '18:00', lastEntry: '17:00' },

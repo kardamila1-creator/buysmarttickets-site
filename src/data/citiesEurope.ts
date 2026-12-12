@@ -340,17 +340,6 @@ export const EUROPE_CITIES: CityData[] = [
         partners: ['headout', 'tiqets', 'goldentours', 'klook'],
       },
       {
-        slug: 'madame-tussauds',
-        title: 'Madame Tussauds London Timed Entry',
-        subtitle: 'Star Wars, Marvel 4D cinema & Royal Family figures',
-        description: 'Enjoy fast timed entrance into Baker Street’s famous wax museum, including the Spirit of London black-cab ride.',
-        category: 'Museums',
-        duration: '2 hours',
-        lowestPrice: 37,
-        originalPrice: 45,
-        partners: ['tiqets', 'goldentours', 'getyourguide', 'viator'],
-      },
-      {
         slug: 'tower-bridge',
         title: 'Tower Bridge Glass Walkway & Engine Rooms',
         subtitle: 'Walk 42 meters above the River Thames',

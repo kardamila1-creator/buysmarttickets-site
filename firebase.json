@@ -34,6 +34,38 @@
         ]
       }
     ],
+    "redirects": [
+      {
+        "source": "/city/london/london-madame-tussauds",
+        "destination": "/city/london/london-madame-tussauds-london",
+        "type": 301
+      },
+      {
+        "source": "/city/barcelona/barcelona-barcelona-aquarium-vell",
+        "destination": "/city/barcelona/barcelona-barcelona-aquarium",
+        "type": 301
+      },
+      {
+        "source": "/city/dubai/dubai-museum-of-future",
+        "destination": "/city/dubai/dubai-museum-of-the-future",
+        "type": 301
+      },
+      {
+        "source": "/city/dubai/dubai-dubai-frame-skip",
+        "destination": "/city/dubai/dubai-dubai-frame",
+        "type": 301
+      },
+      {
+        "source": "/city/dubai/dubai-palm-view-observatory",
+        "destination": "/city/dubai/dubai-view-at-the-palm",
+        "type": 301
+      },
+      {
+        "source": "/city/dubai/dubai-dubai-aquarium-underwater",
+        "destination": "/city/dubai/dubai-dubai-aquarium",
+        "type": 301
+      }
+    ],
     "rewrites": [
       {
         "source": "**",

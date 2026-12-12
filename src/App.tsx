@@ -87,6 +87,36 @@ const POPULAR_ATTRACTION_REFS = [
   { cityId: 'dubai', slug: 'burj-khalifa-124', shortName: 'Burj Khalifa At the Top' },
 ] as const;
 
+const LEGACY_ATTRACTION_REDIRECTS: Record<
+  string,
+  { cityId: string; attractionId: string }
+> = {
+  'london/london-madame-tussauds': {
+    cityId: 'london',
+    attractionId: 'london-madame-tussauds-london',
+  },
+  'barcelona/barcelona-barcelona-aquarium-vell': {
+    cityId: 'barcelona',
+    attractionId: 'barcelona-barcelona-aquarium',
+  },
+  'dubai/dubai-museum-of-future': {
+    cityId: 'dubai',
+    attractionId: 'dubai-museum-of-the-future',
+  },
+  'dubai/dubai-dubai-frame-skip': {
+    cityId: 'dubai',
+    attractionId: 'dubai-dubai-frame',
+  },
+  'dubai/dubai-palm-view-observatory': {
+    cityId: 'dubai',
+    attractionId: 'dubai-view-at-the-palm',
+  },
+  'dubai/dubai-dubai-aquarium-underwater': {
+    cityId: 'dubai',
+    attractionId: 'dubai-dubai-aquarium',
+  },
+};
+
 export function App() {
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
   const [focusAttractionId, setFocusAttractionId] = useState<string | null>(null);
@@ -126,10 +156,17 @@ export function App() {
       if (hash.startsWith('#city/')) {
         const raw = hash.replace('#city/', '');
         const [slug, attrSlug] = raw.split('/');
-        const city = CITIES.find((c) => c.id === slug);
+        const redirected = attrSlug
+          ? LEGACY_ATTRACTION_REDIRECTS[`${slug}/${attrSlug}`]
+          : undefined;
+        const resolvedSlug = redirected ? redirected.cityId : slug;
+        const resolvedAttrSlug = redirected ? redirected.attractionId : attrSlug;
+        const city = CITIES.find((c) => c.id === resolvedSlug);
         const validAttr =
-          city && attrSlug && city.attractions.some((a) => a.id === attrSlug)
-            ? attrSlug
+          city &&
+          resolvedAttrSlug &&
+          city.attractions.some((a) => a.id === resolvedAttrSlug)
+            ? resolvedAttrSlug
             : null;
         if (city) {
           const cleanPath = validAttr
@@ -148,13 +185,27 @@ export function App() {
       if (pathMatch) {
         const slug = decodeURIComponent(pathMatch[1]);
         const attrSlug = pathMatch[2] ? decodeURIComponent(pathMatch[2]) : undefined;
-        const city = CITIES.find((c) => c.id === slug);
-        setSelectedCityId(city ? city.id : null);
-        if (city && attrSlug && city.attractions.some((a) => a.id === attrSlug)) {
-          setFocusAttractionId(attrSlug);
-        } else {
-          setFocusAttractionId(null);
+        const redirected = attrSlug
+          ? LEGACY_ATTRACTION_REDIRECTS[`${slug}/${attrSlug}`]
+          : undefined;
+        const resolvedSlug = redirected ? redirected.cityId : slug;
+        const resolvedAttrSlug = redirected ? redirected.attractionId : attrSlug;
+        const city = CITIES.find((c) => c.id === resolvedSlug);
+        const validAttr =
+          city &&
+          resolvedAttrSlug &&
+          city.attractions.some((a) => a.id === resolvedAttrSlug)
+            ? resolvedAttrSlug
+            : null;
+        if (redirected && city && validAttr) {
+          window.history.replaceState(
+            null,
+            '',
+            `/city/${encodeURIComponent(city.id)}/${encodeURIComponent(validAttr)}`
+          );
         }
+        setSelectedCityId(city ? city.id : null);
+        setFocusAttractionId(validAttr);
         return;
       }
 

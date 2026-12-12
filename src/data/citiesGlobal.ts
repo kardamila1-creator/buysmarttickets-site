@@ -310,17 +310,6 @@ export const GLOBAL_CITIES: CityData[] = [
         partners: ['raynatours', 'headout', 'tiqets', 'klook'],
       },
       {
-        slug: 'museum-of-future',
-        title: 'Museum of the Future Pioneer Entry Ticket',
-        subtitle: '2071 orbital space & rainforest DNA library',
-        description: 'Step inside Dubai’s iconic calligraphy-wrapped torus for five floors of interactive futuristic exhibits.',
-        category: 'Museums',
-        duration: '2.5 hours',
-        lowestPrice: 39,
-        originalPrice: 46,
-        partners: ['raynatours', 'tiqets', 'getyourguide', 'viator'],
-      },
-      {
         slug: 'dubai-frame',
         title: 'Dubai Frame Sky Bridge & Glass Walkway',
         subtitle: '150m bridge connecting Old Dubai and Downtown skyline',

@@ -43,21 +43,27 @@ ${urlNodes}
 }
 
 function generateSitemap(): void {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = process.env.SITEMAP_LASTMOD || new Date().toISOString().slice(0, 10);
+  const seenLocs = new Set<string>();
+  const entries: SitemapEntry[] = [];
 
-  const entries: SitemapEntry[] = [
-    {
-      loc: `${SITE_URL}/`,
-      lastmod: today,
-      changefreq: 'daily',
-      priority: '1.0',
-    },
-  ];
+  const pushEntry = (entry: SitemapEntry) => {
+    if (seenLocs.has(entry.loc)) return;
+    seenLocs.add(entry.loc);
+    entries.push(entry);
+  };
+
+  pushEntry({
+    loc: `${SITE_URL}/`,
+    lastmod: today,
+    changefreq: 'daily',
+    priority: '1.0',
+  });
 
   for (const city of CITIES) {
     const citySlug = encodeURIComponent(city.id);
 
-    entries.push({
+    pushEntry({
       loc: `${SITE_URL}/city/${citySlug}`,
       lastmod: today,
       changefreq: 'weekly',
@@ -66,7 +72,7 @@ function generateSitemap(): void {
 
     for (const attraction of city.attractions) {
       const attrSlug = encodeURIComponent(attraction.id);
-      entries.push({
+      pushEntry({
         loc: `${SITE_URL}/city/${citySlug}/${attrSlug}`,
         lastmod: today,
         changefreq: 'weekly',
@@ -84,7 +90,7 @@ function generateSitemap(): void {
   fs.writeFileSync(sitemapPath, renderSitemapXml(entries), 'utf8');
 
   console.log(
-    `[sitemap] Generated public/sitemap.xml (${entries.length} URLs, lastmod: ${today})`
+    `[sitemap] Generated public/sitemap.xml (${CITIES.length} cities, ${entries.length} URLs, lastmod: ${today})`
   );
 }
 
