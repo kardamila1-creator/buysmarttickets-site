@@ -67,19 +67,21 @@ export function convertCurrencyAmount(
 export function formatApproxConverted(
   amount: number,
   from: PartnerCurrency,
-  to: DisplayCurrency
+  to: DisplayCurrency,
+  approxPrefix = 'Approx.',
+  intlLocale = 'en-US'
 ): string {
   const target = CURRENCY_MAP[to];
   const converted = convertCurrencyAmount(amount, from, to);
   const formatted =
     target.decimals === 0
-      ? Math.round(converted).toLocaleString('en-US')
+      ? Math.round(converted).toLocaleString(intlLocale)
       : converted.toFixed(target.decimals);
 
   if (target.code === 'CHF') {
-    return `Approx. CHF ${formatted}`;
+    return `${approxPrefix} CHF ${formatted}`;
   }
-  return `Approx. ${target.symbol}${formatted} ${target.code}`;
+  return `${approxPrefix} ${target.symbol}${formatted} ${target.code}`;
 }
 
 export function toEurForAnalytics(

@@ -1,0 +1,976 @@
+// Tuple format: [title, subtitle, shortBaseDescription]
+export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
+  // Athens
+  'athens-acropolis-parthenon': [
+    'Acrópolis y Partenón – Entrada Sin Colas',
+    'Acceso prioritario con hora por la puerta de la Ladera Sur',
+    'Evita las filas de taquilla y sube directamente al Partenón, el Erecteion y el Templo de Atenea Niké',
+  ],
+  'athens-acropolis-museum': [
+    'Museo de la Acrópolis – Entrada Rápida',
+    'Salas con suelo de cristal frente a la Roca Sagrada',
+    'Recorre cinco plantas con esculturas originales en mármol, las Cariátides y la luminosa Galería del Partenón',
+  ],
+  'athens-ancient-agora': [
+    'Ágora Antigua y Templo de Hefesto – Entrada',
+    'Camina por la cuna de la democracia y la Stoa de Átalo',
+    'Pasea bajo olivos por el antiguo corazón cívico de Atenas donde dialogaba Sócrates',
+  ],
+  'athens-national-archaeological-museum': [
+    'Museo Arqueológico Nacional de Atenas',
+    'Máscara de Oro de Agamenón y Mecanismo de Anticitera',
+    'Descubre la mayor colección mundial de tesoros de la Grecia Antigua, desde oro micénico hasta bronces clásicos',
+  ],
+  'athens-temple-of-zeus': [
+    'Templo de Zeus Olímpico y Arco de Adriano',
+    'Colosales columnas corintias junto a la plaza Syntagma',
+    'Contempla los imponentes restos del mayor templo del mundo antiguo junto al Arco de Adriano',
+  ],
+  'athens-cape-sounion-sunset': [
+    'Cabo Sunión y Templo de Poseidón al Atardecer',
+    'Ruta panorámica costera por la Riviera Ateniense',
+    'Viaja junto al golfo Sarónico para ver la puesta de sol tras las columnas de mármol del santuario de Poseidón',
+  ],
+  'athens-panathenaic-stadium': [
+    'Estadio Panatenaico (Kallimármaro) – Entrada',
+    'El estadio íntegramente de mármol de los primeros JJ. OO. modernos',
+    'Pisa la pista histórica de 1896, cruza el túnel abovedado de los atletas y visita la galería de antorchas',
+  ],
+  'athens-benaki-museum': [
+    'Museo Benaki de Cultura Griega',
+    'Del arte cicládico prehistórico a la Grecia moderna',
+    'En una mansión neoclásica junto al Jardín Nacional, recorriendo 5.000 años de artesanía, joyas y pintura griega',
+  ],
+  'athens-athens-food-walk': [
+    'Tour Gastronómico de Street Food y Mercado en Atenas',
+    'Mercado Varvakios, loukoumades, souvlaki y quesos locales',
+    'Saborea Monastiraki y Psyrri con un anfitrión local visitando 7 panaderías, tiendas de especias y tabernas',
+  ],
+  'athens-delphi-day-trip': [
+    'Excursión de Día Completo al Sitio Arqueológico de Delfos',
+    'Autocar ida y vuelta desde Atenas al Monte Parnaso',
+    'Visita el Templo de Apolo, el teatro antiguo y el Auriga de bronce en una jornada por la montaña',
+  ],
+  'athens-athens-combo-pass': [
+    'Pase Combinado 6 Sitios Arqueológicos de Atenas',
+    'Acrópolis, Ágora Antigua, Ágora Romana, Templo de Zeus y más',
+    'Ahorra hasta un 35% con un pase digital válido durante 5 días consecutivos en los monumentos antiguos clave',
+  ],
+  'athens-cycladic-art-museum': [
+    'Museo de Arte Cicládico – Entrada Rápida',
+    'Icónicas figurillas de mármol de 5.000 años en Kolonaki',
+    'Descubre esculturas cicládicas minimalistas, vasijas de bronce y exposiciones contemporáneas',
+  ],
+  'athens-byzantine-christian-museum': [
+    'Museo Bizantino y Cristiano de Atenas – Entrada',
+    'Manuscritos iluminados, mosaicos e iconos dorados',
+    'Ubicado en la histórica Villa Ilissia con apacibles jardines y más de 25.000 piezas medievales',
+  ],
+  'athens-kerameikos-cemetery': [
+    'Cementerio Antiguo y Museo del Cerámico (Kerameikos)',
+    'Muralla de Temístocles y ruinas de la Puerta Dípilon',
+    'Camina por la antigua Vía de las Tumbas entre relieves clásicos en mármol y cerámica en un parque sombreado',
+  ],
+  'athens-saronic-three-islands': [
+    'Crucero de un Día por Hidra, Poros y Egina + Almuerzo',
+    'Excursión marítima de día completo por el Golfo Sarónico',
+    'Navega por aguas turquesas para explorar Hidra sin coches, los pinos de Poros y el Templo de Afea en Egina',
+  ],
+  'athens-lycabettus-cable-car': [
+    'Paseo Vespertino al Monte Licabeto y Vista Acrópolis',
+    'El mirador más alto del centro de Atenas en la hora dorada',
+    'Sube al pico calizo para ver el Partenón y el mar Egeo teñirse de rosa al atardecer',
+  ],
+
+  // Istanbul
+  'istanbul-hagia-sophia-skip': [
+    'Santa Sofía Galería Superior – Entrada Sin Colas',
+    'Acceso QR directo a la galería de mosaicos bizantinos',
+    'Salta las filas en Sultanahmet y sube a la galería superior para ver de cerca los mosaicos dorados y la gran cúpula',
+  ],
+  'istanbul-basilica-cistern': [
+    'Cisterna Basílica – Entrada Rápida',
+    'Columnas subterráneas del siglo VI y cabezas de Medusa',
+    'Desciende directamente bajo Estambul sin esperar en taquilla para contemplar el palacio subterráneo iluminado',
+  ],
+  'istanbul-topkapi-harem': [
+    'Palacio de Topkapi y Harén Imperial – Acceso con Anfitrión',
+    'Residencia de sultanes otomanos, Tesoro y terrazas al Bósforo',
+    'Reúnete con tu anfitrión en la puerta para entrar rápido a los patios, el Tesoro Imperial y el Harén',
+  ],
+  'istanbul-bosphorus-sunset-yacht': [
+    'Crucero en Yate al Atardecer por el Bósforo',
+    'Navega entre Europa y Asia con audioguía en directo',
+    'Pasa junto al Palacio Dolmabahçe, la Fortaleza de Rumeli y la Torre de la Doncella al caer la tarde',
+  ],
+  'istanbul-dolmabahce-palace': [
+    'Palacio de Dolmabahçe y Harén – Sin Colas',
+    'Lámparas de cristal frente a las aguas del Bósforo',
+    'Recorre el suntuoso palacio otomano del siglo XIX con la mayor araña de cristal de Bohemia del mundo',
+  ],
+  'istanbul-galata-tower': [
+    'Torre de Gálata – Entrada + Audioguía',
+    'Vistas panorámicas 360° sobre el Cuerno de Oro',
+    'Sube a la torre medieval genovesa de Beyoğlu para admirar mezquitas, puentes y el Mar de Mármara',
+  ],
+  'istanbul-whirling-dervishes': [
+    'Derviches Giróvagos Hodjapasha – Ceremonia Sema',
+    'Espectáculo auténtico de música y danza sufí UNESCO',
+    'Vive una ceremonia espiritual nocturna en un histórico baño turco restaurado del siglo XV junto a Sirkeci',
+  ],
+  'istanbul-blue-mosque-guided': [
+    'Mezquita Azul e Hipódromo – Tour en Grupo Reducido',
+    '20.000 azulejos artesanales de Iznik y monumentos bizantinos',
+    'Descubre la arquitectura de la Mezquita del Sultán Ahmed con un historiador antes de visitar el antiguo Hipódromo',
+  ],
+  'istanbul-turkish-hammam': [
+    'Baño Turco Histórico Çemberlitaş (Hammam)',
+    'Exfoliación tradicional en mármol, baño de espuma y vapor',
+    'Relájate en un hammam de 1584 obra de Mimar Sinan, con piedra de mármol caliente y masaje de jabón',
+  ],
+  'istanbul-bosphorus-dinner-show': [
+    'Crucero Nocturno con Cena y Folclore por el Bósforo',
+    'Cena turca de 3 platos a bordo de barco panorámico',
+    'Disfruta cena tradicional, música en vivo y puentes iluminados entre las orillas europea y asiática',
+  ],
+  'istanbul-istanbul-tourist-pass': [
+    'Istanbul 3-Day All-Inclusive City Pass',
+    '100+ lugares: Santa Sofía, Topkapi y cruceros',
+    'Desbloquea acceso sin colas a palacios, museos y cruceros por el Bósforo con un pase QR móvil',
+  ],
+  'istanbul-chora-kariye-museum': [
+    'Mezquita de Chora (Kariye) y Frescos Bizantinos',
+    'Mosaicos dorados y frescos abovedados del siglo XIV',
+    'Explora uno de los mejores ejemplos conservados de arte bizantino tardío junto a un historiador',
+  ],
+  'istanbul-archaeology-museum-istanbul': [
+    'Museos Arqueológicos de Estambul – Acceso Rápido',
+    'Sarcófago de Alejandro y tablillas de Mesopotamia',
+    'Junto a los jardines de Topkapi, con más de un millón de piezas de Troya, Babilonia y Éfeso',
+  ],
+  'istanbul-sapphire-observation-deck': [
+    'Mirador Istanbul Sapphire 360° + Simulador Skyride 4D',
+    'Terraza acristalada a 236m y vuelo simulado en helicóptero',
+    'Contempla dos continentes a la vez desde el rascacielos más icónico de Levent',
+  ],
+  'istanbul-pera-museum': [
+    'Museo de Pera: Pintura Orientalista y Pesos de Anatolia',
+    'El Domador de Tortugas de Osman Hamdi Bey en Beyoğlu',
+    'Visita un refinado hotel histórico de 1893 con arte otomano, cerámica de Kütahya y exposiciones actuales',
+  ],
+  'istanbul-princes-islands-cruise': [
+    'Büyükada e Islas de los Príncipes – Barco + Almuerzo',
+    'Buggy eléctrico y mansiones otomanas de madera',
+    'Escapa del bullicio cruzando el Mar de Mármara hacia pinares, cafés costeros y calles sin coches',
+  ],
+
+  // London
+  'london-london-eye-fast': [
+    'London Eye – Pase de Embarque Prioritario',
+    'Fila prioritaria frente al Big Ben y Puente de Westminster',
+    'Salta la cola estándar y sube a una cápsula acristalada para girar 30 minutos sobre el Támesis',
+  ],
+  'london-tower-of-london': [
+    'Torre de Londres y Joyas de la Corona – Entrada',
+    'Entrada digital instantánea a la fortaleza real y Beefeaters',
+    'Contempla las deslumbrantes Joyas de la Corona, la Torre Blanca y los famosos cuervos en 1.000 años de historia',
+  ],
+  'london-westminster-abbey': [
+    'Abadía de Westminster y Paseo por el Big Ben',
+    'Acceso prioritario a la iglesia real de coronaciones',
+    'Recorre el Rincón de los Poetas, la Silla de Coronación y tumbas reales antes de fotografiar el Big Ben',
+  ],
+  'london-the-shard-view': [
+    'The View from The Shard – Entrada al Mirador',
+    'La galería más alta de Europa Occidental a 310 metros',
+    'Sube en dos ascensores rápidos a las plantas 68–72 para disfrutar vistas de 360° de todo Londres',
+  ],
+  'london-tower-bridge': [
+    'Tower Bridge: Pasarela de Cristal y Salas de Máquinas',
+    'Camina 42 metros por encima del río Támesis',
+    'Observa barcos y autobuses rojos bajo tus pies a través del suelo transparente y visita las máquinas victorianas',
+  ],
+  'london-st-pauls-cathedral': [
+    'Catedral de San Pablo y Galerías de la Cúpula',
+    'Galería de los Susurros, Galería de Piedra y Cripta',
+    'Sube a la icónica cúpula de Christopher Wren y visita las tumbas de Nelson y Wellington',
+  ],
+  'london-thames-river-cruise': [
+    'Crucero Turístico por el Támesis (Westminster a Greenwich)',
+    'Barco descubierto con narración en directo del capitán',
+    'Embarca en Westminster Pier junto al Big Ben y navega ante los grandes iconos de Londres',
+  ],
+  'london-kensington-palace': [
+    'Palacio de Kensington y Jardines Reales – Entrada',
+    'Salones de Estado del Rey y exposición Reina Victoria',
+    'Pasea por la histórica residencia real en Hyde Park con siglos de moda y cámaras palaciegas',
+  ],
+  'london-harry-potter-warner': [
+    'Harry Potter Warner Bros. Studio Tour + Autocar',
+    'Autocar ida y vuelta desde Victoria a los platós reales',
+    'Entra en el Gran Comedor, el Callejón Diagon y el Andén 9¾ con horario de estudio garantizado',
+  ],
+  'london-london-explorer-pass': [
+    'London Go City All-Inclusive Pass 2 Días',
+    '90+ atracciones incluyendo Tower Bridge, Shard y Big Bus',
+    'Agrupa las principales atracciones de Londres, cruceros y estadios en un pase móvil ahorrando hasta un 45%',
+  ],
+  'london-british-museum-highlights': [
+    'Museo Británico – Visita Guiada Lo Más Destacado',
+    'Piedra de Rosetta, Frisos del Partenón y Momias Egipcias',
+    'Recorre las extensas galerías de Bloomsbury sin esfuerzo en un tour de 2 horas con historiador',
+  ],
+  'london-buckingham-palace-state': [
+    'Salones de Estado del Palacio de Buckingham – Entrada',
+    'Salón del Trono, Gran Escalera y Jardines Reales',
+    'Entra al palacio real en activo para admirar salones dorados e historias multimedia de la Colección Real',
+  ],
+  'london-churchill-war-rooms': [
+    'Churchill War Rooms – Búnker Subterráneo',
+    'Salas secretas del Gabinete de la II Guerra Mundial en Whitehall',
+    'Recorre la sala de mapas subterránea y el Museo Churchill intactos tal como quedaron en 1945',
+  ],
+  'london-madame-tussauds-london': [
+    'Madame Tussauds Londres – Entrada Rápida',
+    'Zona Familia Real, Marvel 4D y atracción Spirit of London',
+    'Evita las colas de Baker Street y pasa directo a la alfombra roja y al recorrido por el Londres histórico',
+  ],
+  'london-windsor-stonehenge-bath': [
+    'Excursión de Día al Castillo de Windsor, Stonehenge y Bath',
+    'Autocar de lujo desde Victoria Station con opciones de entrada',
+    'Combina tres de los lugares UNESCO más famosos de Inglaterra en una excursión bien organizada',
+  ],
+
+  // Paris
+  'paris-louvre-priority': [
+    'Museo del Louvre – Entrada Sin Colas con Hora',
+    'Acceso garantizado por la Pirámide a la Mona Lisa y Victoria Alada',
+    'Entra en el museo más visitado del mundo en tu turno reservado sin esperar en la fila general',
+  ],
+  'paris-eiffel-tower-summit': [
+    'Torre Eiffel – Acceso en Ascensor a 2ª Planta y Cima',
+    'Entrada con anfitrión saltando las colas de taquilla',
+    'Reúnete junto al Campo de Marte y sube en ascensor hasta el segundo nivel y la cima a 276 metros',
+  ],
+  'paris-versailles-palace': [
+    'Palacio de Versalles y Jardines – Acceso Completo',
+    'Galería de los Espejos, Aposentos Reales y Jardines Musicales',
+    'Explora el deslumbrante palacio de Luis XIV, los dominios de María Antonieta y sus fuentes',
+  ],
+  'paris-musee-dorsay': [
+    'Museo de Orsay – Entrada Reservada Impresionistas',
+    'Monet, Van Gogh, Degas y Renoir en antigua estación Beaux-Arts',
+    'Accede por la puerta reservada para admirar Noche Estrellada sobre el Ródano, Nenúfares y sus relojes',
+  ],
+  'paris-arc-de-triomphe': [
+    'Arco de Triunfo – Entrada a la Azotea Panorámica',
+    'Salta las filas de taquilla en los Campos Elíseos',
+    'Sube sobre las doce grandes avenidas de París para lograr las mejores vistas de la Torre Eiffel',
+  ],
+  'paris-sainte-chapelle': [
+    'Sainte-Chapelle – Entrada con Hora a las Vidrieras',
+    'Vidrieras góticas de 15 metros en la Île de la Cité',
+    'Entra en una de las joyas de la arquitectura gótica con turno reservado junto a Notre-Dame',
+  ],
+  'paris-seine-evening-cruise': [
+    'Crucero Nocturno Iluminado por el Río Sena',
+    'Barco panorámico acristalado frente a Torre Eiffel y Notre-Dame',
+    'Zarpa desde el muelle de la Torre Eiffel en un relajante paseo de 70 minutos viendo los monumentos iluminados',
+  ],
+  'paris-paris-catacombs': [
+    'Catacumbas de París – Sin Colas + Audioguía',
+    'Desciende 20 metros a los osarios subterráneos históricos',
+    'Acceso con hora y aforo limitado a las célebres galerías de piedra caliza de París con audioguía',
+  ],
+  'paris-disneyland-paris': [
+    'Disneyland París – Entrada con Fecha 1 Día / 2 Parques',
+    'Parque Disneyland y Parque Walt Disney Studios',
+    'Escanea tu ticket móvil directamente en los tornos para disfrutar del Castillo y Marvel Avengers Campus',
+  ],
+  'paris-moulin-rouge-show': [
+    'Moulin Rouge – Espectáculo Féerie + Champán',
+    'El famoso cabaret nocturno de Montmartre',
+    'Disfruta del legendario show de 1889 con media botella de champán frío por persona',
+  ],
+  'paris-paris-museum-pass': [
+    'Paris Museum & City Pass de 2 Días',
+    'Louvre, Orsay, Versalles, Arco de Triunfo y Crucero por el Sena',
+    'Reúne entrada prioritaria a más de 50 museos y monumentos parisinos en un práctico pase digital',
+  ],
+  'paris-musee-rodin': [
+    'Museo Rodin y Jardín de Esculturas – Acceso Prioritario',
+    'El Pensador, El Beso y los rosedales del Hôtel Biron',
+    'Pasea por jardines soleados salpicados de bronces magistrales de Auguste Rodin y Camille Claudel',
+  ],
+  'paris-centre-pompidou-pass': [
+    'Centro Pompidou – Arte Moderno y Contemporáneo',
+    'Picasso, Matisse, Kandinsky y terraza panorámica',
+    'Sube por la icónica escalera tubular acristalada para ver maestros modernos y vistas a Montmartre',
+  ],
+  'paris-musee-orangerie': [
+    'Museo de la Orangerie (Nenúfares de Monet)',
+    'Salas ovaladas gemelas en el Jardín de las Tullerías',
+    'Contempla en silencio los monumentales lienzos luminosos de Claude Monet junto a Cézanne y Modigliani',
+  ],
+  'paris-palais-garnier-opera': [
+    'Ópera Palais Garnier – Entrada Sin Colas',
+    'Techo de Chagall, Gran Escalera y vestíbulo dorado',
+    'Explora la suntuosa ópera parisina del siglo XIX que inspiró El Fantasma de la Ópera',
+  ],
+  'paris-pantheon-paris': [
+    'Panteón de París – Entrada Rápida',
+    'Péndulo de Foucault y tumbas de Voltaire, Hugo y Curie',
+    'Admira la columnata neoclásica en el Barrio Latino y las vistas opcionales desde el balcón de la cúpula',
+  ],
+
+  // Rome
+  'rome-colosseum-arena': [
+    'Coliseo, Foro Romano y Palatino – Entrada Sin Colas',
+    'Entrada prioritaria con hora al antiguo anfiteatro de Roma',
+    'Evita la fila de taquillas para acceder al Coliseo, seguido del Foro Romano y el Monte Palatino',
+  ],
+  'rome-vatican-sistine': [
+    'Museos Vaticanos y Capilla Sixtina – Acceso Rápido',
+    'Acceso dedicado en grupo evitando la fila exterior de las murallas',
+    'Admira las Estancias de Rafael, la Galería de Mapas y el techo de Miguel Ángel con acceso guiado directo',
+  ],
+  'rome-borghese-gallery': [
+    'Galería Borghese – Entrada con Hora Reservada',
+    'Esculturas de Bernini y lienzos de Caravaggio en Villa Borghese',
+    'Turno obligatorio de 2 horas para ver Apolo y Dafne, el David de Bernini y la Paulina Bonaparte de Canova',
+  ],
+  'rome-pantheon-rome': [
+    'Panteón de Roma – Sin Colas + Audioguía',
+    'Accede a la cúpula de hormigón sin armar de 2.000 años',
+    'Evita la cola de caja en Piazza della Rotonda y escucha la historia arquitectónica del famoso óculo',
+  ],
+  'rome-castel-sant-angelo': [
+    'Castel Sant’Angelo – Sin Colas + Terraza',
+    'Mausoleo de Adriano sobre el Tíber y el Vaticano',
+    'Sube por la rampa helicoidal a través de los apartamentos papales hasta la terraza del Ángel',
+  ],
+  'rome-capitoline-museums': [
+    'Museos Capitolinos – Entrada Reservada',
+    'El museo público más antiguo del mundo en la plaza de Miguel Ángel',
+    'Contempla la Loba Capitolina de bronce, la estatua de Marco Aurelio y las vistas al Foro Romano',
+  ],
+  'rome-roman-catacombs': [
+    'Vía Apia y Catacumbas Cristianas – Tour Guiado',
+    'Túneles subterráneos con traslado ida y vuelta desde Roma',
+    'Recorre la antigua Via Appia Antica y desciende con un guía experto a galerías del siglo II',
+  ],
+  'rome-pasta-making-class': [
+    'Clase Auténtica de Fettuccine y Tiramisú con Vino',
+    'Taller práctico junto a Piazza Navona con vino incluido',
+    'Amasa pasta fresca desde cero con un chef romano y siéntate a disfrutar tu plato y postre artesanal',
+  ],
+  'rome-rome-hop-on-bus': [
+    'Autobús Panorámico Hop-On Hop-Off 24h por Roma',
+    '8 paradas cubriendo Coliseo, Fontana di Trevi, Vaticano y Circo Máximo',
+    'Recorre los grandes monumentos romanos en autobús descapotable con audioguía multilingüe',
+  ],
+  'rome-st-peters-dome': [
+    'Subida a la Cúpula de San Pedro y Visita Guiada',
+    'Ascensor + escaleras al mirador más alto de Roma',
+    'Asciende hasta lo alto de la cúpula de Miguel Ángel para contemplar la Plaza de San Pedro desde el cielo',
+  ],
+  'rome-omnia-rome-pass': [
+    'Tarjeta Turística Roma y Vaticano 72 Horas',
+    'Incluye Coliseo, Vaticano, Metro y Autobús Turístico',
+    'Explora Roma sin complicaciones con entrada rápida a monumentos principales y transporte público ilimitado',
+  ],
+  'rome-ara-pacis-museum': [
+    'Museo dell’Ara Pacis – Entrada con Hora',
+    'Pabellón del Altar de la Paz en mármol de Augusto',
+    'Admira relieves romanos del siglo I a.C. en la luminosa galería de travertino de Richard Meier',
+  ],
+  'rome-baths-of-caracalla': [
+    'Termas de Caracalla – Entrada Imperial Reservada',
+    'Imponentes bóvedas de ladrillo y mosaicos termales',
+    'Pasea por el gran complejo de baños públicos de la antigua Roma con opción de audioguía 4D',
+  ],
+  'rome-domus-aurea': [
+    'Domus Aurea de Nerón – Experiencia Arqueológica VR',
+    'Palacio Dorado subterráneo bajo el monte Oppio',
+    'Adéntrate en las salas sepultadas de Nerón con visores VR que recrean su antiguo esplendor de mármol',
+  ],
+  'rome-palazzo-doria-pamphilj': [
+    'Galería Doria Pamphilj + Bernini y Velázquez',
+    'Salón dorado de los Espejos y lienzos de Caravaggio en Via del Corso',
+    'Explora el palacio barroco privado más majestuoso de Roma con audioguía personal',
+  ],
+  'rome-tivoli-villas-day': [
+    'Escapada a Villa d’Este y Villa Adriana en Tívoli',
+    'Fuentes renacentistas y retiro imperial de Adriano',
+    'Excursión en autocar desde el centro de Roma por jardines en terrazas y 100 fuentes hidráulicas',
+  ],
+
+  // Barcelona
+  'barcelona-sagrada-familia': [
+    'Sagrada Família – Acceso Rápido + Audioguía',
+    'Entrada QR inmediata a la obra maestra de Antoni Gaudí',
+    'Accede directamente al interior bañado por vidrieras de colores con la aplicación oficial de audioguía',
+  ],
+  'barcelona-park-guell': [
+    'Park Güell – Entrada con Hora a la Zona Monumental',
+    'Salamandra de mosaico, banco ondulado y vistas al mar',
+    'Acceso garantizado al colorido parque en lo alto de Barcelona diseñado por Gaudí',
+  ],
+  'barcelona-casa-batllo': [
+    'Casa Batlló – Experiencia 10D Gaudí Dome',
+    'Entrada Blue Priority con tableta inteligente AR',
+    'Explora la casa modernista del Paseo de Gràcia con salas interactivas de realidad aumentada',
+  ],
+  'barcelona-casa-mila': [
+    'Casa Milà (La Pedrera) – Sin Colas + Audioguía',
+    'Famosas chimeneas guerreras de la azotea y piso modernista',
+    'Sube a la terraza escultórica y visita el patio interior ondulado y el museo de la buhardilla',
+  ],
+  'barcelona-picasso-museum': [
+    'Museo Picasso de Barcelona – Entrada con Hora',
+    'Más de 4.200 obras tempranas en cinco palacios medievales',
+    'Sigue los años formativos de Pablo Picasso en Barcelona desde bocetos azules hasta Las Meninas',
+  ],
+  'barcelona-palau-musica': [
+    'Palau de la Música Catalana – Entrada',
+    'Claraboia de vidrieras de la sala modernista UNESCO',
+    'Maravíllate con la cúpula invertida de cristal y columnas de mosaico obra de Domènech i Montaner',
+  ],
+  'barcelona-fc-barcelona-museum': [
+    'Museo Inmersivo FC Barcelona y Spotify Camp Nou',
+    'Sala de trofeos, tributo a Messi y mirador 360° del estadio',
+    'Visita el museo interactivo del Barça y observa la transformación del estadio desde la terraza panorámica',
+  ],
+  'barcelona-montjuic-cable-car': [
+    'Teleférico de Montjuïc – Billete Ida y Vuelta',
+    'Trayecto aéreo desde la ciudad hasta el Castillo de Montjuïc',
+    'Deslízate en amplias cabinas de 8 plazas sobre el puerto, Sagrada Família y el Anillo Olímpico',
+  ],
+  'barcelona-montserrat-monastery': [
+    'Monasterio de Montserrat y Tren Cremallera – Tour',
+    'Escapada de medio día al santuario en la montaña',
+    'Visita las cumbres serradas de Montserrat, la basílica de la Moreneta y miradores panorámicos',
+  ],
+  'barcelona-barcelona-aquarium': [
+    'L’Aquàrium de Barcelona – Entrada Rápida',
+    'Túnel submarino de tiburones de 80 metros en el Port Vell',
+    'Camina bajo el oceanario mediterráneo rodeado de rayas, tiburones y 11.000 criaturas marinas',
+  ],
+  'barcelona-barcelona-turbopass': [
+    'Barcelona City Pass de 3 Días + Metro',
+    'Sagrada Família, Park Güell, Casa Batlló y Bus Turístico',
+    'Combina los grandes iconos de Gaudí, paseos por el puerto y transporte público ilimitado en un pase',
+  ],
+  'barcelona-mnac-montjuic': [
+    'MNAC Museo Nacional de Arte de Cataluña – Entrada',
+    'Frescos románicos y vistas desde la terraza de Montjuïc',
+    'Sube sobre Plaça d’Espanya para admirar murales medievales, mobiliario de Gaudí y la ciudad',
+  ],
+  'barcelona-sant-pau-modernista': [
+    'Recinto Modernista de Sant Pau – Acceso Rápido',
+    'Joya Art Nouveau UNESCO a 10 minutos de Sagrada Família',
+    'Pasea por pabellones luminosos de vidrieras, cúpulas de mosaico y jardines con palmeras',
+  ],
+  'barcelona-poble-espanyol': [
+    'Poble Espanyol – Museo al Aire Libre y Opción Nocturna',
+    '117 réplicas arquitectónicas + arte contemporáneo Fran Daurel',
+    'Recorre talleres artesanales peatonales y plazas regionales españolas en la colina de Montjuïc',
+  ],
+  'barcelona-girona-costa-brava': [
+    'Girona Medieval y Museo Dalí de Figueres – Día Completo',
+    'Excursión guiada de día completo desde el centro de Barcelona',
+    'Pasea ante las casas de colores del río Onyar y adéntrate en el surrealista Teatro-Museo Dalí',
+  ],
+
+  // Amsterdam
+  'amsterdam-rijksmuseum-entry': [
+    'Rijksmuseum – Entrada Rápida con Hora',
+    'La Ronda de Noche de Rembrandt y La Lechera de Vermeer',
+    'Accede directamente en tu turno reservado para recorrer 800 años de pintura holandesa del Siglo de Oro',
+  ],
+  'amsterdam-van-gogh-canal': [
+    'Museo Van Gogh + Crucero de 1 Hora por los Canales',
+    'Los Girasoles, Almendro en Flor y barco por canales UNESCO',
+    'Entrada garantizada al museo combinada con un relajante paseo acristalado de 60 minutos',
+  ],
+  'amsterdam-heineken-experience': [
+    'Heineken Experience – Visita Interactiva a la Cervecería',
+    'Acceso prioritario + 2 cervezas de barril bien frías',
+    'Recorre la cervecería original de 1867, conoce el proceso de elaboración y brinda en su animado bar',
+  ],
+  'amsterdam-moco-museum': [
+    'Museo Moco – Banksy y Arte Moderno',
+    'Banksy, Warhol, Basquiat y salas de arte digital inmersivo',
+    'En Museumplein dentro de una mansión de 1904 con arte urbano icónico y espacios LED',
+  ],
+  'amsterdam-adam-lookout': [
+    'Mirador A’DAM Lookout 360° + Columpio Over the Edge',
+    'Cruza el río IJ hacia la azotea panorámica de Ámsterdam',
+    'Sube en el ascensor iluminado hasta la planta 20 para admirar la Estación Central y el puerto',
+  ],
+  'amsterdam-canal-evening-cruise': [
+    'Crucero Nocturno por los Canales Iluminados de Ámsterdam',
+    'Travesía de 75 minutos bajo puentes iluminados',
+    'Navega junto al Puente Magere y la Casa de Ana Frank mientras cientos de arcos se encienden al anochecer',
+  ],
+  'amsterdam-nemo-science': [
+    'Museo de Ciencias NEMO – Entrada Rápida',
+    'Cinco plantas de experimentos interactivos y azotea',
+    'Diseñado por Renzo Piano sobre el puerto, ideal para visitantes curiosos de todas las edades',
+  ],
+  'amsterdam-this-is-holland': [
+    'THIS IS HOLLAND – Experiencia de Vuelo 5D',
+    'Sobrevuela tulipanes, molinos y el mar de Frisia',
+    'Siente el viento, la bruma y los aromas en un simulador de vuelo 5D por los Países Bajos',
+  ],
+  'amsterdam-zaanse-schans-tour': [
+    'Molinos de Zaanse Schans, Volendam y Marken – Tour',
+    'Zuecos tradicionales, cata de quesos y pueblos pesqueros',
+    'Excursión de medio día desde Amsterdam Centraal entre molinos de viento activos y puertos históricos',
+  ],
+  'amsterdam-royal-palace-amsterdam': [
+    'Palacio Real de Ámsterdam – Sin Colas + Audioguía',
+    'Salón de los Ciudadanos en mármol en la Plaza Dam',
+    'Visita el ayuntamiento del Siglo de Oro holandés del siglo XVII utilizado hoy en recepciones reales',
+  ],
+  'amsterdam-i-amsterdam-pass': [
+    'Amsterdam All-Inclusive Pass de 2 Días',
+    'Rijksmuseum, Crucero por Canales, Heineken y A’DAM Lookout',
+    'Ahorra en más de 35 museos y paseos en barco con activación QR al instante en tu móvil',
+  ],
+  'amsterdam-rembrandt-house-museum': [
+    'Museo Casa de Rembrandt y Taller de Grabado',
+    'Vivienda histórica del siglo XVII junto al canal + audioguía',
+    'Entra en el auténtico estudio de Rembrandt van Rijn y observa demostraciones en vivo de pigmentos y grabado',
+  ],
+  'amsterdam-straat-museum-art': [
+    'Museo STRAAT de Arte Urbano y Grafiti (NDSM)',
+    'Más de 160 murales gigantes en un antiguo astillero',
+    'Toma el ferry gratuito detrás de Central Station para visitar el mayor museo de street art del mundo',
+  ],
+  'amsterdam-maritime-museum-amsterdam': [
+    'Museo Marítimo Nacional (Het Scheepvaartmuseum)',
+    'Réplica a escala real de un navío de las Indias Orientales',
+    'Sube a bordo del velero histórico del siglo XVIII atracado en el puerto y explora antiguas cartas náuticas',
+  ],
+  'amsterdam-anne-frank-guided-walk': [
+    'Visita Guiada de Ana Frank y el Barrio Judío',
+    'Exterior de la Casa de Ana Frank y canales de Jordaan',
+    'Escucha relatos íntimos de la II Guerra Mundial junto a los tranquilos canales del Prinsengracht',
+  ],
+  'amsterdam-giethoorn-dutch-venice': [
+    'Pueblo de Canales de Giethoorn + Paseo en Barco Eléctrico',
+    'Casitas con tejado de paja y dique Afsluitdijk',
+    'Escapada de día completo al apacible pueblo holandés sin coches repleto de puentes de madera',
+  ],
+
+  // Venice
+  'venice-doges-palace-skip': [
+    'Palacio Ducal y Puente de los Suspiros – Sin Colas',
+    'Incluye Museo Correr y Biblioteca Marciana',
+    'Evita las filas de San Marcos para admirar la Escalera de Oro, salas del Senado y lienzos de Tintoretto',
+  ],
+  'venice-st-marks-basilica': [
+    'Basílica de San Marcos Acceso Rápido + Pala d’Oro',
+    'Evita colas de 90 minutos en la plaza con retablo dorado',
+    'Adéntrate bajo 8.000 m² de mosaicos dorados bizantinos con entrada con hora reservada',
+  ],
+  'venice-st-marks-campanile': [
+    'Campanile de San Marcos – Billete de Ascensor',
+    'Subida de 98 metros sobre la Laguna de Venecia',
+    'Salta la fila del ascensor al campanario más alto de Venecia con vistas a los tejados y las islas',
+  ],
+  'venice-grand-canal-gondola': [
+    'Paseo en Góndola por el Gran Canal y Canales Ocultos',
+    'Clásica experiencia veneciana en góndola de 30 minutos',
+    'Deslízate bajo puentes de piedra y frente a palacios renacentistas junto a un gondolero tradicional',
+  ],
+  'venice-murano-burano-boat': [
+    'Excursión en Barco a Murano, Burano y Torcello',
+    'Taller de vidrio soplado en vivo y pueblo de colores',
+    'Navega por la laguna para ver maestros vidrieros en Murano y las casas pintadas de Burano',
+  ],
+  'venice-peggey-guggenheim': [
+    'Colección Peggy Guggenheim – Entrada Reservada',
+    'Picasso, Pollock, Dalí y Magritte en el Gran Canal',
+    'Explora el principal museo de arte moderno de Europa en el antiguo palacio de Peggy Guggenheim',
+  ],
+  'venice-gallerie-accademia': [
+    'Gallerie dell’Accademia de Venecia – Entrada',
+    'Obras maestras de Tiziano, Tintoretto, Veronés y Bellini',
+    'Descubre la colección definitiva de pintura renacentista veneciana junto al Puente de la Academia',
+  ],
+  'venice-teatro-la-fenice': [
+    'Teatro La Fenice – Visita a la Ópera + Audioguía',
+    'Palco real dorado y auditorio histórico',
+    'Visita uno de los teatros de ópera más célebres de Italia donde estrenaron Verdi y Rossini',
+  ],
+  'venice-vivaldi-concert': [
+    'Las Cuatro Estaciones de Vivaldi en Iglesia San Vidal',
+    'Orquesta barroca en vivo en iglesia histórica',
+    'Escucha a I Musici Veneziani interpretar a Vivaldi en la ciudad donde vivió y compuso el maestro',
+  ],
+  'venice-venice-vaporetto-pass': [
+    'Pase Vaporetto ACTV de Venecia 48 Horas',
+    'Barcos ilimitados a Rialto, Lido, Murano y Burano',
+    'Sube libremente a los autobuses acuáticos de Venecia sin comprar billetes sencillos en cada muelle',
+  ],
+  'venice-venice-city-pass': [
+    'Venice Turbopass 48h (Palacio Ducal + Basílica + Góndola)',
+    'Tarjeta completa de monumentos y museos de Venecia',
+    'Combina Palacio Ducal, Museos Cívicos, excursión a Murano y paseo en góndola en un pase digital',
+  ],
+  'venice-palazzo-grassi-punta': [
+    'Punta della Dogana y Palazzo Grassi – Entrada de Arte',
+    'Colección Pinault de arte contemporáneo en el Gran Canal',
+    'Visita dos iconos arquitectónicos remodelados por Tadao Ando con instalaciones contemporáneas',
+  ],
+  'venice-scuola-grande-san-rocco': [
+    'Scuola Grande di San Rocco (Salón de Tintoretto)',
+    'Más de 60 lienzos monumentales en salones dorados',
+    'Conocida como la Capilla Sixtina de Venecia, con el ciclo luminoso de Tintoretto visto con espejos',
+  ],
+  'venice-ca-rezzonico': [
+    'Ca’ Rezzonico – Museo de la Venecia del Siglo XVIII',
+    'Frescos de Tiepolo y salón de baile en el Gran Canal',
+    'Sumérgete en el Rococó veneciano dentro de un auténtico palacio aristocrático en Dorsoduro',
+  ],
+  'venice-venice-cicchetti-walk': [
+    'Mercado de Rialto – Tour Gastronómico de Cicchetti y Vino',
+    'Degusta tapas venecianas y Prosecco en bacari locales',
+    'Recorre callejuelas tranquilas lejos de San Marcos probando bocados de mar y vinos regionales',
+  ],
+  'venice-dolomites-day-venice': [
+    'Excursión de Día a Cortina y Lagos de los Dolomitas',
+    'Ruta panorámica de montaña en autocar desde Piazzale Roma',
+    'Cambia los canales por picos escarpados, el Lago Misurina y el encantador pueblo de Cortina d’Ampezzo',
+  ],
+
+  // Florence
+  'florence-uffizi-priority': [
+    'Galería Uffizi – Entrada Prioritaria',
+    'El Nacimiento de Venus de Botticelli, Da Vinci y Miguel Ángel',
+    'Salta las filas de taquilla con tu bono con hora y explora la cumbre del arte renacentista',
+  ],
+  'florence-accademia-david': [
+    'Galería de la Academia – Sin Colas (David de Miguel Ángel)',
+    'Acceso garantizado con hora al David original en mármol',
+    'Entra por la Puerta 1 reservada para admirar la estatua de 5 metros y los Prisioneros inacabados',
+  ],
+  'florence-brunelleschi-dome': [
+    'Duomo de Florencia y Subida a la Cúpula de Brunelleschi',
+    'Incluye Catedral, Baptisterio, Campanario y Museo',
+    'Sube los 463 escalones de la obra maestra de Brunelleschi para contemplar las colinas toscanas',
+  ],
+  'florence-pitti-palace': [
+    'Palacio Pitti y Jardines de Bóboli – Sin Colas',
+    'Galería Palatina Médici y jardines renacentistas',
+    'Admira obras de Rafael y Tiziano en la residencia Médici antes de pasear entre cipreses por Bóboli',
+  ],
+  'florence-palazzo-vecchio': [
+    'Museo Palazzo Vecchio y Torre de Arnolfo',
+    'Salón de los Quinientos y vistas de Piazza della Signoria',
+    'Recorre el ayuntamiento medieval, frescos de Vasari y sube a la torre de 95 metros',
+  ],
+  'florence-santa-croce': [
+    'Basílica de Santa Croce – Entrada Prioritaria',
+    'Tumbas de Miguel Ángel, Galileo y Maquiavelo',
+    'Visita la luminosa basílica franciscana adornada con frescos de Giotto y la Capilla Pazzi',
+  ],
+  'florence-medici-chapels': [
+    'Capillas de los Médici y Sacristía de Miguel Ángel',
+    'Cúpula de pietra dura y esculturas Aurora/Crepúsculo',
+    'Accede al mausoleo real de San Lorenzo con las espectaculares tumbas esculpidas por Miguel Ángel',
+  ],
+  'florence-chianti-wine-tour': [
+    'Cata de Vinos y Aceite de Oliva en la Campiña de Chianti',
+    'Dos bodegas boutique con traslado desde Florencia',
+    'Escapa a los viñedos toscanos para visitar bodegas, catar vinos Sangiovese y probar bruschettas',
+  ],
+  'florence-pisa-siena-day': [
+    'Excursión Día Completo a Siena, San Gimignano y Pisa',
+    'Torre Inclinada, Piazza del Campo y almuerzo toscano',
+    'Descubre las tres villas medievales clásicas de la Toscana en un cómodo viaje de un día',
+  ],
+  'florence-leonardo-interactive': [
+    'Museo Interactivo Leonardo da Vinci – Entrada',
+    'Máquinas voladoras de madera operativas y taller',
+    'Prueba inventos mecánicos a escala real construidos directamente según los códices de Leonardo',
+  ],
+  'florence-florence-pass': [
+    'Pase Digital Florencia (Uffizi + Academia + Duomo)',
+    'Los tres grandes iconos de Florencia en un paquete',
+    'Asegura turnos horarios para el David, los Uffizi y el complejo de la Catedral al mejor precio combinado',
+  ],
+  'florence-galileo-museum-florence': [
+    'Museo Galileo (Historia de la Ciencia) – Entrada',
+    'Telescopios originales de Galileo y globos de los Médici',
+    'A pasos de los Uffizi, conservando instrumentos astronómicos renacentistas y esferas armilares',
+  ],
+  'florence-palazzo-strozzi-exhibit': [
+    'Palazzo Strozzi – Exposición Contemporánea y Renacentista',
+    'Grandes exposiciones temporales en palacio con patio',
+    'Evita la taquilla en la principal fundación cultural de Florencia junto a Piazza della Repubblica',
+  ],
+  'florence-san-lorenzo-laurentian': [
+    'Basílica de San Lorenzo y Biblioteca Laurenciana',
+    'Iglesia de Brunelleschi y vestíbulo esculpido por Miguel Ángel',
+    'Admira la arquitectura protorrenacentista, púlpitos de Donatello y la famosa escalera de piedra',
+  ],
+  'florence-opera-duomo-museum': [
+    'Museo dell’Opera del Duomo – Acceso con Hora',
+    'Puertas del Paraíso y Piedad Bandini de Miguel Ángel',
+    'Contempla las puertas originales en bronce dorado del Baptisterio en luminosas salas modernas',
+  ],
+  'florence-chianti-sunset-tasting': [
+    'Campiña del Chianti Classico y Cata al Atardecer',
+    'Ruta vespertina entre viñedos con aceite toscano y vino',
+    'Sal de Florencia hacia colinas de cipreses, bodegas históricas y aperitivos toscanos maridados',
+  ],
+
+  // Madrid
+  'madrid-prado-skip': [
+    'Museo del Prado – Entrada Sin Colas',
+    'Las Meninas de Velázquez, Goya y El Bosco',
+    'Accede directamente por la puerta de Jerónimos al principal museo nacional de arte de España',
+  ],
+  'madrid-royal-palace-madrid': [
+    'Palacio Real de Madrid – Entrada Rápida',
+    'Salón del Trono, Real Armería y cuarteto Stradivarius',
+    'Evita las filas de taquilla para recorrer el mayor palacio real en activo de Europa Occidental',
+  ],
+  'madrid-reina-sofia': [
+    'Museo Reina Sofía – Entrada con Hora (Guernica)',
+    'El Guernica de Picasso, Salvador Dalí y Joan Miró',
+    'Explora obras maestras españolas del siglo XX en el Triángulo del Arte de Madrid',
+  ],
+  'madrid-thyssen-bornemisza': [
+    'Museo Nacional Thyssen-Bornemisza – Entrada',
+    'Impresionistas, Pop Art y maestros holandeses',
+    'Completa el Triángulo del Arte con colecciones de Van Gogh, Hopper, Monet y Degas',
+  ],
+  'madrid-bernabeu-tour': [
+    'Tour Estadio Santiago Bernabéu y Museo Real Madrid',
+    'Sala de trofeos del Real Madrid y vista panorámica',
+    'Contempla las 15 Copas de Europa, la historia interactiva y el nuevo estadio remodelado',
+  ],
+  'madrid-flamenco-corral': [
+    'Espectáculo Flamenco en Vivo en Tablao Histórico de Madrid',
+    'Show nocturno íntimo con bebida de bienvenida',
+    'Siente el duende de la guitarra en vivo, el cante y el baile tradicional español en el centro',
+  ],
+  'madrid-liria-palace': [
+    'Palacio de Liria – Entrada con Hora + Audioguía',
+    'Colección de la Casa de Alba y biblioteca privada',
+    'Recorre uno de los mejores palacios privados del siglo XVIII en Madrid con retratos de Goya',
+  ],
+  'madrid-warner-madrid': [
+    'Parque Warner Madrid – Entrada Rápida',
+    'Superman, Batman y espectáculos de especialistas Hollywood',
+    'Acceso móvil de día completo al gran parque de atracciones cinematográfico de España',
+  ],
+  'madrid-toledo-segovia-day': [
+    'Excursión Día Completo a Toledo y Segovia desde Madrid',
+    'Acueducto Romano, Alcázar y ciudad medieval',
+    'Visita dos ciudades Patrimonio de la Humanidad UNESCO en un cómodo viaje con guías locales',
+  ],
+  'madrid-madrid-hop-on': [
+    'Madrid 24h Hop-On Hop-Off Autobús Turístico',
+    'Dos rutas conectando Gran Vía, Prado, Retiro y Salamanca',
+    'Circuito en autobús descubierto por las plazas y museos principales con audioguía',
+  ],
+  'madrid-madrid-art-pass': [
+    'Abono Paseo del Arte Madrid (3 Museos)',
+    'Prado + Reina Sofía + Thyssen-Bornemisza',
+    'Visita los tres grandes museos de arte de Madrid de fama mundial con un pase digital con descuento',
+  ],
+  'madrid-cerralbo-museum-madrid': [
+    'Museo Cerralbo – Palacio Aristocrático del XIX',
+    'Lámparas de araña, salones con frescos y armaduras',
+    'Adéntrate en la residencia intacta de un marqués del siglo XIX junto a Plaza de España',
+  ],
+  'madrid-man-archaeological-madrid': [
+    'Museo Arqueológico Nacional (MAN) – Visita Guiada',
+    'Dama de Elche, coronas visigodas y mosaicos romanos',
+    'Explora la renovada colección arqueológica nacional de España en el Paseo de Recoletos',
+  ],
+  'madrid-ikono-madrid-sensory': [
+    'IKONO Madrid – Salas Sensoriales Inmersivas',
+    '15 salas fotográficas de neón, bambú y confeti',
+    'Divertida exposición sensorial justo detrás del Museo Reina Sofía en el centro de Madrid',
+  ],
+  'madrid-las-ventas-bullring': [
+    'Plaza de Toros de Las Ventas y Museo – Audioguía',
+    'Arquitectura neomudéjar y paseo por el ruedo',
+    'Explora el monumental coso madrileño de ladrillo rojo de 1929 con vistas desde el tendido',
+  ],
+  'madrid-madrid-tapas-night': [
+    'Ruta Nocturna de Tapas y Vinos por La Latina y Sol',
+    '4 tabernas históricas con jamón ibérico y vino de Rioja',
+    'Descubre los bares de tapas más castizos de Madrid con anfitrión local y degustaciones',
+  ],
+
+  // Vienna
+  'vienna-schonbrunn-grand': [
+    'Palacio de Schönbrunn Grand Tour – Sin Colas',
+    '40 salones imperiales y Gran Galería de María Teresa',
+    'Evita las colas del palacio de verano de los Habsburgo y recorre los aposentos de Sisi',
+  ],
+  'vienna-belvedere-klimt': [
+    'Belvedere Superior – Entrada con Hora (El Beso de Klimt)',
+    'Acceso QR inmediato a salones barrocos y arte austriaco',
+    'Entra en tu turno reservado para admirar las obras doradas de Gustav Klimt y Egon Schiele',
+  ],
+  'vienna-sisi-museum-hofburg': [
+    'Museo de Sisi y Apartamentos Imperiales del Hofburg',
+    'Residencia de invierno del Imperio Austriaco',
+    'Descubre la Colección Imperial de Plata, mesas reales y los salones privados de la emperatriz Isabel',
+  ],
+  'vienna-albertina-museum': [
+    'Museo Albertina – Entrada Sin Colas',
+    'De Monet a Picasso más Salones de Estado Imperiales',
+    'Pasea por 20 salas reales de los Habsburgo y célebres dibujos, grabados y cuadros impresionistas',
+  ],
+  'vienna-kunsthistorisches': [
+    'Museo de Historia del Arte de Viena (Kunsthistorisches)',
+    'Bruegel, Vermeer, Rafael y su café bajo cúpula de mármol',
+    'Visita el palacio museístico de Francisco José famoso por su escalinata y Maestros Antiguos',
+  ],
+  'vienna-musikverein-mozart': [
+    'Concierto de Mozart y Strauss en la Sala Dorada Musikverein',
+    'Velada de música clásica en la sala más famosa de Viena',
+    'Disfruta de acústica legendaria con músicos de época interpretando a Mozart y el Danubio Azul',
+  ],
+  'vienna-spanish-riding-school': [
+    'Escuela Española de Equitación – Entrenamiento Matinal',
+    'Observa a los caballos lipizzanos en la Sala de Invierno',
+    'Localidades sentadas en el picadero barroco de 1735 acompañado de música clásica vienesa',
+  ],
+  'vienna-giant-ferris-wheel': [
+    'Noria Gigante del Prater (Riesenrad) – Sin Colas',
+    'Históricas cabinas de madera de 1897 sobre Viena',
+    'Salta la taquilla y sube a un vagón vintage para admirar el Danubio y las agujas de la ciudad',
+  ],
+  'vienna-st-stephens-cathedral': [
+    'Catedral de San Esteban y Catacumbas – Acceso Total',
+    'Subida a Torre Sur, Campana Pummerin y criptas subterráneas',
+    'Explora el corazón gótico de Viena desde su tejado de azulejos hasta las criptas de los Habsburgo',
+  ],
+  'vienna-danube-canal-cruise': [
+    'Crucero Turístico por el Danubio y Canal de Viena',
+    'Arquitectura moderna, Hundertwasser y esclusas históricas',
+    'Relajante circuito en barco por el río Danubio y el canal central de Viena',
+  ],
+  'vienna-vienna-pass-48h': [
+    'Vienna PASS Tarjeta Todo Incluido de 2 Días',
+    '90+ museos, Schönbrunn, Hofburg y Bus Turístico',
+    'Disfruta de acceso prioritario a palacios imperiales, museos de arte y autobuses turísticos',
+  ],
+  'vienna-leopold-museum-mq': [
+    'Museo Leopold (Egon Schiele y Gustav Klimt) – Entrada',
+    'Obras maestras de Viena 1900 en el MuseumsQuartier',
+    'Recorre luminosas salas de piedra caliza con la mayor colección mundial de Egon Schiele',
+  ],
+  'vienna-haus-der-musik': [
+    'Haus der Musik (Museo del Sonido) – Entrada Interactiva',
+    'Dirige virtualmente la Filarmónica de Viena en el escenario',
+    'Toca escaleras musicales gigantes y descubre salas dedicadas a Mozart, Beethoven, Schubert y Mahler',
+  ],
+  'vienna-mozarthaus-vienna': [
+    'Mozarthaus Viena – Apartamento Original + Audioguía',
+    'Donde Mozart compuso Las Bodas de Fígaro',
+    'Entra en la única residencia vienesa conservada de Wolfgang Amadeus Mozart detrás de San Esteban',
+  ],
+  'vienna-kunsthaus-hundertwasser': [
+    'KunstHausWien (Museo Hundertwasser) – Entrada',
+    'Suelos ondulados de colores, mosaicos y patio verde',
+    'Visita el visionario museo ecológico de Friedensreich Hundertwasser célebre por sus líneas curvas',
+  ],
+  'vienna-wachau-valley-melk': [
+    'Valle del Wachau, Abadía de Melk y Crucero por el Danubio',
+    'Viñedos UNESCO, Dürnstein y abadía barroca en la colina',
+    'Escapada de día completo al oeste de Viena combinando bibliotecas barrocas y paisaje fluvial',
+  ],
+
+  // Prague
+  'prague-prague-castle-circuit': [
+    'Castillo de Praga – Acceso Prioritario (San Vito y Callejón del Oro)',
+    'Antiguo Palacio Real, Basílica de San Jorge y Callejón del Oro',
+    'Evita las colas en la colina de Hradčany para recorrer la gótica Catedral de San Vito',
+  ],
+  'prague-astronomical-clock': [
+    'Antiguo Ayuntamiento y Torre del Reloj Astronómico',
+    'Ascensor panorámico con vistas 360° sobre la Ciudad Vieja',
+    'Sube a la torre del siglo XIV frente a la Iglesia de Týn y observa los apóstoles del reloj desde lo alto',
+  ],
+  'prague-jewish-quarter': [
+    'Barrio Judío de Praga (Josefov) – Entrada Sinagogas',
+    'Sinagoga Española, Antiguo Cementerio Judío y Pinkas',
+    'Explora el conjunto patrimonial judío más completo de Europa con lápidas del siglo XV',
+  ],
+  'prague-vltava-dinner-cruise': [
+    'Crucero con Cena en Barco Acristalado por el Moldava',
+    'Vistas descubiertas bajo el Puente de Carlos y Castillo',
+    'Navega ante monumentos iluminados con cena bufé internacional y acordeón en vivo',
+  ],
+  'prague-klementinum-library': [
+    'Biblioteca Barroca del Klementinum y Torre Astronómica',
+    'Una de las bibliotecas históricas más bellas del mundo',
+    'Visita guiada a la sala barroca con frescos de 1722, Sala del Meridiano y mirador del reloj',
+  ],
+  'prague-lobkowicz-palace': [
+    'Palacio Lobkowicz y Concierto Clásico de Mediodía',
+    'Partituras originales de Beethoven y Mozart en el Castillo',
+    'Admira cuadros de Canaletto de la familia principesca y disfruta 1 hora de música de cámara barroca',
+  ],
+  'prague-pilsner-experience': [
+    'Pilsner Urquell: Experiencia Cervecera + Cata',
+    'Historia cervecera 360° interactiva en Plaza Wenceslao',
+    'Recorre la tradición cervecera checa con espectáculo audiovisual y dos cañas recién tiradas',
+  ],
+  'prague-national-museum-prague': [
+    'Museo Nacional de Praga – Edificio Histórico',
+    'Panteón neorrenacentista y salas de historia natural',
+    'Sube la monumental escalinata de mármol en Plaza Wenceslao hasta la cúpula de cristal',
+  ],
+  'prague-kutna-hora-bone-church': [
+    'Excursión a Kutná Hora y Osario de Sedlec (Iglesia de los Huesos)',
+    'Ciudad minera de plata UNESCO y célebre capilla osario',
+    'Traslado directo desde Praga para visitar Santa Bárbara y el famoso Osario de Sedlec',
+  ],
+  'prague-zizkov-tv-tower': [
+    'Mirador de la Torre de Televisión Žižkov',
+    'Cápsulas panorámicas a 93m y esculturas de David Černý',
+    'Disfruta vistas ininterrumpidas de 360° de Praga desde la torre modernista más alta de la ciudad',
+  ],
+  'prague-prague-visitor-pass': [
+    'Prague Visitor Pass Oficial 48 Horas',
+    '70+ monumentos, Castillo, Reloj y Metro/Tranvías ilimitados',
+    'Pase digital completo que incluye Castillo de Praga, Reloj Astronómico, cruceros y transporte público',
+  ],
+  'prague-petrin-lookout-maze': [
+    'Torre Mirador de Petřín y Laberinto de Espejos',
+    'Mini Torre Eiffel sobre Malá Strana y el río Moldava',
+    'Sube 299 escalones (o elige ascensor) al punto panorámico más alto junto a los rosedales de Petřín',
+  ],
+  'prague-franz-kafka-museum': [
+    'Museo Franz Kafka (Ribera de Malá Strana)',
+    'Manuscritos originales, diarios e instalaciones evocadoras',
+    'Explora primeras ediciones e instalaciones atmosféricas sobre el vínculo de Kafka con Praga',
+  ],
+  'prague-mucha-museum-prague': [
+    'Museo Mucha (Carteles y Paneles Art Nouveau)',
+    'Litografías originales de Sarah Bernhardt en Palacio Kaunický',
+    'Museo íntimo dedicado al pionero checo del Art Nouveau Alphonse Mucha junto a Plaza Wenceslao',
+  ],
+  'prague-illusion-art-museum-prague': [
+    'Museo de Arte e Ilusiones de Praga (Ciudad Vieja)',
+    'Salas 3D trick-art e ilusiones ópticas históricas',
+    'Frente al Reloj Astronómico, en un edificio histórico con fotografía interactiva de ilusiones',
+  ],
+  'prague-cesky-krumlov-day': [
+    'Excursión a Český Krumlov: Castillo UNESCO y Villa de Cuento',
+    'Tour guiado de día completo en autocar desde Praga',
+    'Pasea por callejones junto al Moldava, patios barrocos del castillo y fachadas bohemias',
+  ],
+};

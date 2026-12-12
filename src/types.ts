@@ -91,6 +91,7 @@ export interface AttractionItem {
   description: string;
   category: AttractionCategory;
   duration: string;
+  rawDuration?: string;
   durationBadge: string;
   suggestedDuration: string;
   entryType: string;

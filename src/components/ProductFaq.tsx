@@ -33,7 +33,15 @@ export const faqData: FaqItem[] = [
   },
 ];
 
-export default function ProductFaq() {
+interface ProductFaqProps {
+  heading?: string;
+  items?: FaqItem[];
+}
+
+export default function ProductFaq({
+  heading = 'Frequently Asked Questions',
+  items = faqData,
+}: ProductFaqProps) {
   return (
     <section
       aria-labelledby="faq-heading"
@@ -43,11 +51,11 @@ export default function ProductFaq() {
         id="faq-heading"
         className="font-display mb-6 text-2xl font-extrabold tracking-tight text-[#0B132B] sm:text-3xl"
       >
-        Frequently Asked Questions
+        {heading}
       </h2>
 
       <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white shadow-sm">
-        {faqData.map((faq) => (
+        {items.map((faq) => (
           <details
             key={faq.question}
             className="group p-5 sm:p-6 [&_summary::-webkit-details-marker]:hidden"

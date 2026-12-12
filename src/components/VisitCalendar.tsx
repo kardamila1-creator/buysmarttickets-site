@@ -1,5 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar as CalendarIcon, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { EN_UI, formatTemplate } from '../i18n';
+import type { LocaleUi } from '../i18n/types';
 
 export function toLocalDateKey(date: Date): string {
   const y = date.getFullYear();
@@ -24,9 +26,9 @@ export function getTomorrowDateKey(): string {
   return toLocalDateKey(d);
 }
 
-export function formatReadableDate(key: string): string {
+export function formatReadableDate(key: string, intlLocale = 'en-US'): string {
   const d = parseLocalDateKey(key);
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString(intlLocale, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',
@@ -34,26 +36,28 @@ export function formatReadableDate(key: string): string {
   });
 }
 
-export function formatShortDate(key: string): string {
+export function formatShortDate(key: string, intlLocale = 'en-US'): string {
   const d = parseLocalDateKey(key);
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString(intlLocale, {
     month: 'short',
     day: 'numeric',
   });
 }
 
-const WEEKDAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
 interface MonthCalendarGridProps {
   selectedDate: string;
   onSelectDate: (dateKey: string) => void;
   onClose?: () => void;
+  intlLocale?: string;
+  labels?: LocaleUi['calendar'];
 }
 
 export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
   selectedDate,
   onSelectDate,
   onClose,
+  intlLocale = 'en-US',
+  labels = EN_UI.calendar,
 }) => {
   const now = new Date();
   const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -89,7 +93,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
     );
   };
 
-  const monthLabel = viewMonth.toLocaleDateString('en-US', {
+  const monthLabel = viewMonth.toLocaleDateString(intlLocale, {
     month: 'long',
     year: 'numeric',
   });
@@ -140,23 +144,23 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
     dWeekend.setDate(dWeekend.getDate() + daysUntilSat);
 
     return [
-      { label: 'Today', key: toLocalDateKey(d0) },
-      { label: 'Tomorrow', key: toLocalDateKey(d1) },
-      { label: 'Next Saturday', key: toLocalDateKey(dWeekend) },
+      { label: labels.today, key: toLocalDateKey(d0) },
+      { label: labels.tomorrow, key: toLocalDateKey(d1) },
+      { label: labels.nextSaturday, key: toLocalDateKey(dWeekend) },
     ];
-  }, [today]);
+  }, [today, labels.today, labels.tomorrow, labels.nextSaturday]);
 
   return (
     <div className="w-full min-w-[272px] max-w-[min(360px,calc(100vw-2rem))] rounded-2xl border border-slate-200 bg-white p-4 text-[#0B132B] shadow-2xl">
       {onClose && (
         <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2.5">
           <span className="font-display text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]">
-            Select Visit Date
+            {labels.selectVisitDateHeading}
           </span>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close calendar"
+            aria-label={labels.closeCalendarAria}
             className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
           >
             <X className="h-5 w-5" aria-hidden="true" />
@@ -170,7 +174,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
           type="button"
           onClick={handlePrevMonth}
           disabled={!canGoPrev}
-          aria-label="Previous month"
+          aria-label={labels.previousMonthAria}
           className={`flex h-11 w-11 items-center justify-center rounded-lg border transition-colors ${
             canGoPrev
               ? 'cursor-pointer border-slate-200 bg-white text-slate-700 hover:bg-slate-100'
@@ -187,7 +191,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
         <button
           type="button"
           onClick={handleNextMonth}
-          aria-label="Next month"
+          aria-label={labels.nextMonthAria}
           className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-100 transition-colors"
         >
           <ChevronRight className="h-4 w-4" aria-hidden="true" />
@@ -220,7 +224,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
 
       {/* Weekday Headers */}
       <div className="mt-3 grid grid-cols-7 gap-1 text-center">
-        {WEEKDAYS.map((day) => (
+        {labels.weekdays.map((day) => (
           <div
             key={day}
             className="py-1 text-[11px] font-bold uppercase tracking-wide text-slate-400"
@@ -246,7 +250,7 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
                 onSelectDate(cell.dateKey);
                 onClose?.();
               }}
-              aria-label={formatReadableDate(cell.dateKey)}
+              aria-label={formatReadableDate(cell.dateKey, intlLocale)}
               aria-pressed={cell.isSelected}
               className={`relative flex h-11 w-full items-center justify-center rounded-lg font-mono text-xs font-bold transition-colors tabular-nums ${
                 cell.disabled
@@ -265,9 +269,9 @@ export const MonthCalendarGrid: React.FC<MonthCalendarGridProps> = ({
       </div>
 
       <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-2.5 text-[11px] text-slate-500">
-        <span>Selected:</span>
+        <span>{labels.selectedLabel}</span>
         <span className="font-bold text-[#0F2B6B]">
-          {formatReadableDate(selectedDate)}
+          {formatReadableDate(selectedDate, intlLocale)}
         </span>
       </div>
     </div>
@@ -278,12 +282,16 @@ interface VisitCalendarBarProps {
   selectedDate: string;
   onSelectDate: (dateKey: string) => void;
   cityName: string;
+  intlLocale?: string;
+  labels?: LocaleUi['calendar'];
 }
 
 export const VisitCalendarBar: React.FC<VisitCalendarBarProps> = ({
   selectedDate,
   onSelectDate,
   cityName,
+  intlLocale = 'en-US',
+  labels = EN_UI.calendar,
 }) => {
   const [calendarOpen, setCalendarOpen] = useState(false);
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -313,27 +321,27 @@ export const VisitCalendarBar: React.FC<VisitCalendarBarProps> = ({
       const key = toLocalDateKey(d);
       const topLabel =
         i === 0
-          ? 'Today'
+          ? labels.today
           : i === 1
-            ? 'Tomorrow'
-            : d.toLocaleDateString('en-US', { weekday: 'short' });
-      const dayLabel = d.toLocaleDateString('en-US', {
+            ? labels.tomorrow
+            : d.toLocaleDateString(intlLocale, { weekday: 'short' });
+      const dayLabel = d.toLocaleDateString(intlLocale, {
         month: 'short',
         day: 'numeric',
       });
       days.push({ key, topLabel, dayLabel });
     }
     return days;
-  }, []);
+  }, [intlLocale, labels.today, labels.tomorrow]);
 
   return (
     <div ref={popoverRef} className="relative">
       <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-2 text-xs font-bold text-[#0F2B6B]">
           <CalendarIcon className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-          <span>Select Visit Date in {cityName}:</span>
+          <span>{formatTemplate(labels.selectVisitDateInCity, { city: cityName })}</span>
           <span className="font-mono text-[#FF5A1F]">
-            {formatReadableDate(selectedDate)}
+            {formatReadableDate(selectedDate, intlLocale)}
           </span>
         </div>
       </div>
@@ -380,7 +388,7 @@ export const VisitCalendarBar: React.FC<VisitCalendarBarProps> = ({
           }`}
         >
           <CalendarIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-          <span>{calendarOpen ? 'Hide Calendar' : 'Full Calendar'}</span>
+          <span>{calendarOpen ? labels.hideCalendar : labels.fullCalendar}</span>
         </button>
       </div>
 
@@ -390,6 +398,8 @@ export const VisitCalendarBar: React.FC<VisitCalendarBarProps> = ({
             selectedDate={selectedDate}
             onSelectDate={onSelectDate}
             onClose={() => setCalendarOpen(false)}
+            intlLocale={intlLocale}
+            labels={labels}
           />
         </div>
       )}

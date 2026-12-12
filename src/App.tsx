@@ -9,6 +9,16 @@ import { OwnerDashboard } from './components/OwnerDashboard';
 import { SeoHead } from './components/SeoHead';
 import { getTodayDateKey } from './components/VisitCalendar';
 import { CITIES } from './data/cities';
+import {
+  EN_UI,
+  formatTemplate,
+  getCachedLocaleBundle,
+  loadLocaleBundle,
+  localizeCityData,
+  type LocaleBundle,
+  type LocaleCode,
+} from './i18n';
+import { buildLocalizedPath, parseLocalizedRoute } from './i18n/routing';
 import type { CityData, RegionFilter } from './types';
 import {
   type CookieConsentChoice,
@@ -35,40 +45,55 @@ function normalizeQuery(str: string): string {
     .trim();
 }
 
-function findMatchingCities(query: string): CityData[] {
+const RAW_CITIES_BY_ID: Record<string, CityData> = Object.fromEntries(
+  CITIES.map((city) => [city.id, city])
+);
+
+function getCitySearchCandidates(city: CityData): string[] {
+  const rawCity = RAW_CITIES_BY_ID[city.id];
+  const candidates = [
+    city.name,
+    city.country,
+    city.landmark,
+    ...city.searchAliases,
+    ...city.attractions.map((a) => a.title),
+  ];
+  if (rawCity && rawCity !== city) {
+    candidates.push(
+      rawCity.name,
+      rawCity.country,
+      rawCity.landmark,
+      ...rawCity.attractions.map((a) => a.title)
+    );
+  }
+  return candidates;
+}
+
+function findMatchingCities(query: string, cities: CityData[]): CityData[] {
   const q = normalizeQuery(query);
   if (!q) return [];
 
-  return CITIES.filter((city) => {
-    const candidates = [
-      city.name,
-      city.country,
-      city.landmark,
-      ...city.searchAliases,
-      ...city.attractions.map((a) => a.title),
-    ];
-    return candidates.some((c) => normalizeQuery(c).includes(q));
-  });
+  return cities.filter((city) =>
+    getCitySearchCandidates(city).some((c) => normalizeQuery(c).includes(q))
+  );
 }
 
-function findExactOrBestCity(query: string): CityData | null {
+function findExactOrBestCity(query: string, cities: CityData[]): CityData | null {
   const q = normalizeQuery(query);
   if (!q) return null;
 
-  const exact = CITIES.find((city) =>
-    [city.name, ...city.searchAliases].some(
-      (item) => normalizeQuery(item) === q
-    )
-  );
+  const exact = cities.find((city) => {
+    const rawCity = RAW_CITIES_BY_ID[city.id];
+    const names = [city.name, ...city.searchAliases];
+    if (rawCity && rawCity !== city) {
+      names.push(rawCity.name);
+    }
+    return names.some((item) => normalizeQuery(item) === q);
+  });
   if (exact) return exact;
 
-  const partial = CITIES.find((city) =>
-    [
-      city.name,
-      city.landmark,
-      ...city.searchAliases,
-      ...city.attractions.map((a) => a.title),
-    ].some(
+  const partial = cities.find((city) =>
+    getCitySearchCandidates(city).some(
       (item) =>
         normalizeQuery(item).startsWith(q) || normalizeQuery(item).includes(q)
     )
@@ -87,43 +112,21 @@ const POPULAR_ATTRACTION_REFS = [
   { cityId: 'dubai', slug: 'burj-khalifa-124', shortName: 'Burj Khalifa At the Top' },
 ] as const;
 
-const LEGACY_ATTRACTION_REDIRECTS: Record<
-  string,
-  { cityId: string; attractionId: string }
-> = {
-  'london/london-madame-tussauds': {
-    cityId: 'london',
-    attractionId: 'london-madame-tussauds-london',
-  },
-  'barcelona/barcelona-barcelona-aquarium-vell': {
-    cityId: 'barcelona',
-    attractionId: 'barcelona-barcelona-aquarium',
-  },
-  'dubai/dubai-museum-of-future': {
-    cityId: 'dubai',
-    attractionId: 'dubai-museum-of-the-future',
-  },
-  'dubai/dubai-dubai-frame-skip': {
-    cityId: 'dubai',
-    attractionId: 'dubai-dubai-frame',
-  },
-  'dubai/dubai-palm-view-observatory': {
-    cityId: 'dubai',
-    attractionId: 'dubai-view-at-the-palm',
-  },
-  'dubai/dubai-dubai-aquarium-underwater': {
-    cityId: 'dubai',
-    attractionId: 'dubai-dubai-aquarium',
-  },
-};
-
 export function App() {
+  const [locale, setLocale] = useState<LocaleCode>(
+    () => parseLocalizedRoute(window.location.pathname, window.location.hash).lang
+  );
+  const [loadedBundle, setLoadedBundle] = useState<LocaleBundle | null>(() =>
+    getCachedLocaleBundle(
+      parseLocalizedRoute(window.location.pathname, window.location.hash).lang
+    )
+  );
   const [selectedCityId, setSelectedCityId] = useState<string | null>(null);
   const [focusAttractionId, setFocusAttractionId] = useState<string | null>(null);
   const [regionFilter, setRegionFilter] = useState<RegionFilter>('All');
   const [showAllCities, setShowAllCities] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [notAvailableNotice, setNotAvailableNotice] = useState<string | null>(null);
+  const [searchNotFound, setSearchNotFound] = useState(false);
   const [highlightedCityId, setHighlightedCityId] = useState<string | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [selectedDate] = useState<string>(getTodayDateKey);
@@ -144,6 +147,27 @@ export function App() {
   }, []);
 
   useEffect(() => {
+    if (locale === 'en') {
+      setLoadedBundle(null);
+      return;
+    }
+    const cached = getCachedLocaleBundle(locale);
+    if (cached) {
+      setLoadedBundle(cached);
+      return;
+    }
+    let cancelled = false;
+    void loadLocaleBundle(locale).then((bundle) => {
+      if (!cancelled) {
+        setLoadedBundle(bundle);
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [locale]);
+
+  useEffect(() => {
     const syncFromLocation = () => {
       const hash = window.location.hash;
       if (hash === '#owner') {
@@ -153,64 +177,28 @@ export function App() {
       }
       setOwnerViewOpen(false);
 
-      if (hash.startsWith('#city/')) {
-        const raw = hash.replace('#city/', '');
-        const [slug, attrSlug] = raw.split('/');
-        const redirected = attrSlug
-          ? LEGACY_ATTRACTION_REDIRECTS[`${slug}/${attrSlug}`]
-          : undefined;
-        const resolvedSlug = redirected ? redirected.cityId : slug;
-        const resolvedAttrSlug = redirected ? redirected.attractionId : attrSlug;
-        const city = CITIES.find((c) => c.id === resolvedSlug);
-        const validAttr =
-          city &&
-          resolvedAttrSlug &&
-          city.attractions.some((a) => a.id === resolvedAttrSlug)
-            ? resolvedAttrSlug
-            : null;
-        if (city) {
-          const cleanPath = validAttr
-            ? `/city/${encodeURIComponent(city.id)}/${encodeURIComponent(validAttr)}`
-            : `/city/${encodeURIComponent(city.id)}`;
-          window.history.replaceState(null, '', cleanPath);
-        }
-        setSelectedCityId(city ? city.id : null);
-        setFocusAttractionId(validAttr);
-        return;
+      const parsed = parseLocalizedRoute(window.location.pathname, hash);
+      setLocale(parsed.lang);
+
+      const city = parsed.citySlug ? RAW_CITIES_BY_ID[parsed.citySlug] : undefined;
+      const validAttr =
+        city &&
+        parsed.attractionSlug &&
+        city.attractions.some((a) => a.id === parsed.attractionSlug)
+          ? parsed.attractionSlug
+          : null;
+
+      if (parsed.shouldReplaceUrl) {
+        const cleanPath = buildLocalizedPath(
+          parsed.lang,
+          city ? city.id : null,
+          validAttr
+        );
+        window.history.replaceState(null, '', cleanPath);
       }
 
-      const pathMatch = window.location.pathname.match(
-        /^\/city\/([^/]+)(?:\/([^/]+))?\/?$/
-      );
-      if (pathMatch) {
-        const slug = decodeURIComponent(pathMatch[1]);
-        const attrSlug = pathMatch[2] ? decodeURIComponent(pathMatch[2]) : undefined;
-        const redirected = attrSlug
-          ? LEGACY_ATTRACTION_REDIRECTS[`${slug}/${attrSlug}`]
-          : undefined;
-        const resolvedSlug = redirected ? redirected.cityId : slug;
-        const resolvedAttrSlug = redirected ? redirected.attractionId : attrSlug;
-        const city = CITIES.find((c) => c.id === resolvedSlug);
-        const validAttr =
-          city &&
-          resolvedAttrSlug &&
-          city.attractions.some((a) => a.id === resolvedAttrSlug)
-            ? resolvedAttrSlug
-            : null;
-        if (redirected && city && validAttr) {
-          window.history.replaceState(
-            null,
-            '',
-            `/city/${encodeURIComponent(city.id)}/${encodeURIComponent(validAttr)}`
-          );
-        }
-        setSelectedCityId(city ? city.id : null);
-        setFocusAttractionId(validAttr);
-        return;
-      }
-
-      setSelectedCityId(null);
-      setFocusAttractionId(null);
+      setSelectedCityId(city ? city.id : null);
+      setFocusAttractionId(validAttr);
     };
     syncFromLocation();
     window.addEventListener('hashchange', syncFromLocation);
@@ -249,10 +237,39 @@ export function App() {
     return () => document.removeEventListener('mousedown', onDocClick);
   }, []);
 
+  const ui = useMemo(
+    () =>
+      locale === 'en'
+        ? EN_UI
+        : loadedBundle?.code === locale
+          ? loadedBundle.ui
+          : EN_UI,
+    [locale, loadedBundle]
+  );
+
+  const localizedCities = useMemo(
+    () =>
+      locale === 'en'
+        ? CITIES
+        : CITIES.map((city) => localizeCityData(city, locale, loadedBundle)),
+    [locale, loadedBundle]
+  );
+
+  const handleChangeLocale = (nextLang: LocaleCode) => {
+    const targetPath = buildLocalizedPath(
+      nextLang,
+      selectedCityId,
+      focusAttractionId
+    );
+    if (window.location.pathname !== targetPath || window.location.hash) {
+      window.history.pushState(null, '', targetPath);
+    }
+    setLocale(nextLang);
+    setSearchNotFound(false);
+  };
+
   const openCity = (cityId: string, attractionId?: string) => {
-    const targetPath = attractionId
-      ? `/city/${encodeURIComponent(cityId)}/${encodeURIComponent(attractionId)}`
-      : `/city/${encodeURIComponent(cityId)}`;
+    const targetPath = buildLocalizedPath(locale, cityId, attractionId);
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState(null, '', targetPath);
     }
@@ -265,9 +282,7 @@ export function App() {
 
   const handleAttractionRouteChange = (attractionId: string | null) => {
     if (!selectedCityId) return;
-    const targetPath = attractionId
-      ? `/city/${encodeURIComponent(selectedCityId)}/${encodeURIComponent(attractionId)}`
-      : `/city/${encodeURIComponent(selectedCityId)}`;
+    const targetPath = buildLocalizedPath(locale, selectedCityId, attractionId);
     if (window.location.pathname !== targetPath || window.location.hash) {
       window.history.pushState(null, '', targetPath);
     }
@@ -275,8 +290,9 @@ export function App() {
   };
 
   const navigateHome = () => {
-    if (window.location.pathname !== '/' || window.location.hash) {
-      window.history.pushState(null, '', '/');
+    const homePath = buildLocalizedPath(locale);
+    if (window.location.pathname !== homePath || window.location.hash) {
+      window.history.pushState(null, '', homePath);
     }
     setSelectedCityId(null);
     setFocusAttractionId(null);
@@ -285,8 +301,9 @@ export function App() {
 
   const scrollToSection = (sectionId: string) => {
     if (selectedCityId) {
-      if (window.location.pathname !== '/' || window.location.hash) {
-        window.history.pushState(null, '', '/');
+      const homePath = buildLocalizedPath(locale);
+      if (window.location.pathname !== homePath || window.location.hash) {
+        window.history.pushState(null, '', homePath);
       }
       setSelectedCityId(null);
       setFocusAttractionId(null);
@@ -313,7 +330,7 @@ export function App() {
   };
 
   const scrollToCityCard = (city: CityData) => {
-    setNotAvailableNotice(null);
+    setSearchNotFound(false);
     setDropdownOpen(false);
     setSearchQuery(city.name);
 
@@ -325,8 +342,8 @@ export function App() {
 
     const targetList =
       nextRegion === 'All'
-        ? CITIES
-        : CITIES.filter((c) => c.region === nextRegion);
+        ? localizedCities
+        : localizedCities.filter((c) => c.region === nextRegion);
     const targetIndex = targetList.findIndex((c) => c.id === city.id);
     if (targetIndex >= 12) {
       setShowAllCities(true);
@@ -348,28 +365,28 @@ export function App() {
     e.preventDefault();
     const trimmed = searchQuery.trim();
     if (!trimmed) {
-      setNotAvailableNotice(null);
+      setSearchNotFound(false);
       return;
     }
 
-    const match = findExactOrBestCity(trimmed);
+    const match = findExactOrBestCity(trimmed, localizedCities);
     if (match) {
       scrollToCityCard(match);
     } else {
       setDropdownOpen(false);
-      setNotAvailableNotice('City not available for the moment');
+      setSearchNotFound(true);
     }
   };
 
   const liveSuggestions = useMemo(
-    () => findMatchingCities(searchQuery).slice(0, 6),
-    [searchQuery]
+    () => findMatchingCities(searchQuery, localizedCities).slice(0, 6),
+    [searchQuery, localizedCities]
   );
 
   const visibleCities = useMemo(() => {
-    if (regionFilter === 'All') return CITIES;
-    return CITIES.filter((c) => c.region === regionFilter);
-  }, [regionFilter]);
+    if (regionFilter === 'All') return localizedCities;
+    return localizedCities.filter((c) => c.region === regionFilter);
+  }, [regionFilter, localizedCities]);
 
   const displayedCities = useMemo(() => {
     if (showAllCities || visibleCities.length <= 12) return visibleCities;
@@ -377,8 +394,8 @@ export function App() {
   }, [visibleCities, showAllCities]);
 
   const activeCity = useMemo(
-    () => CITIES.find((c) => c.id === selectedCityId) || null,
-    [selectedCityId]
+    () => localizedCities.find((c) => c.id === selectedCityId) || null,
+    [selectedCityId, localizedCities]
   );
 
   const activeAttraction = useMemo(
@@ -388,6 +405,20 @@ export function App() {
         : null,
     [activeCity, focusAttractionId]
   );
+
+  const rawAttractionsById = useMemo(() => {
+    if (!selectedCityId) return undefined;
+    const rawCity = RAW_CITIES_BY_ID[selectedCityId];
+    if (!rawCity) return undefined;
+    const map: Record<string, { title: string; subtitle: string }> = {};
+    for (const attraction of rawCity.attractions) {
+      map[attraction.id] = {
+        title: attraction.title,
+        subtitle: attraction.subtitle,
+      };
+    }
+    return map;
+  }, [selectedCityId]);
 
   useEffect(() => {
     if (
@@ -427,24 +458,31 @@ export function App() {
   );
   const popularAttractions = useMemo(() => {
     return POPULAR_ATTRACTION_REFS.map((ref) => {
-      const city = CITIES.find((c) => c.id === ref.cityId);
+      const city = localizedCities.find((c) => c.id === ref.cityId);
       if (!city) return null;
       const attraction = city.attractions.find(
         (a) => a.id === `${ref.cityId}-${ref.slug}` || a.id.endsWith(ref.slug)
       );
       if (!attraction) return null;
       const partnerCurrency = getPartnerCurrency(city.region);
-      const best = getAttractionLowestOffer(city, attraction, partnerCurrency);
+      const best = getAttractionLowestOffer(
+        city,
+        attraction,
+        partnerCurrency,
+        locale
+      );
       const startingPrice = best?.offer.priceEur ?? 0;
+      const displayName =
+        locale === 'en' ? ref.shortName : attraction.title;
       return {
         city,
         attraction,
-        shortName: ref.shortName,
+        shortName: displayName,
         startingPrice,
         partnerCurrency,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
-  }, [routingConfigLoaded]);
+  }, [routingConfigLoaded, localizedCities, locale]);
 
   if (ownerViewOpen) {
     return (
@@ -460,9 +498,19 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-[#FAFAF9] text-[#0B132B]">
-      <SeoHead activeCity={activeCity} activeAttraction={activeAttraction} />
+      <SeoHead
+        activeCity={activeCity}
+        activeAttraction={activeAttraction}
+        locale={locale}
+        ui={ui}
+        cities={localizedCities}
+      />
       <Header
+        locale={locale}
+        labels={ui.header}
         selectedCityId={selectedCityId}
+        focusAttractionId={focusAttractionId}
+        onChangeLocale={handleChangeLocale}
         onNavigateHome={navigateHome}
         onScrollToSection={scrollToSection}
       />
@@ -470,6 +518,9 @@ export function App() {
       {activeCity ? (
         <CityDetailView
           city={activeCity}
+          locale={locale}
+          ui={ui}
+          rawAttractionsById={rawAttractionsById}
           selectedDate={selectedDate}
           focusAttractionId={focusAttractionId}
           onBack={navigateHome}
@@ -502,11 +553,11 @@ export function App() {
               <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-200">
                 <span>buysmarttickets.com</span>
                 <span aria-hidden="true">·</span>
-                <span>36 Top World Cities</span>
+                <span>{ui.hero.topWorldCities}</span>
                 <span aria-hidden="true">·</span>
-                <span>Includes Every City’s Most Famous Attractions, Museums &amp; Events</span>
+                <span>{ui.hero.includesAttractions}</span>
                 <span aria-hidden="true">·</span>
-                <span>Lowest Verified Ticket Prices</span>
+                <span>{ui.hero.lowestVerified}</span>
               </div>
 
               <div className="max-w-3xl">
@@ -514,11 +565,11 @@ export function App() {
                   className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
                   style={{ textWrap: 'balance' }}
                 >
-                  Skip-the-Line Museum Tickets &amp; Worldwide Attraction Passes at the Lowest Price.
+                  {ui.hero.headline}
                 </h1>
 
                 <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
-                  Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at the lowest verified price.
+                  {ui.hero.subheadline}
                 </p>
 
                 {/* Primary Destination & Attraction Search Bar */}
@@ -538,11 +589,11 @@ export function App() {
                         onFocus={() => setDropdownOpen(true)}
                         onChange={(e) => {
                           setSearchQuery(e.target.value);
-                          setNotAvailableNotice(null);
+                          setSearchNotFound(false);
                           setDropdownOpen(true);
                         }}
-                        placeholder="Search city or attraction (e.g. Rome, Paris, Colosseum, Acropolis)..."
-                        aria-label="Search destination city or attraction"
+                        placeholder={ui.hero.searchPlaceholder}
+                        aria-label={ui.hero.searchAriaLabel}
                         className="min-h-[46px] w-full bg-transparent px-3 py-2.5 text-base font-semibold text-[#0B132B] placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
                       />
                       {searchQuery && (
@@ -550,10 +601,10 @@ export function App() {
                           type="button"
                           onClick={() => {
                             setSearchQuery('');
-                            setNotAvailableNotice(null);
+                            setSearchNotFound(false);
                             setDropdownOpen(false);
                           }}
-                          aria-label="Clear search"
+                          aria-label={ui.hero.clearSearchAriaLabel}
                           className="mr-1 cursor-pointer rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                         >
                           <X className="h-4 w-4" />
@@ -565,28 +616,30 @@ export function App() {
                       type="submit"
                       className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-xl bg-[#FF5A1F] px-7 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap shrink-0"
                     >
-                      Find City
+                      {ui.hero.findCityBtn}
                     </button>
                   </form>
 
-                  {notAvailableNotice && (
+                  {searchNotFound && (
                     <div
                       role="status"
                       aria-live="polite"
                       className="mt-3 flex flex-col gap-2 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-bold text-amber-950 shadow-md sm:flex-row sm:items-center sm:justify-between"
                     >
-                      <span>{notAvailableNotice}</span>
+                      <span>{ui.hero.cityNotAvailable}</span>
                       <button
                         type="button"
                         onClick={() => {
                           setSearchQuery('');
-                          setNotAvailableNotice(null);
+                          setSearchNotFound(false);
                           setShowAllCities(true);
                           scrollToSection('cities-section');
                         }}
                         className="cursor-pointer text-left text-xs font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
                       >
-                        Browse all {CITIES.length} available cities ↓
+                        {formatTemplate(ui.hero.browseAllCities, {
+                          count: localizedCities.length,
+                        })}
                       </button>
                     </div>
                   )}
@@ -594,7 +647,7 @@ export function App() {
                   {dropdownOpen &&
                     searchQuery.trim().length > 0 &&
                     liveSuggestions.length > 0 &&
-                    !notAvailableNotice && (
+                    !searchNotFound && (
                       <div className="absolute left-0 right-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-slate-200 bg-white text-[#0B132B] shadow-2xl">
                         <ul role="listbox" className="divide-y divide-slate-100">
                           {liveSuggestions.map((city) => (
@@ -622,7 +675,7 @@ export function App() {
                                   </div>
                                 </div>
                                 <span className="text-xs font-bold text-[#0066FF] whitespace-nowrap">
-                                  Jump to city ↓
+                                  {ui.hero.jumpToCity}
                                 </span>
                               </button>
                             </li>
@@ -635,20 +688,20 @@ export function App() {
                 {/* Clear City-First Quick Jump Strip */}
                 <div className="mt-7">
                   <div className="mb-2.5 text-xs font-semibold text-amber-200">
-                    1. Jump directly to a popular city below — 2. Pick available ticket types inside:
+                    {ui.hero.quickJumpLabel}
                   </div>
                   <div className="flex flex-wrap gap-2">
                     {[
-                      { id: 'athens', spot: 'Acropolis' },
-                      { id: 'istanbul', spot: 'Hagia Sophia' },
-                      { id: 'london', spot: 'Big Ben & Tower' },
-                      { id: 'paris', spot: 'Eiffel & Louvre' },
-                      { id: 'rome', spot: 'Colosseum & Vatican' },
-                      { id: 'barcelona', spot: 'Sagrada Família' },
-                      { id: 'new-york', spot: 'Empire State & Liberty' },
-                      { id: 'tokyo', spot: 'Shibuya & TeamLab' },
-                    ].map((item) => {
-                      const city = CITIES.find((c) => c.id === item.id);
+                      'athens',
+                      'istanbul',
+                      'london',
+                      'paris',
+                      'rome',
+                      'barcelona',
+                      'new-york',
+                      'tokyo',
+                    ].map((cityId) => {
+                      const city = localizedCities.find((c) => c.id === cityId);
                       if (!city) return null;
                       return (
                         <button
@@ -661,7 +714,7 @@ export function App() {
                             {city.name}
                           </div>
                           <div className="text-[11px] opacity-85 whitespace-nowrap">
-                            {item.spot}
+                            {ui.hero.quickSpots[city.id] || city.landmark}
                           </div>
                         </button>
                       );
@@ -679,48 +732,60 @@ export function App() {
           >
             {/* Affiliate Disclosure Banner */}
             <aside
-              aria-label="Affiliate disclosure"
+              aria-label={ui.citiesGrid.affiliateDisclosureLabel}
               className="mb-8 flex flex-col gap-2 rounded-xl border border-blue-200 bg-blue-50/75 px-4 py-3 text-xs leading-relaxed text-slate-700 sm:flex-row sm:items-center sm:justify-between"
             >
               <p>
-                <strong className="text-[#0F2B6B]">Affiliate Disclosure:</strong>{' '}
-                BuySmartTickets.com may earn a commission from qualifying bookings made through our official partner links, at <strong>no extra cost to you</strong>.
+                <strong className="text-[#0F2B6B]">
+                  {ui.citiesGrid.affiliateDisclosureStrong}
+                </strong>{' '}
+                {ui.citiesGrid.affiliateDisclosureBodyPre}{' '}
+                <strong>{ui.citiesGrid.affiliateDisclosureBodyStrong}</strong>.
               </p>
               <button
                 type="button"
                 onClick={() => setLegalModalTab('disclaimer')}
                 className="cursor-pointer self-start text-xs font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] whitespace-nowrap sm:self-center"
               >
-                Read full disclosure
+                {ui.citiesGrid.readFullDisclosure}
               </button>
             </aside>
 
             <div className="flex flex-col gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#FF5A1F]">
-                  36 Top Tourist Cities Worldwide · Most Famous Attractions Included
+                  {ui.citiesGrid.kicker}
                 </p>
                 <h2
                   className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl"
                   style={{ textWrap: 'balance' }}
                 >
-                  Choose Your City for Skip-the-Line Museum Tickets &amp; Attraction Passes
+                  {ui.citiesGrid.heading}
                 </h2>
                 <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-                  Open any destination below to view our researched must-see landmarks, skip-the-line museum tickets, events, and European attraction passes at the lowest verified price.
+                  {ui.citiesGrid.subheading}
                 </p>
               </div>
 
               <div
                 role="tablist"
-                aria-label="Filter cities by region"
+                aria-label={ui.citiesGrid.filterAriaLabel}
                 className="inline-flex items-center gap-1 rounded-xl bg-slate-200/70 p-1 shrink-0"
               >
                 {(
                   [
-                    { id: 'All', label: `All (${CITIES.length})` },
-                    { id: 'Europe', label: `Europe (${europeCount})` },
-                    { id: 'Global', label: `Global (${globalCount})` },
+                    {
+                      id: 'All',
+                      label: `${ui.citiesGrid.regionAll} (${localizedCities.length})`,
+                    },
+                    {
+                      id: 'Europe',
+                      label: `${ui.citiesGrid.regionEurope} (${europeCount})`,
+                    },
+                    {
+                      id: 'Global',
+                      label: `${ui.citiesGrid.regionGlobal} (${globalCount})`,
+                    },
                   ] as const
                 ).map((tab) => {
                   const active = regionFilter === tab.id;
@@ -765,7 +830,7 @@ export function App() {
                     }`}
                   >
                     <a
-                      href={`/city/${city.id}`}
+                      href={buildLocalizedPath(locale, city.id)}
                       onClick={(e) => {
                         e.preventDefault();
                         openCity(city.id);
@@ -802,10 +867,15 @@ export function App() {
 
                         <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                           <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums whitespace-nowrap">
-                            From {formatPartnerAmount(lowestStartingPrice, partnerCurrency, Number.isInteger(lowestStartingPrice) ? 0 : 2)}
+                            {ui.citiesGrid.fromPricePrefix}{' '}
+                            {formatPartnerAmount(
+                              lowestStartingPrice,
+                              partnerCurrency,
+                              Number.isInteger(lowestStartingPrice) ? 0 : 2
+                            )}
                           </span>
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-nowrap">
-                            <span>See Tickets &amp; Availability</span>
+                            <span>{ui.citiesGrid.seeTicketsCta}</span>
                             <ArrowRight
                               className="h-4 w-4 transition-transform group-hover:translate-x-1"
                               aria-hidden="true"
@@ -838,8 +908,10 @@ export function App() {
                 >
                   <span>
                     {showAllCities
-                      ? 'Show Less'
-                      : `Show All Destinations (${visibleCities.length})`}
+                      ? ui.citiesGrid.showLess
+                      : formatTemplate(ui.citiesGrid.showAllDestinations, {
+                          count: visibleCities.length,
+                        })}
                   </span>
                   {showAllCities ? (
                     <ChevronUp className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
@@ -859,26 +931,26 @@ export function App() {
           >
             <div className="mb-10 flex flex-wrap items-center justify-center gap-x-3 gap-y-2 rounded-xl border border-blue-200/80 bg-blue-50/70 px-4 py-3 text-center text-xs font-semibold text-[#0F2B6B] sm:text-sm">
               <ShieldCheck className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-              <span>Official Partner Tickets</span>
+              <span>{ui.popular.trustPartnerTickets}</span>
               <span aria-hidden="true" className="text-[#FF5A1F]">•</span>
-              <span>Instant Mobile Delivery</span>
+              <span>{ui.popular.trustInstantMobile}</span>
               <span aria-hidden="true" className="text-[#FF5A1F]">•</span>
-              <span>Free Cancellation</span>
+              <span>{ui.popular.trustFreeCancellation}</span>
             </div>
 
             <div className="border-b border-slate-200 pb-5">
               <p className="text-xs font-semibold uppercase tracking-wider text-[#FF5A1F]">
-                Iconic Worldwide Landmarks · Priority Mobile Entry
+                {ui.popular.kicker}
               </p>
               <h2
                 id="popular-attractions-heading"
                 className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl"
                 style={{ textWrap: 'balance' }}
               >
-                Most Popular Attractions
+                {ui.popular.heading}
               </h2>
               <p className="mt-2 max-w-2xl text-sm text-slate-600 sm:text-base">
-                Jump straight to skip-the-line tickets for the world’s most visited monuments and landmarks.
+                {ui.popular.subheading}
               </p>
             </div>
 
@@ -923,21 +995,21 @@ export function App() {
                     <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
                       <div>
                         <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-                          From · per adult
+                          {ui.popular.fromPerAdult}
                         </span>
                         <span className="font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
                           {formatPartnerAmount(startingPrice, partnerCurrency, Number.isInteger(startingPrice) ? 0 : 2)}
                         </span>
                       </div>
                       <a
-                        href={`/city/${city.id}/${attraction.id}`}
+                        href={buildLocalizedPath(locale, city.id, attraction.id)}
                         onClick={(e) => {
                           e.preventDefault();
                           openCity(city.id, attraction.id);
                         }}
                         className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-nowrap shrink-0"
                       >
-                        Book Tickets
+                        {ui.popular.bookTickets}
                       </a>
                     </div>
                   </div>
@@ -954,13 +1026,13 @@ export function App() {
             <div className="rounded-2xl bg-gradient-to-r from-[#0F2B6B] via-[#0055E6] to-[#0077FF] p-8 text-white sm:p-12">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
-                  Your Choice, Lowest Price
+                  {ui.howItWorks.kicker}
                 </p>
                 <h2
                   className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
                   style={{ textWrap: 'balance' }}
                 >
-                  How BuySmartTickets Works for Travelers
+                  {ui.howItWorks.heading}
                 </h2>
               </div>
 
@@ -970,10 +1042,10 @@ export function App() {
                     01.
                   </div>
                   <h3 className="font-display mt-2 text-lg font-bold">
-                    Pick Your Destination City First
+                    {ui.howItWorks.step1Title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-                    Search or select any of our 36 top tourist cities worldwide to view its most famous landmarks, museums, events, and passes.
+                    {ui.howItWorks.step1Body}
                   </p>
                 </div>
 
@@ -982,10 +1054,10 @@ export function App() {
                     02.
                   </div>
                   <h3 className="font-display mt-2 text-lg font-bold">
-                    Pick Your Date, Ticket Type &amp; Guests
+                    {ui.howItWorks.step2Title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-                    Choose your visit date, select Skip-the-Line Fast-Track, Audio Guide, or Live Guided Tour (Standard Adult Tickets), and set the number of adults.
+                    {ui.howItWorks.step2Body}
                   </p>
                 </div>
 
@@ -994,10 +1066,10 @@ export function App() {
                     03.
                   </div>
                   <h3 className="font-display mt-2 text-lg font-bold">
-                    Book Directly on Partner Sites
+                    {ui.howItWorks.step3Title}
                   </h3>
                   <p className="mt-1.5 text-sm leading-relaxed text-white/90">
-                    Click Continue to Payment to open our top-selected, lowest-price partner checkout directly in a new tab with Card, Apple Pay, Google Pay, or PayPal and instant QR delivery.
+                    {ui.howItWorks.step3Body}
                   </p>
                 </div>
               </div>
@@ -1022,10 +1094,12 @@ export function App() {
                 BuySmartTickets<span className="text-[#FF5A1F]">.com</span>
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                <strong>Affiliate Disclosure:</strong> BuySmartTickets.com may earn a commission from qualifying bookings made through partner links on this site at no extra cost to you.
+                <strong>{ui.footer.affiliateDisclosureStrong}</strong>{' '}
+                {ui.footer.affiliateDisclosureBody}
               </p>
               <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                <strong>Legal Disclaimer:</strong> BuySmartTickets.com operates exclusively as an independent affiliate curation and referral website. We do not organize events, operate tours, or process payments directly. Full legal and operational responsibility for event organization, attraction entry, ticket fulfillment, and refunds rests solely with the authorized third-party ticket provider handling checkout.
+                <strong>{ui.footer.legalDisclaimerStrong}</strong>{' '}
+                {ui.footer.legalDisclaimerBody}
               </p>
 
               {/* Official Support Contact & Ticket Modification Clarification */}
@@ -1034,17 +1108,17 @@ export function App() {
                   <Mail className="mt-0.5 h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
                   <div>
                     <p>
-                      Need help or have partnership inquiries? Contact us at{' '}
+                      {ui.footer.contactPrompt}{' '}
                       <a
                         href="mailto:support@buysmarttickets.com"
                         className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
                       >
                         support@buysmarttickets.com
                       </a>{' '}
-                      — We respond within 24 hours.
+                      {ui.footer.respondWithin}
                     </p>
                     <p className="mt-1 text-[11px] text-slate-500">
-                      For existing ticket modifications or cancellations, please contact the booking provider listed on your confirmation voucher.
+                      {ui.footer.voucherNote}
                     </p>
                   </div>
                 </div>
@@ -1055,16 +1129,16 @@ export function App() {
               <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600">
                 <span className="inline-flex items-center gap-1.5 text-emerald-700">
                   <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-                  Lowest-Price First
+                  {ui.footer.lowestPriceFirst}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#0F2B6B]">
                   <Ticket className="h-4 w-4" aria-hidden="true" />
-                  Instant Mobile Entry
+                  {ui.footer.instantMobileEntry}
                 </span>
               </div>
 
               <nav
-                aria-label="Legal and compliance policies"
+                aria-label={ui.footer.legalNavAriaLabel}
                 className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-[#0F2B6B] md:justify-end"
               >
                 <button
@@ -1072,54 +1146,56 @@ export function App() {
                   onClick={() => setLegalModalTab('disclaimer')}
                   className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
-                  Legal Disclaimer
+                  {ui.footer.legalDisclaimerLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('privacy')}
                   className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
-                  Privacy Policy (GDPR)
+                  {ui.footer.privacyPolicyLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('cookies')}
                   className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
-                  Cookie Policy
+                  {ui.footer.cookiePolicyLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('terms')}
                   className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
-                  Terms of Use
+                  {ui.footer.termsOfUseLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCookieSettingsOpen(true)}
                   className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
-                  Cookie Settings
+                  {ui.footer.cookieSettingsLink}
                 </button>
               </nav>
             </div>
           </div>
 
           <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-400">
-            © 2026 BuySmartTickets.com · All rights reserved · 36 Destinations Worldwide
+            {ui.footer.copyright}
           </div>
         </div>
       </footer>
 
       <CookieConsentGate
         open={consentChoice === null || cookieSettingsOpen}
+        labels={ui.cookies}
         onAccept={handleAcceptCookies}
         onOpenLegal={setLegalModalTab}
       />
 
       <LegalModal
         activeTab={legalModalTab}
+        labels={ui.legal}
         onSelectTab={setLegalModalTab}
         onClose={() => setLegalModalTab(null)}
       />

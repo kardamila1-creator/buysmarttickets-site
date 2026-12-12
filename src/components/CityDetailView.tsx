@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
@@ -7,6 +7,8 @@ import {
   Clock,
   ExternalLink,
   Info,
+  Loader2,
+  Lock,
   Minus,
   Plus,
   Search,
@@ -17,6 +19,9 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { EN_UI, formatTemplate } from '../i18n';
+import { buildLocalizedPath } from '../i18n/routing';
+import { LOCALE_META, type LocaleCode, type LocaleUi } from '../i18n/types';
 import type {
   AttractionCategory,
   AttractionItem,
@@ -52,6 +57,9 @@ import {
 
 interface CityDetailViewProps {
   city: CityData;
+  locale?: LocaleCode;
+  ui?: LocaleUi;
+  rawAttractionsById?: Record<string, { title: string; subtitle: string }>;
   selectedDate: string;
   focusAttractionId?: string | null;
   onBack: () => void;
@@ -67,14 +75,11 @@ const CATEGORIES: Array<'All' | AttractionCategory> = [
   'City Passes',
 ];
 
-function formatSupportedPayments(methods: PaymentMethodId[]): string {
-  const labels: Record<PaymentMethodId, string> = {
-    card: 'Card',
-    apple_pay: 'Apple Pay',
-    google_pay: 'Google Pay',
-    paypal: 'PayPal',
-  };
-  return methods.map((m) => labels[m]).join(' · ');
+function formatSupportedPayments(
+  methods: PaymentMethodId[],
+  paymentLabels: LocaleUi['modal']['paymentMethods']
+): string {
+  return methods.map((m) => paymentLabels[m]).join(' · ');
 }
 
 function toMinutesOfDay(hhmm: string): number {
@@ -103,28 +108,34 @@ export interface SlotAvailabilityItem {
 function isFlexibleUnavailableOnDate(
   attraction: AttractionItem,
   dateKey: string,
-  now: Date
+  now: Date,
+  intlLocale: string,
+  modalLabels: LocaleUi['modal']
 ): { available: boolean; reason?: string } {
   const dateObj = parseLocalDateKey(dateKey);
   const weekday = dateObj.getDay();
   if (attraction.closedWeekdays?.includes(weekday)) {
-    const dayName = dateObj.toLocaleDateString('en-US', { weekday: 'long' });
-    return { available: false, reason: `Venue closed on ${dayName}s` };
+    const dayName = dateObj.toLocaleDateString(intlLocale, { weekday: 'long' });
+    return {
+      available: false,
+      reason: formatTemplate(modalLabels.closedWeekdayReason, { dayName }),
+    };
   }
   if (attraction.unavailableDates?.includes(dateKey)) {
-    return { available: false, reason: 'Sold out for this date' };
+    return { available: false, reason: modalLabels.soldOutDateReason };
   }
   const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
   const todayKey = toLocalDateKey(now);
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const durationKey = attraction.rawDuration || attraction.duration;
   if (
     dateKey === todayKey &&
-    !isMultiDayValidity(attraction.duration) &&
+    !isMultiDayValidity(durationKey) &&
     nowMinutes >= toMinutesOfDay(lastEntry)
   ) {
     return {
       available: false,
-      reason: `Last entry for today (${lastEntry}) has passed`,
+      reason: formatTemplate(modalLabels.lastEntryPassedReason, { lastEntry }),
     };
   }
   return { available: true };
@@ -133,7 +144,9 @@ function isFlexibleUnavailableOnDate(
 function findNextAvailableFlexibleDate(
   attraction: AttractionItem,
   fromDateKey: string,
-  now: Date
+  now: Date,
+  intlLocale: string,
+  modalLabels: LocaleUi['modal']
 ): string {
   const base = parseLocalDateKey(fromDateKey);
   for (let offset = 1; offset <= 14; offset++) {
@@ -143,7 +156,10 @@ function findNextAvailableFlexibleDate(
       base.getDate() + offset
     );
     const key = toLocalDateKey(candidate);
-    if (isFlexibleUnavailableOnDate(attraction, key, now).available) {
+    if (
+      isFlexibleUnavailableOnDate(attraction, key, now, intlLocale, modalLabels)
+        .available
+    ) {
       return key;
     }
   }
@@ -159,7 +175,9 @@ function getDateAvailabilitySummary(
   attraction: AttractionItem,
   dateKey: string,
   baseAvailability: 'Available' | 'Selling Fast',
-  now: Date
+  now: Date,
+  intlLocale: string,
+  modalLabels: LocaleUi['modal']
 ): {
   statusText: string;
   isSellingFast: boolean;
@@ -172,12 +190,18 @@ function getDateAvailabilitySummary(
   if (attraction.entryMode === 'flexible') {
     const openUntil = attraction.openingHours?.openUntil ?? '18:00';
     const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
-    const flexCheck = isFlexibleUnavailableOnDate(attraction, dateKey, now);
+    const flexCheck = isFlexibleUnavailableOnDate(
+      attraction,
+      dateKey,
+      now,
+      intlLocale,
+      modalLabels
+    );
     const isSellingFast = baseAvailability === 'Selling Fast' || !flexCheck.available;
     return {
       statusText: flexCheck.available
-        ? `Flexible Entry • Open until ${openUntil} (Last entry: ${lastEntry})`
-        : 'No availability for this date',
+        ? formatTemplate(modalLabels.flexibleEntryStatus, { openUntil, lastEntry })
+        : modalLabels.noAvailabilityDate,
       isSellingFast,
       slots: [],
       availableSlots: [],
@@ -248,15 +272,27 @@ function getDateAvailabilitySummary(
   const isSellingFast = isHighDemand || soldOutCount > 0;
   const allPassedToday = isToday && slots.length === 0;
   const noOpenSlots = availableSlots.length === 0;
+  const shortDate = formatShortDate(dateKey, intlLocale);
+  const soldOutSuffix =
+    soldOutCount > 0
+      ? formatTemplate(modalLabels.soldOutSuffix, { count: soldOutCount })
+      : '';
 
   return {
     statusText: allPassedToday
-      ? `No slots remaining today (${formatShortDate(dateKey)})`
+      ? formatTemplate(modalLabels.noSlotsRemainingTodayBadge, { date: shortDate })
       : noOpenSlots
-        ? `Sold out on ${formatShortDate(dateKey)}`
+        ? formatTemplate(modalLabels.soldOutOnBadge, { date: shortDate })
         : isSellingFast
-          ? `Selling Fast on ${formatShortDate(dateKey)} · ${availableSlots.length} open${soldOutCount > 0 ? ` · ${soldOutCount} sold out` : ''}`
-          : `Available on ${formatShortDate(dateKey)} · ${availableSlots.length} times open`,
+          ? formatTemplate(modalLabels.sellingFastBadge, {
+              date: shortDate,
+              open: availableSlots.length,
+              soldOutSuffix,
+            })
+          : formatTemplate(modalLabels.availableSlotsBadge, {
+              date: shortDate,
+              open: availableSlots.length,
+            }),
     isSellingFast: isSellingFast || noOpenSlots,
     slots,
     availableSlots,
@@ -267,12 +303,16 @@ function getDateAvailabilitySummary(
 
 export const CityDetailView: React.FC<CityDetailViewProps> = ({
   city,
+  locale = 'en',
+  ui = EN_UI,
+  rawAttractionsById,
   selectedDate,
   focusAttractionId,
   onBack,
   onAttractionChange,
   onOpenLegal,
 }) => {
+  const intlLocale = LOCALE_META[locale].intlLocale;
   const [categoryFilter, setCategoryFilter] = useState<'All' | AttractionCategory>(
     'All'
   );
@@ -290,6 +330,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   const [cardGuests, setCardGuests] = useState<Record<string, number>>({});
   const [isModalCalendarOpen, setIsModalCalendarOpen] = useState(false);
   const [openedPartners, setOpenedPartners] = useState<Record<string, string>>({});
+  const [redirectPending, setRedirectPending] = useState<{
+    partnerName: string;
+    url: string;
+    price: string;
+    secondsLeft: number;
+    ready: boolean;
+  } | null>(null);
+  const redirectLinkRef = useRef<HTMLAnchorElement | null>(null);
   const [now, setNow] = useState<Date>(() => new Date());
 
   const partnerCurrency = getPartnerCurrency(city.region);
@@ -337,13 +385,38 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   }, [city.attractions, focusAttractionId]);
 
   useEffect(() => {
+    if (!redirectPending || redirectPending.ready) return;
+    const tick = window.setTimeout(() => {
+      setRedirectPending((prev) => {
+        if (!prev || prev.ready) return prev;
+        if (prev.secondsLeft > 1) {
+          return { ...prev, secondsLeft: prev.secondsLeft - 1 };
+        }
+        return { ...prev, secondsLeft: 0, ready: true };
+      });
+    }, 1000);
+    return () => window.clearTimeout(tick);
+  }, [redirectPending]);
+
+  useEffect(() => {
+    if (!redirectPending?.ready) return;
+    redirectLinkRef.current?.click();
+    const closeTimer = window.setTimeout(() => {
+      setRedirectPending(null);
+    }, 600);
+    return () => window.clearTimeout(closeTimer);
+  }, [redirectPending?.ready]);
+
+  useEffect(() => {
     if (!activeModalAttractionId) return;
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
 
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        if (isModalCalendarOpen) {
+        if (redirectPending) {
+          setRedirectPending(null);
+        } else if (isModalCalendarOpen) {
           setIsModalCalendarOpen(false);
         } else {
           setActiveModalAttractionId(null);
@@ -356,16 +429,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [activeModalAttractionId, isModalCalendarOpen, onAttractionChange]);
+  }, [activeModalAttractionId, isModalCalendarOpen, redirectPending, onAttractionChange]);
 
   const openAttractionModal = (attractionId: string) => {
     setIsModalCalendarOpen(false);
+    setRedirectPending(null);
     setActiveModalAttractionId(attractionId);
     onAttractionChange?.(attractionId);
   };
 
   const closeAttractionModal = () => {
     setIsModalCalendarOpen(false);
+    setRedirectPending(null);
     setActiveModalAttractionId(null);
     onAttractionChange?.(null);
   };
@@ -395,13 +470,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         return false;
       }
       if (!q) return true;
-      const haystack = `${a.title} ${a.subtitle} ${a.description} ${a.category}`
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
+      const rawEn = rawAttractionsById?.[a.id];
+      const localizedCat = ui.cityDetail.categories[a.category] || a.category;
+      const haystack =
+        `${a.title} ${a.subtitle} ${a.description} ${a.category} ${localizedCat} ${rawEn?.title || ''} ${rawEn?.subtitle || ''}`
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
       return haystack.includes(q);
     });
-  }, [city.attractions, categoryFilter, attractionSearch]);
+  }, [city.attractions, categoryFilter, attractionSearch, rawAttractionsById, ui.cityDetail.categories]);
 
   const handleAffiliateClick = (
     attraction: AttractionItem,
@@ -450,7 +528,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     if (!modalAttraction) return null;
 
     const attraction = modalAttraction;
-    const optionTiers = getAttractionOptions(attraction);
+    const optionTiers = getAttractionOptions(attraction, ui.modal.options);
     const activeOptionId = selectedOptions[attraction.id] || optionTiers[0].id;
     const activeOption =
       optionTiers.find((opt) => opt.id === activeOptionId) || optionTiers[0];
@@ -467,7 +545,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       attraction,
       activeDate,
       baseAvailability,
-      now
+      now,
+      intlLocale,
+      ui.modal
     );
     const storedSlot = selectedSlots[attraction.id];
     const activeSlot = isFlexible
@@ -485,7 +565,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       cardGuestCount,
       'card',
       activeSlot,
-      partnerCurrency
+      partnerCurrency,
+      locale
     );
     const winner = evaluated[0];
     if (!winner) return null;
@@ -508,8 +589,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       attraction.category === 'Museums';
     const revealedPartnerName = openedPartners[attraction.id];
     const nextFlexibleDateKey = isFlexible
-      ? findNextAvailableFlexibleDate(attraction, activeDate, now)
+      ? findNextAvailableFlexibleDate(
+          attraction,
+          activeDate,
+          now,
+          intlLocale,
+          ui.modal
+        )
       : tomorrowKey;
+    const adultWord =
+      cardGuestCount === 1 ? ui.modal.adultSingular : ui.modal.adultPlural;
 
     return (
       <div
@@ -527,7 +616,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="text-[#0066FF]">{attraction.category}</span>
+                <span className="text-[#0066FF]">
+                  {ui.cityDetail.categories[attraction.category]}
+                </span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
                 <span className="text-emerald-700">{attraction.entryType}</span>
                 <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-xs font-bold text-[#0F2B6B]">
@@ -550,7 +641,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             <button
               type="button"
               onClick={closeAttractionModal}
-              aria-label={`Close ${attraction.title} ticket selection`}
+              aria-label={formatTemplate(ui.modal.closeAriaLabel, {
+                title: attraction.title,
+              })}
               className="flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-[#0B132B] transition-colors"
             >
               <X className="h-5 w-5" aria-hidden="true" />
@@ -567,14 +660,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               {supportsConcessionNotice && (
                 <p className="mt-2.5 flex items-start gap-1.5 border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-slate-500">
                   <Info className="mt-0.5 h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden="true" />
-                  <span>
-                    Online rate covers guaranteed Standard Adult Ticket entry. Reduced student or disability concessions (where offered at the venue) require valid photo ID or Student/Disability Certificate at the entrance.
-                  </span>
+                  <span>{ui.modal.concessionNotice}</span>
                 </p>
               )}
             </div>
 
-            {/* STEP 1 • SELECT DATE & TIME (Distinct soft blue/slate container, compact typography) */}
+            {/* STEP 1 • SELECT DATE & TIME */}
             <section
               aria-labelledby="step-1-heading"
               className="rounded-xl border border-blue-200/90 bg-blue-50/55 p-4"
@@ -585,10 +676,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]"
                 >
                   <CalendarIcon className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <span>STEP 1 • SELECT DATE &amp; TIME</span>
+                  <span>{ui.modal.step1Heading}</span>
                 </h3>
                 <span className="text-[11px] font-semibold text-slate-600">
-                  {isFlexible ? 'Flexible open-hour entry' : 'Timed entry slots'}
+                  {isFlexible ? ui.modal.flexibleOpenHourEntry : ui.modal.timedEntrySlots}
                 </span>
               </div>
 
@@ -596,7 +687,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 type="button"
                 onClick={() => setIsModalCalendarOpen((prev) => !prev)}
                 aria-expanded={isModalCalendarOpen}
-                aria-label={`Select visit date for ${attraction.title}`}
+                aria-label={formatTemplate(ui.modal.selectVisitDateAria, {
+                  title: attraction.title,
+                })}
                 className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border bg-white px-3.5 py-2 text-left transition-colors ${
                   isModalCalendarOpen
                     ? 'border-[#0066FF] ring-2 ring-[#0066FF]/20'
@@ -609,11 +702,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     aria-hidden="true"
                   />
                   <span className="truncate font-mono text-xs font-bold text-[#0F2B6B]">
-                    {formatReadableDate(activeDate)}
+                    {formatReadableDate(activeDate, intlLocale)}
                   </span>
                 </span>
                 <span className="text-xs font-bold text-[#FF5A1F] shrink-0">
-                  {isModalCalendarOpen ? 'Hide Calendar ▴' : 'Change Date ▾'}
+                  {isModalCalendarOpen ? ui.modal.hideCalendar : ui.modal.changeDate}
                 </span>
               </button>
 
@@ -628,6 +721,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       }));
                     }}
                     onClose={() => setIsModalCalendarOpen(false)}
+                    intlLocale={intlLocale}
+                    labels={ui.calendar}
                   />
                 </div>
               )}
@@ -641,11 +736,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         <div className="flex items-center gap-2 font-bold text-emerald-900">
                           <Clock className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
                           <span>
-                            Flexible Entry • Open until {openUntil} (Last entry: {lastEntry})
+                            {formatTemplate(ui.modal.flexibleEntryStatus, {
+                              openUntil,
+                              lastEntry,
+                            })}
                           </span>
                         </div>
                         <span className="text-[11px] font-semibold text-emerald-700">
-                          No fixed time slot required
+                          {ui.modal.noFixedSlotRequired}
                         </span>
                       </div>
                     </div>
@@ -655,9 +753,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       className="rounded-lg border border-rose-200 bg-rose-50/90 px-3 py-2.5 text-xs text-rose-950"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
-                        <span>No availability for this date</span>
+                        <span>{ui.modal.noAvailabilityDate}</span>
                         <span className="text-[11px] font-semibold text-rose-700">
-                          Open until {openUntil} (Last entry: {lastEntry})
+                          {formatTemplate(ui.modal.openUntilLabel, {
+                            openUntil,
+                            lastEntry,
+                          })}
                         </span>
                       </div>
                       {dateAvailability.flexibleUnavailableReason && (
@@ -675,7 +776,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         }
                         className="mt-2 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-xs font-bold text-white hover:bg-[#0066FF] transition-colors sm:w-auto"
                       >
-                        Select Next Available Date ({formatShortDate(nextFlexibleDateKey)})
+                        {formatTemplate(ui.modal.selectNextAvailableDate, {
+                          date: formatShortDate(nextFlexibleDateKey, intlLocale),
+                        })}
                       </button>
                     </div>
                   )
@@ -685,9 +788,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       <div className="flex items-center gap-1.5 font-semibold text-slate-600">
                         <Clock className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
                         <span>
-                          Available times on{' '}
+                          {ui.modal.availableTimesOn}{' '}
                           <strong className="text-[#0F2B6B]">
-                            {formatReadableDate(activeDate)}
+                            {formatReadableDate(activeDate, intlLocale)}
                           </strong>
                         </span>
                       </div>
@@ -715,13 +818,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 type="button"
                                 disabled
                                 aria-disabled="true"
-                                aria-label={`${slot} — No availability`}
-                                title="Sold out — No availability for this time slot"
+                                aria-label={`${slot} ${ui.modal.noAvailabilitySlot}`}
+                                title={ui.modal.soldOutSlotTitle}
                                 className="flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-100/90 px-3 py-1.5 font-mono text-xs font-semibold text-slate-400 tabular-nums"
                               >
                                 <span className="line-through">{slot}</span>
                                 <span className="font-sans text-[11px] font-bold text-rose-600/85">
-                                  — No availability
+                                  {ui.modal.noAvailabilitySlot}
                                 </span>
                               </button>
                             );
@@ -760,8 +863,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       >
                         <span>
                           {activeDate === todayKey
-                            ? 'No remaining time slots today — please select another date'
-                            : `No remaining time slots on ${formatShortDate(activeDate)} — please select another date`}
+                            ? ui.modal.noRemainingSlotsTodayMsg
+                            : formatTemplate(ui.modal.noRemainingSlotsDateMsg, {
+                                date: formatShortDate(activeDate, intlLocale),
+                              })}
                         </span>
                         <button
                           type="button"
@@ -783,8 +888,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           className="min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#0066FF] transition-colors shrink-0"
                         >
                           {activeDate === todayKey
-                            ? `Select Tomorrow (${formatShortDate(tomorrowKey)})`
-                            : 'Select Next Day'}
+                            ? formatTemplate(ui.modal.selectTomorrowBtn, {
+                                date: formatShortDate(tomorrowKey, intlLocale),
+                              })
+                            : ui.modal.selectNextDayBtn}
                         </button>
                       </div>
                     )}
@@ -793,7 +900,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
             </section>
 
-            {/* STEP 2 • CHOOSE TICKET & ADULTS (Crisp white frame with subtle shadow directly below Step 1) */}
+            {/* STEP 2 • CHOOSE TICKET & ADULTS */}
             <section
               aria-labelledby="step-2-heading"
               className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
@@ -804,7 +911,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]"
                 >
                   <Ticket className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <span>STEP 2 • CHOOSE TICKET TYPE</span>
+                  <span>{ui.modal.step2Heading}</span>
                 </h3>
                 <span className="text-xs font-semibold text-slate-600">
                   {activeOption.summary}
@@ -823,7 +930,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     cardGuestCount,
                     'card',
                     activeSlot,
-                    partnerCurrency
+                    partnerCurrency,
+                    locale
                   )[0];
                   const tierPrice = tierEval?.offer.priceEur ?? 0;
                   const isSelected = activeOption.id === tier.id;
@@ -849,14 +957,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </span>
                       <div className="mt-2 flex w-full items-baseline justify-between gap-2 border-t border-slate-200/70 pt-1.5">
                         <span className="text-[11px] font-semibold text-slate-600">
-                          Standard Adult Ticket
+                          {ui.cityDetail.standardAdultTicket}
                         </span>
                         <span
                           className={`font-mono text-sm font-semibold tabular-nums shrink-0 sm:text-[15px] ${
                             isSelected ? 'text-[#0F2B6B]' : 'text-[#0B132B]'
                           }`}
                         >
-                          {formatPartnerAmount(tierPrice, partnerCurrency, 0)} / adult
+                          {formatPartnerAmount(tierPrice, partnerCurrency, 0)} {ui.modal.perAdultShort}
                         </span>
                       </div>
                     </button>
@@ -865,7 +973,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
             </section>
 
-            {/* STANDALONE CONTAINER: NUMBER OF ADULTS (Visually distinct pale slate-blue panel) */}
+            {/* STANDALONE CONTAINER: NUMBER OF ADULTS */}
             <section
               aria-labelledby="adults-counter-heading"
               className="rounded-xl border border-slate-300/90 bg-[#EDF2F8] p-4 shadow-xs sm:p-5"
@@ -877,10 +985,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-[#0F2B6B]"
                   >
                     <Users className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                    <span>Number of Adults</span>
+                    <span>{ui.modal.numberOfAdultsHeading}</span>
                   </h3>
                   <p className="mt-1 text-xs font-medium text-slate-600">
-                    Standard Adult Ticket · {attraction.entryType} in {partnerCurrency}
+                    {formatTemplate(ui.modal.adultsSubtitle, {
+                      entryType: attraction.entryType,
+                      currency: partnerCurrency,
+                    })}
                   </p>
                 </div>
 
@@ -897,7 +1008,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         ),
                       }))
                     }
-                    aria-label={`Decrease adults for ${attraction.title}`}
+                    aria-label={formatTemplate(ui.modal.decreaseAdultsAria, {
+                      title: attraction.title,
+                    })}
                     className={`flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border text-[#0F2B6B] transition-colors ${
                       cardGuestCount <= 1
                         ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
@@ -912,7 +1025,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       {cardGuestCount}
                     </span>
                     <span className="text-sm font-bold text-[#0F2B6B]">
-                      {cardGuestCount === 1 ? 'Adult' : 'Adults'}
+                      {adultWord}
                     </span>
                   </div>
 
@@ -928,7 +1041,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         ),
                       }))
                     }
-                    aria-label={`Increase adults for ${attraction.title}`}
+                    aria-label={formatTemplate(ui.modal.increaseAdultsAria, {
+                      title: attraction.title,
+                    })}
                     className={`flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border transition-colors ${
                       cardGuestCount >= 12
                         ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
@@ -951,11 +1066,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   id="order-summary-heading"
                   className="text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]"
                 >
-                  Order Summary
+                  {ui.modal.orderSummaryHeading}
                 </h3>
                 <div className="flex items-baseline gap-1.5 text-sm font-semibold text-[#0B132B] tabular-nums">
                   <span className="text-xs font-semibold text-emerald-700">
-                    Lowest Verified Price:
+                    {ui.modal.lowestVerifiedPrice}
                   </span>
                   <span className="font-mono">
                     {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
@@ -968,49 +1083,54 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       )}
                     </span>
                   )}
-                  <span className="text-xs font-semibold text-slate-700">/ adult</span>
+                  <span className="text-xs font-semibold text-slate-700">
+                    {ui.modal.perAdultShort}
+                  </span>
                 </div>
               </div>
 
               <dl className="mt-2.5 divide-y divide-slate-100 text-xs">
                 <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-center sm:justify-between">
-                  <dt className="font-medium text-slate-500">Ticket Type</dt>
+                  <dt className="font-medium text-slate-500">
+                    {ui.modal.ticketTypeLabel}
+                  </dt>
                   <dd className="font-bold text-[#0F2B6B]">
-                    Standard Adult Ticket · {activeOption.label}
+                    {ui.cityDetail.standardAdultTicket} · {activeOption.label}
                   </dd>
                 </div>
 
                 <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-center sm:justify-between">
                   <dt className="font-medium text-slate-500">
-                    {isFlexible ? 'Visit Date & Entry' : 'Date & Time'}
+                    {isFlexible ? ui.modal.visitDateAndEntryLabel : ui.modal.dateAndTimeLabel}
                   </dt>
                   <dd className="font-mono font-bold text-[#0B132B] tabular-nums">
                     {isFlexible
                       ? dateAvailability.flexibleAvailable
-                        ? `${formatShortDate(activeDate)} · Flexible (Last entry ${lastEntry})`
-                        : `${formatShortDate(activeDate)} · No availability for this date`
+                        ? `${formatShortDate(activeDate, intlLocale)} · ${formatTemplate(ui.modal.flexibleShort, { lastEntry })}`
+                        : `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noAvailabilityDate}`
                       : activeSlot
-                        ? `${formatShortDate(activeDate)} · ${activeSlot}`
+                        ? `${formatShortDate(activeDate, intlLocale)} · ${activeSlot}`
                         : activeDate === todayKey
-                          ? `${formatShortDate(activeDate)} · No slots left today`
-                          : `${formatShortDate(activeDate)} · No availability`}
+                          ? `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noSlotsLeftTodayShort}`
+                          : `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noAvailabilityShort}`}
                   </dd>
                 </div>
 
                 <div className="flex items-center justify-between py-2">
-                  <dt className="font-medium text-slate-500">Adults</dt>
+                  <dt className="font-medium text-slate-500">
+                    {ui.modal.adultsLabel}
+                  </dt>
                   <dd className="font-mono font-bold text-[#0B132B] tabular-nums">
-                    {cardGuestCount} {cardGuestCount === 1 ? 'Adult' : 'Adults'}
+                    {cardGuestCount} {adultWord}
                   </dd>
                 </div>
               </dl>
 
-              {/* Prominent Total Price Highlight in Official Partner Currency + Currency Converter */}
+              {/* Prominent Total Price Highlight */}
               <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3.5">
-                {/* Clear dark per-adult calculation breakdown directly above Total Price */}
                 <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-blue-200/80 pb-2 text-sm font-semibold text-[#0B132B] tabular-nums">
                   <span className="font-mono">
-                    {cardGuestCount} {cardGuestCount === 1 ? 'Adult' : 'Adults'} ×{' '}
+                    {cardGuestCount} {adultWord} ×{' '}
                     {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
                   </span>
                   <span className="text-xs font-bold text-[#0F2B6B]">
@@ -1021,10 +1141,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div>
                     <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
-                      Total Price
+                      {ui.modal.totalPriceLabel}
                     </div>
                     <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF]">
-                      {partnerCurrency} · Charged in Partner Currency
+                      {formatTemplate(ui.modal.chargedInPartnerCurrency, {
+                        currency: partnerCurrency,
+                      })}
                     </div>
                   </div>
                   <div className="text-right shrink-0">
@@ -1039,14 +1161,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </div>
                 </div>
 
-                {/* Subtle Currency Converter Selector & Indicative Estimate */}
+                {/* Currency Converter Selector & Indicative Estimate */}
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-blue-200/80 pt-2.5">
                   <div className="flex items-center gap-2">
                     <label
                       htmlFor={`modal-currency-select-${attraction.id}`}
                       className="text-[11px] font-semibold text-slate-600"
                     >
-                      Estimate in:
+                      {ui.modal.estimateInLabel}
                     </label>
                     <select
                       id={`modal-currency-select-${attraction.id}`}
@@ -1054,7 +1176,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       onChange={(e) =>
                         setDisplayCurrency(e.target.value as DisplayCurrency)
                       }
-                      aria-label={`Convert total price currency for ${attraction.title}`}
+                      aria-label={formatTemplate(ui.modal.convertCurrencyAria, {
+                        title: attraction.title,
+                      })}
                       className="min-h-[36px] cursor-pointer rounded-md border border-blue-200 bg-white px-2 py-1 font-mono text-xs font-bold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
                     >
                       {CURRENCY_OPTIONS.map((curr) => (
@@ -1068,18 +1192,24 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {formatApproxConverted(
                       totalNumeric,
                       partnerCurrency,
-                      displayCurrency
+                      displayCurrency,
+                      ui.modal.approxPrefix,
+                      intlLocale
                     )}
                   </div>
                 </div>
               </div>
 
               <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
-                Payment is processed in our partner&apos;s checkout currency. Converted amounts are indicative and the final price on our partner&apos;s page may vary slightly due to live exchange rates or local taxes.
+                {ui.modal.currencyDisclaimer}
               </p>
 
               <div className="mt-3 text-[11px] font-medium text-slate-500">
-                Direct Partner Checkout: {formatSupportedPayments(winner.partner.paymentMethods)}
+                {ui.modal.directPartnerCheckout}{' '}
+                {formatSupportedPayments(
+                  winner.partner.paymentMethods,
+                  ui.modal.paymentMethods
+                )}
               </div>
 
               <div className="mt-4">
@@ -1091,7 +1221,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       aria-disabled="true"
                       className="flex min-h-[50px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-200 px-4 py-3 text-center text-sm font-extrabold text-slate-500"
                     >
-                      No availability for this date
+                      {ui.modal.noAvailabilityDate}
                     </button>
                     <button
                       type="button"
@@ -1103,7 +1233,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       }
                       className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-[#0066FF] transition-colors"
                     >
-                      Select {formatShortDate(nextFlexibleDateKey)} to Book
+                      {formatTemplate(ui.modal.selectDateToBook, {
+                        date: formatShortDate(nextFlexibleDateKey, intlLocale),
+                      })}
                     </button>
                   </div>
                 ) : !isFlexible && dateAvailability.availableSlots.length === 0 ? (
@@ -1129,43 +1261,54 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   >
                     <span>
                       {activeDate === todayKey
-                        ? `Select Tomorrow (${formatShortDate(tomorrowKey)}) to Book`
-                        : 'Select Next Day to Book'}
+                        ? formatTemplate(ui.modal.selectTomorrowToBook, {
+                            date: formatShortDate(tomorrowKey, intlLocale),
+                          })
+                        : ui.modal.selectNextDayToBook}
                     </span>
                   </button>
                 ) : (
-                  <a
-                    href={winner.affiliateDeepLink}
-                    target="_blank"
-                    rel="nofollow sponsored noopener"
-                    onClick={() =>
+                  <button
+                    type="button"
+                    onClick={() => {
                       handleAffiliateClick(
                         attraction,
                         winner,
                         activeOption,
                         cardGuestCount
-                      )
-                    }
-                    className="flex min-h-[50px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors"
+                      );
+                      setRedirectPending({
+                        partnerName: winner.partner.name,
+                        url: winner.affiliateDeepLink,
+                        price: formattedTotalPrice,
+                        secondsLeft: 2,
+                        ready: false,
+                      });
+                    }}
+                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors"
                   >
-                    <span>Continue to Payment · {formattedTotalPrice}</span>
+                    <span>
+                      {formatTemplate(ui.modal.continueToPayment, {
+                        price: formattedTotalPrice,
+                      })}
+                    </span>
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </a>
+                  </button>
                 )}
 
                 {/* 3 Trust Badges Below Payment Button */}
                 <ul className="mt-3 grid grid-cols-1 gap-1.5 border-t border-slate-200/80 pt-3 text-[11px] font-semibold text-slate-600 sm:grid-cols-3">
                   <li className="flex items-center gap-1.5">
                     <Smartphone className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
-                    <span>Instant Digital Ticket</span>
+                    <span>{ui.modal.trustInstantTicket}</span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#0F2B6B] shrink-0" aria-hidden="true" />
-                    <span>Official Partner Checkout</span>
+                    <span>{ui.modal.trustOfficialCheckout}</span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
-                    <span>Free Cancellation (24h)</span>
+                    <span>{ui.modal.trustFreeCancellation}</span>
                   </li>
                 </ul>
               </div>
@@ -1180,13 +1323,96 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     aria-hidden="true"
                   />
                   <span>
-                    Authorized Merchant Checkout:{' '}
-                    <strong>{revealedPartnerName}</strong>. Payment processing, ticket issuance, cancellations &amp; refunds are handled directly by {revealedPartnerName}.
+                    {formatTemplate(ui.modal.authorizedMerchantNotice, {
+                      partner: revealedPartnerName,
+                    })}
                   </span>
                 </div>
               )}
             </section>
           </div>
+
+          {redirectPending && (
+            <div
+              role="alertdialog"
+              aria-modal="true"
+              aria-labelledby="partner-redirect-title"
+              aria-describedby="partner-redirect-desc"
+              onClick={(e) => e.stopPropagation()}
+              className="absolute inset-0 z-20 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
+            >
+              <div className="w-full max-w-md rounded-2xl border border-blue-200 bg-white p-6 text-center shadow-2xl">
+                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#0066FF]">
+                  {redirectPending.ready ? (
+                    <Lock className="h-6 w-6 text-emerald-600" aria-hidden="true" />
+                  ) : (
+                    <Loader2 className="h-6 w-6 animate-spin text-[#0066FF]" aria-hidden="true" />
+                  )}
+                </div>
+
+                <h3
+                  id="partner-redirect-title"
+                  className="font-display mt-3 text-lg font-extrabold text-[#0F2B6B]"
+                >
+                  {formatTemplate(ui.modal.redirectTitle, {
+                    partner: redirectPending.partnerName,
+                  })}
+                </h3>
+
+                <p
+                  id="partner-redirect-desc"
+                  className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-700"
+                >
+                  {ui.modal.redirectResponsibilityMessage}
+                </p>
+
+                <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-[#0066FF]">
+                  <span>
+                    {redirectPending.ready
+                      ? ui.modal.redirectReadyNote
+                      : formatTemplate(ui.modal.redirectCountdownNote, {
+                          seconds: redirectPending.secondsLeft,
+                        })}
+                  </span>
+                </div>
+
+                <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200">
+                  <div
+                    className={`h-full rounded-full bg-[#FF5A1F] transition-all duration-1000 ${
+                      redirectPending.ready
+                        ? 'w-full'
+                        : redirectPending.secondsLeft === 1
+                          ? 'w-2/3'
+                          : 'w-1/3'
+                    }`}
+                  />
+                </div>
+
+                <div className="mt-5 flex flex-col gap-2 sm:flex-row">
+                  <a
+                    ref={redirectLinkRef}
+                    href={redirectPending.url}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    onClick={() => {
+                      window.setTimeout(() => setRedirectPending(null), 150);
+                    }}
+                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors"
+                  >
+                    <span>{ui.modal.redirectContinueBtn}</span>
+                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setRedirectPending(null)}
+                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+                  >
+                    {ui.modal.redirectCancelBtn}
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
@@ -1199,7 +1425,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
             <a
-              href="/"
+              href={buildLocalizedPath(locale)}
               onClick={(e) => {
                 e.preventDefault();
                 onBack();
@@ -1207,10 +1433,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-extrabold text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0 sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>All 36 Cities</span>
+              <span>{ui.cityDetail.allCitiesBtn}</span>
             </a>
             <span className="text-xs font-bold text-slate-500 sm:hidden">
-              {filteredAttractions.length}/{city.attractions.length} in {city.name}
+              {formatTemplate(ui.cityDetail.experiencesInCityShort, {
+                filtered: filteredAttractions.length,
+                total: city.attractions.length,
+                city: city.name,
+              })}
             </span>
           </div>
 
@@ -1224,15 +1454,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 type="search"
                 value={attractionSearch}
                 onChange={(e) => setAttractionSearch(e.target.value)}
-                placeholder={`Search landmark in ${city.name}...`}
-                aria-label={`Search landmark or attraction in ${city.name}`}
+                placeholder={formatTemplate(ui.cityDetail.searchPlaceholder, {
+                  city: city.name,
+                })}
+                aria-label={formatTemplate(ui.cityDetail.searchAriaLabel, {
+                  city: city.name,
+                })}
                 className="min-h-[44px] w-full bg-transparent px-2.5 py-2 text-sm font-medium text-[#0B132B] placeholder:text-slate-400 focus:outline-none"
               />
               {attractionSearch && (
                 <button
                   type="button"
                   onClick={() => setAttractionSearch('')}
-                  aria-label="Clear landmark search"
+                  aria-label={ui.cityDetail.clearSearchAriaLabel}
                   className="mr-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
@@ -1240,7 +1474,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               )}
             </div>
             <span className="hidden text-xs font-bold text-slate-500 whitespace-nowrap sm:inline">
-              {filteredAttractions.length} of {city.attractions.length}
+              {formatTemplate(ui.cityDetail.experiencesOfTotal, {
+                filtered: filteredAttractions.length,
+                total: city.attractions.length,
+              })}
             </span>
           </div>
         </div>
@@ -1256,14 +1493,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>{city.landmark}</span>
                 <span aria-hidden="true">·</span>
-                <span>{city.attractions.length} Experiences Available</span>
+                <span>
+                  {formatTemplate(ui.cityDetail.experiencesAvailable, {
+                    count: city.attractions.length,
+                  })}
+                </span>
               </div>
 
               <h1
                 className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
                 style={{ textWrap: 'balance' }}
               >
-                {city.name} Skip-the-Line Museum Tickets &amp; Attraction Passes
+                {formatTemplate(ui.cityDetail.heroHeading, { city: city.name })}
               </h1>
 
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
@@ -1273,15 +1514,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/95">
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span>Choose Standard, Audio Guide, or Guided Tour</span>
+                  <span>{ui.cityDetail.bulletOptions}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span>Lowest available price guaranteed</span>
+                  <span>{ui.cityDetail.bulletLowestPrice}</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Ticket className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span>Instant mobile QR tickets</span>
+                  <span>{ui.cityDetail.bulletInstantQr}</span>
                 </div>
               </div>
             </div>
@@ -1303,7 +1544,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="text-xs font-semibold text-slate-600">
-              Available ticket types in {city.name}:
+              {formatTemplate(ui.cityDetail.availableTicketTypesIn, {
+                city: city.name,
+              })}
             </div>
             <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1">
               {CATEGORIES.map((cat) => {
@@ -1324,7 +1567,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           : 'cursor-pointer text-slate-700 hover:text-[#0B132B]'
                     }`}
                   >
-                    {cat} ({count})
+                    {ui.cityDetail.categories[cat]} ({count})
                   </button>
                 );
               })}
@@ -1341,16 +1584,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 id="city-attractions-heading"
                 className="font-display text-base font-bold text-[#0F2B6B] sm:text-lg"
               >
-                Curated {city.name} Essentials · Best &amp; Most Cost-Effective Ticket Selected
+                {formatTemplate(ui.cityDetail.curatedHeading, { city: city.name })}
               </h2>
               <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                Click any experience below to select your visit date, entry time, ticket option, and number of adults. <strong>Affiliate Disclosure:</strong> We may earn a commission from qualifying bookings made through our outgoing partner links at no extra cost to you.{' '}
+                {ui.cityDetail.curatedBodyPrefix}{' '}
+                <strong>{ui.cityDetail.affiliateDisclosureStrong}</strong>{' '}
+                {ui.cityDetail.curatedBodyDisclosure}{' '}
                 <button
                   type="button"
                   onClick={() => onOpenLegal('disclaimer')}
                   className="cursor-pointer font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
-                  Read Disclosure
+                  {ui.cityDetail.readDisclosureBtn}
                 </button>
               </p>
             </div>
@@ -1362,8 +1607,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center">
             <p className="text-base font-semibold text-slate-700">
               {attractionSearch.trim()
-                ? `No attractions matching "${attractionSearch.trim()}" in ${city.name}.`
-                : 'No experiences found in this category.'}
+                ? formatTemplate(ui.cityDetail.noAttractionsMatch, {
+                    query: attractionSearch.trim(),
+                    city: city.name,
+                  })
+                : ui.cityDetail.noExperiencesCategory}
             </p>
             <button
               type="button"
@@ -1373,7 +1621,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               }}
               className="mt-4 min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-5 py-2.5 text-sm font-semibold text-white"
             >
-              Show All Experiences
+              {ui.cityDetail.showAllExperiencesBtn}
             </button>
           </div>
         ) : (
@@ -1382,10 +1630,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               const lowestEval = getAttractionLowestOffer(
                 city,
                 attraction,
-                partnerCurrency
+                partnerCurrency,
+                locale
               );
               const adultPrice = lowestEval?.offer.priceEur ?? 0;
               const isFlexible = attraction.entryMode === 'flexible';
+              const attractionHref = buildLocalizedPath(
+                locale,
+                city.id,
+                attraction.id
+              );
 
               return (
                 <article
@@ -1398,13 +1652,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <div className="flex items-center justify-between gap-2">
                       <div className="flex min-w-0 items-center gap-1.5 text-xs font-semibold">
                         <span className="truncate text-[#0066FF]">
-                          {attraction.category}
+                          {ui.cityDetail.categories[attraction.category]}
                         </span>
                         <span aria-hidden="true" className="text-slate-300">
                           ·
                         </span>
                         <span className="truncate text-emerald-700">
-                          {isFlexible ? 'Flexible Entry' : 'Timed Entry'}
+                          {isFlexible
+                            ? ui.cityDetail.flexibleEntryLabel
+                            : ui.cityDetail.timedEntryLabel}
                         </span>
                       </div>
 
@@ -1419,7 +1675,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                     {/* Title Link + Clamped Description for Uniform Height */}
                     <a
-                      href={`/city/${city.id}/${attraction.id}`}
+                      href={attractionHref}
                       onClick={(e) => {
                         e.preventDefault();
                         openAttractionModal(attraction.id);
@@ -1444,27 +1700,27 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <div className="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
                     <div>
                       <div className="text-[11px] font-semibold text-slate-600">
-                        Standard Adult Ticket
+                        {ui.cityDetail.standardAdultTicket}
                       </div>
                       <div className="mt-0.5 flex items-baseline gap-1 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
                         <span>
                           {formatPartnerAmount(adultPrice, partnerCurrency, Number.isInteger(adultPrice) ? 0 : 2)}
                         </span>
                         <span className="font-sans text-xs font-semibold text-slate-700">
-                          / adult
+                          {ui.cityDetail.perAdultUnit}
                         </span>
                       </div>
                     </div>
 
                     <a
-                      href={`/city/${city.id}/${attraction.id}`}
+                      href={attractionHref}
                       onClick={(e) => {
                         e.preventDefault();
                         openAttractionModal(attraction.id);
                       }}
                       className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-nowrap shrink-0"
                     >
-                      <span>Select Tickets</span>
+                      <span>{ui.cityDetail.selectTicketsBtn}</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </a>
                   </div>
@@ -1475,7 +1731,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         )}
       </section>
 
-      <ProductFaq />
+      <ProductFaq heading={ui.faq.heading} items={ui.faq.items} />
 
       {renderBookingModal()}
     </main>

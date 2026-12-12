@@ -36,6 +36,21 @@
     ],
     "redirects": [
       {
+        "source": "/en",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/en/",
+        "destination": "/",
+        "type": 301
+      },
+      {
+        "source": "/en/:path*",
+        "destination": "/:path*",
+        "type": 301
+      },
+      {
         "source": "/city/london/london-madame-tussauds",
         "destination": "/city/london/london-madame-tussauds-london",
         "type": 301
