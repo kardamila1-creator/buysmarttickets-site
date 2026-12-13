@@ -348,7 +348,7 @@ export const DE_UI: LocaleUi = {
       openEntrySummary:
         'Jederzeit während der Öffnungszeiten mit Sofort-QR-Code eintreten',
       timedEntryLabel: 'Zeitfenster Mobile-Ticket',
-      timedEntrySummary: 'Garantiertes Zeitfenster mit sofortigem QR-Code',
+      timedEntrySummary: 'Reserviertes Zeitfenster mit sofortigem QR-Code',
       entryAudioLabel: 'Eintritt + Digitaler Audioguide',
       entryAudioSummary: 'Kuratierte Audiobeiträge direkt auf Ihrem Smartphone',
       smallGroupLabel: 'Kleingruppen-Führung',
@@ -389,7 +389,8 @@ export const DE_UI: LocaleUi = {
     items: [
       {
         question: 'Gelten diese Tickets für Standard-Erwachsene? Gibt es ermäßigte Tarife?',
-        answer: 'Alle online gezeigten Tarife sind garantierte Standard-Erwachsenentickets mit Sofortbestätigung. Falls ein Museum ermäßigte Tickets für Studierende oder Menschen mit Behinderung anbietet, erfordern diese an der Kasse bzw. beim Einlass einen gültigen amtlichen Ausweis oder Studierenden-/Schwerbehindertenausweis.',
+        answer: 'Alle online gezeigten Tarife sind verifizierte
+ Standard-Erwachsenentickets mit Sofortbestätigung. Falls ein Museum ermäßigte Tickets für Studierende oder Menschen mit Behinderung anbietet, erfordern diese an der Kasse bzw. beim Einlass einen gültigen amtlichen Ausweis oder Studierenden-/Schwerbehindertenausweis.',
       },
       {
         question: 'Erhalte ich meine Tickets sofort aufs Handy?',
@@ -515,7 +516,8 @@ export const DE_UI: LocaleUi = {
   },
   descriptionTemplates: {
     idealForGuests:
-      'Ideal für Reisende, die garantierten Mobile-Einlass und unkomplizierten Zugang in {city} wünschen.',
+      'Ideal für Reisende, die reservierten
+ Mobile-Einlass und unkomplizierten Zugang in {city} wünschen.',
     visitLetsYou:
       'Ihr Besuch ermöglicht Ihnen, {subtitle} ohne langes Warten an den üblichen Ticketschaltern zu erleben.',
     bookAhead:
@@ -538,7 +540,8 @@ export const DE_UI: LocaleUi = {
     eventsAndTours: [
       'Wählen Sie Ihr bevorzugtes Zeitfenster für den bestätigten mobilen Check-in und planen Sie ca. {range} für das gesamte Erlebnis ein.',
       'Reservieren Sie Ihre genaue Uhrzeit vorab mit sofortiger E-Ticket-Bestätigung; die Dauer beträgt üblicherweise {range}.',
-      'Ihr digitaler Voucher sichert eine garantierte Startzeit und Treffpunktdaten für eine Gesamtdauer von rund {range}.',
+      'Ihr digitaler Voucher sichert einereservierte
+  Startzeit und Treffpunktdaten für eine Gesamtdauer von rund {range}.',
     ],
     timedEntry: [
       'Ein gewähltes Zeitfenster beschleunigt den Einlass vorbei an den Kassenwarteschlangen; die meisten Besucher verbringen {range} innen.',
@@ -738,7 +741,8 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'Schottland, GB',
     landmark: 'Edinburgh Castle & Royal Mile',
     tagline:
-      'Garantierten Einlass zu Edinburgh Castle, Palace of Holyroodhouse und Royal Yacht Britannia buchen oder alle drei im Royal Edinburgh 48h Ticket kombinieren.',
+      'Reservierten
+ Einlass zu Edinburgh Castle, Palace of Holyroodhouse und Royal Yacht Britannia buchen oder alle drei im Royal Edinburgh 48h Ticket kombinieren.',
     cityPageIntro:
       'Steigen Sie in historische Underground Vaults hinab, verkosten Sie Scotch Whisky an der Royal Mile oder reisen Sie in die Highlands zum Loch Ness.',
   },
