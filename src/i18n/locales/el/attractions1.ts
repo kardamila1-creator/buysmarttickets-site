@@ -208,7 +208,7 @@ export const EL_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-harry-potter-warner': [
     'Harry Potter Warner Bros. Studio Tour + Πούλμαν',
     'Επιστροφή με πούλμαν από Victoria στα αυθεντικά σκηνικά',
-    'Μπείτε στη Μεγάλη Αίθουσα, τη Διαγώνιο Αλέα και την Αποβάθρα 9¾ με εγγυημένη ώρα στο στούντιο',
+    'Μπείτε στη Μεγάλη Αίθουσα, τη Διαγώνιο Αλέα και την Αποβάθρα 9¾ με επιβεβαιωμένη ώρα εισόδου στο στούντιο',
   ],
   'london-london-explorer-pass': [
     'London Go City All-Inclusive Πάσο 2 Ημερών',

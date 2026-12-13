@@ -207,7 +207,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-harry-potter-warner': [
     'Studios Harry Potter Warner Bros. + Car Aller-Retour',
     'Autocar direct depuis Victoria jusqu’aux décors originaux',
-    'Entrez dans la Grande Salle, le Chemin de Traverse et le Quai 9¾ avec créneau garanti et transfert inclus',
+    'Entrez dans la Grande Salle, le Chemin de Traverse et le Quai 9¾ avec créneau confirmé et transfert inclus',
   ],
   'london-london-explorer-pass': [
     'London Go City Pass Tout Inclus 2 Jours',
@@ -243,7 +243,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Musée du Louvre – Entrée Coupe-File Horodatée',
-    'Accès garanti Pyramide vers Joconde & Victoire de Samothrace',
+    'Accès réservé Pyramide vers Joconde & Victoire de Samothrace',
     'Entrez dans le musée le plus visité au monde à votre créneau choisi sans attendre dans la file générale',
   ],
   'paris-eiffel-tower-summit': [
@@ -413,7 +413,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'barcelona-park-guell': [
     'Park Güell Zone Monumentale – Billet Horodaté',
     'Salamandre en mosaïque, banc ondulé & vue sur Barcelone',
-    'Admission garantie à heure choisie dans le parc coloré de Gaudí face à la mer Méditerranée',
+    'Admission horodatée à heure choisie dans le parc coloré de Gaudí face à la mer Méditerranée',
   ],
   'barcelona-casa-batllo': [
     'Casa Batlló 10D Gaudí Dome Experience',
@@ -490,7 +490,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'amsterdam-van-gogh-canal': [
     'Musée Van Gogh + Croisière de 1 Heure sur les Canaux',
     'Tournesols, Amandier en fleurs & bateau UNESCO',
-    'Entrée garantie au musée associée à une croisière détendue de 60 minutes sous verrière le long des façades',
+    'Entrée confirmée au musée associée à une croisière détendue de 60 minutes sous verrière le long des façades',
   ],
   'amsterdam-heineken-experience': [
     'Heineken Experience – Visite Interactive de la Brasserie',
@@ -653,7 +653,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'florence-accademia-david': [
     'Galerie de l’Accademia – Coupe-File (David de Michel-Ange)',
-    'Accès horodaté garanti face au David original en marbre',
+    'Accès horodaté réservé face au David original en marbre',
     'Entrez par la file réservée Porte 1 pour admirer la statue de 5 mètres et les Esclaves inachevés',
   ],
   'florence-brunelleschi-dome': [
@@ -699,7 +699,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'florence-florence-pass': [
     'Florence Digital Pass (Offices + Accademia + Duomo)',
     'Les trois sites incontournables de Florence réunis',
-    'Garantissez vos créneaux pour le David, les Offices et le complexe du Duomo au meilleur tarif groupé',
+    'Réservez vos créneaux pour le David, les Offices et le complexe du Duomo en un seul pass',
   ],
   'florence-galileo-museum-florence': [
     'Museo Galileo (Histoire des Sciences) – Entrée',

@@ -166,7 +166,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   // Munich
   'munich-neuschwanstein-skip': [
     'Schloss Neuschwanstein & Linderhof – Tagestour',
-    'Expressbus ab München-Zentrum + garantierter Einlass',
+    'Expressbus ab München-Zentrum + festes Zeitfenster',
     'Besuchen Sie König Ludwigs II. Märchenschloss in den Alpen und Schloss Linderhof mit fester Führungszeit',
   ],
   'munich-munich-residenz': [

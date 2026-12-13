@@ -8,7 +8,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'lisbon-pena-palace-sintra': [
     'Palazzo della Pena e Parco di Sintra: Prioritario',
     'Colorato palazzo romantico in cima alla collina',
-    'Ingresso garantito a orario per esplorare le mura gialle e cremisi sopra le foreste di Sintra.',
+    'Ingresso riservato a orario per esplorare le mura gialle e cremisi sopra le foreste di Sintra.',
   ],
   'lisbon-belem-tower': [
     'Torre di Belém: Biglietto d’Ingresso',
@@ -167,7 +167,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'munich-neuschwanstein-skip': [
     'Castello di Neuschwanstein e Linderhof: Tour da Monaco',
     'Pullman espresso dal centro + ingresso al castello',
-    'Visita il fiabesco castello alpino di Re Ludovico II e Palazzo Linderhof con orario garantito.',
+    'Visita il fiabesco castello alpino di Re Ludovico II e Palazzo Linderhof con orario confermato.',
   ],
   'munich-munich-residenz': [
     'Residenza di Monaco e Tesoro Reale: Biglietto',

@@ -207,7 +207,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-harry-potter-warner': [
     'Harry Potter Warner Bros. Studio Tour + Bustransfer',
     'Direktbus ab Victoria zu den originalen Filmsets',
-    'Betreten Sie die Große Halle, Winkelgasse und Gleis 9¾ mit garantiertem Zeitfenster und Rückfahrt',
+    'Betreten Sie die Große Halle, Winkelgasse und Gleis 9¾ mit reserviertem Zeitfenster und Rückfahrt',
   ],
   'london-london-explorer-pass': [
     'London Go City All-Inclusive 2-Tage-Pass',

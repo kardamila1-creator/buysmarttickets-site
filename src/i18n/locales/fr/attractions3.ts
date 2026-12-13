@@ -863,7 +863,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'los-angeles-the-broad-downtown-la': [
     'Musée The Broad & Balade Art Downtown LA',
     'Salles infinies de Kusama, Warhol & Angels Flight',
-    'Parcours artistique à Bunker Hill garantissant votre entrée horodatée dans l’écrin alvéolé',
+    'Parcours artistique à Bunker Hill incluant votre entrée horodatée dans l’écrin alvéolé',
   ],
   'los-angeles-grammy-museum-la': [
     'GRAMMY Museum L.A. LIVE – Entrée Interactive',

@@ -207,7 +207,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-harry-potter-warner': [
     'Harry Potter Warner Bros. Studio Tour + Bus',
     'Trasferimento A/R da Victoria ai set originali',
-    'Entra nella Sala Grande, a Diagon Alley e al Binario 9¾ con ingresso garantito a orario e trasporto diretto.',
+    'Entra nella Sala Grande, a Diagon Alley e al Binario 9¾ con ingresso confermato a orario e trasporto diretto.',
   ],
   'london-london-explorer-pass': [
     'London Go City All-Inclusive Pass 2 Giorni',
@@ -243,7 +243,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // paris
   'paris-louvre-priority': [
     'Museo del Louvre: Ingresso Salta la Fila a Orario',
-    'Accesso garantito alla Piramide per Monna Lisa e Nike',
+    'Accesso riservato alla Piramide per Monna Lisa e Nike',
     'Entra nel museo più visitato al mondo nella fascia oraria scelta senza attendere nella coda ordinaria.',
   ],
   'paris-eiffel-tower-summit': [
@@ -413,7 +413,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'barcelona-park-guell': [
     'Park Güell Zona Monumentale: Biglietto a Orario',
     'Salamandra a mosaico, panca ondulata e vista città',
-    'Accesso garantito a orario nel colorato parco collinare di Gaudí affacciato su Barcellona e sul mare.',
+    'Accesso riservato a orario nel colorato parco collinare di Gaudí affacciato su Barcellona e sul mare.',
   ],
   'barcelona-casa-batllo': [
     'Casa Batlló: Esperienza 10D Gaudí Dome',
@@ -490,7 +490,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'amsterdam-van-gogh-canal': [
     'Museo Van Gogh + Crociera di 1 Ora sui Canali',
     'Girasoli, Mandorlo in fiore e battello sui canali UNESCO',
-    'Ingresso garantito al museo abbinato a una rilassante crociera in battello vetrato tra le case storiche.',
+    'Ingresso confermato al museo abbinato a una rilassante crociera in battello vetrato tra le case storiche.',
   ],
   'amsterdam-heineken-experience': [
     'Heineken Experience: Birrificio Interattivo',
@@ -653,7 +653,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'florence-accademia-david': [
     'Galleria dell’Accademia: Salta la Fila (David di Michelangelo)',
-    'Ingresso garantito a orario al David originale',
+    'Ingresso riservato a orario al David originale',
     'Accedi dalla corsia riservata Porta 1 per ammirare da vicino il David alto 5 metri e i Prigioni incompiuti.',
   ],
   'florence-brunelleschi-dome': [
