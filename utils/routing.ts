@@ -72,7 +72,7 @@ export function getAttractionOptions(
             ? uiOptions?.openEntrySummary ||
               'Enter any time within opening hours with instant QR code'
             : uiOptions?.timedEntrySummary ||
-              'Guaranteed entry slot with instant QR code',
+              'Confirmed entry slot with instant QR code',
           priceDeltaEur: 0,
           freeCancellation: true,
         },
@@ -103,7 +103,7 @@ export function getAttractionOptions(
           label: uiOptions?.standardAccessLabel || 'Standard Access',
           summary:
             uiOptions?.standardAccessSummary ||
-            'Reserved seat or tour spot at the lowest price',
+            'Reserved seat or tour spot at official partner rates',
           priceDeltaEur: 0,
           freeCancellation: true,
         },
@@ -307,8 +307,8 @@ function buildPartnerDeepLink(
 
 /**
  * Silent Smart Routing Engine for buysmarttickets.com:
- * 1. Customer First: Finds the absolute lowest verified ticket price.
- * 2. Owner Tie-Breaker: Whenever multiple partners tie on the lowest customer price,
+ * 1. Customer First: Evaluates official partner rates across authorized ticket providers.
+ * 2. Owner Tie-Breaker: Whenever multiple partners share identical customer pricing,
  *    automatically selects the partner with the highest commission rate,
  *    longest cookie window, and strongest EPC conversion score.
  * Note: Commission percentages and internal scoring are never exposed in customer UI.

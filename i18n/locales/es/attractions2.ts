@@ -8,7 +8,7 @@ export const ES_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'lisbon-pena-palace-sintra': [
     'Palacio da Pena y Parque de Sintra – Entrada Prioritaria',
     'Colorido palacio romántico en la cima y terrazas',
-    'Turno garantizado para explorar las almenas amarillas y carmesíes sobre los bosques de Sintra',
+    'Turno reservado para explorar las almenas amarillas y carmesíes sobre los bosques de Sintra',
   ],
   'lisbon-belem-tower': [
     'Torre de Belém – Entrada Oficial',
@@ -167,7 +167,7 @@ export const ES_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'munich-neuschwanstein-skip': [
     'Excursión al Castillo de Neuschwanstein y Linderhof',
     'Autocar exprés desde Múnich + entrada al castillo',
-    'Visita el castillo alpino de cuento del rey Luis II y el Palacio de Linderhof con visita interior garantizada',
+    'Visita el castillo alpino de cuento del rey Luis II y el Palacio de Linderhof con visita interior confirmada',
   ],
   'munich-munich-residenz': [
     'Residencia de Múnich y Tesoro Real – Entrada',
@@ -252,7 +252,7 @@ export const ES_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Entra en la imponente catedral y sube en ascensor hasta las terrazas talladas de mármol sobre Milán',
   ],
   'milan-last-supper-guaranteed': [
-    'La Última Cena de Da Vinci – Entrada Garantizada',
+    'La Última Cena de Da Vinci – Entrada Reservada con Hora',
     'Visita con hora reservada en Santa Maria delle Grazie',
     'Asegura tu escaso turno horario para contemplar el célebre fresco del siglo XV de Leonardo da Vinci',
   ],

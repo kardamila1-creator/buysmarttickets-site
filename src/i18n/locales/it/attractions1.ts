@@ -699,7 +699,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'florence-florence-pass': [
     'Firenze Pass Digitale (Uffizi + Accademia + Duomo)',
     'I tre massimi monumenti di Firenze in un unico pacchetto',
-    'Assicurati fasce orarie riservate per David, Uffizi e complesso del Duomo alla migliore tariffa combinata.',
+    'Assicurati fasce orarie riservate per David, Uffizi e complesso del Duomo alle tariffe ufficiali dei partner.',
   ],
   'florence-galileo-museum-florence': [
     'Museo Galileo (Storia della Scienza)',

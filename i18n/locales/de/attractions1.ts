@@ -207,7 +207,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-harry-potter-warner': [
     'Harry Potter Warner Bros. Studio Tour + Bustransfer',
     'Direktbus ab Victoria zu den originalen Filmsets',
-    'Betreten Sie die Große Halle, Winkelgasse und Gleis 9¾ mit garantiertem Zeitfenster und Rückfahrt',
+    'Betreten Sie die Große Halle, Winkelgasse und Gleis 9¾ mit reserviertem Zeitfenster und Rückfahrt',
   ],
   'london-london-explorer-pass': [
     'London Go City All-Inclusive 2-Tage-Pass',
@@ -243,7 +243,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Louvre – Zeitfenster-Ticket Ohne Anstehen',
-    'Garantierter Pyramideneinlass zu Mona Lisa & Nike',
+    'Reservierter Pyramideneinlass zu Mona Lisa & Nike',
     'Betreten Sie das meistbesuchte Museum der Welt zu Ihrer gewählten Zeit ohne Warten an der Kasse',
   ],
   'paris-eiffel-tower-summit': [
@@ -336,7 +336,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'rome-borghese-gallery': [
     'Galleria Borghese – Reserviertes Zeitfenster-Ticket',
     'Bernini-Skulpturen & Caravaggio-Gemälde in der Villa Borghese',
-    'Garantiertes 2-Stunden-Zeitfenster für Apollo und Daphne, Berninis David und Canovas Pauline Bonaparte',
+    'Reserviertes 2-Stunden-Zeitfenster für Apollo und Daphne, Berninis David und Canovas Pauline Bonaparte',
   ],
   'rome-pantheon-rome': [
     'Pantheon Rom – Schnelleinlass + Audioguide',
@@ -413,7 +413,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'barcelona-park-guell': [
     'Park Güell Monumentalzone – Zeitfenster-Ticket',
     'Mosaikeidechse, geschwungene Bank & Stadtpanorama',
-    'Garantierter Zeiteinlass in Gaudís farbenfrohen Hügelpark mit Weitblick über Barcelona und das Mittelmeer',
+    'Reservierter Zeiteinlass in Gaudís farbenfrohen Hügelpark mit Weitblick über Barcelona und das Mittelmeer',
   ],
   'barcelona-casa-batllo': [
     'Casa Batlló 10D Gaudí Dome Experience',
@@ -490,7 +490,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'amsterdam-van-gogh-canal': [
     'Van Gogh Museum + 1-Std.-Grachtenfahrt',
     'Sonnenblumen, Mandelblüte & UNESCO-Kanalrundfahrt',
-    'Garantierter Museumseinlass kombiniert mit einer entspannten 60-minütigen Glasbootfahrt vorbei an Giebelhäusern',
+    'Bestätigter Museumseinlass kombiniert mit einer entspannten 60-minütigen Glasbootfahrt vorbei an Giebelhäusern',
   ],
   'amsterdam-heineken-experience': [
     'Heineken Experience – Interaktive Brauerei-Tour',
@@ -653,7 +653,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'florence-accademia-david': [
     'Galleria dell’Accademia – Ohne Anstehen (Michelangelos David)',
-    'Garantiertes Zeitfenster zum originalen Marmor-David',
+    'Reserviertes Zeitfenster zum originalen Marmor-David',
     'Betreten Sie durch den reservierten Eingang 1 die Tribuna unter Michelangelos 5 Meter hoher Statue',
   ],
   'florence-brunelleschi-dome': [
@@ -699,7 +699,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'florence-florence-pass': [
     'Florenz Digital Pass (Uffizien + Accademia + Dom)',
     'Alle drei großen Florenz-Highlights in einem Paket',
-    'Sichern Sie Zeitfenster für David, die Uffizien und den Domkomplex gemeinsam zum besten Paketpreis',
+    'Sichern Sie Zeitfenster für David, die Uffizien und den Domkomplex gemeinsam zu offiziellen Partnertarifen',
   ],
   'florence-galileo-museum-florence': [
     'Museo Galileo (Wissenschaftsgeschichte) – Eintritt',

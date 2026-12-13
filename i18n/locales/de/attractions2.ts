@@ -8,7 +8,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'lisbon-pena-palace-sintra': [
     'Palácio da Pena & Park von Sintra – Prioritätsticket',
     'Farbenfroher romantischer Höhenpalast & Terrassen',
-    'Garantiertes Einlass-Zeitfenster für die gelben und roten Zinnen hoch über den Wäldern von Sintra',
+    'Reserviertes Einlass-Zeitfenster für die gelben und roten Zinnen hoch über den Wäldern von Sintra',
   ],
   'lisbon-belem-tower': [
     'Torre de Belém – Eintrittsticket',
@@ -166,7 +166,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   // Munich
   'munich-neuschwanstein-skip': [
     'Schloss Neuschwanstein & Linderhof – Tagestour',
-    'Expressbus ab München-Zentrum + garantierter Einlass',
+    'Expressbus ab München-Zentrum + festes Zeitfenster',
     'Besuchen Sie König Ludwigs II. Märchenschloss in den Alpen und Schloss Linderhof mit fester Führungszeit',
   ],
   'munich-munich-residenz': [
@@ -252,7 +252,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Betreten Sie die gewaltige Kathedrale und fahren Sie per Lift auf die geschnitzten Marmorterrassen',
   ],
   'milan-last-supper-guaranteed': [
-    'Da Vincis Letztes Abendmahl – Garantierter Einlass',
+    'Da Vincis Letztes Abendmahl – Reserviertes Zeitfenster',
     'Zeitfenster-Besuch in Santa Maria delle Grazie',
     'Sichern Sie eines der raren Zeitfenster vor Leonardo da Vincis berühmtem Wandgemälde aus dem 15. Jh.',
   ],

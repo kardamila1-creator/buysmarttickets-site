@@ -8,7 +8,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'lisbon-pena-palace-sintra': [
     'Palazzo della Pena e Parco di Sintra: Prioritario',
     'Colorato palazzo romantico in cima alla collina',
-    'Ingresso garantito a orario per esplorare le mura gialle e cremisi sopra le foreste di Sintra.',
+    'Ingresso riservato a orario per esplorare le mura gialle e cremisi sopra le foreste di Sintra.',
   ],
   'lisbon-belem-tower': [
     'Torre di Belém: Biglietto d’Ingresso',
@@ -167,7 +167,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'munich-neuschwanstein-skip': [
     'Castello di Neuschwanstein e Linderhof: Tour da Monaco',
     'Pullman espresso dal centro + ingresso al castello',
-    'Visita il fiabesco castello alpino di Re Ludovico II e Palazzo Linderhof con orario garantito.',
+    'Visita il fiabesco castello alpino di Re Ludovico II e Palazzo Linderhof con orario confermato.',
   ],
   'munich-munich-residenz': [
     'Residenza di Monaco e Tesoro Reale: Biglietto',
@@ -252,7 +252,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Entra nell’immensa cattedrale e sali in ascensore sulle terrazze scolpite affacciate su Milano.',
   ],
   'milan-last-supper-guaranteed': [
-    'Ultima Cena di Leonardo da Vinci: Ingresso Garantito',
+    'Ultima Cena di Leonardo da Vinci: Ingresso Riservato a Orario',
     'Visita a orario dentro Santa Maria delle Grazie',
     'Assicurati i rari biglietti a orario per ammirare dal vivo il celebre affresco vinciano del XV secolo.',
   ],
@@ -331,7 +331,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'edinburgh-edinburgh-castle': [
     'Castello di Edimburgo: Ingresso Riservato + Audioguida',
     'Gioielli della Corona di Scozia e Pietra del Destino',
-    'Garantisci il tuo ingresso su Castle Rock per visitare la Cappella di Santa Margherita e la Sala Grande.',
+    'Prenota il tuo ingresso su Castle Rock per visitare la Cappella di Santa Margherita e la Sala Grande.',
   ],
   'edinburgh-palace-holyrood': [
     'Palazzo di Holyroodhouse: Biglietto d’Ingresso',

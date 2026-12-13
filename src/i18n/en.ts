@@ -5,15 +5,15 @@ export const EN_UI: LocaleUi = {
   seo: {
     homeTitle: 'BuySmartTickets | Skip-the-Line Museum Tickets & City Passes',
     homeDescription:
-      'Compare skip-the-line museum tickets, attraction passes, and guided tours across 36 top cities worldwide at the lowest verified price.',
+      'Compare skip-the-line museum tickets, attraction passes, and guided tours across 36 top cities worldwide at official partner rates with instant entry.',
     cityTitleTemplate:
       '{city} Skip-the-Line Tickets & Attraction Passes | BuySmartTickets',
     cityDescriptionTemplate:
-      '{tagline} Book {topSpots} at the lowest verified price.',
+      '{tagline} Book {topSpots} at official partner rates.',
     attractionTitleTemplate:
       '{attraction} Tickets – Skip the Line & Fast Entry | BuySmartTickets',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} in {city}. Book fast entry at the lowest price.',
+      '{description} {entryType} · {duration} in {city}. Book fast entry at official partner rates.',
     cityItemListTemplate:
       '{city} Skip-the-Line Museum Tickets & Attraction Passes',
     homeItemListName:
@@ -21,7 +21,7 @@ export const EN_UI: LocaleUi = {
     ticketsSuffix: 'Tickets',
     breadcrumbHome: 'Home',
     productReviewBody:
-      'Smooth skip-the-line mobile QR entry for {attraction} in {city}. Instant confirmation at the lowest verified partner rate with clear instructions.',
+      'Smooth skip-the-line mobile QR entry for {attraction} in {city}. Instant confirmation at official partner rates with clear instructions.',
     productReviewAuthor: 'Elena K.',
   },
   header: {
@@ -38,11 +38,11 @@ export const EN_UI: LocaleUi = {
     topWorldCities: '36 Top World Cities',
     includesAttractions:
       'Includes Every City’s Most Famous Attractions, Museums & Events',
-    lowestVerified: 'Lowest Verified Ticket Prices',
+    lowestVerified: 'Official Partner Rates',
     headline:
-      'Skip-the-Line Museum Tickets & Worldwide Attraction Passes at the Lowest Price.',
+      'Skip-the-Line Museum Tickets & Worldwide Attraction Passes with Instant Entry.',
     subheadline:
-      'Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at the lowest verified price.',
+      'Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at official partner rates.',
     searchPlaceholder:
       'Search city or attraction (e.g. Rome, Paris, Colosseum, Acropolis)...',
     searchAriaLabel: 'Search destination city or attraction',
@@ -75,7 +75,7 @@ export const EN_UI: LocaleUi = {
     heading:
       'Choose Your City for Skip-the-Line Museum Tickets & Attraction Passes',
     subheading:
-      'Open any destination below to view our researched must-see landmarks, skip-the-line museum tickets, events, and European attraction passes at the lowest verified price.',
+      'Open any destination below to view our researched must-see landmarks, skip-the-line museum tickets, events, and European attraction passes from authorized ticket providers.',
     filterAriaLabel: 'Filter cities by region',
     regionAll: 'All',
     regionEurope: 'Europe',
@@ -97,7 +97,7 @@ export const EN_UI: LocaleUi = {
     bookTickets: 'Book Tickets',
   },
   howItWorks: {
-    kicker: 'Your Choice, Lowest Price',
+    kicker: 'Your Choice, Official Rates',
     heading: 'How BuySmartTickets Works for Travelers',
     step1Title: 'Pick Your Destination City First',
     step1Body:
@@ -107,7 +107,7 @@ export const EN_UI: LocaleUi = {
       'Choose your visit date, select Skip-the-Line Fast-Track, Audio Guide, or Live Guided Tour (Standard Adult Tickets), and set the number of adults.',
     step3Title: 'Book Directly on Partner Sites',
     step3Body:
-      'Click Continue to Payment to open our top-selected, lowest-price partner checkout directly in a new tab with Card, Apple Pay, Google Pay, or PayPal and instant QR delivery.',
+      'Click Continue to Payment to open our top-selected, authorized partner checkout directly in a new tab with Card, Apple Pay, Google Pay, or PayPal and instant QR delivery.',
   },
   footer: {
     affiliateDisclosureStrong: 'Affiliate Disclosure:',
@@ -120,7 +120,7 @@ export const EN_UI: LocaleUi = {
     respondWithin: '— We respond within 24 hours.',
     voucherNote:
       'For existing ticket modifications or cancellations, please contact the booking provider listed on your confirmation voucher.',
-    lowestPriceFirst: 'Lowest-Price First',
+    lowestPriceFirst: 'Official Partner Rates',
     instantMobileEntry: 'Instant Mobile Entry',
     legalNavAriaLabel: 'Legal and compliance policies',
     legalDisclaimerLink: 'Legal Disclaimer',
@@ -142,11 +142,11 @@ export const EN_UI: LocaleUi = {
     heroHeading:
       '{city} Skip-the-Line Museum Tickets & Attraction Passes',
     bulletOptions: 'Choose Standard, Audio Guide, or Guided Tour',
-    bulletLowestPrice: 'Lowest available price guaranteed',
+    bulletLowestPrice: 'Official partner rates with instant entry',
     bulletInstantQr: 'Instant mobile QR tickets',
     availableTicketTypesIn: 'Available ticket types in {city}:',
     curatedHeading:
-      'Curated {city} Essentials · Best & Most Cost-Effective Ticket Selected',
+      'Curated {city} Essentials · Official Partner Tickets Selected',
     curatedBodyPrefix:
       'Click any experience below to select your visit date, entry time, ticket option, and number of adults.',
     affiliateDisclosureStrong: 'Affiliate Disclosure:',
@@ -182,7 +182,7 @@ export const EN_UI: LocaleUi = {
   modal: {
     closeAriaLabel: 'Close {title} ticket selection',
     concessionNotice:
-      'Online rate covers guaranteed Standard Adult Ticket entry. Reduced student or disability concessions (where offered at the venue) require valid photo ID or Student/Disability Certificate at the entrance.',
+      'Online rate covers verified Standard Adult Ticket entry. Reduced student or disability concessions (where offered at the venue) require valid photo ID or Student/Disability Certificate at the entrance.',
     step1Heading: 'STEP 1 • SELECT DATE & TIME',
     flexibleOpenHourEntry: 'Flexible open-hour entry',
     timedEntrySlots: 'Timed entry slots',
@@ -221,7 +221,7 @@ export const EN_UI: LocaleUi = {
     adultSingular: 'Adult',
     adultPlural: 'Adults',
     orderSummaryHeading: 'Order Summary',
-    lowestVerifiedPrice: 'Lowest Verified Price:',
+    lowestVerifiedPrice: 'Official Partner Rate:',
     ticketTypeLabel: 'Ticket Type',
     visitDateAndEntryLabel: 'Visit Date & Entry',
     dateAndTimeLabel: 'Date & Time',
@@ -272,14 +272,14 @@ export const EN_UI: LocaleUi = {
       openEntrySummary:
         'Enter any time within opening hours with instant QR code',
       timedEntryLabel: 'Timed Mobile Entry',
-      timedEntrySummary: 'Guaranteed entry slot with instant QR code',
+      timedEntrySummary: 'Confirmed entry slot with instant QR code',
       entryAudioLabel: 'Entry + Digital Audio Guide',
       entryAudioSummary: 'Curated highlight commentary on your smartphone',
       smallGroupLabel: 'Small-Group Guided Visit',
       smallGroupSummary: 'Skip-the-line entry with live art & history expert',
       standardAccessLabel: 'Standard Access',
       standardAccessSummary:
-        'Reserved seat or tour spot at the lowest price',
+        'Reserved seat or tour spot at official partner rates',
       flexibleRescheduleLabel: 'Flexible Reschedule',
       flexibleRescheduleSummary:
         'Change date or time up to 2 hours before start',
@@ -315,7 +315,7 @@ export const EN_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Cookie preferences',
     message:
-      'We use essential & referral cookies to keep booking links working and show live official partner rates.',
+      'We use essential & referral cookies to keep booking links working and display current official partner rates.',
     cookiePolicy: 'Cookie Policy',
     privacyPolicy: 'Privacy Policy',
     cookieSettingsBtn: 'Cookie Settings',
@@ -355,10 +355,10 @@ export const EN_UI: LocaleUi = {
       heading: 'Affiliate-Only Role & Third-Party Organizer Responsibility',
       p1Lead: 'BuySmartTickets.com operates',
       p1Body:
-        'exclusively as an independent affiliate curation and referral guide. Through our own research, we select the best-value skip-the-line museum tickets, attraction passes, tours, and event options and connect travelers directly to authorized third-party ticketing checkouts at the lowest available price.',
+        'exclusively as an independent affiliate curation and referral guide. Through our own research, we select skip-the-line museum tickets, attraction passes, tours, and event options and connect travelers directly to authorized third-party ticketing checkouts at official partner rates. Final ticket prices and availability are determined dynamically by the official ticket provider at checkout.',
       p2Strong: 'Selection & Ranking Transparency (EU Omnibus Directive):',
       p2Body:
-        'For each experience, BuySmartTickets.com presents the single lowest verified customer ticket price available among our vetted authorized ticketing partners. When multiple partners match on the exact same lowest customer price, selection considers partner checkout reliability, cancellation flexibility, and affiliate partnership terms—at zero extra cost to you.',
+        'For each experience, BuySmartTickets.com highlights official partner rates available through our vetted authorized ticketing providers. Final ticket prices and availability are determined dynamically by the official ticket provider at checkout, and selection considers partner checkout reliability, cancellation flexibility, and affiliate partnership terms—at zero extra cost to you.',
       p3Strong: 'No Direct Ticket Sales or Event Organization:',
       p3Body:
         'BuySmartTickets.com does not sell tickets directly, organize or stage any events, manage attractions, operate tours, or process credit card or PayPal payments. Every booking is concluded exclusively between you and the authorized third-party ticket provider whose legal identity is presented upon checkout handoff.',
@@ -397,7 +397,7 @@ export const EN_UI: LocaleUi = {
       p2Body:
         'Help us understand city demand, device usability (iOS, Android, Desktop), and preferred payment wallets without storing personal identity or card details.',
       p3Start: 'You can choose between',
-      p3Accept: 'Accept & Continue',
+      p3Accept: 'Accept All',
       p3Or: 'or',
       p3Essential: 'Essential Only',
       p3End:
@@ -407,7 +407,7 @@ export const EN_UI: LocaleUi = {
       heading: 'Terms of Use, Pricing & Cancellations',
       p1Strong: '1. Price & Availability Accuracy:',
       p1Body:
-        'Displayed ticket prices reflect the lowest verified starting rates at the time of our latest research. Final availability, timed entry slots, and exact currency conversions are confirmed live on the partner’s checkout page prior to payment.',
+        'Displayed ticket prices reflect indicative official partner rates at the time of our latest update. Final ticket prices and availability, timed entry slots, and exact currency conversions are determined dynamically by the official ticket provider at checkout prior to payment.',
       p2Strong: '2. Cancellations & Refunds:',
       p2Body:
         'Cancellation windows (such as 24-hour free cancellation) and rescheduling rules are set by each attraction operator and displayed clearly before you pay on the partner checkout page.',
@@ -418,7 +418,7 @@ export const EN_UI: LocaleUi = {
   },
   descriptionTemplates: {
     idealForGuests:
-      'Ideal for travelers who want guaranteed mobile entry and straightforward access in {city}.',
+      'Ideal for travelers who want confirmed mobile entry and straightforward access in {city}.',
     visitLetsYou:
       'Your visit lets you {subtitle} without the hassle of waiting in standard ticket-desk lines.',
     bookAhead:
@@ -441,7 +441,7 @@ export const EN_UI: LocaleUi = {
     eventsAndTours: [
       'Select your preferred departure slot for confirmed mobile check-in, and set aside around {range} for the full experience.',
       'Reserve your exact time slot in advance with instant e-ticket confirmation; the experience typically runs {range}.',
-      'Your digital voucher locks in a guaranteed departure time and meeting details, spanning approximately {range} from start to finish.',
+      'Your digital voucher locks in a confirmed departure time and meeting details, spanning approximately {range} from start to finish.',
     ],
     timedEntry: [
       'Choosing a dedicated entry slot speeds up arrival past on-site ticket queues, with most visitors spending {range} inside.',

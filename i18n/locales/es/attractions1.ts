@@ -208,7 +208,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-harry-potter-warner': [
     'Harry Potter Warner Bros. Studio Tour + Autocar',
     'Autocar ida y vuelta desde Victoria a los platós reales',
-    'Entra en el Gran Comedor, el Callejón Diagon y el Andén 9¾ con horario de estudio garantizado',
+    'Entra en el Gran Comedor, el Callejón Diagon y el Andén 9¾ con horario de estudio confirmado',
   ],
   'london-london-explorer-pass': [
     'London Go City All-Inclusive Pass 2 Días',
@@ -244,7 +244,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Museo del Louvre – Entrada Sin Colas con Hora',
-    'Acceso garantizado por la Pirámide a la Mona Lisa y Victoria Alada',
+    'Acceso reservado por la Pirámide a la Mona Lisa y Victoria Alada',
     'Entra en el museo más visitado del mundo en tu turno reservado sin esperar en la fila general',
   ],
   'paris-eiffel-tower-summit': [
@@ -414,7 +414,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'barcelona-park-guell': [
     'Park Güell – Entrada con Hora a la Zona Monumental',
     'Salamandra de mosaico, banco ondulado y vistas al mar',
-    'Acceso garantizado al colorido parque en lo alto de Barcelona diseñado por Gaudí',
+    'Acceso con hora al colorido parque en lo alto de Barcelona diseñado por Gaudí',
   ],
   'barcelona-casa-batllo': [
     'Casa Batlló – Experiencia 10D Gaudí Dome',
@@ -491,7 +491,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'amsterdam-van-gogh-canal': [
     'Museo Van Gogh + Crucero de 1 Hora por los Canales',
     'Los Girasoles, Almendro en Flor y barco por canales UNESCO',
-    'Entrada garantizada al museo combinada con un relajante paseo acristalado de 60 minutos',
+    'Entrada confirmada al museo combinada con un relajante paseo acristalado de 60 minutos',
   ],
   'amsterdam-heineken-experience': [
     'Heineken Experience – Visita Interactiva a la Cervecería',
@@ -654,7 +654,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'florence-accademia-david': [
     'Galería de la Academia – Sin Colas (David de Miguel Ángel)',
-    'Acceso garantizado con hora al David original en mármol',
+    'Acceso reservado con hora al David original en mármol',
     'Entra por la Puerta 1 reservada para admirar la estatua de 5 metros y los Prisioneros inacabados',
   ],
   'florence-brunelleschi-dome': [
@@ -700,7 +700,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'florence-florence-pass': [
     'Pase Digital Florencia (Uffizi + Academia + Duomo)',
     'Los tres grandes iconos de Florencia en un paquete',
-    'Asegura turnos horarios para el David, los Uffizi y el complejo de la Catedral al mejor precio combinado',
+    'Combina turnos horarios para el David, los Uffizi y el complejo de la Catedral en un solo pase',
   ],
   'florence-galileo-museum-florence': [
     'Museo Galileo (Historia de la Ciencia) – Entrada',

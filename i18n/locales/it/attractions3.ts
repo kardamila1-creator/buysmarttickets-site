@@ -863,7 +863,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'los-angeles-the-broad-downtown-la': [
     'Museo The Broad + Tour Arte e Architettura Downtown LA',
     'Infinity Mirror Rooms di Kusama, Warhol e Angels Flight',
-    'Passeggiata guidata di arte contemporanea con ingresso a orario garantito nell’iconico edificio a nido d’ape.',
+    'Passeggiata guidata di arte contemporanea con ingresso a orario confermato nell’iconico edificio a nido d’ape.',
   ],
   'los-angeles-grammy-museum-la': [
     'GRAMMY Museum L.A. LIVE: Ingresso Interattivo',

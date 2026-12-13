@@ -659,7 +659,7 @@ function buildEnrichedDescription(
 
   const highlightSentence = (() => {
     if (!subClean) {
-      return `Ideal for travelers who want guaranteed mobile entry and straightforward access in ${cityName}.`;
+      return `Ideal for travelers who want confirmed mobile entry and straightforward access in ${cityName}.`;
     }
     if (startsWithImperativeVerb(subClean)) {
       return hash % 2 === 0
@@ -699,7 +699,7 @@ function buildEnrichedDescription(
       const tourTemplates = [
         `Select your preferred departure slot for confirmed mobile check-in, and set aside around ${durationInfo.rangePhrase} for the full experience.`,
         `Reserve your exact time slot in advance with instant e-ticket confirmation; the experience typically runs ${durationInfo.rangePhrase}.`,
-        `Your digital voucher locks in a guaranteed departure time and meeting details, spanning approximately ${durationInfo.rangePhrase} from start to finish.`,
+        `Your digital voucher locks in a confirmed departure time and meeting details, spanning approximately ${durationInfo.rangePhrase} from start to finish.`,
       ];
       return tourTemplates[hash % tourTemplates.length];
     }

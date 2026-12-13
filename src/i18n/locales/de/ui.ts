@@ -4,15 +4,15 @@ export const DE_UI: LocaleUi = {
   seo: {
     homeTitle: 'BuySmartTickets | Museumstickets Ohne Anstehen & City Pässe',
     homeDescription:
-      'Vergleichen Sie Museumstickets ohne Anstehen, Attraktionspässe und Führungen in 36 Top-Städten weltweit zum niedrigsten verifizierten Preis.',
+      'Vergleichen Sie Museumstickets ohne Anstehen, Attraktionspässe und Führungen in 36 Top-Städten weltweit zu offiziellen Partnertarifen mit Sofort-Einlass.',
     cityTitleTemplate:
       '{city} Tickets Ohne Anstehen & Attraktionspässe | BuySmartTickets',
     cityDescriptionTemplate:
-      '{tagline} Buchen Sie {topSpots} zum niedrigsten verifizierten Preis.',
+      '{tagline} Buchen Sie {topSpots} zu offiziellen Partnertarifen.',
     attractionTitleTemplate:
       '{attraction} Tickets – Ohne Anstehen & Schnelleinlass | BuySmartTickets',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} in {city}. Schnelleinlass zum Tiefstpreis buchen.',
+      '{description} {entryType} · {duration} in {city}. Schnelleinlass zu offiziellen Partnertarifen buchen.',
     cityItemListTemplate:
       '{city} Museumstickets Ohne Anstehen & Attraktionspässe',
     homeItemListName:
@@ -20,7 +20,7 @@ export const DE_UI: LocaleUi = {
     ticketsSuffix: 'Tickets',
     breadcrumbHome: 'Startseite',
     productReviewBody:
-      'Sofortige Bestätigung, Einlass ohne Anstehen mit mobilem QR-Ticket und der niedrigste verifizierte Preis autorisierter Partner.',
+      'Sofortige Bestätigung, Einlass ohne Anstehen mit mobilem QR-Ticket und offizielle Partnertarife autorisierter Anbieter.',
     productReviewAuthor: 'Verifizierter Reisender',
   },
   header: {
@@ -37,11 +37,11 @@ export const DE_UI: LocaleUi = {
     topWorldCities: '36 Top-Reiseziele weltweit',
     includesAttractions:
       'Inklusive der berühmtesten Sehenswürdigkeiten, Museen & Events jeder Stadt',
-    lowestVerified: 'Niedrigste verifizierte Ticketpreise',
+    lowestVerified: 'Offizielle Partnertarife',
     headline:
-      'Museumstickets Ohne Anstehen & weltweite Attraktionspässe zum Tiefstpreis.',
+      'Museumstickets Ohne Anstehen & weltweite Attraktionspässe mit Sofort-Einlass.',
     subheadline:
-      'Wählen Sie zuerst Ihr Reiseziel. Entdecken Sie unsere sorgfältig geprüfte Auswahl an Museumstickets ohne Anstehen, Top-Wahrzeichen, Events und weltweiten Pässen — als Schnelleinlass, Audioguide oder geführte Tour zum garantiert niedrigsten Preis.',
+      'Wählen Sie zuerst Ihr Reiseziel. Entdecken Sie unsere sorgfältig geprüfte Auswahl an Museumstickets ohne Anstehen, Top-Wahrzeichen, Events und weltweiten Pässen — als Schnelleinlass, Audioguide oder geführte Tour zu offiziellen Partnertarifen.',
     searchPlaceholder:
       'Stadt oder Sehenswürdigkeit suchen (z. B. Rom, Paris, Kolosseum, Akropolis)...',
     searchAriaLabel: 'Zielstadt oder Sehenswürdigkeit suchen',
@@ -74,7 +74,7 @@ export const DE_UI: LocaleUi = {
     heading:
       'Wählen Sie Ihre Stadt für Museumstickets Ohne Anstehen & City Pässe',
     subheading:
-      'Öffnen Sie ein Reiseziel unten, um geprüfte Sehenswürdigkeiten, Museumstickets ohne Anstehen, Events und europäische Attraktionspässe zum niedrigsten verifizierten Preis zu sehen.',
+      'Öffnen Sie ein Reiseziel unten, um geprüfte Sehenswürdigkeiten, Museumstickets ohne Anstehen, Events und europäische Attraktionspässe von autorisierten Ticketanbietern zu sehen.',
     filterAriaLabel: 'Städte nach Region filtern',
     regionAll: 'Alle',
     regionEurope: 'Europa',
@@ -96,7 +96,7 @@ export const DE_UI: LocaleUi = {
     bookTickets: 'Tickets buchen',
   },
   howItWorks: {
-    kicker: 'Ihre Wahl, niedrigster Preis',
+    kicker: 'Ihre Wahl, offizielle Tarife',
     heading: 'So funktioniert BuySmartTickets für Reisende',
     step1Title: 'Zuerst Ihr Reiseziel wählen',
     step1Body:
@@ -106,7 +106,7 @@ export const DE_UI: LocaleUi = {
       'Wählen Sie Ihren Besuchstag, entscheiden Sie zwischen Schnelleinlass, Audioguide oder Live-Führung (Standard-Erwachsenentickets) und legen Sie die Personenanzahl fest.',
     step3Title: 'Direkt beim Partner buchen',
     step3Body:
-      'Klicken Sie auf Weiter zur Zahlung, um den geprüften Tiefstpreis-Checkout unseres Partners direkt in einem neuen Tab per Karte, Apple Pay, Google Pay oder PayPal mit sofortigem QR-Ticket abzuschließen.',
+      'Klicken Sie auf Weiter zur Zahlung, um den offiziellen Partner-Checkout direkt in einem neuen Tab per Karte, Apple Pay, Google Pay oder PayPal mit sofortigem QR-Ticket abzuschließen.',
   },
   footer: {
     affiliateDisclosureStrong: 'Affiliate-Hinweis:',
@@ -119,7 +119,7 @@ export const DE_UI: LocaleUi = {
     respondWithin: '— Antwort innerhalb von 24 Stunden.',
     voucherNote:
       'Für Änderungen oder Stornierungen bestehender Tickets wenden Sie sich bitte direkt an den auf Ihrem Bestätigungsvoucher genannten Anbieter.',
-    lowestPriceFirst: 'Tiefstpreis zuerst',
+    lowestPriceFirst: 'Offizielle Partnertarife',
     instantMobileEntry: 'Sofortiges Mobile-Ticket',
     legalNavAriaLabel: 'Rechtliche Hinweise und Richtlinien',
     legalDisclaimerLink: 'Rechtlicher Hinweis',
@@ -141,11 +141,11 @@ export const DE_UI: LocaleUi = {
     heroHeading:
       '{city} Museumstickets Ohne Anstehen & Attraktionspässe',
     bulletOptions: 'Wählen Sie Standard, Audioguide oder geführte Tour',
-    bulletLowestPrice: 'Garantiert niedrigster verfügbarer Preis',
+    bulletLowestPrice: 'Offizielle Partnertarife mit Sofort-Einlass',
     bulletInstantQr: 'Sofortige mobile QR-Tickets',
     availableTicketTypesIn: 'Verfügbare Ticketarten in {city}:',
     curatedHeading:
-      'Kuratierte {city}-Highlights · Bestes Preis-Leistungs-Ticket ausgewählt',
+      'Kuratierte {city}-Highlights · Offizielle Partnertickets ausgewählt',
     curatedBodyPrefix:
       'Klicken Sie auf ein Erlebnis unten, um Besuchstag, Einlasszeit, Ticketoption und Anzahl der Erwachsenen auszuwählen.',
     affiliateDisclosureStrong: 'Affiliate-Hinweis:',
@@ -257,7 +257,7 @@ export const DE_UI: LocaleUi = {
   modal: {
     closeAriaLabel: 'Ticketauswahl für {title} schließen',
     concessionNotice:
-      'Der Online-Tarif deckt ein garantiertes Standardticket für Erwachsene ab. Ermäßigte Studenten- oder Schwerbehindertentarife (sofern vor Ort angeboten) erfordern einen gültigen Lichtbildausweis bzw. Nachweis am Eingang.',
+      'Der Online-Tarif deckt ein verifiziertes Standardticket für Erwachsene ab. Ermäßigte Studenten- oder Schwerbehindertentarife (sofern vor Ort angeboten) erfordern einen gültigen Lichtbildausweis bzw. Nachweis am Eingang.',
     step1Heading: 'SCHRITT 1 • DATUM & UHRZEIT WÄHLEN',
     flexibleOpenHourEntry: 'Flexibler Einlass während der Öffnungszeiten',
     timedEntrySlots: 'Feste Zeitfenster',
@@ -296,7 +296,7 @@ export const DE_UI: LocaleUi = {
     adultSingular: 'Erwachsener',
     adultPlural: 'Erwachsene',
     orderSummaryHeading: 'Bestellübersicht',
-    lowestVerifiedPrice: 'Niedrigster verifizierter Preis:',
+    lowestVerifiedPrice: 'Offizieller Partnertarif:',
     ticketTypeLabel: 'Ticketart',
     visitDateAndEntryLabel: 'Besuchsdatum & Einlass',
     dateAndTimeLabel: 'Datum & Uhrzeit',
@@ -348,14 +348,14 @@ export const DE_UI: LocaleUi = {
       openEntrySummary:
         'Jederzeit während der Öffnungszeiten mit Sofort-QR-Code eintreten',
       timedEntryLabel: 'Zeitfenster Mobile-Ticket',
-      timedEntrySummary: 'Garantiertes Zeitfenster mit sofortigem QR-Code',
+      timedEntrySummary: 'Reserviertes Zeitfenster mit sofortigem QR-Code',
       entryAudioLabel: 'Eintritt + Digitaler Audioguide',
       entryAudioSummary: 'Kuratierte Audiobeiträge direkt auf Ihrem Smartphone',
       smallGroupLabel: 'Kleingruppen-Führung',
       smallGroupSummary: 'Schnelleinlass mit Kunst- und Geschichtsexperte',
       standardAccessLabel: 'Standardzugang',
       standardAccessSummary:
-        'Reservierter Platz oder Tourteilnahme zum Tiefstpreis',
+        'Reservierter Platz oder Tourteilnahme zu offiziellen Partnertarifen',
       flexibleRescheduleLabel: 'Flexibel umbuchbar',
       flexibleRescheduleSummary:
         'Datum oder Uhrzeit bis 2 Stunden vor Beginn ändern',
@@ -389,7 +389,7 @@ export const DE_UI: LocaleUi = {
     items: [
       {
         question: 'Gelten diese Tickets für Standard-Erwachsene? Gibt es ermäßigte Tarife?',
-        answer: 'Alle online gezeigten Tarife sind garantierte Standard-Erwachsenentickets mit Sofortbestätigung. Falls ein Museum ermäßigte Tickets für Studierende oder Menschen mit Behinderung anbietet, erfordern diese an der Kasse bzw. beim Einlass einen gültigen amtlichen Ausweis oder Studierenden-/Schwerbehindertenausweis.',
+        answer: 'Alle online gezeigten Tarife sind verifizierte Standard-Erwachsenentickets mit Sofortbestätigung. Falls ein Museum ermäßigte Tickets für Studierende oder Menschen mit Behinderung anbietet, erfordern diese an der Kasse bzw. beim Einlass einen gültigen amtlichen Ausweis oder Studierenden-/Schwerbehindertenausweis.',
       },
       {
         question: 'Erhalte ich meine Tickets sofort aufs Handy?',
@@ -397,7 +397,7 @@ export const DE_UI: LocaleUi = {
       },
       {
         question: 'Warum zeigt BuySmartTickets bei jedem Erlebnis nur einen Preis?',
-        answer: 'Wir vergleichen die Preise autorisierter Ticketanbieter im Voraus und präsentieren Ihnen direkt den günstigsten verifizierten Preis — ohne dass Sie durch unübersichtliche Doppellistings suchen müssen.',
+        answer: 'Wir prüfen die Angebote autorisierter Ticketanbieter im Voraus und präsentieren Ihnen direkt den passenden offiziellen Partnertarif — ohne dass Sie durch unübersichtliche Doppellistings suchen müssen.',
       },
       {
         question: 'Wie wähle ich zwischen Schnelleinlass, Audioguide oder Führung?',
@@ -412,7 +412,7 @@ export const DE_UI: LocaleUi = {
   cookies: {
     ariaLabel: 'Cookie-Einstellungen',
     message:
-      'Wir verwenden notwendige Funktions- und Partner-Cookies, um Buchungslinks bereitzustellen und die günstigsten offiziellen Tarife anzuzeigen.',
+      'Wir verwenden notwendige Funktions- und Partner-Cookies, um Buchungslinks bereitzustellen und aktuelle offizielle Partnertarife anzuzeigen.',
     cookiePolicy: 'Cookie-Richtlinie',
     privacyPolicy: 'Datenschutz',
     cookieSettingsBtn: 'Cookie-Einstellungen',
@@ -452,10 +452,10 @@ export const DE_UI: LocaleUi = {
       heading: 'Reine Affiliate-Vermittlung & Verantwortung der Veranstalter',
       p1Lead: 'BuySmartTickets.com agiert',
       p1Body:
-        'ausschließlich als unabhängiges Affiliate-Vergleichs- und Empfehlungsportal. Auf Basis eigener Recherche wählen wir preiswerte Museumstickets ohne Anstehen, City-Pässe, Touren und Events aus und verbinden Reisende direkt mit autorisierten Drittanbietern zum niedrigsten verfügbaren Preis.',
+        'ausschließlich als unabhängiges Affiliate-Vergleichs- und Empfehlungsportal. Auf Basis eigener Recherche wählen wir Museumstickets ohne Anstehen, City-Pässe, Touren und Events aus und verbinden Reisende direkt mit autorisierten Drittanbietern zu offiziellen Partnertarifen. Endgültige Ticketpreise und Verfügbarkeiten werden dynamisch beim offiziellen Ticketanbieter im Checkout festgelegt.',
       p2Strong: 'Auswahl- & Rankingtransparenz (EU-Omnibus-Richtlinie):',
       p2Body:
-        'Für jedes Erlebnis zeigt BuySmartTickets.com den niedrigsten verifizierten Kundenpreis unter unseren geprüften Partnern an. Bei Preisgleichheit berücksichtigt die Auswahl Zuverlässigkeit des Checkouts, Stornierungsflexibilität und Partnerschaftsbedingungen — ohne Aufpreis für Sie.',
+        'Für jedes Erlebnis hebt BuySmartTickets.com offizielle Partnertarife unserer geprüften autorisierten Ticketanbieter hervor. Endgültige Ticketpreise und Verfügbarkeiten werden dynamisch im Checkout bestimmt; die Auswahl berücksichtigt Zuverlässigkeit des Checkouts, Stornierungsflexibilität und Partnerschaftsbedingungen — ohne Aufpreis für Sie.',
       p3Strong: 'Kein direkter Ticketverkauf oder Veranstaltungsbetrieb:',
       p3Body:
         'BuySmartTickets.com verkauft selbst keine Tickets, veranstaltet keine Events, betreibt keine Attraktionen oder Führungen und verarbeitet keine Kreditkarten- oder PayPal-Zahlungen. Jede Buchung kommt ausschließlich zwischen Ihnen und dem autorisierten Ticketanbieter zustande, dessen Identität beim Weiterleiten zum Checkout angezeigt wird.',
@@ -494,7 +494,7 @@ export const DE_UI: LocaleUi = {
       p2Body:
         'Helfen uns, Städtetrends, Gerätebedienung (iOS, Android, Desktop) und bevorzugte Zahlungsarten zu verstehen, ohne persönliche Identitäten oder Kartendaten zu speichern.',
       p3Start: 'Sie können jederzeit zwischen',
-      p3Accept: 'Akzeptieren & weiter',
+      p3Accept: 'Alle Akzeptieren',
       p3Or: 'oder',
       p3Essential: 'Nur notwendige',
       p3End:
@@ -504,7 +504,7 @@ export const DE_UI: LocaleUi = {
       heading: 'Nutzungsbedingungen, Preise & Stornierungen',
       p1Strong: '1. Preis- & Verfügbarkeitsgenauigkeit:',
       p1Body:
-        'Angezeigte Ticketpreise spiegeln die niedrigsten verifizierten Einstiegstarife zum Zeitpunkt unserer jüngsten Prüfung wider. Endgültige Verfügbarkeit, Zeitfenster und exakte Währungsumrechnungen werden live beim Partner vor Zahlung bestätigt.',
+        'Angezeigte Ticketpreise spiegeln indikative offizielle Partnertarife zum Zeitpunkt unserer jüngsten Aktualisierung wider. Endgültige Ticketpreise und Verfügbarkeiten, Zeitfenster und exakte Währungsumrechnungen werden dynamisch vom offiziellen Ticketanbieter beim Checkout vor der Zahlung festgelegt.',
       p2Strong: '2. Stornierungen & Erstattungen:',
       p2Body:
         'Stornofristen (z. B. kostenlose Stornierung bis 24 Stunden vorher) und Umbuchungsregeln werden vom jeweiligen Betreiber festgelegt und vor der Zahlung klar im Partner-Checkout angezeigt.',
@@ -515,7 +515,7 @@ export const DE_UI: LocaleUi = {
   },
   descriptionTemplates: {
     idealForGuests:
-      'Ideal für Reisende, die garantierten Mobile-Einlass und unkomplizierten Zugang in {city} wünschen.',
+      'Ideal für Reisende, die bestätigten Mobile-Einlass und unkomplizierten Zugang in {city} wünschen.',
     visitLetsYou:
       'Ihr Besuch ermöglicht Ihnen, {subtitle} ohne langes Warten an den üblichen Ticketschaltern zu erleben.',
     bookAhead:
@@ -538,7 +538,7 @@ export const DE_UI: LocaleUi = {
     eventsAndTours: [
       'Wählen Sie Ihr bevorzugtes Zeitfenster für den bestätigten mobilen Check-in und planen Sie ca. {range} für das gesamte Erlebnis ein.',
       'Reservieren Sie Ihre genaue Uhrzeit vorab mit sofortiger E-Ticket-Bestätigung; die Dauer beträgt üblicherweise {range}.',
-      'Ihr digitaler Voucher sichert eine garantierte Startzeit und Treffpunktdaten für eine Gesamtdauer von rund {range}.',
+      'Ihr digitaler Voucher sichert eine reservierte Startzeit und Treffpunktdaten für eine Gesamtdauer von rund {range}.',
     ],
     timedEntry: [
       'Ein gewähltes Zeitfenster beschleunigt den Einlass vorbei an den Kassenwarteschlangen; die meisten Besucher verbringen {range} innen.',
@@ -605,7 +605,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Bevorzugten Einlass für Hagia Sophia, Cisterna Basilica und Topkapi-Palast sichern oder über 100 Highlights und Bosporus-Fahrten mit dem Istanbul 3-Tage-Pass freischalten.',
     cityPageIntro:
-      'Entdecken Sie byzantinische Mosaike, osmanische Sultanspaläste, Derwisch-Zeremonien und Jachtfahrten zwischen Europa und Asien mit mobilen QR-Tickets zum Tiefstpreis.',
+      'Entdecken Sie byzantinische Mosaike, osmanische Sultanspaläste, Derwisch-Zeremonien und Jachtfahrten zwischen Europa und Asien mit mobilen QR-Tickets offizieller Partner.',
   },
   london: {
     name: 'London',
@@ -614,7 +614,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Schnelleinlass-Tickets für London Eye, Tower of London, Westminster Abbey und Themse-Schifffahrten buchen oder mit dem London Go City Pass sparen.',
     cityPageIntro:
-      'Kombinieren Sie königliche Paläste, die 310 m hohe Aussichtsplattform von The Shard und British-Museum-Highlights mit Warner Bros. Studio Tours und Windsor-Ausflügen zum verifizierten Bestpreis.',
+      'Kombinieren Sie königliche Paläste, die 310 m hohe Aussichtsplattform von The Shard und British-Museum-Highlights mit Warner Bros. Studio Tours und Windsor-Ausflügen zu offiziellen Partnertarifen.',
   },
   paris: {
     name: 'Paris',
@@ -632,7 +632,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Ohne Anstehen ins Kolosseum, die Vatikanischen Museen & Sixtinische Kapelle, Pantheon und Galleria Borghese oder mit dem Rom & Vatikan 72h-Pass kombinieren.',
     cityPageIntro:
-      'Vom Forum Romanum und der Peterskuppel bis zur Ara Pacis und Tagesausflügen nach Tivoli — buchen Sie geprüfte Rom-Tickets zum Tiefstpreis in Sekunden.',
+      'Vom Forum Romanum und der Peterskuppel bis zur Ara Pacis und Tagesausflügen nach Tivoli — buchen Sie offizielle Rom-Tickets in Sekunden mit Sofort-Einlass.',
   },
   barcelona: {
     name: 'Barcelona',
@@ -704,7 +704,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Hieronymuskloster, Torre de Belém, Oceanário de Lisboa und Sintras Palácio da Pena entdecken oder kostenfrei Bahn fahren mit der Lisboa Card 48h.',
     cityPageIntro:
-      'Kombinieren Sie UNESCO-Manuelinik, das Nationale Kachelmuseum, Segelfahrten auf dem Tejo bei Sonnenuntergang und intime Fado-Abende in Alfama zum Bestpreis.',
+      'Kombinieren Sie UNESCO-Manuelinik, das Nationale Kachelmuseum, Segelfahrten auf dem Tejo bei Sonnenuntergang und intime Fado-Abende in Alfama zu offiziellen Partnertarifen.',
   },
   berlin: {
     name: 'Berlin',
@@ -731,14 +731,14 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Auf die Dachterrassen des Mailänder Doms steigen, Da Vincis Abendmahl sehen, San Siro besuchen oder ÖPNV und Museen im Milan 48h Pass bündeln.',
     cityPageIntro:
-      'Entdecken Sie Teatro alla Scala, die Ambrosiana mit Da Vincis Codex Atlanticus, Aperitivos am Navigli-Kanal und Ausflüge an den Comer See zum Tiefstpreis.',
+      'Entdecken Sie Teatro alla Scala, die Ambrosiana mit Da Vincis Codex Atlanticus, Aperitivos am Navigli-Kanal und Ausflüge an den Comer See zu offiziellen Partnertarifen.',
   },
   edinburgh: {
     name: 'Edinburgh',
     country: 'Schottland, GB',
     landmark: 'Edinburgh Castle & Royal Mile',
     tagline:
-      'Garantierten Einlass zu Edinburgh Castle, Palace of Holyroodhouse und Royal Yacht Britannia buchen oder alle drei im Royal Edinburgh 48h Ticket kombinieren.',
+      'Reservierten Einlass zu Edinburgh Castle, Palace of Holyroodhouse und Royal Yacht Britannia buchen oder alle drei im Royal Edinburgh 48h Ticket kombinieren.',
     cityPageIntro:
       'Steigen Sie in historische Underground Vaults hinab, verkosten Sie Scotch Whisky an der Royal Mile oder reisen Sie in die Highlands zum Loch Ness.',
   },
@@ -758,7 +758,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'In den Thermalbädern Széchenyi und Gellért entspannen, das Ungarische Parlament besichtigen und über die Donau fahren oder Thermen mit der Budapest Card bündeln.',
     cityPageIntro:
-      'Verbinden Sie Ausblicke von der Fischerbastei, die Kuppel von St. Stephan und die Budaer Burg mit beleuchteten Donau-Dinner-Kreuzfahrten zum Bestpreis.',
+      'Verbinden Sie Ausblicke von der Fischerbastei, die Kuppel von St. Stephan und die Budaer Burg mit beleuchteten Donau-Dinner-Kreuzfahrten zu offiziellen Partnertarifen.',
   },
   krakow: {
     name: 'Krakau',
@@ -812,7 +812,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Schnelleinlass zu Empire State Building, SUMMIT One Vanderbilt, Top of the Rock und Freiheitsstatue buchen oder bis zu 40 % sparen mit dem New York CityPASS.',
     cityPageIntro:
-      'Verbinden Sie MoMA, Met und 9/11 Memorial Museum mit Edge Hudson Yards, Central-Park-Radtouren und Broadway-Shows zu den niedrigsten geprüften Preisen.',
+      'Verbinden Sie MoMA, Met und 9/11 Memorial Museum mit Edge Hudson Yards, Central-Park-Radtouren und Broadway-Shows zu offiziellen Partnertarifen.',
   },
   tokyo: {
     name: 'Tokio',
@@ -830,7 +830,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Hinauf zum Burj Khalifa At the Top, ins Museum of the Future und Dubai Frame oder Wüstensafaris im Dubai Go City Explorer Pass bündeln.',
     cityPageIntro:
-      'Kombinieren Sie The View at The Palm, Aquaventure Waterpark, Miracle Garden und Marina-Dinnerfahrten zum niedrigsten geprüften Partnerpreis.',
+      'Kombinieren Sie The View at The Palm, Aquaventure Waterpark, Miracle Garden und Marina-Dinnerfahrten zu offiziellen Partnertarifen.',
   },
   singapore: {
     name: 'Singapur',
@@ -866,7 +866,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Das Sydney Opera House von innen entdecken, den Brückenpylon erklimmen und per Fähre zum Taronga Zoo übersetzen oder mit dem Sydney Go City Pass sparen.',
     cityPageIntro:
-      'Verbinden Sie den Sydney Tower Eye, SEA LIFE Darling Harbour, Küstenwanderungen ab Bondi und Blue-Mountains-Ausflüge zu geprüften Bestpreisen.',
+      'Verbinden Sie den Sydney Tower Eye, SEA LIFE Darling Harbour, Küstenwanderungen ab Bondi und Blue-Mountains-Ausflüge zu offiziellen Partnertarifen.',
   },
   'rio-de-janeiro': {
     name: 'Rio de Janeiro',
@@ -884,7 +884,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Ohne Anstehen in den Jardin Majorelle, das YSL-Museum, den Bahia-Palast und die Ben Youssef Medersa oder Monumente im Marrakesch Paläste-Pass bündeln.',
     cityPageIntro:
-      'Kombinieren Sie Le Jardin Secret, Dar El Bacha, Kamelritte bei Sonnenuntergang in der Agafay-Wüste und Tagestouren in den Hohen Atlas zum Bestpreis.',
+      'Kombinieren Sie Le Jardin Secret, Dar El Bacha, Kamelritte bei Sonnenuntergang in der Agafay-Wüste und Tagestouren in den Hohen Atlas zu offiziellen Partnertarifen.',
   },
   kyoto: {
     name: 'Kyoto',
@@ -911,6 +911,6 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Glasboden-Ausblicke am CN Tower, Ripley’s Aquarium, Casa Loma und das ROM erleben oder 38 % auf fünf Top-Ziele mit dem Toronto CityPASS sparen.',
     cityPageIntro:
-      'Verbinden Sie Hafenrundfahrten, Hockey Hall of Fame und ganztägige Niagarafälle-Bootstouren zum niedrigsten verifizierten Preis.',
+      'Verbinden Sie Hafenrundfahrten, Hockey Hall of Fame und ganztägige Niagarafälle-Bootstouren zu offiziellen Partnertarifen.',
   },
 };

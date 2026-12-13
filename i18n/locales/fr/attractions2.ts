@@ -8,7 +8,7 @@ export const FR_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'lisbon-pena-palace-sintra': [
     'Palais de Pena & Parc de Sintra – Billet Prioritaire',
     'Palais romantique coloré au sommet & terrasses',
-    'Créneau garanti pour explorer les remparts jaunes et carmin dominant les forêts de Sintra',
+    'Créneau réservé pour explorer les remparts jaunes et carmin dominant les forêts de Sintra',
   ],
   'lisbon-belem-tower': [
     'Tour de Belém (Torre de Belém) – Billet d’Entrée',
@@ -167,7 +167,7 @@ export const FR_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'munich-neuschwanstein-skip': [
     'Château de Neuschwanstein & Linderhof – Journée',
     'Car express depuis Munich + entrée au château',
-    'Visitez le château alpin féerique de Louis II de Bavière et Linderhof avec créneau intérieur garanti',
+    'Visitez le château alpin féerique de Louis II de Bavière et Linderhof avec créneau intérieur confirmé',
   ],
   'munich-munich-residenz': [
     'Résidence de Munich & Trésor Royal – Entrée',
@@ -252,7 +252,7 @@ export const FR_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Entrez dans l’immense cathédrale et montez en ascenseur sur les terrasses sculptées en marbre blanc',
   ],
   'milan-last-supper-guaranteed': [
-    'La Cène de Da Vinci – Entrée Garantie',
+    'La Cène de Da Vinci – Entrée Horodatée',
     'Visite horodatée à Santa Maria delle Grazie',
     'Sécurisez l’un des rares créneaux pour contempler la célèbre fresque du XVe siècle de Léonard de Vinci',
   ],
@@ -331,7 +331,7 @@ export const FR_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'edinburgh-edinburgh-castle': [
     'Château d’Édimbourg – Entrée Réservée + Audioguide',
     'Joyaux de la Couronne d’Écosse & Pierre du Destin',
-    'Garantissez votre créneau au sommet de Castle Rock pour la chapelle Sainte-Marguerite et Mons Meg',
+    'Réservez votre créneau au sommet de Castle Rock pour la chapelle Sainte-Marguerite et Mons Meg',
   ],
   'edinburgh-palace-holyrood': [
     'Palais de Holyroodhouse – Billet d’Admission',
@@ -581,7 +581,7 @@ export const FR_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   ],
   'krakow-schindler-factory': [
     'Usine d’Oskar Schindler – Billet Prioritaire',
-    'Entrée horodatée garantie au musée Seconde Guerre',
+    'Entrée horodatée réservée au musée Seconde Guerre',
     'Assurez votre créneau pour parcourir les rues reconstituées de guerre et le bureau d’Oskar Schindler',
   ],
   'krakow-wawel-royal-castle': [

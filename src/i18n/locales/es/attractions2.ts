@@ -252,7 +252,7 @@ export const ES_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Entra en la imponente catedral y sube en ascensor hasta las terrazas talladas de mármol sobre Milán',
   ],
   'milan-last-supper-guaranteed': [
-    'La Última Cena de Da Vinci – Entrada Garantizada',
+    'La Última Cena de Da Vinci – Entrada Reservada con Hora',
     'Visita con hora reservada en Santa Maria delle Grazie',
     'Asegura tu escaso turno horario para contemplar el célebre fresco del siglo XV de Leonardo da Vinci',
   ],

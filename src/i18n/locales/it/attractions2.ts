@@ -252,7 +252,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Entra nell’immensa cattedrale e sali in ascensore sulle terrazze scolpite affacciate su Milano.',
   ],
   'milan-last-supper-guaranteed': [
-    'Ultima Cena di Leonardo da Vinci: Ingresso Garantito',
+    'Ultima Cena di Leonardo da Vinci: Ingresso Riservato a Orario',
     'Visita a orario dentro Santa Maria delle Grazie',
     'Assicurati i rari biglietti a orario per ammirare dal vivo il celebre affresco vinciano del XV secolo.',
   ],
@@ -331,7 +331,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'edinburgh-edinburgh-castle': [
     'Castello di Edimburgo: Ingresso Riservato + Audioguida',
     'Gioielli della Corona di Scozia e Pietra del Destino',
-    'Garantisci il tuo ingresso su Castle Rock per visitare la Cappella di Santa Margherita e la Sala Grande.',
+    'Prenota il tuo ingresso su Castle Rock per visitare la Cappella di Santa Margherita e la Sala Grande.',
   ],
   'edinburgh-palace-holyrood': [
     'Palazzo di Holyroodhouse: Biglietto d’Ingresso',
