@@ -24,18 +24,18 @@ export class ErrorBoundary extends React.Component<
   render(): React.ReactNode {
     if (this.state.hasError) {
       return (
-        <div className="flex min-h-screen items-center justify-center bg-[#FAFAF9] p-6 text-center">
-          <div className="max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-            <h1 className="font-display text-xl font-extrabold text-[#0F2B6B]">
+        <div className="flex min-h-screen w-full max-w-full items-center justify-center overflow-x-clip bg-[#FAFAF9] p-4 text-center sm:p-6">
+          <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <h1 className="font-display text-xl font-extrabold text-[#0F2B6B] break-words sm:text-2xl">
               Something went wrong
             </h1>
-            <p className="mt-2 text-sm text-slate-600">
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 break-words">
               Please reload the page to restore your ticket search session.
             </p>
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-5 cursor-pointer rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#E04812]"
+              className="mt-5 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-center text-sm font-bold text-white hover:bg-[#E04812] whitespace-normal sm:w-auto"
             >
               Reload Page
             </button>

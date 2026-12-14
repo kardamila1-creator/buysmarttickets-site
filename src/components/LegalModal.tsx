@@ -34,7 +34,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         <div className="sticky top-0 z-10 flex items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3.5 sm:px-6">
           <h2
             id="legal-modal-heading"
-            className="font-display text-base font-extrabold text-[#0F2B6B] sm:text-lg"
+            className="font-display min-w-0 flex-1 text-base font-extrabold text-[#0F2B6B] break-words sm:text-lg"
           >
             {labels.modalHeading}
           </h2>
@@ -42,7 +42,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label={labels.closeAriaLabel}
-            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 shrink-0"
+            className="flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 shrink-0"
           >
             <X className="h-5 w-5" aria-hidden="true" />
           </button>
@@ -57,7 +57,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 key={tabId}
                 type="button"
                 onClick={() => onSelectTab(tabId)}
-                className={`min-h-[44px] cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold transition-colors sm:text-center whitespace-nowrap ${
+                className={`min-h-[44px] w-full cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold transition-colors whitespace-normal break-words sm:w-auto sm:text-center ${
                   active
                     ? 'bg-[#0F2B6B] text-white'
                     : 'text-slate-600 hover:bg-slate-200/70 hover:text-[#0B132B]'
@@ -70,7 +70,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         </div>
 
         {/* Scrollable Legal Content */}
-        <div className="overflow-y-auto px-6 py-5 text-sm leading-relaxed text-slate-700 space-y-4">
+        <div className="overflow-y-auto px-4 py-4 text-sm leading-relaxed text-slate-700 space-y-4 break-words [overflow-wrap:anywhere] sm:px-6 sm:py-5">
           {activeTab === 'disclaimer' && (
             <>
               <h3 className="font-display text-base font-bold text-[#0B132B]">

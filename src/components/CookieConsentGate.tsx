@@ -87,7 +87,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
               <button
                 type="button"
                 onClick={onOpenSettings}
-                className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors whitespace-nowrap"
+                className="min-h-[44px] w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-center text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors whitespace-normal sm:w-auto"
               >
                 {labels.cookieSettingsBtn}
               </button>
@@ -100,7 +100,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                     analytics: false,
                   })
                 }
-                className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors whitespace-nowrap"
+                className="min-h-[44px] w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-center text-xs font-semibold text-slate-600 hover:bg-slate-50 hover:text-slate-800 transition-colors whitespace-normal sm:w-auto"
               >
                 {labels.essentialOnly}
               </button>
@@ -113,7 +113,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                     analytics: true,
                   })
                 }
-                className="min-h-[46px] cursor-pointer rounded-xl bg-[#FF5A1F] px-6 py-2.5 text-sm font-extrabold text-white shadow-md hover:bg-[#E04812] transition-colors whitespace-nowrap"
+                className="min-h-[46px] w-full cursor-pointer rounded-xl bg-[#FF5A1F] px-6 py-2.5 text-center text-sm font-extrabold text-white shadow-md hover:bg-[#E04812] transition-colors whitespace-normal sm:w-auto"
               >
                 {labels.acceptContinue}
               </button>
@@ -136,19 +136,19 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
         >
           <div className="flex max-h-[90vh] w-full max-w-xl flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl">
             {/* Modal Header */}
-            <div className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-5 py-4 sm:px-6">
-              <div className="flex items-start gap-3">
+            <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:gap-4 sm:px-6">
+              <div className="flex min-w-0 flex-1 items-start gap-3">
                 <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF4EE] text-[#FF5A1F]">
                   <Cookie className="h-5 w-5" aria-hidden="true" />
                 </div>
-                <div>
+                <div className="min-w-0 flex-1">
                   <h2
                     id="cookie-settings-modal-heading"
-                    className="font-display text-lg font-extrabold text-[#0F2B6B]"
+                    className="font-display text-base font-extrabold text-[#0F2B6B] break-words sm:text-lg"
                   >
                     {labels.modalTitle}
                   </h2>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-600 sm:text-sm">
+                  <p className="mt-1 text-xs leading-relaxed text-slate-600 break-words sm:text-sm">
                     {labels.modalSubtitle}
                   </p>
                 </div>
@@ -158,7 +158,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                 type="button"
                 onClick={onCloseSettings}
                 aria-label={labels.closeSettingsAriaLabel}
-                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
+                className="flex h-11 w-11 min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:bg-slate-100 hover:text-slate-900 transition-colors"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
@@ -265,7 +265,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
             </div>
 
             {/* Modal Footer: Primary "Accept All" + Secondary "Save Preferences" & "Essential Only" */}
-            <div className="flex flex-col-reverse gap-2 border-t border-slate-200 bg-slate-50 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex flex-col-reverse gap-2 border-t border-slate-200 bg-slate-50 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
               <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                 <button
                   type="button"
@@ -276,7 +276,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                       analytics: false,
                     })
                   }
-                  className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-nowrap"
+                  className="min-h-[44px] w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-center text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-normal sm:w-auto"
                 >
                   {labels.essentialOnly}
                 </button>
@@ -289,7 +289,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                       analytics: analyticsEnabled,
                     })
                   }
-                  className="min-h-[42px] cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-nowrap"
+                  className="min-h-[44px] w-full cursor-pointer rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-center text-xs font-semibold text-slate-600 hover:bg-slate-100 hover:text-slate-800 transition-colors whitespace-normal sm:w-auto"
                 >
                   {labels.savePreferencesBtn}
                 </button>
@@ -303,7 +303,7 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                     analytics: true,
                   })
                 }
-                className="min-h-[46px] cursor-pointer rounded-xl bg-[#FF5A1F] px-6 py-2.5 text-sm font-extrabold text-white shadow-md hover:bg-[#E04812] transition-colors whitespace-nowrap"
+                className="min-h-[46px] w-full cursor-pointer rounded-xl bg-[#FF5A1F] px-6 py-2.5 text-center text-sm font-extrabold text-white shadow-md hover:bg-[#E04812] transition-colors whitespace-normal sm:w-auto"
               >
                 {labels.acceptAllBtn}
               </button>

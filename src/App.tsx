@@ -563,7 +563,7 @@ export function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAFAF9] text-[#0B132B]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9] text-[#0B132B]">
       <SeoHead
         activeCity={activeCity}
         activeAttraction={activeAttraction}
@@ -615,8 +615,8 @@ export function App() {
               />
             </div>
 
-            <div className="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-              <div className="mb-6 flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-200">
+            <div className="relative mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+              <div className="mb-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-amber-200">
                 <span>buysmarttickets.com</span>
                 <span aria-hidden="true">·</span>
                 <span>{ui.hero.topWorldCities}</span>
@@ -628,23 +628,23 @@ export function App() {
 
               <div className="max-w-3xl">
                 <h1
-                  className="font-display text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+                  className="font-display text-2xl font-extrabold leading-tight tracking-tight text-white break-words [overflow-wrap:anywhere] sm:text-4xl md:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
                   style={{ textWrap: 'balance' }}
                 >
                   {ui.hero.headline}
                 </h1>
 
-                <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/95 sm:text-base lg:text-lg">
                   {ui.hero.subheadline}
                 </p>
 
                 {/* Primary Destination & Attraction Search Bar */}
-                <div ref={searchContainerRef} className="relative mt-8 max-w-2xl">
+                <div ref={searchContainerRef} className="relative mt-7 max-w-2xl sm:mt-8">
                   <form
                     onSubmit={handleSearchSubmit}
                     className="flex flex-col gap-2 rounded-2xl bg-white p-2 shadow-xl sm:flex-row sm:items-center"
                   >
-                    <div className="relative flex flex-1 items-center">
+                    <div className="relative flex min-w-0 flex-1 items-center">
                       <Search
                         className="pointer-events-none ml-3 h-5 w-5 text-[#0066FF] shrink-0"
                         aria-hidden="true"
@@ -660,7 +660,7 @@ export function App() {
                         }}
                         placeholder={ui.hero.searchPlaceholder}
                         aria-label={ui.hero.searchAriaLabel}
-                        className="min-h-[46px] w-full bg-transparent px-3 py-2.5 text-base font-semibold text-[#0B132B] placeholder:font-normal placeholder:text-slate-400 focus:outline-none"
+                        className="min-h-[46px] w-full min-w-0 bg-transparent px-3 py-2.5 text-sm font-semibold text-[#0B132B] placeholder:font-normal placeholder:text-slate-400 focus:outline-none sm:text-base"
                       />
                       {searchQuery && (
                         <button
@@ -671,7 +671,7 @@ export function App() {
                             setDropdownOpen(false);
                           }}
                           aria-label={ui.hero.clearSearchAriaLabel}
-                          className="mr-1 cursor-pointer rounded-md p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                          className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                         >
                           <X className="h-4 w-4" />
                         </button>
@@ -680,7 +680,7 @@ export function App() {
 
                     <button
                       type="submit"
-                      className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-xl bg-[#FF5A1F] px-7 py-3 text-sm font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#FF5A1F] px-6 py-3 text-center text-sm font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal sm:w-auto sm:px-7"
                     >
                       {ui.hero.findCityBtn}
                     </button>
@@ -721,26 +721,26 @@ export function App() {
                               <button
                                 type="button"
                                 onClick={() => scrollToCityCard(city)}
-                                className="flex w-full cursor-pointer items-center justify-between px-4 py-3 text-left hover:bg-slate-50 transition-colors"
+                                className="flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 px-4 py-3 text-left hover:bg-slate-50 transition-colors"
                               >
-                                <div className="flex items-center gap-3">
+                                <div className="flex min-w-0 flex-1 items-center gap-3">
                                   <MapPin
                                     className="h-4 w-4 text-[#FF5A1F] shrink-0"
                                     aria-hidden="true"
                                   />
-                                  <div>
-                                    <div className="text-sm font-bold text-[#0B132B]">
+                                  <div className="min-w-0 flex-1">
+                                    <div className="text-sm font-bold text-[#0B132B] break-words">
                                       {city.name}{' '}
                                       <span className="font-normal text-slate-500">
                                         · {city.country}
                                       </span>
                                     </div>
-                                    <div className="text-xs text-slate-500">
+                                    <div className="text-xs text-slate-500 break-words">
                                       {city.landmark}
                                     </div>
                                   </div>
                                 </div>
-                                <span className="text-xs font-bold text-[#0066FF] whitespace-nowrap">
+                                <span className="shrink-0 text-xs font-bold text-[#0066FF]">
                                   {ui.hero.jumpToCity}
                                 </span>
                               </button>
@@ -774,12 +774,12 @@ export function App() {
                           key={city.id}
                           type="button"
                           onClick={() => scrollToCityCard(city)}
-                          className="cursor-pointer rounded-xl border border-white/30 bg-white/12 px-3.5 py-2 text-left text-white hover:border-white hover:bg-white hover:text-[#0F2B6B] transition-colors"
+                          className="min-h-[44px] max-w-full cursor-pointer rounded-xl border border-white/30 bg-white/12 px-3.5 py-2 text-left text-white hover:border-white hover:bg-white hover:text-[#0F2B6B] transition-colors"
                         >
-                          <div className="text-xs font-extrabold whitespace-nowrap">
+                          <div className="text-xs font-extrabold break-words">
                             {city.name}
                           </div>
-                          <div className="text-[11px] opacity-85 whitespace-nowrap">
+                          <div className="text-[11px] opacity-85 break-words">
                             {ui.hero.quickSpots[city.id] || city.landmark}
                           </div>
                         </button>
@@ -811,19 +811,19 @@ export function App() {
               <button
                 type="button"
                 onClick={() => setLegalModalTab('disclaimer')}
-                className="cursor-pointer self-start text-xs font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] whitespace-nowrap sm:self-center"
+                className="inline-flex min-h-[44px] cursor-pointer items-center self-start text-left text-xs font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] whitespace-normal sm:self-center sm:text-right"
               >
                 {ui.citiesGrid.readFullDisclosure}
               </button>
             </aside>
 
             <div className="flex flex-col gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
-              <div>
+              <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#FF5A1F]">
                   {ui.citiesGrid.kicker}
                 </p>
                 <h2
-                  className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl"
+                  className="font-display mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B132B] break-words sm:text-3xl lg:text-4xl"
                   style={{ textWrap: 'balance' }}
                 >
                   {ui.citiesGrid.heading}
@@ -836,7 +836,7 @@ export function App() {
               <div
                 role="tablist"
                 aria-label={ui.citiesGrid.filterAriaLabel}
-                className="inline-flex items-center gap-1 rounded-xl bg-slate-200/70 p-1 shrink-0"
+                className="flex w-full flex-wrap items-center gap-1 rounded-xl bg-slate-200/70 p-1 sm:w-auto sm:inline-flex shrink-0"
               >
                 {(
                   [
@@ -862,7 +862,7 @@ export function App() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setRegionFilter(tab.id)}
-                      className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-bold transition-colors whitespace-nowrap shrink-0 ${
+                      className={`min-h-[44px] flex-1 cursor-pointer rounded-lg px-3 py-2 text-center text-xs font-bold transition-colors whitespace-normal break-words sm:flex-initial sm:px-3.5 ${
                         active
                           ? 'bg-[#0F2B6B] text-white shadow-sm'
                           : 'text-slate-700 hover:text-[#0B132B]'
@@ -876,7 +876,7 @@ export function App() {
             </div>
 
             {/* Responsive 36-City Cards Grid: 1 col mobile, 2 cols tablet, 3-4 cols desktop */}
-            <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
               {displayedCities.map((city, idx) => {
                 const isHighlighted = highlightedCityId === city.id;
                 const partnerCurrency = getPartnerCurrency(city.region);
@@ -903,7 +903,7 @@ export function App() {
                       }}
                       className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066FF]"
                     >
-                      <div className="relative h-52 w-full overflow-hidden">
+                      <div className="relative h-48 w-full overflow-hidden sm:h-52">
                         <LandmarkVisual
                           city={city}
                           className="h-full w-full"
@@ -914,25 +914,25 @@ export function App() {
                           aria-hidden="true"
                         />
                         <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                          <div className="text-xs font-semibold text-amber-300">
+                          <div className="text-xs font-semibold text-amber-300 break-words">
                             {String(city.rank).padStart(2, '0')} · {city.country}
                           </div>
-                          <h3 className="font-display mt-0.5 text-2xl font-extrabold tracking-tight text-white">
+                          <h3 className="font-display mt-0.5 text-xl font-extrabold tracking-tight text-white break-words sm:text-2xl">
                             {city.name}
                           </h3>
-                          <p className="mt-0.5 truncate text-xs font-medium text-white/95">
+                          <p className="mt-0.5 text-xs font-medium text-white/95 line-clamp-2 break-words">
                             {city.landmark}
                           </p>
                         </div>
                       </div>
 
-                      <div className="flex flex-1 flex-col justify-between p-4">
-                        <p className="text-xs leading-relaxed text-slate-600">
+                      <div className="flex flex-1 flex-col justify-between p-4 min-w-0">
+                        <p className="text-xs leading-relaxed text-slate-600 break-words">
                           {city.tagline}
                         </p>
 
-                        <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                          <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums whitespace-nowrap">
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                          <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums">
                             {ui.citiesGrid.fromPricePrefix}{' '}
                             {formatPartnerAmount(
                               lowestStartingPrice,
@@ -940,10 +940,10 @@ export function App() {
                               Number.isInteger(lowestStartingPrice) ? 0 : 2
                             )}
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-nowrap">
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-normal">
                             <span>{ui.citiesGrid.seeTicketsCta}</span>
                             <ArrowRight
-                              className="h-4 w-4 transition-transform group-hover:translate-x-1"
+                              className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
                               aria-hidden="true"
                             />
                           </span>
@@ -970,7 +970,7 @@ export function App() {
                     }
                   }}
                   aria-expanded={showAllCities}
-                  className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-xl border border-[#0F2B6B]/20 bg-white px-6 py-3 text-sm font-bold text-[#0F2B6B] shadow-sm transition-colors hover:border-[#0066FF] hover:bg-blue-50/70"
+                  className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#0F2B6B]/20 bg-white px-6 py-3 text-center text-sm font-bold text-[#0F2B6B] shadow-sm transition-colors hover:border-[#0066FF] hover:bg-blue-50/70 whitespace-normal sm:w-auto"
                 >
                   <span>
                     {showAllCities
@@ -1010,7 +1010,7 @@ export function App() {
               </p>
               <h2
                 id="popular-attractions-heading"
-                className="font-display mt-1.5 text-3xl font-extrabold tracking-tight text-[#0B132B] sm:text-4xl"
+                className="font-display mt-1.5 text-2xl font-extrabold tracking-tight text-[#0B132B] break-words sm:text-3xl lg:text-4xl"
                 style={{ textWrap: 'balance' }}
               >
                 {ui.popular.heading}
@@ -1020,11 +1020,11 @@ export function App() {
               </p>
             </div>
 
-            <div className="mt-7 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
               {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency }) => (
                 <article
                   key={attraction.id}
-                  className="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
+                  className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
                   <div className="relative h-44 w-full overflow-hidden">
                     <LandmarkVisual city={city} className="h-full w-full" />
@@ -1033,33 +1033,33 @@ export function App() {
                       aria-hidden="true"
                     />
                     <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-xs font-semibold text-white">
-                      <span className="truncate text-amber-300">
+                      <span className="break-words text-amber-300">
                         {city.name}, {city.country}
                       </span>
                     </div>
                   </div>
 
-                  <div className="flex flex-1 flex-col justify-between p-4">
-                    <div>
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF]">
+                  <div className="flex flex-1 flex-col justify-between p-4 min-w-0">
+                    <div className="min-w-0">
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF] break-words">
                           {city.name}
                         </span>
-                        <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
-                          <Clock className="h-3 w-3 text-[#0066FF]" aria-hidden="true" />
-                          <span>{attraction.durationBadge}</span>
+                        <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
+                          <Clock className="h-3 w-3 text-[#0066FF] shrink-0" aria-hidden="true" />
+                          <span className="break-words">{attraction.durationBadge}</span>
                         </span>
                       </div>
-                      <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B]">
+                      <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B] break-words [overflow-wrap:anywhere]">
                         {shortName}
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 break-words">
                         {attraction.description}
                       </p>
                     </div>
 
-                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                      <div>
+                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
+                      <div className="min-w-0">
                         <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                           {ui.popular.fromPerAdult}
                         </span>
@@ -1073,7 +1073,7 @@ export function App() {
                           e.preventDefault();
                           openCity(city.id, attraction.id);
                         }}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-nowrap shrink-0"
+                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-center text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-normal sm:w-auto"
                       >
                         {ui.popular.bookTickets}
                       </a>
@@ -1089,52 +1089,52 @@ export function App() {
             id="how-it-works"
             className="mx-auto mt-6 max-w-7xl scroll-mt-24 px-4 pt-10 pb-16 sm:mt-8 sm:px-6 sm:pt-12 lg:px-8 lg:pb-20"
           >
-            <div className="rounded-2xl bg-gradient-to-r from-[#0F2B6B] via-[#0055E6] to-[#0077FF] p-8 text-white sm:p-12">
+            <div className="rounded-2xl bg-gradient-to-r from-[#0F2B6B] via-[#0055E6] to-[#0077FF] p-5 text-white sm:p-8 lg:p-12">
               <div className="max-w-2xl">
                 <p className="text-xs font-semibold uppercase tracking-wider text-amber-300">
                   {ui.howItWorks.kicker}
                 </p>
                 <h2
-                  className="font-display mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl"
+                  className="font-display mt-2 text-2xl font-extrabold tracking-tight break-words sm:text-3xl lg:text-4xl"
                   style={{ textWrap: 'balance' }}
                 >
                   {ui.howItWorks.heading}
                 </h2>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-                <div className="rounded-xl border border-white/20 bg-white/10 p-6">
+              <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3 sm:mt-8 sm:gap-6">
+                <div className="min-w-0 rounded-xl border border-white/20 bg-white/10 p-5 sm:p-6">
                   <div className="font-mono text-2xl font-extrabold text-amber-300 tabular-nums">
                     01.
                   </div>
-                  <h3 className="font-display mt-2 text-lg font-bold">
+                  <h3 className="font-display mt-2 text-lg font-bold break-words">
                     {ui.howItWorks.step1Title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/90">
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/90 break-words">
                     {ui.howItWorks.step1Body}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/20 bg-white/10 p-6">
+                <div className="min-w-0 rounded-xl border border-white/20 bg-white/10 p-5 sm:p-6">
                   <div className="font-mono text-2xl font-extrabold text-amber-300 tabular-nums">
                     02.
                   </div>
-                  <h3 className="font-display mt-2 text-lg font-bold">
+                  <h3 className="font-display mt-2 text-lg font-bold break-words">
                     {ui.howItWorks.step2Title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/90">
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/90 break-words">
                     {ui.howItWorks.step2Body}
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-white/20 bg-white/10 p-6">
+                <div className="min-w-0 rounded-xl border border-white/20 bg-white/10 p-5 sm:p-6">
                   <div className="font-mono text-2xl font-extrabold text-amber-300 tabular-nums">
                     03.
                   </div>
-                  <h3 className="font-display mt-2 text-lg font-bold">
+                  <h3 className="font-display mt-2 text-lg font-bold break-words">
                     {ui.howItWorks.step3Title}
                   </h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-white/90">
+                  <p className="mt-1.5 text-sm leading-relaxed text-white/90 break-words">
                     {ui.howItWorks.step3Body}
                   </p>
                 </div>
@@ -1172,18 +1172,18 @@ export function App() {
               <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700">
                 <div className="flex items-start gap-2">
                   <Mail className="mt-0.5 h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <div>
-                    <p>
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words">
                       {ui.footer.contactPrompt}{' '}
                       <a
                         href="mailto:support@buysmarttickets.com"
-                        className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
+                        className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] [overflow-wrap:anywhere]"
                       >
                         support@buysmarttickets.com
                       </a>{' '}
                       {ui.footer.respondWithin}
                     </p>
-                    <p className="mt-1 text-[11px] text-slate-500">
+                    <p className="mt-1 text-[11px] text-slate-500 break-words">
                       {ui.footer.voucherNote}
                     </p>
                   </div>
@@ -1192,53 +1192,53 @@ export function App() {
             </div>
 
             <div className="flex flex-col gap-3 md:items-end">
-              <div className="flex flex-wrap items-center gap-5 text-xs font-semibold text-slate-600">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-semibold text-slate-600">
                 <span className="inline-flex items-center gap-1.5 text-emerald-700">
-                  <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+                  <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {ui.footer.lowestPriceFirst}
                 </span>
                 <span className="inline-flex items-center gap-1.5 text-[#0F2B6B]">
-                  <Ticket className="h-4 w-4" aria-hidden="true" />
+                  <Ticket className="h-4 w-4 shrink-0" aria-hidden="true" />
                   {ui.footer.instantMobileEntry}
                 </span>
               </div>
 
               <nav
                 aria-label={ui.footer.legalNavAriaLabel}
-                className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-[#0F2B6B] md:justify-end"
+                className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-bold text-[#0F2B6B] md:justify-end"
               >
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('disclaimer')}
-                  className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   {ui.footer.legalDisclaimerLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('privacy')}
-                  className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   {ui.footer.privacyPolicyLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('cookies')}
-                  className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   {ui.footer.cookiePolicyLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setLegalModalTab('terms')}
-                  className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   {ui.footer.termsOfUseLink}
                 </button>
                 <button
                   type="button"
                   onClick={() => setCookieSettingsOpen(true)}
-                  className="cursor-pointer underline underline-offset-4 hover:text-[#FF5A1F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   {ui.footer.cookieSettingsLink}
                 </button>

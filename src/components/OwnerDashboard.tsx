@@ -650,14 +650,14 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
   // Gate 1: Signed-out or Non-Owner Account Lock
   if (!ownerVerified) {
     return (
-      <div className="min-h-screen bg-[#FAFAF9] px-4 py-14">
-        <div className="mx-auto max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-lg">
+      <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9] px-4 py-10 sm:py-14">
+        <div className="mx-auto w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-lg sm:p-8">
           <button
             type="button"
             onClick={onExit}
-            className="mb-6 inline-flex min-h-[40px] cursor-pointer items-center gap-2 text-xs font-bold text-slate-600 hover:text-[#0F2B6B]"
+            className="mb-6 inline-flex min-h-[44px] max-w-full cursor-pointer items-center gap-2 text-left text-xs font-bold text-slate-600 hover:text-[#0F2B6B] whitespace-normal"
           >
-            <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+            <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
             <span>Back to BuySmartTickets.com</span>
           </button>
 
@@ -709,23 +709,23 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F7FA] text-[#0B132B]">
+    <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#F5F7FA] text-[#0B132B]">
       {/* Owner Top Bar */}
       <div className="border-b border-slate-200 bg-[#0F2B6B] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
-          <div>
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-300">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-300 [overflow-wrap:anywhere]">
+              <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Private Owner Analytics · {user?.email}</span>
             </div>
-            <h1 className="font-display mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">
+            <h1 className="font-display mt-1 text-xl font-extrabold tracking-tight break-words [overflow-wrap:anywhere] sm:text-2xl lg:text-3xl">
               BuySmartTickets Affiliate &amp; Traffic Command
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
             {/* Time Range Pills */}
-            <div className="inline-flex rounded-xl bg-white/10 p-1">
+            <div className="inline-flex max-w-full flex-wrap rounded-xl bg-white/10 p-1">
               {(
                 [
                   { id: 'today', label: 'Today' },
@@ -738,7 +738,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   key={r.id}
                   type="button"
                   onClick={() => setRange(r.id)}
-                  className={`cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
+                  className={`min-h-[44px] cursor-pointer rounded-lg px-3 py-1.5 text-xs font-bold transition-colors ${
                     range === r.id
                       ? 'bg-white text-[#0F2B6B]'
                       : 'text-white/85 hover:text-white'
@@ -756,18 +756,18 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                 setFormSessionId(undefined);
                 setLogModalOpen(true);
               }}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E04812]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#FF5A1F] px-3.5 py-2 text-center text-xs font-bold text-white hover:bg-[#E04812] whitespace-normal"
             >
-              <Plus className="h-4 w-4" aria-hidden="true" />
+              <Plus className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Log Partner Sale</span>
             </button>
 
             <button
               type="button"
               onClick={handleExportCsv}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              <Download className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>CSV</span>
             </button>
 
@@ -776,7 +776,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
               onClick={loadAnalytics}
               disabled={loading}
               aria-label="Refresh analytics"
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20 disabled:opacity-50"
+              className="inline-flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20 disabled:opacity-50"
             >
               <RefreshCw
                 className={`h-3.5 w-3.5 ${loading ? 'animate-spin' : ''}`}
@@ -787,16 +787,16 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-white/25 bg-white/10 px-3 py-2 text-xs font-bold text-white hover:bg-white/20"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
               <span>Lock</span>
             </button>
 
             <button
               type="button"
               onClick={onExit}
-              className="inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-xs font-bold text-[#0F2B6B] hover:bg-slate-100"
+              className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-white px-3.5 py-2 text-center text-xs font-bold text-[#0F2B6B] hover:bg-slate-100 whitespace-normal"
             >
               <span>Public Site</span>
             </button>
@@ -804,7 +804,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
         </div>
 
         {/* Sub-Navigation */}
-        <div className="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 pb-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl flex-wrap gap-2 px-4 pb-3 sm:px-6 lg:px-8">
           {(
             [
               { id: 'overview', label: 'Funnel & KPIs' },
@@ -834,7 +834,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
               key={tab.id}
               type="button"
               onClick={() => setActiveSection(tab.id)}
-              className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-bold whitespace-nowrap transition-colors ${
+              className={`min-h-[44px] cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold whitespace-normal break-words transition-colors ${
                 activeSection === tab.id
                   ? 'bg-[#FF5A1F] text-white'
                   : 'bg-white/10 text-white/85 hover:bg-white/20'
@@ -1814,7 +1814,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   value={directLinkCityId}
                   onChange={(e) => setDirectLinkCityId(e.target.value)}
                   aria-label="Select city for direct checkout links"
-                  className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-[#0F2B6B]"
+                  className="min-h-[44px] w-full max-w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold text-[#0F2B6B] sm:w-auto"
                 >
                   {CITIES.map((city) => (
                     <option key={city.id} value={city.id}>
@@ -1827,7 +1827,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
               {savedLinkToast && (
                 <div className="mt-4 flex items-center gap-2 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-bold text-emerald-900">
                   <CheckCircle2 className="h-4 w-4 text-emerald-600 shrink-0" />
-                  <span>{savedLinkToast}</span>
+                  <span className="break-words">{savedLinkToast}</span>
                 </div>
               )}
 
@@ -1843,11 +1843,11 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                         className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 lg:flex-row lg:items-center lg:justify-between"
                       >
                         <div className="min-w-0 lg:w-72 shrink-0">
-                          <div className="truncate text-xs font-bold text-[#0B132B]">
+                          <div className="text-xs font-bold text-[#0B132B] break-words">
                             {attr.title}
                           </div>
-                          <div className="mt-0.5 flex items-center gap-2 text-[11px]">
-                            <span className="font-mono text-slate-500">{attr.id}</span>
+                          <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px]">
+                            <span className="font-mono text-slate-500 break-all">{attr.id}</span>
                             <span
                               className={`font-bold ${
                                 isConfigured ? 'text-emerald-700' : 'text-amber-700'
@@ -1858,7 +1858,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                           </div>
                         </div>
 
-                        <div className="flex flex-1 items-center gap-2">
+                        <div className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:items-center">
                           <input
                             type="url"
                             value={draftUrl}
@@ -1870,7 +1870,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                             }
                             placeholder="https://www.tiqets.com/... or https://www.getyourguide.com/...t12345/?partner_id=..."
                             aria-label={`Direct checkout URL for ${attr.title}`}
-                            className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-[#0B132B] placeholder:text-slate-400"
+                            className="min-h-[44px] w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-[#0B132B] placeholder:text-slate-400"
                           />
                           <button
                             type="button"
@@ -1900,9 +1900,9 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                                 setSavingAttractionLinkId(null);
                               }
                             }}
-                            className="inline-flex cursor-pointer items-center gap-1 rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E04812] disabled:opacity-50 shrink-0"
+                            className="inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white hover:bg-[#E04812] disabled:opacity-50 sm:w-auto"
                           >
-                            <Save className="h-3.5 w-3.5" />
+                            <Save className="h-3.5 w-3.5 shrink-0" />
                             <span>
                               {savingAttractionLinkId === attr.id ? '...' : 'Save URL'}
                             </span>
@@ -1919,8 +1919,8 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
 
         {/* Section 6: Go-Live Launch Checklist */}
         {activeSection === 'golive' && (
-          <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-            <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+            <div className="flex flex-col gap-3 border-b border-slate-100 pb-5 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
               <div>
                 <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF5A1F]">
                   <ClipboardCheck className="h-4 w-4" aria-hidden="true" />
@@ -2039,18 +2039,18 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
       {/* Modal: Record Partner Sale / Affiliate Postback */}
       {logModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-3 backdrop-blur-sm sm:p-4"
           role="dialog"
           aria-modal="true"
           aria-labelledby="log-sale-title"
         >
           <form
             onSubmit={handleSaveConversion}
-            className="w-full max-w-lg rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl space-y-4"
+            className="max-h-[90vh] w-full max-w-lg space-y-4 overflow-y-auto rounded-2xl border border-slate-200 bg-white p-4 shadow-2xl sm:p-6"
           >
             <h2
               id="log-sale-title"
-              className="font-display text-lg font-extrabold text-[#0F2B6B]"
+              className="font-display text-lg font-extrabold text-[#0F2B6B] break-words"
             >
               Confirm Affiliate Cookie Sale
             </h2>
@@ -2061,7 +2061,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                 <select
                   value={formPartnerId}
                   onChange={(e) => setFormPartnerId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
                 >
                   {Object.values(AFFILIATE_PARTNERS).map((p) => (
                     <option key={p.id} value={p.id}>
@@ -2076,7 +2076,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                 <select
                   value={formCityId}
                   onChange={(e) => setFormCityId(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
                 >
                   {CITIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -2095,7 +2095,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   required
                   value={formOrderEur}
                   onChange={(e) => setFormOrderEur(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 font-mono font-bold text-[#0B132B]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 px-3 py-2.5 font-mono font-bold text-[#0B132B]"
                 />
               </label>
 
@@ -2110,7 +2110,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   required
                   value={formCommissionEur}
                   onChange={(e) => setFormCommissionEur(e.target.value)}
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 font-mono font-bold text-emerald-700"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 px-3 py-2.5 font-mono font-bold text-emerald-700"
                 />
               </label>
 
@@ -2123,7 +2123,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   onChange={(e) =>
                     setFormScope(e.target.value as ConversionScope)
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
                 >
                   <option value="exact_attraction">Exact Selected Ticket</option>
                   <option value="different_catalog_item">
@@ -2142,7 +2142,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   onChange={(e) =>
                     setFormStatus(e.target.value as ConversionStatus)
                   }
-                  className="mt-1 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 bg-slate-50 px-3 py-2.5 font-semibold text-[#0B132B]"
                 >
                   <option value="confirmed">Confirmed</option>
                   <option value="pending_payout">Pending Payout</option>
@@ -2160,23 +2160,23 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                   value={formTitle}
                   onChange={(e) => setFormTitle(e.target.value)}
                   placeholder="e.g. Colosseum Arena + Vatican Pass"
-                  className="mt-1 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[#0B132B]"
+                  className="mt-1 min-h-[44px] w-full rounded-xl border border-slate-200 px-3 py-2.5 text-[#0B132B]"
                 />
               </label>
             </div>
 
-            <div className="flex justify-end gap-2 pt-2">
+            <div className="flex flex-col-reverse gap-2 pt-2 sm:flex-row sm:justify-end">
               <button
                 type="button"
                 onClick={() => setLogModalOpen(false)}
-                className="cursor-pointer rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50"
+                className="min-h-[44px] w-full cursor-pointer rounded-xl border border-slate-200 px-4 py-2 text-xs font-bold text-slate-600 hover:bg-slate-50 whitespace-normal sm:w-auto"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={savingConversion}
-                className="cursor-pointer rounded-xl bg-[#FF5A1F] px-5 py-2 text-xs font-bold text-white hover:bg-[#E04812] disabled:opacity-50"
+                className="min-h-[44px] w-full cursor-pointer rounded-xl bg-[#FF5A1F] px-5 py-2 text-xs font-bold text-white hover:bg-[#E04812] disabled:opacity-50 whitespace-normal sm:w-auto"
               >
                 {savingConversion ? 'Saving...' : 'Save Confirmed Sale'}
               </button>

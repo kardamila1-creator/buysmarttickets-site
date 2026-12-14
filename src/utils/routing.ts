@@ -305,12 +305,60 @@ function buildPartnerDeepLink(
   }
 }
 
+function toSafeNumber(value: unknown, fallback = 0): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+export interface ComparablePartnerOffer {
+  offer?: Pick<TicketOffer, 'priceEur'> | null;
+  partner?: {
+    commissionPct?: number | null;
+    cookieDays?: number | null;
+  } | null;
+}
+
 /**
- * Silent Smart Routing Engine for buysmarttickets.com:
- * 1. Customer First: Evaluates official partner rates across authorized ticket providers.
- * 2. Owner Tie-Breaker: Whenever multiple partners share identical customer pricing,
- *    automatically selects the partner with the highest commission rate,
- *    longest cookie window, and strongest EPC conversion score.
+ * Partner Selection Comparator (Part B — 3-Tier Priority Logic):
+ * 1. Primary Criterion (Lowest Customer Price): `price` ascending.
+ * 2. First Tie-Breaker (Highest Commission Rate): `commissionRate` descending.
+ * 3. Second Tie-Breaker (Most Favorable Cookie Terms): `cookieDurationDays` descending.
+ * Missing or non-finite commission/cookie values safely fall back to 0.
+ */
+export function comparePartnerOffers(
+  a: ComparablePartnerOffer,
+  b: ComparablePartnerOffer
+): number {
+  const priceA = toSafeNumber(a?.offer?.priceEur, Number.POSITIVE_INFINITY);
+  const priceB = toSafeNumber(b?.offer?.priceEur, Number.POSITIVE_INFINITY);
+  if (priceA !== priceB) {
+    if (priceA === Number.POSITIVE_INFINITY) return 1;
+    if (priceB === Number.POSITIVE_INFINITY) return -1;
+    return priceA - priceB;
+  }
+
+  const commissionRateA = toSafeNumber(a?.partner?.commissionPct, 0);
+  const commissionRateB = toSafeNumber(b?.partner?.commissionPct, 0);
+  if (commissionRateA !== commissionRateB) {
+    return commissionRateB - commissionRateA;
+  }
+
+  const cookieDurationDaysA = toSafeNumber(a?.partner?.cookieDays, 0);
+  const cookieDurationDaysB = toSafeNumber(b?.partner?.cookieDays, 0);
+  if (cookieDurationDaysA !== cookieDurationDaysB) {
+    return cookieDurationDaysB - cookieDurationDaysA;
+  }
+
+  return 0;
+}
+
+/**
+ * Silent Smart Routing Engine for buysmarttickets.com (Part B):
+ * 1. Customer First: Evaluates official partner rates across authorized ticket providers
+ *    and always selects the lowest ticket price (`price` ascending).
+ * 2. First Tie-Breaker: Whenever multiple partners share identical lowest pricing,
+ *    selects the partner with the highest commission rate (`commissionRate` descending).
+ * 3. Second Tie-Breaker: If still tied on price and commission rate,
+ *    selects the partner with the longest cookie duration (`cookieDurationDays` descending).
  * Note: Commission percentages and internal scoring are never exposed in customer UI.
  */
 export function evaluateOffers(
@@ -325,50 +373,56 @@ export function evaluateOffers(
   partnerCurrency: PartnerCurrency = 'EUR',
   locale = 'en'
 ): EvaluatedOffer[] {
-  if (!offers.length) return [];
+  if (!Array.isArray(offers) || offers.length === 0) return [];
 
-  const delta = optionTier ? optionTier.priceDeltaEur : 0;
-  const adjustedOffers: TicketOffer[] = offers.map((o) => ({
-    ...o,
-    priceEur: Number((o.priceEur + delta).toFixed(2)),
-    originalPriceEur: o.originalPriceEur
-      ? Number((o.originalPriceEur + delta).toFixed(2))
-      : undefined,
-    freeCancellation: optionTier ? optionTier.freeCancellation : o.freeCancellation,
-  }));
+  const delta = toSafeNumber(optionTier?.priceDeltaEur, 0);
+  const adjustedOffers: TicketOffer[] = offers.map((o) => {
+    const basePrice = toSafeNumber(o.priceEur, Number.POSITIVE_INFINITY);
+    const hasOriginal =
+      typeof o.originalPriceEur === 'number' &&
+      Number.isFinite(o.originalPriceEur);
+
+    return {
+      ...o,
+      priceEur: Number.isFinite(basePrice)
+        ? Number((basePrice + delta).toFixed(2))
+        : Number.POSITIVE_INFINITY,
+      originalPriceEur: hasOriginal
+        ? Number(((o.originalPriceEur as number) + delta).toFixed(2))
+        : undefined,
+      freeCancellation: optionTier ? optionTier.freeCancellation : o.freeCancellation,
+    };
+  });
 
   const disabledSet = new Set(activeRoutingConfig.disabledPartnerIds);
 
-  const cookieEligibleOffers = adjustedOffers.filter((o) => {
+  const deepLinkReadyOffers = adjustedOffers.filter((o) => {
     const partner = AFFILIATE_PARTNERS[o.partnerId];
-    return Boolean(partner && partner.deepLinkReady && partner.cookieDays >= 28);
+    return Boolean(partner && partner.deepLinkReady !== false);
   });
 
-  const enabledCookieOffers = cookieEligibleOffers.filter(
+  const eligibleOffers =
+    deepLinkReadyOffers.length > 0 ? deepLinkReadyOffers : adjustedOffers;
+
+  const enabledOffers = eligibleOffers.filter(
     (o) => !disabledSet.has(o.partnerId)
   );
 
   const candidateOffers =
-    enabledCookieOffers.length > 0
-      ? enabledCookieOffers
-      : cookieEligibleOffers.length > 0
-      ? cookieEligibleOffers
-      : adjustedOffers;
-
-  const minPrice = Math.min(...candidateOffers.map((o) => o.priceEur));
+    enabledOffers.length > 0 ? enabledOffers : eligibleOffers;
 
   const scored = candidateOffers
     .map((offer) => {
       const partner = AFFILIATE_PARTNERS[offer.partnerId];
       if (!partner) return null;
 
-      // Internal yield score: prioritizes commission % and multi-day cookie retention window, then EPC
-      const ownerScore =
-        partner.commissionPct * 100 +
-        partner.cookieDays * 5 +
-        partner.epcRating * 0.5;
+      const commissionRate = toSafeNumber(partner.commissionPct, 0);
+      const cookieDurationDays = toSafeNumber(partner.cookieDays, 0);
+      const epcRating = toSafeNumber(partner.epcRating, 0);
 
-      const isLowestPrice = offer.priceEur === minPrice;
+      const ownerScore =
+        commissionRate * 100 + cookieDurationDays * 5 + epcRating * 0.5;
+
       const tierSlug = optionTier ? `_${optionTier.id}` : '';
       const query = `${cityId} ${attractionId.replace(/-/g, ' ')}`;
 
@@ -406,23 +460,29 @@ export function evaluateOffers(
         offer,
         partner,
         ownerScore,
-        isLowestPrice,
+        isLowestPrice: false,
         isSmartPick: false,
         affiliateDeepLink,
       };
     })
     .filter((item): item is EvaluatedOffer => item !== null);
 
-  scored.sort((a, b) => {
-    if (a.offer.priceEur !== b.offer.priceEur) {
-      return a.offer.priceEur - b.offer.priceEur;
-    }
-    return b.ownerScore - a.ownerScore;
-  });
+  if (scored.length === 0) return [];
 
-  if (scored.length > 0) {
-    scored[0].isSmartPick = true;
+  scored.sort(comparePartnerOffers);
+
+  const finitePrices = scored
+    .map((item) => item.offer.priceEur)
+    .filter((price) => Number.isFinite(price));
+  const minPrice =
+    finitePrices.length > 0 ? Math.min(...finitePrices) : Number.POSITIVE_INFINITY;
+
+  for (const item of scored) {
+    item.isLowestPrice =
+      Number.isFinite(item.offer.priceEur) && item.offer.priceEur === minPrice;
   }
+
+  scored[0].isSmartPick = true;
 
   return scored;
 }
@@ -437,7 +497,7 @@ export function getAttractionLowestOffer(
   let lowestOffer: EvaluatedOffer | undefined;
 
   for (const tier of optionTiers) {
-    const winner = evaluateOffers(
+    const evaluated = evaluateOffers(
       attraction.offers,
       city.id,
       attraction.id,
@@ -448,10 +508,11 @@ export function getAttractionLowestOffer(
       undefined,
       partnerCurrency,
       locale
-    )[0];
+    );
+    const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (
       winner &&
-      (!lowestOffer || winner.offer.priceEur < lowestOffer.offer.priceEur)
+      (!lowestOffer || comparePartnerOffers(winner, lowestOffer) < 0)
     ) {
       lowestOffer = winner;
     }

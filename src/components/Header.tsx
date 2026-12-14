@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Check, ChevronDown, Globe } from 'lucide-react';
+import { Check, ChevronDown, Globe, Menu, X } from 'lucide-react';
 import { EN_UI } from '../i18n/en';
 import { buildLocalizedPath } from '../i18n/routing';
 import {
@@ -29,7 +29,9 @@ export const Header: React.FC<HeaderProps> = ({
   onScrollToSection,
 }) => {
   const [langMenuOpen, setLangMenuOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const langMenuRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -39,10 +41,17 @@ export const Header: React.FC<HeaderProps> = ({
       ) {
         setLangMenuOpen(false);
       }
+      if (
+        headerRef.current &&
+        !headerRef.current.contains(e.target as Node)
+      ) {
+        setMobileMenuOpen(false);
+      }
     };
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLangMenuOpen(false);
+        setMobileMenuOpen(false);
       }
     };
     document.addEventListener('mousedown', onDocClick);
@@ -55,22 +64,42 @@ export const Header: React.FC<HeaderProps> = ({
 
   const homeHref = buildLocalizedPath(locale);
 
+  const handlePrimaryCta = () => {
+    setMobileMenuOpen(false);
+    if (selectedCityId) {
+      onNavigateHome();
+    } else {
+      onScrollToSection('cities-section');
+    }
+  };
+
+  const handleMobileSectionClick = (sectionId: string) => {
+    setMobileMenuOpen(false);
+    onScrollToSection(sectionId);
+  };
+
   return (
-    <header className="sticky top-0 z-40 h-16 border-b border-slate-200/90 bg-white/95 shadow-xs backdrop-blur-md">
-      <div className="mx-auto flex h-full max-w-7xl items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:px-8">
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 min-h-16 w-full border-b border-slate-200/90 bg-white/95 shadow-xs backdrop-blur-md"
+    >
+      <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:gap-5 sm:px-6 lg:px-8">
         {/* Zone 1: Single clean text wordmark */}
         <a
           href={homeHref}
           onClick={(e) => {
             e.preventDefault();
+            setMobileMenuOpen(false);
             onNavigateHome();
           }}
-          className="font-display inline-flex min-h-[44px] cursor-pointer items-center text-left text-base font-extrabold tracking-tight text-[#0F2B6B] whitespace-nowrap shrink-0 sm:text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
+          className="font-display inline-flex min-h-[44px] min-w-0 items-center text-left text-[15px] font-extrabold tracking-tight text-[#0F2B6B] sm:text-lg md:text-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF5A1F]"
         >
-          BuySmartTickets<span className="text-[#FF5A1F]">.com</span>
+          <span className="truncate">
+            BuySmartTickets<span className="text-[#FF5A1F]">.com</span>
+          </span>
         </a>
 
-        {/* Zone 2: 4 concise single-line nav links */}
+        {/* Zone 2: 4 concise single-line nav links on desktop */}
         <nav
           aria-label={labels.navAriaLabel}
           className="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600"
@@ -105,12 +134,15 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Zone 3: Language Switcher Dropdown + 1 Primary CTA */}
-        <div className="flex items-center gap-2 shrink-0">
+        {/* Zone 3: Language Switcher Dropdown + Primary CTA + Mobile Menu Toggle */}
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <div ref={langMenuRef} className="relative">
             <button
               type="button"
-              onClick={() => setLangMenuOpen((prev) => !prev)}
+              onClick={() => {
+                setLangMenuOpen((prev) => !prev);
+                setMobileMenuOpen(false);
+              }}
               aria-haspopup="menu"
               aria-expanded={langMenuOpen}
               aria-label={labels.languageMenuLabel}
@@ -130,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({
               <div
                 role="menu"
                 aria-label={labels.languageMenuLabel}
-                className="absolute right-0 top-full z-50 mt-2 w-48 overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
+                className="absolute right-0 top-full z-50 mt-2 w-52 max-w-[calc(100vw-1.5rem)] overflow-hidden rounded-xl border border-slate-200 bg-white py-1 shadow-xl"
               >
                 {SUPPORTED_LOCALES.map((code) => {
                   const meta = LOCALE_META[code];
@@ -154,17 +186,17 @@ export const Header: React.FC<HeaderProps> = ({
                           onChangeLocale(code);
                         }
                       }}
-                      className={`flex min-h-[44px] w-full items-center justify-between px-3.5 py-2 text-xs font-semibold transition-colors ${
+                      className={`flex min-h-[44px] w-full items-center justify-between gap-2 px-3.5 py-2 text-xs font-semibold transition-colors ${
                         active
                           ? 'bg-blue-50 text-[#0F2B6B] font-bold'
                           : 'text-slate-700 hover:bg-slate-50 hover:text-[#0F2B6B]'
                       }`}
                     >
-                      <span className="flex items-center gap-2.5">
-                        <span className="inline-block w-6 font-mono text-[11px] font-extrabold text-[#0066FF]">
+                      <span className="flex min-w-0 items-center gap-2.5">
+                        <span className="inline-block w-6 shrink-0 font-mono text-[11px] font-extrabold text-[#0066FF]">
                           {meta.shortLabel}
                         </span>
-                        <span>{meta.nativeName}</span>
+                        <span className="break-words">{meta.nativeName}</span>
                       </span>
                       {active && (
                         <Check
@@ -181,19 +213,77 @@ export const Header: React.FC<HeaderProps> = ({
 
           <button
             type="button"
-            onClick={() => {
-              if (selectedCityId) {
-                onNavigateHome();
-              } else {
-                onScrollToSection('cities-section');
-              }
-            }}
-            className="min-h-[44px] cursor-pointer rounded-lg bg-[#FF5A1F] px-3 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-nowrap shrink-0 sm:px-4 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2B6B]"
+            onClick={handlePrimaryCta}
+            className="hidden sm:inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal text-center sm:px-4 sm:text-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0F2B6B]"
           >
             {selectedCityId ? labels.allCitiesCta : labels.exploreCitiesCta}
           </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen((prev) => !prev);
+              setLangMenuOpen(false);
+            }}
+            aria-expanded={mobileMenuOpen}
+            aria-label={labels.navAriaLabel}
+            className="inline-flex h-11 w-11 min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50/70 transition-colors lg:hidden"
+          >
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
         </div>
       </div>
+
+      {/* Collapsible Mobile/Tablet Navigation Drawer */}
+      {mobileMenuOpen && (
+        <nav
+          aria-label={labels.navAriaLabel}
+          className="border-t border-slate-200 bg-white px-4 py-3 shadow-lg lg:hidden"
+        >
+          <div className="mx-auto flex max-w-7xl flex-col gap-1.5">
+            <button
+              type="button"
+              onClick={() => handleMobileSectionClick('cities-section')}
+              className="flex min-h-[44px] w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0F2B6B] transition-colors whitespace-normal"
+            >
+              {labels.citiesLink}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleMobileSectionClick('europe-filter')}
+              className="flex min-h-[44px] w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0F2B6B] transition-colors whitespace-normal"
+            >
+              {labels.europeLink}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleMobileSectionClick('how-it-works')}
+              className="flex min-h-[44px] w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0F2B6B] transition-colors whitespace-normal"
+            >
+              {labels.howItWorksLink}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleMobileSectionClick('legal-footer')}
+              className="flex min-h-[44px] w-full cursor-pointer items-center rounded-lg px-3 py-2 text-left text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-[#0F2B6B] transition-colors whitespace-normal"
+            >
+              {labels.legalLink}
+            </button>
+            <button
+              type="button"
+              onClick={handlePrimaryCta}
+              className="mt-1 flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-bold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal sm:hidden"
+            >
+              {selectedCityId ? labels.allCitiesCta : labels.exploreCitiesCta}
+            </button>
+          </div>
+        </nav>
+      )}
     </header>
   );
 };
+

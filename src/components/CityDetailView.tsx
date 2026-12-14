@@ -496,8 +496,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
     const partnerOrderAmount = offerEval.offer.priceEur * guestCount;
     const estOrder = toEurForAnalytics(partnerOrderAmount, partnerCurrency);
+    const commissionPct =
+      typeof offerEval.partner.commissionPct === 'number' &&
+      Number.isFinite(offerEval.partner.commissionPct)
+        ? offerEval.partner.commissionPct
+        : 0;
+    const cookieDays =
+      typeof offerEval.partner.cookieDays === 'number' &&
+      Number.isFinite(offerEval.partner.cookieDays)
+        ? offerEval.partner.cookieDays
+        : 0;
     const estCommission = Number(
-      ((estOrder * offerEval.partner.commissionPct) / 100).toFixed(2)
+      ((estOrder * commissionPct) / 100).toFixed(2)
     );
     const preferredMethod = offerEval.partner.paymentMethods[0] || 'card';
 
@@ -527,7 +537,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       guests: guestCount,
       estimatedOrderEur: estOrder,
       estimatedCommissionEur: estCommission,
-      cookieDays: offerEval.partner.cookieDays,
+      cookieDays,
       subId: `${city.id}_${attraction.id}_${optionTier.id}`,
     });
   };
@@ -584,7 +594,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       partnerCurrency,
       locale
     );
-    const winner = evaluated[0];
+    const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (!winner) return null;
 
     const totalNumeric = Number(
@@ -629,27 +639,27 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           className="relative flex max-h-[94vh] w-full max-w-3xl flex-col overflow-hidden rounded-t-2xl border border-slate-200 bg-[#FAFAF9] shadow-2xl sm:rounded-2xl"
         >
           {/* Sticky Modal Header with Suggested Duration Badge & Top-Right X */}
-          <div className="flex items-start justify-between gap-4 border-b border-slate-200 bg-white px-4 py-4 sm:px-6">
+          <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:gap-4 sm:px-6">
             <div className="min-w-0 flex-1">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold">
-                <span className="text-[#0066FF]">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold">
+                <span className="text-[#0066FF] break-words">
                   {ui.cityDetail.categories[attraction.category]}
                 </span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
-                <span className="text-emerald-700">{attraction.entryType}</span>
-                <span className="inline-flex items-center gap-1 rounded-md border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-xs font-bold text-[#0F2B6B]">
+                <span className="text-emerald-700 break-words">{attraction.entryType}</span>
+                <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-xs font-bold text-[#0F2B6B]">
                   <Clock className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <span>{attraction.suggestedDuration}</span>
+                  <span className="break-words">{attraction.suggestedDuration}</span>
                 </span>
               </div>
 
               <h2
                 id="booking-modal-title"
-                className="font-display mt-2 text-xl font-extrabold leading-snug text-[#0B132B] sm:text-2xl"
+                className="font-display mt-2 text-lg font-extrabold leading-snug text-[#0B132B] break-words [overflow-wrap:anywhere] sm:text-2xl"
               >
                 {attraction.title}
               </h2>
-              <p className="mt-0.5 text-xs font-semibold text-slate-600 sm:text-sm">
+              <p className="mt-0.5 text-xs font-semibold text-slate-600 break-words sm:text-sm">
                 {attraction.subtitle}
               </p>
             </div>
@@ -706,18 +716,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 aria-label={formatTemplate(ui.modal.selectVisitDateAria, {
                   title: attraction.title,
                 })}
-                className={`flex min-h-[44px] w-full cursor-pointer items-center justify-between gap-2 rounded-lg border bg-white px-3.5 py-2 text-left transition-colors ${
+                className={`flex min-h-[44px] w-full cursor-pointer flex-wrap items-center justify-between gap-2 rounded-lg border bg-white px-3.5 py-2 text-left transition-colors ${
                   isModalCalendarOpen
                     ? 'border-[#0066FF] ring-2 ring-[#0066FF]/20'
                     : 'border-blue-200 hover:border-[#0066FF]'
                 }`}
               >
-                <span className="flex min-w-0 items-center gap-2">
+                <span className="flex min-w-0 flex-1 items-center gap-2">
                   <CalendarIcon
                     className="h-4 w-4 text-[#0066FF] shrink-0"
                     aria-hidden="true"
                   />
-                  <span className="truncate font-mono text-xs font-bold text-[#0F2B6B]">
+                  <span className="font-mono text-xs font-bold text-[#0F2B6B] break-words">
                     {formatReadableDate(activeDate, intlLocale)}
                   </span>
                 </span>
@@ -937,7 +947,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               {/* 3 Ticket Option Cards */}
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
                 {optionTiers.map((tier) => {
-                  const tierEval = evaluateOffers(
+                  const tierOffers = evaluateOffers(
                     attraction.offers,
                     city.id,
                     attraction.id,
@@ -948,7 +958,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     activeSlot,
                     partnerCurrency,
                     locale
-                  )[0];
+                  );
+                  const tierEval =
+                    tierOffers.find((item) => item.isSmartPick) ?? tierOffers[0];
                   const tierPrice = tierEval?.offer.priceEur ?? 0;
                   const isSelected = activeOption.id === tier.id;
 
@@ -962,17 +974,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           [attraction.id]: tier.id,
                         }))
                       }
-                      className={`flex min-h-[56px] cursor-pointer flex-col justify-between rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
+                      className={`flex min-h-[56px] min-w-0 cursor-pointer flex-col justify-between rounded-xl border px-3.5 py-2.5 text-left transition-colors ${
                         isSelected
                           ? 'border-[#0066FF] bg-blue-50/40 text-[#0F2B6B] ring-2 ring-[#0066FF]/20'
                           : 'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'
                       }`}
                     >
-                      <span className="text-xs font-bold leading-snug text-[#0B132B]">
+                      <span className="text-xs font-bold leading-snug text-[#0B132B] break-words">
                         {tier.label}
                       </span>
-                      <div className="mt-2 flex w-full items-baseline justify-between gap-2 border-t border-slate-200/70 pt-1.5">
-                        <span className="text-[11px] font-semibold text-slate-600">
+                      <div className="mt-2 flex w-full flex-wrap items-baseline justify-between gap-1.5 border-t border-slate-200/70 pt-1.5">
+                        <span className="text-[11px] font-semibold text-slate-600 break-words">
                           {ui.cityDetail.standardAdultTicket}
                         </span>
                         <span
@@ -998,12 +1010,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <div className="min-w-0">
                   <h3
                     id="adults-counter-heading"
-                    className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-[#0F2B6B]"
+                    className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-[#0F2B6B] break-words"
                   >
                     <Users className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
                     <span>{ui.modal.numberOfAdultsHeading}</span>
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-slate-600">
+                  <p className="mt-1 text-xs font-medium text-slate-600 break-words">
                     {formatTemplate(ui.modal.adultsSubtitle, {
                       entryType: attraction.entryType,
                       currency: partnerCurrency,
@@ -1011,7 +1023,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-300/80 bg-white px-2.5 py-2 shadow-xs sm:justify-end">
+                <div className="flex w-full items-center justify-between gap-2 rounded-xl border border-slate-300/80 bg-white px-2.5 py-2 shadow-xs sm:w-auto sm:justify-end sm:gap-3">
                   <button
                     type="button"
                     disabled={cardGuestCount <= 1}
@@ -1027,7 +1039,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     aria-label={formatTemplate(ui.modal.decreaseAdultsAria, {
                       title: attraction.title,
                     })}
-                    className={`flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border text-[#0F2B6B] transition-colors ${
+                    className={`flex h-12 w-12 min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-lg border text-[#0F2B6B] transition-colors ${
                       cardGuestCount <= 1
                         ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
                         : 'cursor-pointer border-slate-300 bg-slate-50 hover:border-[#0066FF] hover:bg-blue-50 active:scale-95'
@@ -1036,11 +1048,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <Minus className="h-5 w-5 stroke-[2.5]" aria-hidden="true" />
                   </button>
 
-                  <div className="flex min-w-[92px] items-baseline justify-center gap-1.5 px-2">
+                  <div className="flex min-w-0 flex-1 items-baseline justify-center gap-1.5 px-1 sm:flex-initial sm:min-w-[88px] sm:px-2">
                     <span className="font-mono text-2xl font-extrabold leading-none text-[#0B132B] tabular-nums">
                       {cardGuestCount}
                     </span>
-                    <span className="text-sm font-bold text-[#0F2B6B]">
+                    <span className="text-sm font-bold text-[#0F2B6B] break-words">
                       {adultWord}
                     </span>
                   </div>
@@ -1060,7 +1072,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     aria-label={formatTemplate(ui.modal.increaseAdultsAria, {
                       title: attraction.title,
                     })}
-                    className={`flex h-12 w-12 min-h-[48px] min-w-[48px] items-center justify-center rounded-lg border transition-colors ${
+                    className={`flex h-12 w-12 min-h-[48px] min-w-[48px] shrink-0 items-center justify-center rounded-lg border transition-colors ${
                       cardGuestCount >= 12
                         ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400'
                         : 'cursor-pointer border-[#0F2B6B] bg-[#0F2B6B] text-white hover:bg-[#0066FF] hover:border-[#0066FF] active:scale-95'
@@ -1155,11 +1167,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 </div>
 
                 <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
                       {ui.modal.totalPriceLabel}
                     </div>
-                    <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF]">
+                    <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF] break-words">
                       {formatTemplate(ui.modal.chargedInPartnerCurrency, {
                         currency: partnerCurrency,
                       })}
@@ -1171,7 +1183,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         {originalTotal}
                       </div>
                     )}
-                    <div className="font-mono text-3xl font-extrabold leading-none tracking-tight text-[#0B132B] tabular-nums">
+                    <div className="font-mono text-2xl font-extrabold leading-none tracking-tight text-[#0B132B] tabular-nums sm:text-3xl">
                       {formattedTotalPrice}
                     </div>
                   </div>
@@ -1179,7 +1191,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                 {/* Currency Converter Selector & Indicative Estimate */}
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-blue-200/80 pt-2.5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
                     <label
                       htmlFor={`modal-currency-select-${attraction.id}`}
                       className="text-[11px] font-semibold text-slate-600"
@@ -1195,7 +1207,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       aria-label={formatTemplate(ui.modal.convertCurrencyAria, {
                         title: attraction.title,
                       })}
-                      className="min-h-[36px] cursor-pointer rounded-md border border-blue-200 bg-white px-2 py-1 font-mono text-xs font-bold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
+                      className="min-h-[44px] max-w-full cursor-pointer rounded-md border border-blue-200 bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
                     >
                       {CURRENCY_OPTIONS.map((curr) => (
                         <option key={curr.code} value={curr.code}>
@@ -1358,7 +1370,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               onClick={(e) => e.stopPropagation()}
               className="absolute inset-0 z-20 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm"
             >
-              <div className="w-full max-w-md rounded-2xl border border-blue-200 bg-white p-6 text-center shadow-2xl">
+              <div className="w-full max-w-md rounded-2xl border border-blue-200 bg-white p-4 text-center shadow-2xl sm:p-6">
                 <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-[#0066FF]">
                   {redirectPending.ready ? (
                     <Lock className="h-6 w-6 text-emerald-600" aria-hidden="true" />
@@ -1369,7 +1381,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                 <h3
                   id="partner-redirect-title"
-                  className="font-display mt-3 text-lg font-extrabold text-[#0F2B6B]"
+                  className="font-display mt-3 text-base font-extrabold text-[#0F2B6B] break-words [overflow-wrap:anywhere] sm:text-lg"
                 >
                   {formatTemplate(ui.modal.redirectTitle, {
                     partner: redirectPending.partnerName,
@@ -1378,13 +1390,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                 <p
                   id="partner-redirect-desc"
-                  className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-700"
+                  className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-700 break-words"
                 >
                   {ui.modal.redirectResponsibilityMessage}
                 </p>
 
                 <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-[#0066FF]">
-                  <span>
+                  <span className="break-words">
                     {redirectPending.ready
                       ? ui.modal.redirectReadyNote
                       : formatTemplate(ui.modal.redirectCountdownNote, {
@@ -1414,7 +1426,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     onClick={() => {
                       window.setTimeout(() => setRedirectPending(null), 150);
                     }}
-                    className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors"
+                    className="inline-flex min-h-[46px] w-full flex-1 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal sm:w-auto"
                   >
                     <span>{ui.modal.redirectContinueBtn}</span>
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
@@ -1422,7 +1434,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setRedirectPending(null)}
-                    className="inline-flex min-h-[46px] cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors"
+                    className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-center text-xs font-bold text-slate-700 hover:bg-slate-50 transition-colors whitespace-normal sm:w-auto"
                   >
                     {ui.modal.redirectCancelBtn}
                   </button>
@@ -1436,18 +1448,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   };
 
   return (
-    <main className="min-h-screen bg-[#FAFAF9]">
+    <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9]">
       {/* Sticky City Top Navigation & Instant Landmark Search Bar */}
       <div className="sticky top-16 z-30 border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
             <a
               href={buildLocalizedPath(locale)}
               onClick={(e) => {
                 e.preventDefault();
                 onBack();
               }}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-extrabold text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50 transition-colors whitespace-nowrap shrink-0 sm:text-sm"
+              className="inline-flex min-h-[44px] max-w-full cursor-pointer items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-xs font-extrabold text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50 transition-colors whitespace-normal sm:text-sm"
             >
               <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{ui.cityDetail.allCitiesBtn}</span>
@@ -1461,8 +1473,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             </span>
           </div>
 
-          <div className="flex flex-1 items-center gap-2 sm:max-w-md lg:max-w-lg">
-            <div className="relative flex flex-1 items-center rounded-xl border border-slate-300 bg-white focus-within:border-[#0066FF] focus-within:ring-2 focus-within:ring-[#0066FF]/20">
+          <div className="flex min-w-0 flex-1 items-center gap-2 sm:max-w-md lg:max-w-lg">
+            <div className="relative flex min-w-0 flex-1 items-center rounded-xl border border-slate-300 bg-white focus-within:border-[#0066FF] focus-within:ring-2 focus-within:ring-[#0066FF]/20">
               <Search
                 className="pointer-events-none ml-3 h-4 w-4 text-[#0066FF] shrink-0"
                 aria-hidden="true"
@@ -1477,14 +1489,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 aria-label={formatTemplate(ui.cityDetail.searchAriaLabel, {
                   city: city.name,
                 })}
-                className="min-h-[44px] w-full bg-transparent px-2.5 py-2 text-sm font-medium text-[#0B132B] placeholder:text-slate-400 focus:outline-none"
+                className="min-h-[44px] w-full min-w-0 bg-transparent px-2.5 py-2 text-sm font-medium text-[#0B132B] placeholder:text-slate-400 focus:outline-none"
               />
               {attractionSearch && (
                 <button
                   type="button"
                   onClick={() => setAttractionSearch('')}
                   aria-label={ui.cityDetail.clearSearchAriaLabel}
-                  className="mr-1 flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+                  className="mr-1 flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
@@ -1503,12 +1515,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       {/* Bright Sunlit City Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B6B] via-[#0055E6] to-[#0088FF] text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-          <div className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-            <div className="flex flex-col justify-center lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-300">
+          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-amber-300">
                 <span>{city.country}</span>
                 <span aria-hidden="true">·</span>
-                <span>{city.landmark}</span>
+                <span className="break-words">{city.landmark}</span>
                 <span aria-hidden="true">·</span>
                 <span>
                   {formatTemplate(ui.cityDetail.experiencesAvailable, {
@@ -1518,17 +1530,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
 
               <h1
-                className="font-display mt-3 text-3xl font-extrabold tracking-tight text-white sm:text-5xl"
+                className="font-display mt-3 text-2xl font-extrabold leading-tight tracking-tight text-white break-words [overflow-wrap:anywhere] sm:text-4xl lg:text-5xl"
                 style={{ textWrap: 'balance' }}
               >
                 {formatTemplate(ui.cityDetail.heroHeading, { city: city.name })}
               </h1>
 
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/95 sm:text-lg">
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/95 break-words sm:text-base lg:text-lg">
                 {city.tagline} {city.cityPageIntro}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm text-white/95">
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/95 sm:text-sm">
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
                   <span>{ui.cityDetail.bulletOptions}</span>
@@ -1545,7 +1557,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="group h-60 overflow-hidden rounded-2xl border border-white/25 shadow-xl sm:h-68 lg:h-full lg:min-h-[260px]">
+              <div className="group h-52 overflow-hidden rounded-2xl border border-white/25 shadow-xl sm:h-68 lg:h-full lg:min-h-[260px]">
                 <LandmarkVisual city={city} className="h-full w-full" priority />
               </div>
             </div>
@@ -1560,12 +1572,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       >
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-xs font-semibold text-slate-600">
+            <div className="text-xs font-semibold text-slate-600 break-words">
               {formatTemplate(ui.cityDetail.availableTicketTypesIn, {
                 city: city.name,
               })}
             </div>
-            <div className="flex flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1">
+            <div className="flex w-full flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1 sm:w-auto">
               {CATEGORIES.map((cat) => {
                 const count = categoryCounts[cat];
                 const available = count > 0;
@@ -1576,7 +1588,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     type="button"
                     disabled={!available}
                     onClick={() => available && setCategoryFilter(cat)}
-                    className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap shrink-0 ${
+                    className={`min-h-[44px] flex-1 rounded-lg px-3 py-2 text-center text-xs font-semibold transition-colors whitespace-normal break-words sm:flex-initial ${
                       !available
                         ? 'cursor-not-allowed text-slate-400 opacity-60'
                         : active
@@ -1593,24 +1605,24 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         </div>
 
         {/* Curated Essentials & Affiliate Disclosure Banner */}
-        <div className="mt-6 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-5 py-4 text-sm text-[#0F2B6B]">
+        <div className="mt-6 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-4 py-4 text-sm text-[#0F2B6B] sm:px-5">
           <div className="flex items-start gap-3">
             <ShieldCheck className="mt-0.5 h-5 w-5 text-[#0066FF] shrink-0" aria-hidden="true" />
-            <div>
+            <div className="min-w-0 flex-1">
               <h2
                 id="city-attractions-heading"
-                className="font-display text-base font-bold text-[#0F2B6B] sm:text-lg"
+                className="font-display text-base font-bold text-[#0F2B6B] break-words sm:text-lg"
               >
                 {formatTemplate(ui.cityDetail.curatedHeading, { city: city.name })}
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-700 sm:text-sm">
+              <p className="mt-1 text-xs leading-relaxed text-slate-700 break-words sm:text-sm">
                 {ui.cityDetail.curatedBodyPrefix}{' '}
                 <strong>{ui.cityDetail.affiliateDisclosureStrong}</strong>{' '}
                 {ui.cityDetail.curatedBodyDisclosure}{' '}
                 <button
                   type="button"
                   onClick={() => onOpenLegal('disclaimer')}
-                  className="cursor-pointer font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
+                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
                 >
                   {ui.cityDetail.readDisclosureBtn}
                 </button>
@@ -1619,10 +1631,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           </div>
         </div>
 
-        {/* Symmetrical Uniform-Height Attraction Cards Grid */}
+        {/* Responsive Attraction Cards Grid */}
         {filteredAttractions.length === 0 ? (
-          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-10 text-center">
-            <p className="text-base font-semibold text-slate-700">
+          <div className="mt-6 rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-10">
+            <p className="text-base font-semibold text-slate-700 break-words">
               {attractionSearch.trim()
                 ? formatTemplate(ui.cityDetail.noAttractionsMatch, {
                     query: attractionSearch.trim(),
@@ -1636,13 +1648,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 setCategoryFilter('All');
                 setAttractionSearch('');
               }}
-              className="mt-4 min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-5 py-2.5 text-sm font-semibold text-white"
+              className="mt-4 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#0F2B6B] px-5 py-2.5 text-sm font-semibold text-white whitespace-normal sm:w-auto"
             >
               {ui.cityDetail.showAllExperiencesBtn}
             </button>
           </div>
         ) : (
-          <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredAttractions.map((attraction) => {
               const lowestEval = getAttractionLowestOffer(
                 city,
@@ -1662,35 +1674,35 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <article
                   key={attraction.id}
                   id={`attraction-${attraction.id}`}
-                  className="group flex h-full flex-col justify-between rounded-2xl border border-slate-200 bg-white p-5 transition-all hover:border-[#0066FF]/60 hover:shadow-md"
+                  className="group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-[#0066FF]/60 hover:shadow-md sm:p-5"
                 >
-                  <div className="flex flex-1 flex-col">
+                  <div className="flex min-w-0 flex-1 flex-col">
                     {/* Compact Category & Clock Duration Badge Row */}
-                    <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-1.5 text-xs font-semibold">
-                        <span className="truncate text-[#0066FF]">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-semibold">
+                        <span className="text-[#0066FF] break-words">
                           {ui.cityDetail.categories[attraction.category]}
                         </span>
                         <span aria-hidden="true" className="text-slate-300">
                           ·
                         </span>
-                        <span className="truncate text-emerald-700">
+                        <span className="text-emerald-700 break-words">
                           {isFlexible
                             ? ui.cityDetail.flexibleEntryLabel
                             : ui.cityDetail.timedEntryLabel}
                         </span>
                       </div>
 
-                      <span className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700 shrink-0">
+                      <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700 shrink-0">
                         <Clock
-                          className="h-3.5 w-3.5 text-[#0066FF]"
+                          className="h-3.5 w-3.5 text-[#0066FF] shrink-0"
                           aria-hidden="true"
                         />
-                        <span>{attraction.durationBadge}</span>
+                        <span className="break-words">{attraction.durationBadge}</span>
                       </span>
                     </div>
 
-                    {/* Title Link + Clamped Description for Uniform Height */}
+                    {/* Title Link + Description */}
                     <a
                       href={attractionHref}
                       onClick={(e) => {
@@ -1699,27 +1711,27 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       }}
                       className="mt-3 block cursor-pointer text-left focus:outline-none focus-visible:underline"
                     >
-                      <h3 className="font-display line-clamp-2 min-h-[3.25rem] text-lg font-bold leading-snug text-[#0B132B] group-hover:text-[#0F2B6B]">
+                      <h3 className="font-display text-base font-bold leading-snug text-[#0B132B] break-words [overflow-wrap:anywhere] group-hover:text-[#0F2B6B] sm:text-lg">
                         {attraction.title}
                       </h3>
                     </a>
 
-                    <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#0F2B6B]/75">
+                    <p className="mt-1 text-xs font-semibold text-[#0F2B6B]/75 break-words">
                       {attraction.subtitle}
                     </p>
 
-                    <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-slate-600">
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 break-words">
                       {attraction.description}
                     </p>
                   </div>
 
                   {/* Card Footer: Per-Adult Price & Action CTA */}
-                  <div className="mt-5 flex items-end justify-between gap-3 border-t border-slate-100 pt-4">
-                    <div>
-                      <div className="text-[11px] font-semibold text-slate-600">
+                  <div className="mt-5 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div className="min-w-0">
+                      <div className="text-[11px] font-semibold text-slate-600 break-words">
                         {ui.cityDetail.standardAdultTicket}
                       </div>
-                      <div className="mt-0.5 flex items-baseline gap-1 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
+                      <div className="mt-0.5 flex flex-wrap items-baseline gap-1 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
                         <span>
                           {formatPartnerAmount(adultPrice, partnerCurrency, Number.isInteger(adultPrice) ? 0 : 2)}
                         </span>
@@ -1735,10 +1747,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         e.preventDefault();
                         openAttractionModal(attraction.id);
                       }}
-                      className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-nowrap shrink-0"
+                      className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-normal sm:w-auto"
                     >
                       <span>{ui.cityDetail.selectTicketsBtn}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   </div>
                 </article>
