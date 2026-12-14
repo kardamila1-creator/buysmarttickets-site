@@ -26,6 +26,7 @@ import {
 } from 'lucide-react';
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
 import { CITIES } from '../data/cities';
+import { SafeParenText } from './SafeParenText';
 import { auth, googleProvider, isVerifiedOwner, OWNER_EMAIL } from '../lib/firebase';
 import type { PaymentMethodId } from '../types';
 import {
@@ -714,11 +715,11 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
       <div className="border-b border-slate-200 bg-[#0F2B6B] text-white">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-5 sm:px-6 lg:flex-row lg:items-center lg:justify-between lg:px-8">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-300 [overflow-wrap:anywhere]">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-amber-300 wrap-break-word">
               <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
               <span>Private Owner Analytics · {user?.email}</span>
             </div>
-            <h1 className="font-display mt-1 text-xl font-extrabold tracking-tight break-words [overflow-wrap:anywhere] sm:text-2xl lg:text-3xl">
+            <h1 className="font-display mt-1 text-xl font-extrabold tracking-tight wrap-break-word sm:text-2xl lg:text-3xl">
               BuySmartTickets Affiliate &amp; Traffic Command
             </h1>
           </div>
@@ -834,13 +835,13 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
               key={tab.id}
               type="button"
               onClick={() => setActiveSection(tab.id)}
-              className={`min-h-[44px] cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold whitespace-normal break-words transition-colors ${
+              className={`min-h-[44px] cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold whitespace-normal wrap-break-word transition-colors ${
                 activeSection === tab.id
                   ? 'bg-[#FF5A1F] text-white'
                   : 'bg-white/10 text-white/85 hover:bg-white/20'
               }`}
             >
-              {tab.label}
+              <SafeParenText text={tab.label} />
             </button>
           ))}
         </div>
@@ -1843,11 +1844,11 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                         className="flex flex-col gap-2.5 rounded-xl border border-slate-200 bg-slate-50/70 p-3.5 lg:flex-row lg:items-center lg:justify-between"
                       >
                         <div className="min-w-0 lg:w-72 shrink-0">
-                          <div className="text-xs font-bold text-[#0B132B] break-words">
-                            {attr.title}
+                          <div className="text-xs font-bold text-[#0B132B] wrap-break-word">
+                            <SafeParenText text={attr.title} />
                           </div>
                           <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px]">
-                            <span className="font-mono text-slate-500 break-all">{attr.id}</span>
+                            <span className="font-mono text-slate-500 wrap-break-word">{attr.id}</span>
                             <span
                               className={`font-bold ${
                                 isConfigured ? 'text-emerald-700' : 'text-amber-700'

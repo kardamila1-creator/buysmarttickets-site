@@ -6,6 +6,7 @@ import { Header } from './components/Header';
 import { LandmarkVisual } from './components/LandmarkArtwork';
 import { LegalModal, type LegalTab } from './components/LegalModal';
 import { OwnerDashboard } from './components/OwnerDashboard';
+import { SafeParenText } from './components/SafeParenText';
 import { SeoHead } from './components/SeoHead';
 import { getTodayDateKey } from './components/VisitCalendar';
 import { CITIES } from './data/cities';
@@ -628,14 +629,14 @@ export function App() {
 
               <div className="max-w-3xl">
                 <h1
-                  className="font-display text-2xl font-extrabold leading-tight tracking-tight text-white break-words [overflow-wrap:anywhere] sm:text-4xl md:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
+                  className="font-display text-2xl font-extrabold leading-tight tracking-tight text-white wrap-break-word sm:text-4xl md:text-5xl lg:text-[3.5rem] lg:leading-[1.08]"
                   style={{ textWrap: 'balance' }}
                 >
-                  {ui.hero.headline}
+                  <SafeParenText text={ui.hero.headline} />
                 </h1>
 
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/95 sm:text-base lg:text-lg">
-                  {ui.hero.subheadline}
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/95 wrap-break-word sm:text-base lg:text-lg">
+                  <SafeParenText text={ui.hero.subheadline} />
                 </p>
 
                 {/* Primary Destination & Attraction Search Bar */}
@@ -703,9 +704,11 @@ export function App() {
                         }}
                         className="cursor-pointer text-left text-xs font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
                       >
-                        {formatTemplate(ui.hero.browseAllCities, {
-                          count: localizedCities.length,
-                        })}
+                        <SafeParenText
+                          text={formatTemplate(ui.hero.browseAllCities, {
+                            count: localizedCities.length,
+                          })}
+                        />
                       </button>
                     </div>
                   )}
@@ -842,15 +845,18 @@ export function App() {
                   [
                     {
                       id: 'All',
-                      label: `${ui.citiesGrid.regionAll} (${localizedCities.length})`,
+                      label: ui.citiesGrid.regionAll,
+                      count: localizedCities.length,
                     },
                     {
                       id: 'Europe',
-                      label: `${ui.citiesGrid.regionEurope} (${europeCount})`,
+                      label: ui.citiesGrid.regionEurope,
+                      count: europeCount,
                     },
                     {
                       id: 'Global',
-                      label: `${ui.citiesGrid.regionGlobal} (${globalCount})`,
+                      label: ui.citiesGrid.regionGlobal,
+                      count: globalCount,
                     },
                   ] as const
                 ).map((tab) => {
@@ -862,13 +868,14 @@ export function App() {
                       role="tab"
                       aria-selected={active}
                       onClick={() => setRegionFilter(tab.id)}
-                      className={`min-h-[44px] flex-1 cursor-pointer rounded-lg px-3 py-2 text-center text-xs font-bold transition-colors whitespace-normal break-words sm:flex-initial sm:px-3.5 ${
+                      className={`min-h-[44px] flex-1 cursor-pointer rounded-lg px-3 py-2 text-center text-xs font-bold transition-colors whitespace-normal wrap-break-word sm:flex-initial sm:px-3.5 ${
                         active
                           ? 'bg-[#0F2B6B] text-white shadow-sm'
                           : 'text-slate-700 hover:text-[#0B132B]'
                       }`}
                     >
-                      {tab.label}
+                      <SafeParenText text={tab.label} />{' '}
+                      <span className="inline-block whitespace-nowrap">({tab.count})</span>
                     </button>
                   );
                 })}
@@ -920,28 +927,32 @@ export function App() {
                           <h3 className="font-display mt-0.5 text-xl font-extrabold tracking-tight text-white break-words sm:text-2xl">
                             {city.name}
                           </h3>
-                          <p className="mt-0.5 text-xs font-medium text-white/95 line-clamp-2 break-words">
-                            {city.landmark}
+                          <p className="mt-0.5 text-xs font-medium text-white/95 line-clamp-2 wrap-break-word">
+                            <SafeParenText text={city.landmark} />
                           </p>
                         </div>
                       </div>
 
                       <div className="flex flex-1 flex-col justify-between p-4 min-w-0">
-                        <p className="text-xs leading-relaxed text-slate-600 break-words">
-                          {city.tagline}
+                        <p className="text-xs leading-relaxed text-slate-600 wrap-break-word">
+                          <SafeParenText text={city.tagline} />
                         </p>
 
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                           <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums">
-                            {ui.citiesGrid.fromPricePrefix}{' '}
-                            {formatPartnerAmount(
-                              lowestStartingPrice,
-                              partnerCurrency,
-                              Number.isInteger(lowestStartingPrice) ? 0 : 2
-                            )}
+                            <SafeParenText text={ui.citiesGrid.fromPricePrefix} />{' '}
+                            <span className="inline-block whitespace-nowrap">
+                              {formatPartnerAmount(
+                                lowestStartingPrice,
+                                partnerCurrency,
+                                Number.isInteger(lowestStartingPrice) ? 0 : 2
+                              )}
+                            </span>
                           </span>
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-normal">
-                            <span>{ui.citiesGrid.seeTicketsCta}</span>
+                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-normal wrap-break-word">
+                            <span>
+                              <SafeParenText text={ui.citiesGrid.seeTicketsCta} />
+                            </span>
                             <ArrowRight
                               className="h-4 w-4 shrink-0 transition-transform group-hover:translate-x-1"
                               aria-hidden="true"
@@ -973,11 +984,15 @@ export function App() {
                   className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-[#0F2B6B]/20 bg-white px-6 py-3 text-center text-sm font-bold text-[#0F2B6B] shadow-sm transition-colors hover:border-[#0066FF] hover:bg-blue-50/70 whitespace-normal sm:w-auto"
                 >
                   <span>
-                    {showAllCities
-                      ? ui.citiesGrid.showLess
-                      : formatTemplate(ui.citiesGrid.showAllDestinations, {
-                          count: visibleCities.length,
-                        })}
+                    <SafeParenText
+                      text={
+                        showAllCities
+                          ? ui.citiesGrid.showLess
+                          : formatTemplate(ui.citiesGrid.showAllDestinations, {
+                              count: visibleCities.length,
+                            })
+                      }
+                    />
                   </span>
                   {showAllCities ? (
                     <ChevronUp className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
@@ -1047,23 +1062,25 @@ export function App() {
                         </span>
                         <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
                           <Clock className="h-3 w-3 text-[#0066FF] shrink-0" aria-hidden="true" />
-                          <span className="break-words">{attraction.durationBadge}</span>
+                          <span className="wrap-break-word">
+                            <SafeParenText text={attraction.durationBadge} />
+                          </span>
                         </span>
                       </div>
-                      <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B] break-words [overflow-wrap:anywhere]">
-                        {shortName}
+                      <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B] wrap-break-word">
+                        <SafeParenText text={shortName} />
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 break-words">
-                        {attraction.description}
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
+                        <SafeParenText text={attraction.description} />
                       </p>
                     </div>
 
                     <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-                          {ui.popular.fromPerAdult}
+                          <SafeParenText text={ui.popular.fromPerAdult} />
                         </span>
-                        <span className="font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
+                        <span className="inline-block whitespace-nowrap font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
                           {formatPartnerAmount(startingPrice, partnerCurrency, Number.isInteger(startingPrice) ? 0 : 2)}
                         </span>
                       </div>
@@ -1073,9 +1090,9 @@ export function App() {
                           e.preventDefault();
                           openCity(city.id, attraction.id);
                         }}
-                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-center text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-normal sm:w-auto"
+                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-center text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-normal wrap-break-word sm:w-auto"
                       >
-                        {ui.popular.bookTickets}
+                        <SafeParenText text={ui.popular.bookTickets} />
                       </a>
                     </div>
                   </div>
@@ -1177,7 +1194,7 @@ export function App() {
                       {ui.footer.contactPrompt}{' '}
                       <a
                         href="mailto:support@buysmarttickets.com"
-                        className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] [overflow-wrap:anywhere]"
+                        className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] wrap-break-word"
                       >
                         support@buysmarttickets.com
                       </a>{' '}

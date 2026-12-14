@@ -36,6 +36,7 @@
   }
 
   h1, h2, h3, h4, p, li, dt, dd {
+    word-break: normal;
     overflow-wrap: break-word;
   }
 

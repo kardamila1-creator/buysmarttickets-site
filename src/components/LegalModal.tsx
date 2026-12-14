@@ -2,6 +2,7 @@ import React from 'react';
 import { X } from 'lucide-react';
 import { EN_UI } from '../i18n/en';
 import type { LocaleUi } from '../i18n/types';
+import { SafeParenText } from './SafeParenText';
 
 export type LegalTab = 'disclaimer' | 'privacy' | 'cookies' | 'terms';
 
@@ -57,48 +58,48 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                 key={tabId}
                 type="button"
                 onClick={() => onSelectTab(tabId)}
-                className={`min-h-[44px] w-full cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold transition-colors whitespace-normal break-words sm:w-auto sm:text-center ${
+                className={`min-h-[44px] w-full cursor-pointer rounded-lg px-3.5 py-2 text-left text-xs font-bold transition-colors whitespace-normal wrap-break-word sm:w-auto sm:text-center ${
                   active
                     ? 'bg-[#0F2B6B] text-white'
                     : 'text-slate-600 hover:bg-slate-200/70 hover:text-[#0B132B]'
                 }`}
               >
-                {labels.tabs[tabId]}
+                <SafeParenText text={labels.tabs[tabId]} />
               </button>
             );
           })}
         </div>
 
         {/* Scrollable Legal Content */}
-        <div className="overflow-y-auto px-4 py-4 text-sm leading-relaxed text-slate-700 space-y-4 break-words [overflow-wrap:anywhere] sm:px-6 sm:py-5">
+        <div className="overflow-y-auto px-4 py-4 text-sm leading-relaxed text-slate-700 space-y-4 wrap-break-word sm:px-6 sm:py-5">
           {activeTab === 'disclaimer' && (
             <>
               <h3 className="font-display text-base font-bold text-[#0B132B]">
-                {labels.disclaimer.heading}
+                <SafeParenText text={labels.disclaimer.heading} />
               </h3>
               <p>
-                {labels.disclaimer.p1Lead}{' '}
-                {labels.disclaimer.p1Body}
+                <SafeParenText text={labels.disclaimer.p1Lead} />{' '}
+                <SafeParenText text={labels.disclaimer.p1Body} />
               </p>
               <p>
-                <strong>{labels.disclaimer.p2Strong}</strong>{' '}
-                {labels.disclaimer.p2Body}
+                <strong><SafeParenText text={labels.disclaimer.p2Strong} /></strong>{' '}
+                <SafeParenText text={labels.disclaimer.p2Body} />
               </p>
               <p>
-                <strong>{labels.disclaimer.p3Strong}</strong>{' '}
-                {labels.disclaimer.p3Body}
+                <strong><SafeParenText text={labels.disclaimer.p3Strong} /></strong>{' '}
+                <SafeParenText text={labels.disclaimer.p3Body} />
               </p>
               <p>
-                <strong>{labels.disclaimer.p4Strong}</strong>{' '}
-                {labels.disclaimer.p4Mid}{' '}
-                {labels.disclaimer.p4End}
+                <strong><SafeParenText text={labels.disclaimer.p4Strong} /></strong>{' '}
+                <SafeParenText text={labels.disclaimer.p4Mid} />{' '}
+                <SafeParenText text={labels.disclaimer.p4End} />
               </p>
               <p>
-                <strong>{labels.disclaimer.p5Strong}</strong>{' '}
-                {labels.disclaimer.p5Body}
+                <strong><SafeParenText text={labels.disclaimer.p5Strong} /></strong>{' '}
+                <SafeParenText text={labels.disclaimer.p5Body} />
               </p>
               <p className="text-xs text-slate-500">
-                {labels.disclaimer.trademarkNote}
+                <SafeParenText text={labels.disclaimer.trademarkNote} />
               </p>
             </>
           )}

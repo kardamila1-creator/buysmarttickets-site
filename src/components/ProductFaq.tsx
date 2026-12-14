@@ -1,4 +1,5 @@
 import React from 'react';
+import { SafeParenText } from './SafeParenText';
 
 export interface FaqItem {
   question: string;
@@ -49,9 +50,9 @@ export default function ProductFaq({
     >
       <h2
         id="faq-heading"
-        className="font-display mb-6 text-xl font-extrabold tracking-tight text-[#0B132B] break-words sm:text-2xl lg:text-3xl"
+        className="font-display mb-6 text-xl font-extrabold tracking-tight text-[#0B132B] wrap-break-word sm:text-2xl lg:text-3xl"
       >
-        {heading}
+        <SafeParenText text={heading} />
       </h2>
 
       <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white shadow-sm">
@@ -61,7 +62,9 @@ export default function ProductFaq({
             className="group p-4 sm:p-6 [&_summary::-webkit-details-marker]:hidden"
           >
             <summary className="flex min-h-[44px] cursor-pointer list-none select-none items-center justify-between gap-4 text-left text-sm font-bold text-[#0B132B] transition-colors hover:text-[#0F2B6B] sm:text-base lg:text-lg">
-              <span className="min-w-0 flex-1 break-words">{faq.question}</span>
+              <span className="min-w-0 flex-1 wrap-break-word">
+                <SafeParenText text={faq.question} />
+              </span>
               <span
                 aria-hidden="true"
                 className="ml-2 shrink-0 font-mono text-xl font-semibold text-[#0F2B6B] transition-colors group-hover:text-[#0066FF]"
@@ -71,8 +74,8 @@ export default function ProductFaq({
               </span>
             </summary>
 
-            <p className="mt-3 pr-2 text-sm leading-relaxed text-slate-600 break-words sm:pr-6 sm:text-base">
-              {faq.answer}
+            <p className="mt-3 pr-2 text-sm leading-relaxed text-slate-600 wrap-break-word sm:pr-6 sm:text-base">
+              <SafeParenText text={faq.answer} />
             </p>
           </details>
         ))}

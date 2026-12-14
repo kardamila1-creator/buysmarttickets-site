@@ -48,6 +48,7 @@ import {
 import { LandmarkVisual } from './LandmarkArtwork';
 import type { LegalTab } from './LegalModal';
 import ProductFaq from './ProductFaq';
+import { SafeParenText } from './SafeParenText';
 import {
   formatReadableDate,
   formatShortDate,
@@ -642,25 +643,29 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           <div className="flex items-start justify-between gap-3 border-b border-slate-200 bg-white px-4 py-4 sm:gap-4 sm:px-6">
             <div className="min-w-0 flex-1">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold">
-                <span className="text-[#0066FF] break-words">
-                  {ui.cityDetail.categories[attraction.category]}
+                <span className="text-[#0066FF] wrap-break-word">
+                  <SafeParenText text={ui.cityDetail.categories[attraction.category]} />
                 </span>
                 <span aria-hidden="true" className="text-slate-300">·</span>
-                <span className="text-emerald-700 break-words">{attraction.entryType}</span>
+                <span className="text-emerald-700 wrap-break-word">
+                  <SafeParenText text={attraction.entryType} />
+                </span>
                 <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-blue-200 bg-blue-50/90 px-2.5 py-0.5 text-xs font-bold text-[#0F2B6B]">
                   <Clock className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <span className="break-words">{attraction.suggestedDuration}</span>
+                  <span className="wrap-break-word">
+                    <SafeParenText text={attraction.suggestedDuration} />
+                  </span>
                 </span>
               </div>
 
               <h2
                 id="booking-modal-title"
-                className="font-display mt-2 text-lg font-extrabold leading-snug text-[#0B132B] break-words [overflow-wrap:anywhere] sm:text-2xl"
+                className="font-display mt-2 text-lg font-extrabold leading-snug text-[#0B132B] wrap-break-word sm:text-2xl"
               >
-                {attraction.title}
+                <SafeParenText text={attraction.title} />
               </h2>
-              <p className="mt-0.5 text-xs font-semibold text-slate-600 break-words sm:text-sm">
-                {attraction.subtitle}
+              <p className="mt-0.5 text-xs font-semibold text-slate-600 wrap-break-word sm:text-sm">
+                <SafeParenText text={attraction.subtitle} />
               </p>
             </div>
 
@@ -680,13 +685,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6">
             {/* Full 2–3 Sentence Attraction Description at Top */}
             <div className="rounded-xl border border-slate-200/90 bg-white px-4 py-3.5">
-              <p className="text-sm leading-relaxed text-slate-700">
-                {attraction.description}
+              <p className="text-sm leading-relaxed text-slate-700 wrap-break-word">
+                <SafeParenText text={attraction.description} />
               </p>
               {supportsConcessionNotice && (
-                <p className="mt-2.5 flex items-start gap-1.5 border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-slate-500">
+                <p className="mt-2.5 flex items-start gap-1.5 border-t border-slate-100 pt-2.5 text-xs leading-relaxed text-slate-500 wrap-break-word">
                   <Info className="mt-0.5 h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden="true" />
-                  <span>{ui.modal.concessionNotice}</span>
+                  <span>
+                    <SafeParenText text={ui.modal.concessionNotice} />
+                  </span>
                 </p>
               )}
             </div>
@@ -754,22 +761,24 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               )}
 
               {/* Time Slots (Timed Entry) OR Flexible Opening Hours Notice */}
-              <div className="mt-3 border-t border-blue-200/70 pt-3">
+                <div className="mt-3 border-t border-blue-200/70 pt-3">
                 {isFlexible ? (
                   dateAvailability.flexibleAvailable ? (
                     <div className="rounded-lg border border-emerald-200 bg-emerald-50/90 px-3 py-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div className="flex items-center gap-2 font-bold text-emerald-900">
                           <Clock className="h-4 w-4 text-emerald-600 shrink-0" aria-hidden="true" />
-                          <span>
-                            {formatTemplate(ui.modal.flexibleEntryStatus, {
-                              openUntil,
-                              lastEntry,
-                            })}
+                          <span className="wrap-break-word">
+                            <SafeParenText
+                              text={formatTemplate(ui.modal.flexibleEntryStatus, {
+                                openUntil,
+                                lastEntry,
+                              })}
+                            />
                           </span>
                         </div>
-                        <span className="text-[11px] font-semibold text-emerald-700">
-                          {ui.modal.noFixedSlotRequired}
+                        <span className="text-[11px] font-semibold text-emerald-700 wrap-break-word">
+                          <SafeParenText text={ui.modal.noFixedSlotRequired} />
                         </span>
                       </div>
                     </div>
@@ -779,17 +788,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       className="rounded-lg border border-rose-200 bg-rose-50/90 px-3 py-2.5 text-xs text-rose-950"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 font-bold">
-                        <span>{ui.modal.noAvailabilityDate}</span>
-                        <span className="text-[11px] font-semibold text-rose-700">
-                          {formatTemplate(ui.modal.openUntilLabel, {
-                            openUntil,
-                            lastEntry,
-                          })}
+                        <span className="wrap-break-word">
+                          <SafeParenText text={ui.modal.noAvailabilityDate} />
+                        </span>
+                        <span className="text-[11px] font-semibold text-rose-700 wrap-break-word">
+                          <SafeParenText
+                            text={formatTemplate(ui.modal.openUntilLabel, {
+                              openUntil,
+                              lastEntry,
+                            })}
+                          />
                         </span>
                       </div>
                       {dateAvailability.flexibleUnavailableReason && (
-                        <p className="mt-1 text-[11px] font-medium text-rose-800">
-                          {dateAvailability.flexibleUnavailableReason}.
+                        <p className="mt-1 text-[11px] font-medium text-rose-800 wrap-break-word">
+                          <SafeParenText text={`${dateAvailability.flexibleUnavailableReason}.`} />
                         </p>
                       )}
                       <button
@@ -800,11 +813,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             [attraction.id]: nextFlexibleDateKey,
                           }))
                         }
-                        className="mt-2 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-xs font-bold text-white hover:bg-[#0066FF] transition-colors sm:w-auto"
+                        className="mt-2 min-h-[44px] w-full cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-xs font-bold text-white hover:bg-[#0066FF] transition-colors whitespace-normal wrap-break-word sm:w-auto"
                       >
-                        {formatTemplate(ui.modal.selectNextAvailableDate, {
-                          date: formatShortDate(nextFlexibleDateKey, intlLocale),
-                        })}
+                        <SafeParenText
+                          text={formatTemplate(ui.modal.selectNextAvailableDate, {
+                            date: formatShortDate(nextFlexibleDateKey, intlLocale),
+                          })}
+                        />
                       </button>
                     </div>
                   )
@@ -821,7 +836,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         </span>
                       </div>
                       <span
-                        className={`text-[11px] font-bold ${
+                        className={`text-[11px] font-bold wrap-break-word ${
                           dateAvailability.allPassedToday ||
                           dateAvailability.availableSlots.length === 0
                             ? 'text-rose-700'
@@ -830,7 +845,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                               : 'text-emerald-700'
                         }`}
                       >
-                        {dateAvailability.statusText}
+                        <SafeParenText text={dateAvailability.statusText} />
                       </span>
                     </div>
 
@@ -887,12 +902,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           dateAvailability.slots.length > 0 ? 'mt-2.5' : ''
                         }`}
                       >
-                        <span>
-                          {activeDate === todayKey
-                            ? ui.modal.noRemainingSlotsTodayMsg
-                            : formatTemplate(ui.modal.noRemainingSlotsDateMsg, {
-                                date: formatShortDate(activeDate, intlLocale),
-                              })}
+                        <span className="wrap-break-word">
+                          <SafeParenText
+                            text={
+                              activeDate === todayKey
+                                ? ui.modal.noRemainingSlotsTodayMsg
+                                : formatTemplate(ui.modal.noRemainingSlotsDateMsg, {
+                                    date: formatShortDate(activeDate, intlLocale),
+                                  })
+                            }
+                          />
                         </span>
                         <button
                           type="button"
@@ -911,13 +930,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                     ),
                             }))
                           }
-                          className="min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#0066FF] transition-colors shrink-0"
+                          className="min-h-[44px] cursor-pointer rounded-lg bg-[#0F2B6B] px-3 py-2 text-[11px] font-bold text-white hover:bg-[#0066FF] transition-colors whitespace-normal wrap-break-word shrink-0"
                         >
-                          {activeDate === todayKey
-                            ? formatTemplate(ui.modal.selectTomorrowBtn, {
-                                date: formatShortDate(tomorrowKey, intlLocale),
-                              })
-                            : ui.modal.selectNextDayBtn}
+                          <SafeParenText
+                            text={
+                              activeDate === todayKey
+                                ? formatTemplate(ui.modal.selectTomorrowBtn, {
+                                    date: formatShortDate(tomorrowKey, intlLocale),
+                                  })
+                                : ui.modal.selectNextDayBtn
+                            }
+                          />
                         </button>
                       </div>
                     )}
@@ -939,8 +962,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <Ticket className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
                   <span>{ui.modal.step2Heading}</span>
                 </h3>
-                <span className="text-xs font-semibold text-slate-600">
-                  {activeOption.summary}
+                <span className="text-xs font-semibold text-slate-600 wrap-break-word">
+                  <SafeParenText text={activeOption.summary} />
                 </span>
               </div>
 
@@ -980,19 +1003,22 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           : 'border-slate-200 bg-slate-50/60 text-slate-700 hover:border-slate-300 hover:bg-white'
                       }`}
                     >
-                      <span className="text-xs font-bold leading-snug text-[#0B132B] break-words">
-                        {tier.label}
+                      <span className="text-xs font-bold leading-snug text-[#0B132B] wrap-break-word">
+                        <SafeParenText text={tier.label} />
                       </span>
                       <div className="mt-2 flex w-full flex-wrap items-baseline justify-between gap-1.5 border-t border-slate-200/70 pt-1.5">
-                        <span className="text-[11px] font-semibold text-slate-600 break-words">
-                          {ui.cityDetail.standardAdultTicket}
+                        <span className="text-[11px] font-semibold text-slate-600 wrap-break-word">
+                          <SafeParenText text={ui.cityDetail.standardAdultTicket} />
                         </span>
                         <span
                           className={`font-mono text-sm font-semibold tabular-nums shrink-0 sm:text-[15px] ${
                             isSelected ? 'text-[#0F2B6B]' : 'text-[#0B132B]'
                           }`}
                         >
-                          {formatPartnerAmount(tierPrice, partnerCurrency, 0)} {ui.modal.perAdultShort}
+                          <span className="inline-block whitespace-nowrap">
+                            {formatPartnerAmount(tierPrice, partnerCurrency, 0)}
+                          </span>{' '}
+                          <SafeParenText text={ui.modal.perAdultShort} />
                         </span>
                       </div>
                     </button>
@@ -1010,16 +1036,20 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <div className="min-w-0">
                   <h3
                     id="adults-counter-heading"
-                    className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-[#0F2B6B] break-words"
+                    className="flex items-center gap-2 text-sm font-extrabold uppercase tracking-wide text-[#0F2B6B] wrap-break-word"
                   >
                     <Users className="h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                    <span>{ui.modal.numberOfAdultsHeading}</span>
+                    <span>
+                      <SafeParenText text={ui.modal.numberOfAdultsHeading} />
+                    </span>
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-slate-600 break-words">
-                    {formatTemplate(ui.modal.adultsSubtitle, {
-                      entryType: attraction.entryType,
-                      currency: partnerCurrency,
-                    })}
+                  <p className="mt-1 text-xs font-medium text-slate-600 wrap-break-word">
+                    <SafeParenText
+                      text={formatTemplate(ui.modal.adultsSubtitle, {
+                        entryType: attraction.entryType,
+                        currency: partnerCurrency,
+                      })}
+                    />
                   </p>
                 </div>
 
@@ -1120,27 +1150,33 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               <dl className="mt-2.5 divide-y divide-slate-100 text-xs">
                 <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-center sm:justify-between">
                   <dt className="font-medium text-slate-500">
-                    {ui.modal.ticketTypeLabel}
+                    <SafeParenText text={ui.modal.ticketTypeLabel} />
                   </dt>
-                  <dd className="font-bold text-[#0F2B6B]">
-                    {ui.cityDetail.standardAdultTicket} · {activeOption.label}
+                  <dd className="font-bold text-[#0F2B6B] wrap-break-word">
+                    <SafeParenText text={`${ui.cityDetail.standardAdultTicket} · ${activeOption.label}`} />
                   </dd>
                 </div>
 
                 <div className="flex flex-col gap-0.5 py-2 sm:flex-row sm:items-center sm:justify-between">
                   <dt className="font-medium text-slate-500">
-                    {isFlexible ? ui.modal.visitDateAndEntryLabel : ui.modal.dateAndTimeLabel}
+                    <SafeParenText
+                      text={isFlexible ? ui.modal.visitDateAndEntryLabel : ui.modal.dateAndTimeLabel}
+                    />
                   </dt>
-                  <dd className="font-mono font-bold text-[#0B132B] tabular-nums">
-                    {isFlexible
-                      ? dateAvailability.flexibleAvailable
-                        ? `${formatShortDate(activeDate, intlLocale)} · ${formatTemplate(ui.modal.flexibleShort, { lastEntry })}`
-                        : `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noAvailabilityDate}`
-                      : activeSlot
-                        ? `${formatShortDate(activeDate, intlLocale)} · ${activeSlot}`
-                        : activeDate === todayKey
-                          ? `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noSlotsLeftTodayShort}`
-                          : `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noAvailabilityShort}`}
+                  <dd className="font-mono font-bold text-[#0B132B] tabular-nums wrap-break-word">
+                    <SafeParenText
+                      text={
+                        isFlexible
+                          ? dateAvailability.flexibleAvailable
+                            ? `${formatShortDate(activeDate, intlLocale)} · ${formatTemplate(ui.modal.flexibleShort, { lastEntry })}`
+                            : `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noAvailabilityDate}`
+                          : activeSlot
+                            ? `${formatShortDate(activeDate, intlLocale)} · ${activeSlot}`
+                            : activeDate === todayKey
+                              ? `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noSlotsLeftTodayShort}`
+                              : `${formatShortDate(activeDate, intlLocale)} · ${ui.modal.noAvailabilityShort}`
+                      }
+                    />
                   </dd>
                 </div>
 
@@ -1169,12 +1205,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <div className="flex flex-wrap items-end justify-between gap-3">
                   <div className="min-w-0">
                     <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
-                      {ui.modal.totalPriceLabel}
+                      <SafeParenText text={ui.modal.totalPriceLabel} />
                     </div>
-                    <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF] break-words">
-                      {formatTemplate(ui.modal.chargedInPartnerCurrency, {
-                        currency: partnerCurrency,
-                      })}
+                    <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF] wrap-break-word">
+                      <SafeParenText
+                        text={formatTemplate(ui.modal.chargedInPartnerCurrency, {
+                          currency: partnerCurrency,
+                        })}
+                      />
                     </div>
                   </div>
                   <div className="text-right shrink-0">
@@ -1247,9 +1285,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       type="button"
                       disabled
                       aria-disabled="true"
-                      className="flex min-h-[50px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-200 px-4 py-3 text-center text-sm font-extrabold text-slate-500"
+                      className="flex min-h-[50px] w-full cursor-not-allowed items-center justify-center rounded-xl border border-slate-200 bg-slate-200 px-4 py-3 text-center text-sm font-extrabold text-slate-500 whitespace-normal wrap-break-word"
                     >
-                      {ui.modal.noAvailabilityDate}
+                      <span>
+                        <SafeParenText text={ui.modal.noAvailabilityDate} />
+                      </span>
                     </button>
                     <button
                       type="button"
@@ -1259,11 +1299,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           [attraction.id]: nextFlexibleDateKey,
                         }))
                       }
-                      className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-[#0066FF] transition-colors"
+                      className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-bold text-white hover:bg-[#0066FF] transition-colors whitespace-normal wrap-break-word"
                     >
-                      {formatTemplate(ui.modal.selectDateToBook, {
-                        date: formatShortDate(nextFlexibleDateKey, intlLocale),
-                      })}
+                      <span>
+                        <SafeParenText
+                          text={formatTemplate(ui.modal.selectDateToBook, {
+                            date: formatShortDate(nextFlexibleDateKey, intlLocale),
+                          })}
+                        />
+                      </span>
                     </button>
                   </div>
                 ) : !isFlexible && dateAvailability.availableSlots.length === 0 ? (
@@ -1285,14 +1329,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         [attraction.id]: nextKey,
                       }));
                     }}
-                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F2B6B] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#0066FF] transition-colors"
+                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#0F2B6B] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#0066FF] transition-colors whitespace-normal wrap-break-word"
                   >
                     <span>
-                      {activeDate === todayKey
-                        ? formatTemplate(ui.modal.selectTomorrowToBook, {
-                            date: formatShortDate(tomorrowKey, intlLocale),
-                          })
-                        : ui.modal.selectNextDayToBook}
+                      <SafeParenText
+                        text={
+                          activeDate === todayKey
+                            ? formatTemplate(ui.modal.selectTomorrowToBook, {
+                                date: formatShortDate(tomorrowKey, intlLocale),
+                              })
+                            : ui.modal.selectNextDayToBook
+                        }
+                      />
                     </span>
                   </button>
                 ) : (
@@ -1314,12 +1362,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         ready: false,
                       });
                     }}
-                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors"
+                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal wrap-break-word"
                   >
                     <span>
-                      {formatTemplate(ui.modal.continueToPayment, {
-                        price: formattedTotalPrice,
-                      })}
+                      <SafeParenText
+                        text={formatTemplate(ui.modal.continueToPayment, {
+                          price: formattedTotalPrice,
+                        })}
+                      />
                     </span>
                     <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                   </button>
@@ -1329,15 +1379,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 <ul className="mt-3 grid grid-cols-1 gap-1.5 border-t border-slate-200/80 pt-3 text-[11px] font-semibold text-slate-600 sm:grid-cols-3">
                   <li className="flex items-center gap-1.5">
                     <Smartphone className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
-                    <span>{ui.modal.trustInstantTicket}</span>
+                    <span className="wrap-break-word">
+                      <SafeParenText text={ui.modal.trustInstantTicket} />
+                    </span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#0F2B6B] shrink-0" aria-hidden="true" />
-                    <span>{ui.modal.trustOfficialCheckout}</span>
+                    <span className="wrap-break-word">
+                      <SafeParenText text={ui.modal.trustOfficialCheckout} />
+                    </span>
                   </li>
                   <li className="flex items-center gap-1.5">
                     <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" aria-hidden="true" />
-                    <span>{ui.modal.trustFreeCancellation}</span>
+                    <span className="wrap-break-word">
+                      <SafeParenText text={ui.modal.trustFreeCancellation} />
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -1351,10 +1407,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     className="mt-0.5 h-3.5 w-3.5 text-emerald-600 shrink-0"
                     aria-hidden="true"
                   />
-                  <span>
-                    {formatTemplate(ui.modal.authorizedMerchantNotice, {
-                      partner: revealedPartnerName,
-                    })}
+                  <span className="wrap-break-word">
+                    <SafeParenText
+                      text={formatTemplate(ui.modal.authorizedMerchantNotice, {
+                        partner: revealedPartnerName,
+                      })}
+                    />
                   </span>
                 </div>
               )}
@@ -1381,27 +1439,33 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                 <h3
                   id="partner-redirect-title"
-                  className="font-display mt-3 text-base font-extrabold text-[#0F2B6B] break-words [overflow-wrap:anywhere] sm:text-lg"
+                  className="font-display mt-3 text-base font-extrabold text-[#0F2B6B] wrap-break-word sm:text-lg"
                 >
-                  {formatTemplate(ui.modal.redirectTitle, {
-                    partner: redirectPending.partnerName,
-                  })}
+                  <SafeParenText
+                    text={formatTemplate(ui.modal.redirectTitle, {
+                      partner: redirectPending.partnerName,
+                    })}
+                  />
                 </h3>
 
                 <p
                   id="partner-redirect-desc"
-                  className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-700 break-words"
+                  className="mt-2.5 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 text-xs leading-relaxed text-slate-700 wrap-break-word"
                 >
-                  {ui.modal.redirectResponsibilityMessage}
+                  <SafeParenText text={ui.modal.redirectResponsibilityMessage} />
                 </p>
 
                 <div className="mt-3 flex items-center justify-center gap-2 text-xs font-bold text-[#0066FF]">
-                  <span className="break-words">
-                    {redirectPending.ready
-                      ? ui.modal.redirectReadyNote
-                      : formatTemplate(ui.modal.redirectCountdownNote, {
-                          seconds: redirectPending.secondsLeft,
-                        })}
+                  <span className="wrap-break-word">
+                    <SafeParenText
+                      text={
+                        redirectPending.ready
+                          ? ui.modal.redirectReadyNote
+                          : formatTemplate(ui.modal.redirectCountdownNote, {
+                              seconds: redirectPending.secondsLeft,
+                            })
+                      }
+                    />
                   </span>
                 </div>
 
@@ -1530,28 +1594,30 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
 
               <h1
-                className="font-display mt-3 text-2xl font-extrabold leading-tight tracking-tight text-white break-words [overflow-wrap:anywhere] sm:text-4xl lg:text-5xl"
+                className="font-display mt-3 text-2xl font-extrabold leading-tight tracking-tight text-white wrap-break-word sm:text-4xl lg:text-5xl"
                 style={{ textWrap: 'balance' }}
               >
-                {formatTemplate(ui.cityDetail.heroHeading, { city: city.name })}
+                <SafeParenText
+                  text={formatTemplate(ui.cityDetail.heroHeading, { city: city.name })}
+                />
               </h1>
 
-              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/95 break-words sm:text-base lg:text-lg">
-                {city.tagline} {city.cityPageIntro}
+              <p className="mt-4 max-w-2xl text-sm leading-relaxed text-white/95 wrap-break-word sm:text-base lg:text-lg">
+                <SafeParenText text={`${city.tagline} ${city.cityPageIntro}`} />
               </p>
 
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 text-xs text-white/95 sm:text-sm">
                 <div className="flex items-center gap-2">
                   <SlidersHorizontal className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span>{ui.cityDetail.bulletOptions}</span>
+                  <span><SafeParenText text={ui.cityDetail.bulletOptions} /></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span>{ui.cityDetail.bulletLowestPrice}</span>
+                  <span><SafeParenText text={ui.cityDetail.bulletLowestPrice} /></span>
                 </div>
                 <div className="flex items-center gap-2">
                   <Ticket className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span>{ui.cityDetail.bulletInstantQr}</span>
+                  <span><SafeParenText text={ui.cityDetail.bulletInstantQr} /></span>
                 </div>
               </div>
             </div>
@@ -1572,10 +1638,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       >
         <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <div className="text-xs font-semibold text-slate-600 break-words">
-              {formatTemplate(ui.cityDetail.availableTicketTypesIn, {
-                city: city.name,
-              })}
+            <div className="text-xs font-semibold text-slate-600 wrap-break-word">
+              <SafeParenText
+                text={formatTemplate(ui.cityDetail.availableTicketTypesIn, {
+                  city: city.name,
+                })}
+              />
             </div>
             <div className="flex w-full flex-wrap items-center gap-1 rounded-xl bg-slate-100 p-1 sm:w-auto">
               {CATEGORIES.map((cat) => {
@@ -1588,7 +1656,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     type="button"
                     disabled={!available}
                     onClick={() => available && setCategoryFilter(cat)}
-                    className={`min-h-[44px] flex-1 rounded-lg px-3 py-2 text-center text-xs font-semibold transition-colors whitespace-normal break-words sm:flex-initial ${
+                    className={`min-h-[44px] flex-1 rounded-lg px-3 py-2 text-center text-xs font-semibold transition-colors whitespace-normal wrap-break-word sm:flex-initial ${
                       !available
                         ? 'cursor-not-allowed text-slate-400 opacity-60'
                         : active
@@ -1596,7 +1664,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           : 'cursor-pointer text-slate-700 hover:text-[#0B132B]'
                     }`}
                   >
-                    {ui.cityDetail.categories[cat]} ({count})
+                    <SafeParenText text={ui.cityDetail.categories[cat]} />{' '}
+                    <span className="inline-block whitespace-nowrap">({count})</span>
                   </button>
                 );
               })}
@@ -1680,16 +1749,20 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {/* Compact Category & Clock Duration Badge Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex min-w-0 flex-wrap items-center gap-1.5 text-xs font-semibold">
-                        <span className="text-[#0066FF] break-words">
-                          {ui.cityDetail.categories[attraction.category]}
+                        <span className="text-[#0066FF] wrap-break-word">
+                          <SafeParenText text={ui.cityDetail.categories[attraction.category]} />
                         </span>
                         <span aria-hidden="true" className="text-slate-300">
                           ·
                         </span>
-                        <span className="text-emerald-700 break-words">
-                          {isFlexible
-                            ? ui.cityDetail.flexibleEntryLabel
-                            : ui.cityDetail.timedEntryLabel}
+                        <span className="text-emerald-700 wrap-break-word">
+                          <SafeParenText
+                            text={
+                              isFlexible
+                                ? ui.cityDetail.flexibleEntryLabel
+                                : ui.cityDetail.timedEntryLabel
+                            }
+                          />
                         </span>
                       </div>
 
@@ -1698,7 +1771,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           className="h-3.5 w-3.5 text-[#0066FF] shrink-0"
                           aria-hidden="true"
                         />
-                        <span className="break-words">{attraction.durationBadge}</span>
+                        <span className="wrap-break-word">
+                          <SafeParenText text={attraction.durationBadge} />
+                        </span>
                       </span>
                     </div>
 
@@ -1711,32 +1786,32 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       }}
                       className="mt-3 block cursor-pointer text-left focus:outline-none focus-visible:underline"
                     >
-                      <h3 className="font-display text-base font-bold leading-snug text-[#0B132B] break-words [overflow-wrap:anywhere] group-hover:text-[#0F2B6B] sm:text-lg">
-                        {attraction.title}
+                      <h3 className="font-display text-base font-bold leading-snug text-[#0B132B] wrap-break-word group-hover:text-[#0F2B6B] sm:text-lg">
+                        <SafeParenText text={attraction.title} />
                       </h3>
                     </a>
 
-                    <p className="mt-1 text-xs font-semibold text-[#0F2B6B]/75 break-words">
-                      {attraction.subtitle}
+                    <p className="mt-1 text-xs font-semibold text-[#0F2B6B]/75 wrap-break-word">
+                      <SafeParenText text={attraction.subtitle} />
                     </p>
 
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 break-words">
-                      {attraction.description}
+                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 wrap-break-word">
+                      <SafeParenText text={attraction.description} />
                     </p>
                   </div>
 
                   {/* Card Footer: Per-Adult Price & Action CTA */}
                   <div className="mt-5 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold text-slate-600 break-words">
-                        {ui.cityDetail.standardAdultTicket}
+                      <div className="text-[11px] font-semibold text-slate-600 wrap-break-word">
+                        <SafeParenText text={ui.cityDetail.standardAdultTicket} />
                       </div>
                       <div className="mt-0.5 flex flex-wrap items-baseline gap-1 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
-                        <span>
+                        <span className="inline-block whitespace-nowrap">
                           {formatPartnerAmount(adultPrice, partnerCurrency, Number.isInteger(adultPrice) ? 0 : 2)}
                         </span>
                         <span className="font-sans text-xs font-semibold text-slate-700">
-                          {ui.cityDetail.perAdultUnit}
+                          <SafeParenText text={ui.cityDetail.perAdultUnit} />
                         </span>
                       </div>
                     </div>
@@ -1747,9 +1822,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         e.preventDefault();
                         openAttractionModal(attraction.id);
                       }}
-                      className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-normal sm:w-auto"
+                      className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-normal wrap-break-word sm:w-auto"
                     >
-                      <span>{ui.cityDetail.selectTicketsBtn}</span>
+                      <span>
+                        <SafeParenText text={ui.cityDetail.selectTicketsBtn} />
+                      </span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
                   </div>

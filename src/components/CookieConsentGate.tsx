@@ -4,6 +4,7 @@ import { EN_UI } from '../i18n/en';
 import type { LocaleUi } from '../i18n/types';
 import type { CookiePreferences } from '../utils/analytics';
 import type { LegalTab } from './LegalModal';
+import { SafeParenText } from './SafeParenText';
 
 interface CookieConsentGateProps {
   bannerOpen: boolean;
@@ -174,33 +175,33 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                       className="h-4 w-4 text-emerald-700 shrink-0"
                       aria-hidden="true"
                     />
-                    <span className="font-display text-sm font-bold text-[#0B132B]">
-                      {labels.essentialTitle}
+                    <span className="font-display text-sm font-bold text-[#0B132B] wrap-break-word">
+                      <SafeParenText text={labels.essentialTitle} />
                     </span>
                   </div>
 
                   <span className="inline-flex items-center gap-1 rounded-md border border-emerald-200 bg-emerald-100 px-2.5 py-1 text-[11px] font-bold text-emerald-800 select-none">
                     <Lock className="h-3 w-3" aria-hidden="true" />
-                    {labels.essentialAlwaysActive}
+                    <SafeParenText text={labels.essentialAlwaysActive} />
                   </span>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  {labels.essentialDescription}
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
+                  <SafeParenText text={labels.essentialDescription} />
                 </p>
 
                 {/* Affiliate / Referral Tracking locked inside Strictly Necessary */}
                 <div className="mt-3 rounded-lg border border-emerald-200/80 bg-white/80 p-3">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-bold text-[#0F2B6B]">
-                      {labels.affiliateTitle}
+                    <span className="text-xs font-bold text-[#0F2B6B] wrap-break-word">
+                      <SafeParenText text={labels.affiliateTitle} />
                     </span>
                     <span className="inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 text-[11px] font-bold text-emerald-800 select-none">
                       <Lock className="h-3 w-3" aria-hidden="true" />
-                      {labels.essentialAlwaysActive}
+                      <SafeParenText text={labels.essentialAlwaysActive} />
                     </span>
                   </div>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                    {labels.affiliateDescription}
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 wrap-break-word">
+                    <SafeParenText text={labels.affiliateDescription} />
                   </p>
                 </div>
               </div>
@@ -209,17 +210,21 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
               <div className="rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-slate-300">
                 <div className="flex items-center justify-between gap-4">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-display text-sm font-bold text-[#0B132B]">
-                      {labels.analyticsTitle}
+                    <span className="font-display text-sm font-bold text-[#0B132B] wrap-break-word">
+                      <SafeParenText text={labels.analyticsTitle} />
                     </span>
                     <span
                       className={`text-[11px] font-bold ${
                         analyticsEnabled ? 'text-[#0F2B6B]' : 'text-slate-500'
                       }`}
                     >
-                      {analyticsEnabled
-                        ? labels.toggleOnLabel
-                        : labels.toggleOffLabel}
+                      <SafeParenText
+                        text={
+                          analyticsEnabled
+                            ? labels.toggleOnLabel
+                            : labels.toggleOffLabel
+                        }
+                      />
                     </span>
                   </div>
 
@@ -240,8 +245,8 @@ export const CookieConsentGate: React.FC<CookieConsentGateProps> = ({
                     />
                   </button>
                 </div>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  {labels.analyticsDescription}
+                <p className="mt-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
+                  <SafeParenText text={labels.analyticsDescription} />
                 </p>
               </div>
 
