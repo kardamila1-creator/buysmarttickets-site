@@ -3,6 +3,7 @@ import {
   CUSTOM_PARTNER_BASE_URLS,
 } from '../config/affiliateLinks';
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
+import { VIATOR_TRACKING_CONFIG } from '../data/cityHelpers';
 import type {
   AttractionItem,
   CityData,
@@ -188,9 +189,68 @@ export function getPublicRoutingConfig(): PublicRoutingConfig {
   return activeRoutingConfig;
 }
 
+const PARTNER_DOMAIN_HINTS: Array<{ partnerId: string; hostPattern: RegExp }> = [
+  { partnerId: 'viator', hostPattern: /(^|\.)viator\.com$/i },
+  { partnerId: 'getyourguide', hostPattern: /(^|\.)getyourguide\.com$/i },
+  { partnerId: 'tiqets', hostPattern: /(^|\.)tiqets\.com$/i },
+  { partnerId: 'musement', hostPattern: /(^|\.)musement\.com$/i },
+  { partnerId: 'headout', hostPattern: /(^|\.)headout\.com$/i },
+  { partnerId: 'klook', hostPattern: /(^|\.)klook\.com$/i },
+  { partnerId: 'civitatis', hostPattern: /(^|\.)civitatis\.com$/i },
+];
+
+function isViatorUrl(rawUrl: string): boolean {
+  try {
+    return /(^|\.)viator\.com$/i.test(new URL(rawUrl).hostname);
+  } catch {
+    return /viator\.com/i.test(rawUrl);
+  }
+}
+
+function isSearchFallbackUrl(rawUrl: string): boolean {
+  return /viator\.com\/searchResults/i.test(rawUrl);
+}
+
+function matchesPartnerDomain(rawUrl: string, partnerId: string): boolean {
+  try {
+    const hostname = new URL(rawUrl).hostname;
+    const matched = PARTNER_DOMAIN_HINTS.find((entry) =>
+      entry.hostPattern.test(hostname)
+    );
+    return !matched || matched.partnerId === partnerId;
+  } catch {
+    return true;
+  }
+}
+
+function applyViatorTrackingParams(
+  url: URL,
+  trackingCode: string,
+  searchQuery?: string
+): string {
+  const pid =
+    trackingCode && trackingCode !== 'bst_viator'
+      ? trackingCode
+      : VIATOR_TRACKING_CONFIG.pid;
+
+  url.searchParams.set('pid', pid);
+  url.searchParams.set('mcid', VIATOR_TRACKING_CONFIG.mcid);
+  url.searchParams.set('medium', VIATOR_TRACKING_CONFIG.medium);
+
+  if (url.pathname.includes('/searchResults')) {
+    if (searchQuery && !url.searchParams.has('text')) {
+      url.searchParams.set('text', searchQuery);
+    }
+    url.searchParams.delete('q');
+  }
+
+  return url.toString();
+}
+
 function buildPartnerDeepLink(
   baseUrl: string,
   params: {
+    partnerId: string;
     query?: string;
     cityId: string;
     attractionId: string;
@@ -207,6 +267,7 @@ function buildPartnerDeepLink(
   }
 ): string {
   const {
+    partnerId,
     query,
     cityId,
     attractionId,
@@ -222,8 +283,14 @@ function buildPartnerDeepLink(
     isCustomAttractionUrl,
   } = params;
 
+  const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
+
   try {
     const url = new URL(baseUrl);
+    if (targetIsViator) {
+      return applyViatorTrackingParams(url, trackingCode, query);
+    }
+
     if (!isCustomAttractionUrl && query && !url.searchParams.has('q')) {
       url.searchParams.set('q', query);
     }
@@ -262,6 +329,37 @@ function buildPartnerDeepLink(
     return url.toString();
   } catch {
     const sep = baseUrl.includes('?') ? '&' : '?';
+    if (targetIsViator) {
+      const pid =
+        trackingCode && trackingCode !== 'bst_viator'
+          ? trackingCode
+          : VIATOR_TRACKING_CONFIG.pid;
+      const viatorPairs: string[] = [];
+      if (
+        baseUrl.includes('/searchResults') &&
+        query &&
+        !baseUrl.includes('text=')
+      ) {
+        viatorPairs.push(`text=${encodeURIComponent(query)}`);
+      }
+      if (!baseUrl.includes('pid=')) {
+        viatorPairs.push(`pid=${encodeURIComponent(pid)}`);
+      }
+      if (!baseUrl.includes('mcid=')) {
+        viatorPairs.push(
+          `mcid=${encodeURIComponent(VIATOR_TRACKING_CONFIG.mcid)}`
+        );
+      }
+      if (!baseUrl.includes('medium=')) {
+        viatorPairs.push(
+          `medium=${encodeURIComponent(VIATOR_TRACKING_CONFIG.medium)}`
+        );
+      }
+      return viatorPairs.length > 0
+        ? `${baseUrl}${sep}${viatorPairs.join('&')}`
+        : baseUrl;
+    }
+
     const pairs: string[] = [];
     if (!isCustomAttractionUrl && query) {
       pairs.push(`q=${encodeURIComponent(query)}`);
@@ -424,23 +522,49 @@ export function evaluateOffers(
         commissionRate * 100 + cookieDurationDays * 5 + epcRating * 0.5;
 
       const tierSlug = optionTier ? `_${optionTier.id}` : '';
-      const query = `${cityId} ${attractionId.replace(/-/g, ' ')}`;
+      const rawQuery = attractionId.startsWith(`${cityId}-`)
+        ? `${attractionId.slice(cityId.length + 1).replace(/-/g, ' ')} ${cityId.replace(/-/g, ' ')}`
+        : `${attractionId.replace(/-/g, ' ')} ${cityId.replace(/-/g, ' ')}`;
+      const query = rawQuery.trim();
 
       const customParam =
-        activeRoutingConfig.trackingParams[partner.id] || 'aff_id';
+        activeRoutingConfig.trackingParams[partner.id] ||
+        (partner.id === 'viator' ? 'pid' : 'aff_id');
       const trackingCode =
-        activeRoutingConfig.trackingCodes[partner.id] || `bst_${partner.id}`;
+        activeRoutingConfig.trackingCodes[partner.id] ||
+        (partner.id === 'viator'
+          ? VIATOR_TRACKING_CONFIG.pid
+          : `bst_${partner.id}`);
+
+      const offerUrl = offer.url?.trim() || '';
+      const dashboardAttractionUrl =
+        activeRoutingConfig.attractionLinks?.[attractionId]?.trim() || '';
+      const staticAttractionUrl =
+        CUSTOM_ATTRACTION_AFFILIATE_LINKS[attractionId]?.trim() || '';
+
+      const matchingDashboardUrl =
+        dashboardAttractionUrl &&
+        matchesPartnerDomain(dashboardAttractionUrl, partner.id)
+          ? dashboardAttractionUrl
+          : '';
+      const matchingStaticUrl =
+        staticAttractionUrl &&
+        matchesPartnerDomain(staticAttractionUrl, partner.id)
+          ? staticAttractionUrl
+          : '';
 
       const pastedAttractionUrl =
-        offer.url?.trim() ||
-        activeRoutingConfig.attractionLinks?.[attractionId]?.trim() ||
-        CUSTOM_ATTRACTION_AFFILIATE_LINKS[attractionId]?.trim();
+        (offerUrl && !isSearchFallbackUrl(offerUrl) ? offerUrl : '') ||
+        matchingDashboardUrl ||
+        matchingStaticUrl ||
+        offerUrl;
       const basePartnerUrl =
         CUSTOM_PARTNER_BASE_URLS[partner.id]?.trim() || partner.baseTrackUrl;
 
       const affiliateDeepLink = buildPartnerDeepLink(
         pastedAttractionUrl || basePartnerUrl,
         {
+          partnerId: partner.id,
           query,
           cityId,
           attractionId,

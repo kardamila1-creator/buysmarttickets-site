@@ -42,7 +42,8 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     epcRating: 46,
     deepLinkReady: true,
     signupUrl: 'https://partnerresources.viator.com/',
-    baseTrackUrl: 'https://www.viator.com/searchResults/all',
+    baseTrackUrl:
+      'https://www.viator.com/searchResults/all?pid=P00337266&mcid=42383&medium=link',
     tier: 'Global Aggregator',
     acceptedCards: ['Visa', 'Mastercard', 'Amex'],
     paymentMethods: ['card', 'apple_pay', 'google_pay', 'paypal'],

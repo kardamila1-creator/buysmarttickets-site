@@ -14,6 +14,10 @@ function isHttpUrl(value) {
   return typeof value === 'string' && /^https?:\/\//i.test(value.trim());
 }
 
+function isDirectProductUrl(value) {
+  return isHttpUrl(value) && !/viator\.com\/searchResults/i.test(value);
+}
+
 function parseNumericPrice(raw) {
   if (typeof raw === 'number') {
     return Number.isFinite(raw) && raw > 0 ? Math.round(raw * 100) / 100 : null;
@@ -184,7 +188,7 @@ function collectTicketPartnerTargets(ticketsMap) {
 
     if (Array.isArray(ticket.offers)) {
       ticket.offers.forEach((offer, offerIndex) => {
-        if (isHttpUrl(offer?.url)) {
+        if (isDirectProductUrl(offer?.url)) {
           targets.push({
             ticketId,
             cityId: ticket.cityId || '',
@@ -196,7 +200,7 @@ function collectTicketPartnerTargets(ticketsMap) {
       });
     }
 
-    if (isHttpUrl(ticket.partnerUrl)) {
+    if (isDirectProductUrl(ticket.partnerUrl)) {
       targets.push({
         ticketId,
         cityId: ticket.cityId || '',
@@ -210,7 +214,7 @@ function collectTicketPartnerTargets(ticketsMap) {
       if (Array.isArray(ticket.partnerLinks)) {
         ticket.partnerLinks.forEach((entry, idx) => {
           const url = typeof entry === 'string' ? entry : entry?.url;
-          if (isHttpUrl(url)) {
+          if (isDirectProductUrl(url)) {
             targets.push({
               ticketId,
               cityId: ticket.cityId || '',
@@ -222,7 +226,7 @@ function collectTicketPartnerTargets(ticketsMap) {
         });
       } else {
         for (const [partnerId, url] of Object.entries(ticket.partnerLinks)) {
-          if (isHttpUrl(url)) {
+          if (isDirectProductUrl(url)) {
             targets.push({
               ticketId,
               cityId: ticket.cityId || '',

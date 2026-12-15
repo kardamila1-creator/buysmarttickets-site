@@ -24,11 +24,20 @@ export interface TicketJsonEntry {
   offers: TicketOffer[];
 }
 
+export interface ViatorTrackingConfig {
+  pid: string;
+  mcid: string;
+  medium: string;
+}
+
 export interface TicketsJsonCatalog {
   defaults: {
     flexibleHours: FlexibleOpeningHours;
     timedSlotsEven: string[];
     timedSlotsOdd: string[];
+    affiliateTracking?: {
+      viator?: ViatorTrackingConfig;
+    };
   };
   tickets: Record<string, TicketJsonEntry>;
 }
@@ -36,6 +45,11 @@ export interface TicketsJsonCatalog {
 export const TICKETS_CATALOG = ticketsCatalog as TicketsJsonCatalog;
 export const DEFAULT_FLEXIBLE_HOURS: FlexibleOpeningHours =
   TICKETS_CATALOG.defaults.flexibleHours;
+export const VIATOR_TRACKING_CONFIG: ViatorTrackingConfig = {
+  pid: TICKETS_CATALOG.defaults.affiliateTracking?.viator?.pid || 'P00337266',
+  mcid: TICKETS_CATALOG.defaults.affiliateTracking?.viator?.mcid || '42383',
+  medium: TICKETS_CATALOG.defaults.affiliateTracking?.viator?.medium || 'link',
+};
 
 export const CORE_PARTNERS = [
   'getyourguide',
