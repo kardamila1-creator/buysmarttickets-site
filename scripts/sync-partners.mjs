@@ -5,7 +5,7 @@ import process from 'node:process';
 import puppeteer from 'puppeteer';
 
 const TICKETS_FILE_PATH = path.resolve(process.cwd(), 'src/data/tickets.json');
-const ALERT_SENDER = 'BuySmartTickets Sync <onboarding@resend.dev>';
+const ALERT_SENDER = 'BuySmartTickets Sync <info@buysmarttickets.com>';
 const ALERT_RECIPIENT = 'support@buysmarttickets.com';
 const RESEND_API_URL = 'https://api.resend.com/emails';
 const PAGE_TIMEOUT_MS = 30000;
