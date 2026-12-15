@@ -11,9 +11,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Discover minimalist Aegean marble sculptures, ancient bronze vessels, and rotating contemporary art exhibitions.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['cliomuse', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'byzantine-christian-museum',
@@ -22,9 +19,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Housed in the historic Villa Ilissia with peaceful cypress gardens and over 25,000 medieval artifacts.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 10,
-      originalPrice: 13,
-      partners: ['tiqets', 'musement', 'civitatis', 'viator'],
     },
     {
       slug: 'kerameikos-cemetery',
@@ -33,9 +27,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk along the ancient Street of Tombs where classical Athenian marble reliefs and pottery sit quietly in a shaded park.',
       category: 'Skip-the-Line',
       duration: '1 hour',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['cliomuse', 'tiqets', 'getyourguide', 'klook'],
     },
     {
       slug: 'saronic-three-islands',
@@ -44,9 +35,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Sail across sparkling turquoise waters to explore car-free Hydra, pine-scented Poros, and Aegina’s Temple of Aphaia.',
       category: 'Events & Tours',
       duration: '11 hours',
-      lowestPrice: 98,
-      originalPrice: 125,
-      partners: ['keytours', 'viator', 'getyourguide', 'civitatis'],
     },
     {
       slug: 'lycabettus-cable-car',
@@ -55,9 +43,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Ascend Athens’ green limestone peak to watch the Parthenon and Aegean Sea glow pink at sunset.',
       category: 'Events & Tours',
       duration: '2 hours',
-      lowestPrice: 22,
-      originalPrice: 28,
-      partners: ['keytours', 'civitatis', 'headout', 'viator'],
     },
   ],
 
@@ -69,9 +54,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore one of the finest surviving examples of late Byzantine mosaic art alongside an expert historian.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 26,
-      originalPrice: 32,
-      partners: ['istanbulwelcome', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'archaeology-museum-istanbul',
@@ -80,9 +62,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Located next to Topkapi Palace gardens, displaying over one million artifacts from Troy, Babylon, and Ephesus.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 19,
-      originalPrice: 24,
-      partners: ['istanbulpass', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'sapphire-observation-deck',
@@ -91,9 +70,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Look over two continents at once from Istanbul’s soaring Levent skyscraper terrace.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['headout', 'istanbulpass', 'tiqets', 'klook'],
     },
     {
       slug: 'pera-museum',
@@ -102,9 +78,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit a refined 1893 historic hotel building showcasing Ottoman fine art, Kütahya tiles, and modern exhibitions.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['tiqets', 'musement', 'istanbulwelcome', 'getyourguide'],
     },
     {
       slug: 'princes-islands-cruise',
@@ -113,9 +86,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Escape the city buzz across the Sea of Marmara to pine forests, seaside cafes, and bicycle-lined avenues.',
       category: 'Events & Tours',
       duration: '8 hours',
-      lowestPrice: 44,
-      originalPrice: 56,
-      partners: ['istanbulpass', 'viator', 'civitatis', 'getyourguide'],
     },
   ],
 
@@ -127,9 +97,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Navigate the vast Bloomsbury galleries effortlessly with a curated 2-hour historian-led route.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 32,
-      originalPrice: 39,
-      partners: ['goldentours', 'visitbritain', 'getyourguide', 'viator'],
     },
     {
       slug: 'buckingham-palace-state',
@@ -138,9 +105,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step inside the working Royal Palace to admire gilded state chambers and multimedia Royal Collection stories.',
       category: 'Skip-the-Line',
       duration: '2.5 hours',
-      lowestPrice: 38,
-      originalPrice: 46,
-      partners: ['visitbritain', 'headout', 'tiqets', 'getyourguide'],
     },
     {
       slug: 'churchill-war-rooms',
@@ -149,9 +113,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk the preserved underground map room and Churchill Museum galleries exactly as left in 1945.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 35,
-      originalPrice: 42,
-      partners: ['visitbritain', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'madame-tussauds-london',
@@ -160,9 +121,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk past Baker Street queues straight onto the red carpet and taxi dark-ride through London’s past.',
       category: 'Skip-the-Line',
       duration: '2 hours',
-      lowestPrice: 41,
-      originalPrice: 49,
-      partners: ['headout', 'tiqets', 'klook', 'goldentours'],
     },
     {
       slug: 'windsor-stonehenge-bath',
@@ -171,9 +129,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Combine three of England’s most famous UNESCO landmarks in a single well-paced day trip.',
       category: 'Events & Tours',
       duration: '11 hours',
-      lowestPrice: 109,
-      originalPrice: 132,
-      partners: ['goldentours', 'viator', 'civitatis', 'getyourguide'],
     },
   ],
 
@@ -185,9 +140,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Stroll through sunlit manicured gardens dotted with bronze masterpieces by Auguste Rodin and Camille Claudel.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['pariscityvision', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'centre-pompidou-pass',
@@ -196,9 +148,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Ride the glass escalator tube up the inside-out landmark for modern masters and sweeping Montmartre views.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['tiqets', 'headout', 'musement', 'klook'],
     },
     {
       slug: 'musee-orangerie',
@@ -207,9 +156,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Sit quietly surrounded by Claude Monet’s monumental sunlit Nymphéas canvases plus Cézanne and Modigliani.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['pariscityvision', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'palais-garnier-opera',
@@ -218,9 +164,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Paris’s opulent 19th-century Beaux-Arts opera house that inspired The Phantom of the Opera.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['headout', 'tiqets', 'musement', 'civitatis'],
     },
     {
       slug: 'pantheon-paris',
@@ -229,9 +172,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Admire neoclassical colonnades in the Latin Quarter and optional dome balcony views.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 13,
-      originalPrice: 17,
-      partners: ['pariscityvision', 'tiqets', 'civitatis', 'getyourguide'],
     },
   ],
 
@@ -243,9 +183,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Admire pristine 1st-century BCE Roman relief carvings housed inside Richard Meier’s sunlit travertine gallery.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'baths-of-caracalla',
@@ -254,9 +191,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Wander among ancient Rome’s grandest public bath complex with optional 4D reconstruction audio guide.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['italyxp', 'tiqets', 'civitatis', 'viator'],
     },
     {
       slug: 'domus-aurea',
@@ -265,9 +199,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Enter Emperor Nero’s buried palace fresco halls wearing VR headsets that bring its marble splendor to life.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 28,
-      originalPrice: 35,
-      partners: ['headout', 'weekenditaly', 'getyourguide', 'viator'],
     },
     {
       slug: 'palazzo-doria-pamphilj',
@@ -276,9 +207,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Rome’s grandest privately owned Baroque palazzo with personal audio commentary.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'tivoli-villas-day',
@@ -287,9 +215,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Coach excursion from central Rome to explore terraced gardens and 100 hydraulic fountains.',
       category: 'Events & Tours',
       duration: '5.5 hours',
-      lowestPrice: 69,
-      originalPrice: 84,
-      partners: ['weekenditaly', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -301,9 +226,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Climb above Plaça d’Espanya to admire medieval murals, Gaudí furniture, and panoramic city views.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['barcelonaturisme', 'tiqets', 'musement', 'civitatis'],
     },
     {
       slug: 'sant-pau-modernista',
@@ -312,9 +234,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Wander through sunlit stained-glass pavilions, mosaic domes, and palm-lined courtyards.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['spaintop', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'poble-espanyol',
@@ -323,9 +242,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Stroll car-free artisan workshops and regional Spanish plazas on Montjuïc hill.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['barcelonaturisme', 'tiqets', 'klook', 'viator'],
     },
     {
       slug: 'girona-costa-brava',
@@ -334,9 +250,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk Girona’s pastel riverfront houses and step inside Salvador Dalí’s surreal Theatre-Museum.',
       category: 'Events & Tours',
       duration: '10 hours',
-      lowestPrice: 74,
-      originalPrice: 89,
-      partners: ['spaintop', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -348,9 +261,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step into Rembrandt van Rijn’s actual studio and watch daily live pigment and printmaking demos.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 19,
-      originalPrice: 24,
-      partners: ['toursandtickets', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'straat-museum-art',
@@ -359,9 +269,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Hop on the free ferry behind Central Station to explore the world’s largest street art museum.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 19,
-      originalPrice: 23,
-      partners: ['fever', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'maritime-museum-amsterdam',
@@ -370,9 +277,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Board the 18th-century replica sailing ship moored in Amsterdam harbor and browse historic sea charts.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 18,
-      originalPrice: 22,
-      partners: ['toursandtickets', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'anne-frank-guided-walk',
@@ -381,9 +285,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Hear intimate WWII stories through quiet Prinsengracht canals and historical squares with an expert guide.',
       category: 'Events & Tours',
       duration: '2 hours',
-      lowestPrice: 29,
-      originalPrice: 36,
-      partners: ['toursandtickets', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'giethoorn-dutch-venice',
@@ -392,9 +293,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day escape to Holland’s tranquil car-free village of wooden bridges and waterways.',
       category: 'Events & Tours',
       duration: '8.5 hours',
-      lowestPrice: 74,
-      originalPrice: 89,
-      partners: ['toursandtickets', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -406,9 +304,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit two architectural icons remodeled by Tadao Ando showcasing rotating contemporary installations.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 18,
-      originalPrice: 22,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'scuola-grande-san-rocco',
@@ -417,9 +312,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Often called Venice’s Sistine Chapel, featuring Tintoretto’s luminous cycle viewed with wooden mirrors.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['italyxp', 'tiqets', 'musement', 'civitatis'],
     },
     {
       slug: 'ca-rezzonico',
@@ -428,9 +320,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step into Venice’s Rococo era inside an authentic aristocratic canal palazzo in Dorsoduro.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'venice-cicchetti-walk',
@@ -439,9 +328,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore quiet backstreets away from St. Mark’s sampling seafood tapas and seasonal market bites.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 58,
-      originalPrice: 72,
-      partners: ['italyxp', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'dolomites-day-venice',
@@ -450,9 +336,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Trade canals for jagged limestone peaks, Lake Misurina, and charming Cortina d’Ampezzo.',
       category: 'Events & Tours',
       duration: '9 hours',
-      lowestPrice: 124,
-      originalPrice: 148,
-      partners: ['viator', 'getyourguide', 'italyxp', 'civitatis'],
     },
   ],
 
@@ -464,9 +347,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Steps from the Uffizi, preserving Renaissance astronomical instruments and gleaming brass armillary spheres.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'palazzo-strozzi-exhibit',
@@ -475,9 +355,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Skip ticket booth queues at Florence’s premier cultural foundation near Piazza della Repubblica.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['italyxp', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'san-lorenzo-laurentian',
@@ -486,9 +363,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Admire early Renaissance architecture, Donatello pulpits, and Michelangelo’s dramatic stone staircase.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['weekenditaly', 'tiqets', 'civitatis', 'musement'],
     },
     {
       slug: 'opera-duomo-museum',
@@ -497,9 +371,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'See the original gilded bronze Baptistery doors and towering facade statues in sunlit halls.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['italyxp', 'headout', 'tiqets', 'getyourguide'],
     },
     {
       slug: 'chianti-sunset-tasting',
@@ -508,9 +379,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Leave Florence for rolling cypress hills, historic wine cellars, and paired Tuscan antipasti.',
       category: 'Events & Tours',
       duration: '5 hours',
-      lowestPrice: 59,
-      originalPrice: 74,
-      partners: ['italyxp', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -522,9 +390,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step inside an untouched 19th-century Marquis residence near Plaza de España filled with fine art.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['spaintop', 'tiqets', 'musement', 'civitatis'],
     },
     {
       slug: 'man-archaeological-madrid',
@@ -533,9 +398,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Spain’s richly renovated national archaeological collection along Paseo de Recoletos.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['spaintop', 'tiqets', 'getyourguide', 'musement'],
     },
     {
       slug: 'ikono-madrid-sensory',
@@ -544,9 +406,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Playful sensory exhibition right behind Reina Sofía Museum in central Madrid.',
       category: 'Events & Tours',
       duration: '1 hour',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['fever', 'headout', 'tiqets', 'klook'],
     },
     {
       slug: 'las-ventas-bullring',
@@ -555,9 +414,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Madrid’s monumental 1929 red-brick landmark with panoramic grandstand views.',
       category: 'Skip-the-Line',
       duration: '1 hour',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['spaintop', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'madrid-tapas-night',
@@ -566,9 +422,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Discover Madrid’s oldest tapas bars with a local host explaining regional cheeses and cured specialties.',
       category: 'Events & Tours',
       duration: '3 hours',
-      lowestPrice: 54,
-      originalPrice: 68,
-      partners: ['spaintop', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -580,9 +433,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk through bright limestone halls housing the world’s largest Egon Schiele collection and Wiener Werkstätte design.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['viennapass', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'haus-der-musik',
@@ -591,9 +441,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Play giant musical stairs and explore rooms dedicated to Mozart, Beethoven, Schubert, and Mahler.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['viennapass', 'tiqets', 'headout', 'klook'],
     },
     {
       slug: 'mozarthaus-vienna',
@@ -602,9 +449,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step into Wolfgang Amadeus Mozart’s only preserved Vienna residence hidden behind St. Stephen’s Cathedral.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['viennapass', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'kunsthaus-hundertwasser',
@@ -613,9 +457,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit artist Friedensreich Hundertwasser’s visionary eco-museum celebrated for playful curved lines.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['tiqets', 'viennapass', 'musement', 'klook'],
     },
     {
       slug: 'wachau-valley-melk',
@@ -624,9 +465,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day escape west of Vienna combining golden Baroque libraries with serene Danube river scenery.',
       category: 'Events & Tours',
       duration: '8.5 hours',
-      lowestPrice: 94,
-      originalPrice: 114,
-      partners: ['viennapass', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -638,9 +476,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Climb 299 steps (or take the elevator option) to Prague’s highest hilltop panorama beside Petřín Rose Gardens.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['praguevisitor', 'tiqets', 'klook', 'musement'],
     },
     {
       slug: 'franz-kafka-museum',
@@ -649,9 +484,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore first editions and atmospheric installations exploring Kafka’s lifelong bond with Prague.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 13,
-      originalPrice: 17,
-      partners: ['praguevisitor', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'mucha-museum-prague',
@@ -660,9 +492,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Intimate museum dedicated to Czech Art Nouveau pioneer Alphonse Mucha near Wenceslas Square.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['praguevisitor', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'illusion-art-museum-prague',
@@ -671,9 +500,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Opposite the Astronomical Clock inside a historic building featuring interactive trick photography.',
       category: 'Skip-the-Line',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['headout', 'tiqets', 'klook', 'getyourguide'],
     },
     {
       slug: 'cesky-krumlov-day',
@@ -682,9 +508,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Wander winding Vltava river alleys, Baroque castle courtyards, and colorful Bohemian gables.',
       category: 'Events & Tours',
       duration: '10 hours',
-      lowestPrice: 72,
-      originalPrice: 88,
-      partners: ['civitatis', 'viator', 'getyourguide', 'praguevisitor'],
     },
   ],
 
@@ -696,9 +519,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Discover one of Europe’s finest private collections spanning ancient Egypt to Impressionism.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['tiqets', 'musement', 'lisboacard', 'klook'],
     },
     {
       slug: 'maat-lisbon-museum',
@@ -707,9 +527,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk up the curving riverside promenade roof and explore contemporary installations in the old power station.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['lisboacard', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'national-coach-museum',
@@ -718,9 +535,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'See the world’s largest collection of carved royal state coaches in Paolo Mendes da Rocha’s bright gallery.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 10,
-      originalPrice: 13,
-      partners: ['lisboacard', 'tiqets', 'musement', 'civitatis'],
     },
     {
       slug: 'lisbon-tram-tuk-hills',
@@ -729,9 +543,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Effortless guided ride stopping at Miradouro da Senhora do Monte, Lisbon Cathedral, and pastel bakeries.',
       category: 'Events & Tours',
       duration: '2 hours',
-      lowestPrice: 36,
-      originalPrice: 45,
-      partners: ['civitatis', 'getyourguide', 'viator', 'lisboacard'],
     },
     {
       slug: 'fatima-nazare-obidos',
@@ -740,9 +551,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit Batalha Monastery, Atlantic surfer cliffs at Nazaré, and whitewashed walled Óbidos town.',
       category: 'Events & Tours',
       duration: '9 hours',
-      lowestPrice: 64,
-      originalPrice: 79,
-      partners: ['lisboacard', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -754,9 +562,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step onto a soaring observation tower surrounded by ancient temples, sculptures, and ambient sound.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['visitberlin', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'jewish-museum-berlin',
@@ -765,9 +570,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore two millennia of German-Jewish history inside one of Europe’s boldest museum landmarks.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['visitberlin', 'tiqets', 'musement', 'civitatis'],
     },
     {
       slug: 'spy-museum-berlin',
@@ -776,9 +578,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Hands-on espionage museum decoding Cold War bugs, hidden cameras, and intelligence missions.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['headout', 'tiqets', 'klook', 'viator'],
     },
     {
       slug: 'alte-nationalgalerie',
@@ -787,9 +586,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk up the classical temple staircase to admire 19th-century masterpieces overlooking the Spree.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 13,
-      originalPrice: 17,
-      partners: ['visitberlin', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'reichstag-glass-dome',
@@ -798,9 +594,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Trace Berlin’s political quarter with a specialist guide before ascending Foster’s sunlit glass cupola.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 24,
-      originalPrice: 30,
-      partners: ['visitberlin', 'civitatis', 'getyourguide', 'viator'],
     },
   ],
 
@@ -812,9 +605,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore one of the world’s oldest art galleries showcasing medieval to 18th-century masterworks.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 10,
-      originalPrice: 13,
-      partners: ['tiqets', 'musement', 'getyourguide', 'klook'],
     },
     {
       slug: 'brandhorst-museum',
@@ -823,9 +613,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Admire vibrant 36,000-ceramic-rod architecture and bold 20th/21st-century contemporary galleries.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['tiqets', 'musement', 'civitatis', 'viator'],
     },
     {
       slug: 'ns-documentation-center',
@@ -834,9 +621,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Insightful small-group walk examining Munich’s medieval roots alongside 20th-century history.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 22,
-      originalPrice: 28,
-      partners: ['civitatis', 'getyourguide', 'viator', 'musement'],
     },
     {
       slug: 'dachau-memorial-tour',
@@ -845,9 +629,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Respectful half-day educational visit preserving the historic grounds and documentation museum.',
       category: 'Events & Tours',
       duration: '5 hours',
-      lowestPrice: 36,
-      originalPrice: 44,
-      partners: ['viator', 'getyourguide', 'civitatis', 'headout'],
     },
     {
       slug: 'victuals-market-food',
@@ -856,9 +637,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Taste six traditional Munich specialties across historic downtown market stalls.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 42,
-      originalPrice: 52,
-      partners: ['fever', 'civitatis', 'getyourguide', 'viator'],
     },
   ],
 
@@ -870,9 +648,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'An intimate aristocratic collector’s mansion just steps from Via Montenapoleone.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'museo-del-novecento',
@@ -881,9 +656,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Spiral upward inside Palazzo dell’Arengario for Italian modernist art with breathtaking Duomo views.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 10,
-      originalPrice: 13,
-      partners: ['italyxp', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'villa-necchi-campiglio',
@@ -892,9 +664,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit the architectural gem showcasing period marble bathrooms, silver, and tennis courts in central Milan.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['weekenditaly', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'leonardo3-world-museum',
@@ -903,9 +672,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Located inside Galleria Vittorio Emanuele II with interactive wooden models for all ages.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['headout', 'tiqets', 'klook', 'getyourguide'],
     },
     {
       slug: 'bernina-express-alps',
@@ -914,9 +680,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Ride across spiral viaducts and snowy mountain passes before exploring glamorous St. Moritz.',
       category: 'Events & Tours',
       duration: '12 hours',
-      lowestPrice: 129,
-      originalPrice: 156,
-      partners: ['italyxp', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -928,9 +691,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Uncover Scottish invention, natural wonders, and Mary Queen of Scots relics with a live expert.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['visitbritain', 'getyourguide', 'viator', 'musement'],
     },
     {
       slug: 'surgeons-hall-museum',
@@ -939,9 +699,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore three atmospheric galleries tracing Edinburgh’s world-changing breakthroughs in medicine.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['tiqets', 'visitbritain', 'musement', 'klook'],
     },
     {
       slug: 'edinburgh-zoo-wildlife',
@@ -950,9 +707,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Scan your mobile ticket to explore 82 acres of parkland habitats 15 minutes from Princes Street.',
       category: 'Skip-the-Line',
       duration: '3.5 hours',
-      lowestPrice: 28,
-      originalPrice: 34,
-      partners: ['visitbritain', 'tiqets', 'headout', 'klook'],
     },
     {
       slug: 'dynamic-earth-edinburgh',
@@ -961,9 +715,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Journey from the Big Bang to tropical rainforests and polar ice sheets inside a striking canopy hall.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 24,
-      originalPrice: 29,
-      partners: ['headout', 'tiqets', 'visitbritain', 'musement'],
     },
     {
       slug: 'stirling-kelpies-day',
@@ -972,9 +723,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit William Wallace country, towering 30-meter equine steel sculptures, and peaceful loch shores.',
       category: 'Events & Tours',
       duration: '9 hours',
-      lowestPrice: 59,
-      originalPrice: 74,
-      partners: ['goldentours', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -986,9 +734,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore interactive touchscreens and personal letters inside Dublin’s landmark General Post Office.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['tiqets', 'visitbritain', 'musement', 'getyourguide'],
     },
     {
       slug: 'jeanie-johnston-ship',
@@ -997,9 +742,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step below deck along Custom House Quay for an emotional guided story of 1840s ocean crossings.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['tiqets', 'musement', 'getyourguide', 'viator'],
     },
     {
       slug: 'little-museum-dublin',
@@ -1008,9 +750,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Witty 30-minute hosted introduction followed by free exploration of three Georgian townhouse floors.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['headout', 'tiqets', 'civitatis', 'viator'],
     },
     {
       slug: 'malahide-castle-howth',
@@ -1019,9 +758,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Escape to Dublin Bay for seal-spotting at Howth Pier and 800-year-old Talbot family chambers.',
       category: 'Events & Tours',
       duration: '5 hours',
-      lowestPrice: 44,
-      originalPrice: 55,
-      partners: ['goldentours', 'civitatis', 'viator', 'getyourguide'],
     },
     {
       slug: 'glendalough-wicklow',
@@ -1030,9 +766,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Scenic full-day excursion south of Dublin through emerald valleys and lakeside stone ruins.',
       category: 'Events & Tours',
       duration: '9 hours',
-      lowestPrice: 48,
-      originalPrice: 59,
-      partners: ['civitatis', 'viator', 'getyourguide', 'goldentours'],
     },
   ],
 
@@ -1044,9 +777,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Thought-provoking museum tracing Hungary’s 20th-century resistance inside a grand Neo-Renaissance building.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 22,
-      originalPrice: 28,
-      partners: ['budapestcard', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'hungarian-national-gallery',
@@ -1055,9 +785,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Browse Romantic, Impressionist, and Modernist Hungarian masterworks high above the Danube.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['tiqets', 'budapestcard', 'musement', 'klook'],
     },
     {
       slug: 'museum-of-fine-arts-budapest',
@@ -1066,9 +793,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Stand before European old masters and ancient Egyptian treasures in City Park’s neoclassical landmark.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['budapestcard', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'hospital-in-the-rock',
@@ -1077,9 +801,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step into an authentic underground wartime emergency hospital preserved intact from 1944 and the 1960s.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['headout', 'budapestcard', 'tiqets', 'viator'],
     },
     {
       slug: 'szentendre-danube-bend',
@@ -1088,9 +809,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day excursion into the green hills north of Budapest with Mediterranean-style cobbled lanes.',
       category: 'Events & Tours',
       duration: '8.5 hours',
-      lowestPrice: 68,
-      originalPrice: 84,
-      partners: ['budapestcard', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -1102,9 +820,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Light-filled architectural galleries next to Podgórze showcasing bold contemporary installations and video art.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['krakowdirect', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'polish-aviation-museum',
@@ -1113,9 +828,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Housed on one of Europe’s oldest military airfields inside a striking propeller-shaped museum building.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['tiqets', 'krakowdirect', 'musement', 'getyourguide'],
     },
     {
       slug: 'kazimierz-jewish-quarter',
@@ -1124,9 +836,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Kraków’s atmospheric bohemian quarter filled with street art, wooden synagogues, and quiet courtyards.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 19,
-      originalPrice: 24,
-      partners: ['krakowdirect', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'kosciuszko-mound-panoramic',
@@ -1135,9 +844,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Ascend the spiral paths of Kraków’s iconic hilltop mound facing Wawel Castle and the Tatra horizon.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 10,
-      originalPrice: 13,
-      partners: ['tiqets', 'krakowdirect', 'musement', 'viator'],
     },
     {
       slug: 'dunajec-river-rafting',
@@ -1146,9 +852,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day nature trip south of Kraków along the dramatic border gorge with Niedzica Castle views.',
       category: 'Events & Tours',
       duration: '9 hours',
-      lowestPrice: 78,
-      originalPrice: 95,
-      partners: ['krakowdirect', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -1160,9 +863,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Tucked in quiet Oia marble alleys inside a grand 1880s neoclassical shipowner mansion.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['cliomuse', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'megaro-gyzi-cultural',
@@ -1171,9 +871,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore pre-1956 photographs of Santorini inside an earthquake-surviving stone mansion.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 10,
-      originalPrice: 13,
-      partners: ['tiqets', 'cliomuse', 'musement', 'klook'],
     },
     {
       slug: 'pyrgos-castle-village-walk',
@@ -1182,9 +879,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit whitewashed hillside paths far from crowds ending at Akrotiri Lighthouse.',
       category: 'Events & Tours',
       duration: '4 hours',
-      lowestPrice: 54,
-      originalPrice: 68,
-      partners: ['keytours', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'perissa-black-beach-kayak',
@@ -1193,9 +887,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided Aegean sea kayak trip starting from Mesa Pigadia past volcanic caves and sculpted white rock.',
       category: 'Events & Tours',
       duration: '4 hours',
-      lowestPrice: 79,
-      originalPrice: 96,
-      partners: ['getyourguide', 'viator', 'civitatis', 'headout'],
     },
     {
       slug: 'greek-wedding-show-fira',
@@ -1204,9 +895,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Outdoor terrace evening blending live Greek bouzouki music, traditional dancing, and meze dinner.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 68,
-      originalPrice: 84,
-      partners: ['fever', 'keytours', 'viator', 'getyourguide'],
     },
   ],
 
@@ -1218,9 +906,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Croatia’s seafaring heritage overlooking the harbor breakwater and stone pier.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['dubrovnikpass', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'rupe-ethnographic-museum',
@@ -1229,9 +914,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Discover how Dubrovnik stored food for sieges inside monumental 16th-century carved rock vaults.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['dubrovnikpass', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'red-history-museum',
@@ -1240,9 +922,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'A playful, immersive modern museum inside the TUP industrial complex.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['tiqets', 'musement', 'getyourguide', 'viator'],
     },
     {
       slug: 'kotor-montenegro-day',
@@ -1251,9 +930,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day scenic tour along Europe’s southernmost fjord visiting medieval Kotor and Budva.',
       category: 'Events & Tours',
       duration: '11 hours',
-      lowestPrice: 59,
-      originalPrice: 74,
-      partners: ['civitatis', 'viator', 'getyourguide', 'dubrovnikpass'],
     },
     {
       slug: 'blue-cave-kolocep-boat',
@@ -1262,9 +938,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Swim inside luminous sea caves and relax on soft Adriatic sands with drinks onboard.',
       category: 'Events & Tours',
       duration: '4 hours',
-      lowestPrice: 54,
-      originalPrice: 66,
-      partners: ['viator', 'getyourguide', 'civitatis', 'headout'],
     },
   ],
 
@@ -1276,9 +949,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Set inside the 18th-century Prince’s Palace near Christiansborg covering 14,000 years of Nordic history.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 19,
-      originalPrice: 24,
-      partners: ['copenhagencard', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'smk-national-gallery',
@@ -1287,9 +957,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Denmark’s largest fine art museum bordered by tranquil Østre Anlæg parkland.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 18,
-      originalPrice: 22,
-      partners: ['copenhagencard', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'louisiana-modern-art',
@@ -1298,9 +965,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Quick 35-minute train ride from Central Station to one of Europe’s most scenic waterside art museums.',
       category: 'Museums',
       duration: '3 hours',
-      lowestPrice: 20,
-      originalPrice: 25,
-      partners: ['copenhagencard', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'designmuseum-denmark',
@@ -1309,9 +973,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Celebrated museum of Scandinavian furniture, ceramics, and fashion in a converted royal hospital.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 18,
-      originalPrice: 22,
-      partners: ['copenhagencard', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'malmo-sweden-day-trip',
@@ -1320,9 +981,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Cross the iconic bridge-tunnel to Sweden for Lund Cathedral, Turning Torso, and Nordic pastries.',
       category: 'Events & Tours',
       duration: '7 hours',
-      lowestPrice: 92,
-      originalPrice: 112,
-      partners: ['viator', 'getyourguide', 'civitatis', 'copenhagencard'],
     },
   ],
 
@@ -1334,9 +992,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Spain’s second-largest painting collection inside a serene convent plaza.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['spaintop', 'tiqets', 'getyourguide', 'musement'],
     },
     {
       slug: 'italica-roman-ruins',
@@ -1345,9 +1000,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk through giant gladiatorial arenas and colorful bird-motif floor mosaics with roundtrip transfer.',
       category: 'Events & Tours',
       duration: '4 hours',
-      lowestPrice: 34,
-      originalPrice: 42,
-      partners: ['spaintop', 'civitatis', 'viator', 'getyourguide'],
     },
     {
       slug: 'triana-ceramics-museum',
@@ -1356,9 +1008,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Discover Seville’s vibrant riverside ceramics workshop neighborhood with multimedia exhibitions.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 8,
-      originalPrice: 11,
-      partners: ['spaintop', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'archive-of-indies-unesco',
@@ -1367,9 +1016,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided stroll past Columbus-era historic trade archives and quiet Jewish Quarter squares.',
       category: 'Events & Tours',
       duration: '2 hours',
-      lowestPrice: 21,
-      originalPrice: 26,
-      partners: ['spaintop', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'ronda-white-villages',
@@ -1378,9 +1024,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day guided coach escape from Seville through sunlit olive hills to historic Ronda.',
       category: 'Events & Tours',
       duration: '10 hours',
-      lowestPrice: 74,
-      originalPrice: 90,
-      partners: ['spaintop', 'civitatis', 'viator', 'getyourguide'],
     },
   ],
 
@@ -1392,9 +1035,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'See 5,000 years of world art along Fifth Avenue with an art historian skipping guesswork.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 48,
-      originalPrice: 59,
-      partners: ['citypassus', 'getyourguide', 'viator', 'tiqets'],
     },
     {
       slug: 'guggenheim-timed',
@@ -1403,9 +1043,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk up the sunlit spiral ramp displaying Kandinsky, Chagall, and contemporary special exhibits.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 28,
-      originalPrice: 34,
-      partners: ['tiqets', 'headout', 'citypassus', 'musement'],
     },
     {
       slug: 'intrepid-sea-air-space',
@@ -1414,9 +1051,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk the flight deck of a real WWII aircraft carrier moored along the Hudson River.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 34,
-      originalPrice: 41,
-      partners: ['citypassus', 'tiqets', 'headout', 'klook'],
     },
     {
       slug: 'one-world-observatory',
@@ -1425,9 +1059,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Look across New York Harbor, Brooklyn Bridge, and Manhattan from the Western Hemisphere’s tallest tower.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 41,
-      originalPrice: 49,
-      partners: ['headout', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'brooklyn-bridge-dumbo',
@@ -1436,9 +1067,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Cross the gothic stone towers of Brooklyn Bridge for crisp Manhattan views and historic waterfront parks.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 34,
-      originalPrice: 42,
-      partners: ['civitatis', 'getyourguide', 'viator', 'fever'],
     },
   ],
 
@@ -1450,9 +1078,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Combine bold Asian contemporary art galleries with sweeping skyline vistas from Roppongi Hills.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 15,
-      originalPrice: 19,
-      partners: ['rakutentravel', 'klook', 'pelago', 'tiqets'],
     },
     {
       slug: 'edo-tokyo-open-air',
@@ -1461,9 +1086,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step into real historic wooden Japanese homes and shops relocated to serene Koganei Park.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 7,
-      originalPrice: 10,
-      partners: ['rakutentravel', 'klook', 'tiqets', 'musement'],
     },
     {
       slug: 'sumida-aquarium',
@@ -1472,9 +1094,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Modern indoor aquatic sanctuary inside Tokyo Solamachi right beneath the Skytree.',
       category: 'Skip-the-Line',
       duration: '1.5 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['pelago', 'klook', 'rakutentravel', 'tiqets'],
     },
     {
       slug: 'tsukiji-asakusa-food',
@@ -1483,9 +1102,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Taste seven local Tokyo market bites with an English-speaking culinary guide.',
       category: 'Events & Tours',
       duration: '3 hours',
-      lowestPrice: 68,
-      originalPrice: 82,
-      partners: ['klook', 'pelago', 'viator', 'getyourguide'],
     },
     {
       slug: 'nikko-unesco-day',
@@ -1494,9 +1110,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Admire lavish gold-leaf mountain shrines, Shinkyo red bridge, and scenic Lake Chuzenji.',
       category: 'Events & Tours',
       duration: '10 hours',
-      lowestPrice: 88,
-      originalPrice: 108,
-      partners: ['rakutentravel', 'klook', 'viator', 'getyourguide'],
     },
   ],
 
@@ -1508,9 +1121,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore five immersive floors envisioning space habitats, bio-engineering, and sensory wellness.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 41,
-      originalPrice: 49,
-      partners: ['raynatours', 'pelago', 'headout', 'tiqets'],
     },
     {
       slug: 'abu-dhabi-louvre-mosque',
@@ -1519,9 +1129,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Visit white-marble domes in Abu Dhabi and Jean Nouvel’s sunlit sea dome art museum.',
       category: 'Events & Tours',
       duration: '9 hours',
-      lowestPrice: 74,
-      originalPrice: 90,
-      partners: ['raynatours', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -1533,9 +1140,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Set beside Empress Place along the river, showcasing 5,000 years of pan-Asian trade and art.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 17,
-      originalPrice: 21,
-      partners: ['pelago', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'singapore-zoo-mandai',
@@ -1544,9 +1148,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore lush open-concept wildlife habitats featuring guided tram loops.',
       category: 'Skip-the-Line',
       duration: '4 hours',
-      lowestPrice: 35,
-      originalPrice: 42,
-      partners: ['pelago', 'klook', 'headout', 'tiqets'],
     },
     {
       slug: 'bird-paradise-mandai',
@@ -1555,9 +1156,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Wander suspended bridges among 3,500 colorful macaws, flamingos, and lories.',
       category: 'Museums',
       duration: '3 hours',
-      lowestPrice: 34,
-      originalPrice: 41,
-      partners: ['pelago', 'klook', 'tiqets', 'getyourguide'],
     },
     {
       slug: 'skyline-luge-sentosa',
@@ -1566,9 +1164,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Ride the open chairlift over Siloso Beach then race down four twisting night-lit tracks.',
       category: 'Events & Tours',
       duration: '1.5 hours',
-      lowestPrice: 24,
-      originalPrice: 29,
-      partners: ['klook', 'pelago', 'headout', 'viator'],
     },
     {
       slug: 'singapore-cable-car',
@@ -1577,9 +1172,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Glide peacefully above ships, rainforest canopy, and Sentosa beaches on both cableway lines.',
       category: 'Events & Tours',
       duration: '1.5 hours',
-      lowestPrice: 22,
-      originalPrice: 27,
-      partners: ['pelago', 'klook', 'tiqets', 'bigbus'],
     },
   ],
 
@@ -1591,9 +1183,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Housed in the former Viceroy’s palace steps from Grand Palace with sweeping classical Thai pavilions.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['tiqets', 'pelago', 'klook', 'musement'],
     },
     {
       slug: 'museum-siam-discovery',
@@ -1602,9 +1191,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Located near Wat Pho inside a colonial mansion with audio guides and interactive food displays.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 8,
-      originalPrice: 11,
-      partners: ['klook', 'tiqets', 'pelago', 'musement'],
     },
     {
       slug: 'wat-saket-golden-mount',
@@ -1613,9 +1199,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore peaceful ringing temple bells and panoramic Old Bangkok views before boarding a khlong boat.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['pelago', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'chinatown-yaowarat-food',
@@ -1624,9 +1207,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Zip past neon-lit Yaowarat alleys by electric tuk-tuk sampling grilled prawns, mango sticky rice, and Pad Thai.',
       category: 'Events & Tours',
       duration: '4 hours',
-      lowestPrice: 54,
-      originalPrice: 68,
-      partners: ['pelago', 'klook', 'viator', 'getyourguide'],
     },
     {
       slug: 'kanchanaburi-kwai-day',
@@ -1635,9 +1215,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Ride the historic mountain railway viaduct and swim beneath emerald tiered limestone waterfalls.',
       category: 'Events & Tours',
       duration: '11 hours',
-      lowestPrice: 68,
-      originalPrice: 84,
-      partners: ['klook', 'pelago', 'viator', 'civitatis'],
     },
   ],
 
@@ -1649,9 +1226,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Browse one of the richest collections of Islamic craftsmanship in historic Bab al-Khalq.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['memphistours', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'gayer-anderson-museum',
@@ -1660,9 +1234,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Step behind mashrabiya lattice screens into Cairo’s best-preserved Mamluk and Ottoman residences.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['memphistours', 'tiqets', 'civitatis', 'getyourguide'],
     },
     {
       slug: 'abdeen-palace-museum',
@@ -1671,9 +1242,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Egypt’s ornate Neo-Classical royal residence in Downtown Cairo with historic gardens.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 19,
-      originalPrice: 24,
-      partners: ['memphistours', 'musement', 'viator', 'getyourguide'],
     },
     {
       slug: 'nile-felucca-sunset',
@@ -1682,9 +1250,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Glide quietly past palm-lined islands aboard a classic wooden lateen-sailed boat as Cairo lights up.',
       category: 'Events & Tours',
       duration: '2 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['memphistours', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'alexandria-day-trip',
@@ -1693,9 +1258,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Kom el Shoqafa Roman tombs, seafront fortress views, and the sleek Bibliotheca Alexandrina.',
       category: 'Events & Tours',
       duration: '10 hours',
-      lowestPrice: 84,
-      originalPrice: 102,
-      partners: ['memphistours', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -1707,9 +1269,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore historic vessels moored at Darling Harbour plus Indigenous sea galleries.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 18,
-      originalPrice: 23,
-      partners: ['experienceoz', 'tiqets', 'musement', 'getyourguide'],
     },
     {
       slug: 'art-gallery-nsw-modern',
@@ -1718,9 +1277,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Discover Aboriginal Yiribana bark art alongside contemporary Australian and Asian masterworks.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 21,
-      originalPrice: 26,
-      partners: ['experienceoz', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'australian-museum-dinosaurs',
@@ -1729,9 +1285,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Australia’s oldest natural history museum showcasing Pacific cultural heritage and gleaming opal minerals.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['experienceoz', 'tiqets', 'headout', 'klook'],
     },
     {
       slug: 'bondi-coogee-walk',
@@ -1740,9 +1293,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided coastal morning walk from Tamarama and Bronte beaches finishing with seaside lunch spots.',
       category: 'Events & Tours',
       duration: '3 hours',
-      lowestPrice: 32,
-      originalPrice: 40,
-      partners: ['experienceoz', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'hunter-valley-wine-day',
@@ -1751,9 +1301,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Sample Semillon and Shiraz across Australia’s oldest wine region surrounded by kangaroo-dotted hills.',
       category: 'Events & Tours',
       duration: '10 hours',
-      lowestPrice: 108,
-      originalPrice: 132,
-      partners: ['experienceoz', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -1765,9 +1312,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Stroll 340 acres beneath Christ the Redeemer admiring giant Victoria Amazonica water lilies and monkeys.',
       category: 'Skip-the-Line',
       duration: '2 hours',
-      lowestPrice: 22,
-      originalPrice: 28,
-      partners: ['despegarlatam', 'tiqets', 'getyourguide', 'viator'],
     },
     {
       slug: 'museum-of-art-rio',
@@ -1776,9 +1320,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore Brazilian social history and contemporary exhibitions right beside Museum of Tomorrow.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['despegarlatam', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'real-gabinete-portugues',
@@ -1787,9 +1328,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided heritage walk into Rio’s ornate stained-glass 1887 library and Art Nouveau tea salon.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 24,
-      originalPrice: 30,
-      partners: ['despegarlatam', 'civitatis', 'getyourguide', 'viator'],
     },
     {
       slug: 'niteroi-mac-niemeyer',
@@ -1798,9 +1336,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Cross Guanabara Bay for the finest sweeping reverse postcard angle of Sugarloaf Mountain and Corcovado.',
       category: 'Museums',
       duration: '4 hours',
-      lowestPrice: 38,
-      originalPrice: 46,
-      partners: ['despegarlatam', 'viator', 'getyourguide', 'musement'],
     },
     {
       slug: 'angra-dos-reis-islands',
@@ -1809,9 +1344,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Full-day escape down the Costa Verde coast with boat stops at secluded tropical beaches.',
       category: 'Events & Tours',
       duration: '12 hours',
-      lowestPrice: 64,
-      originalPrice: 79,
-      partners: ['despegarlatam', 'viator', 'civitatis', 'getyourguide'],
     },
   ],
 
@@ -1823,9 +1355,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Skip ticket lines with pre-booked dual entry to both Majorelle’s cactus gardens and the YSL fashion hall.',
       category: 'Skip-the-Line',
       duration: '2.5 hours',
-      lowestPrice: 34,
-      originalPrice: 42,
-      partners: ['tiqets', 'headout', 'getyourguide', 'musement'],
     },
     {
       slug: 'maison-de-la-photographie',
@@ -1834,9 +1363,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Browse rare vintage photographs inside a sunlit Medina riad with panoramic Atlas Mountain views.',
       category: 'Museums',
       duration: '1 hour',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['tiqets', 'musement', 'civitatis', 'viator'],
     },
     {
       slug: 'dar-el-bacha-musee',
@@ -1845,9 +1371,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Tour one of Marrakech’s most ornate restored pasha palaces in the heart of the Medina.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 12,
-      originalPrice: 15,
-      partners: ['tiqets', 'musement', 'getyourguide', 'klook'],
     },
     {
       slug: 'agafay-sunset-camel',
@@ -1856,9 +1379,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Experience camel trekking across stone desert dunes followed by tagine dinner and live acoustic music.',
       category: 'Events & Tours',
       duration: '5 hours',
-      lowestPrice: 44,
-      originalPrice: 56,
-      partners: ['civitatis', 'getyourguide', 'viator', 'fever'],
     },
     {
       slug: 'ourika-valley-atlas',
@@ -1867,9 +1387,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Drive up green mountain valleys from Marrakech to Setti Fatma waterfalls and local argan cooperatives.',
       category: 'Events & Tours',
       duration: '8 hours',
-      lowestPrice: 38,
-      originalPrice: 48,
-      partners: ['civitatis', 'viator', 'getyourguide', 'musement'],
     },
   ],
 
@@ -1881,9 +1398,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore millennia of Imperial capital artistry across Yoshio Taniguchi’s serene Higashiyama gallery.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 11,
-      originalPrice: 14,
-      partners: ['rakutentravel', 'klook', 'pelago', 'tiqets'],
     },
     {
       slug: 'kyoto-international-manga',
@@ -1892,9 +1406,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Read classic comics on green lawns and browse international anime exhibitions near Karasuma Oike.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 9,
-      originalPrice: 12,
-      partners: ['klook', 'rakutentravel', 'tiqets', 'musement'],
     },
     {
       slug: 'sanjusangendo-temple',
@@ -1903,9 +1414,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Stand before 1,001 shimmering cypress-and-gold-leaf Kannon statues dating to the 13th century.',
       category: 'Skip-the-Line',
       duration: '1 hour',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['pelago', 'klook', 'tiqets', 'getyourguide'],
     },
     {
       slug: 'ginkakuji-philosophers-path',
@@ -1914,9 +1422,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided morning stroll along eastern Kyoto’s quietest zen temple route finishing near Nanzen-ji aqueduct.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 28,
-      originalPrice: 35,
-      partners: ['klook', 'pelago', 'getyourguide', 'viator'],
     },
     {
       slug: 'uji-matcha-byodoin',
@@ -1925,9 +1430,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Half-day rail excursion south of Kyoto exploring Japan’s highest-grade tea estates and riverside shrines.',
       category: 'Events & Tours',
       duration: '4.5 hours',
-      lowestPrice: 49,
-      originalPrice: 61,
-      partners: ['rakutentravel', 'klook', 'viator', 'getyourguide'],
     },
   ],
 
@@ -1939,9 +1441,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided exploration of Van Gogh’s Irises, sunlit Central Garden mazes, and Pacific coastline terraces.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 29,
-      originalPrice: 36,
-      partners: ['citypassus', 'getyourguide', 'viator', 'tiqets'],
     },
     {
       slug: 'the-broad-downtown-la',
@@ -1950,9 +1449,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Guided modern art & Bunker Hill walk securing timed entrance inside Diller Scofidio’s honeycomb veil.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 26,
-      originalPrice: 32,
-      partners: ['citypassus', 'headout', 'tiqets', 'viator'],
     },
     {
       slug: 'grammy-museum-la',
@@ -1961,9 +1457,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Mix beats and explore iconic memorabilia across four floors in Downtown Los Angeles.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 19,
-      originalPrice: 24,
-      partners: ['citypassus', 'tiqets', 'musement', 'viator'],
     },
     {
       slug: 'natural-history-la',
@@ -1972,9 +1465,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk grand marble rotunda halls in Exposition Park right next to the Coliseum.',
       category: 'Museums',
       duration: '2.5 hours',
-      lowestPrice: 18,
-      originalPrice: 22,
-      partners: ['citypassus', 'tiqets', 'klook', 'musement'],
     },
     {
       slug: 'santa-monica-hollywood-loop',
@@ -1983,9 +1473,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Hit Griffith Observatory, Rodeo Drive, Sunset Strip, and Venice Canals in one effortless half-day tour.',
       category: 'Events & Tours',
       duration: '5.5 hours',
-      lowestPrice: 64,
-      originalPrice: 78,
-      partners: ['bigbus', 'viator', 'getyourguide', 'civitatis'],
     },
   ],
 
@@ -1997,9 +1484,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Unique Raymond Moriyama museum in downtown Toronto showcasing over 13,000 shoes and cultural stories.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 14,
-      originalPrice: 18,
-      partners: ['citypassus', 'tiqets', 'musement', 'klook'],
     },
     {
       slug: 'gardiner-ceramic-museum',
@@ -2008,9 +1492,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Peaceful boutique museum facing Queen’s Park showcasing 4,000 ceramic vessels and European porcelain.',
       category: 'Museums',
       duration: '1.5 hours',
-      lowestPrice: 13,
-      originalPrice: 17,
-      partners: ['tiqets', 'musement', 'citypassus', 'klook'],
     },
     {
       slug: 'aga-khan-islamic-art',
@@ -2019,9 +1500,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Designed by Pritzker winner Fumihiko Maki in North York with peaceful landscaped courtyard gardens.',
       category: 'Museums',
       duration: '2 hours',
-      lowestPrice: 16,
-      originalPrice: 20,
-      partners: ['tiqets', 'musement', 'citypassus', 'getyourguide'],
     },
     {
       slug: 'distillery-district-walk',
@@ -2030,9 +1508,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore North America’s best-preserved collection of Victorian whisky buildings with a storyteller guide.',
       category: 'Events & Tours',
       duration: '1.5 hours',
-      lowestPrice: 22,
-      originalPrice: 28,
-      partners: ['civitatis', 'getyourguide', 'viator', 'citypassus'],
     },
     {
       slug: 'st-lawrence-market-food',
@@ -2041,9 +1516,6 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Taste six beloved Canadian market staples inside Toronto’s 200-year-old Red Brick South Market.',
       category: 'Events & Tours',
       duration: '2.5 hours',
-      lowestPrice: 48,
-      originalPrice: 59,
-      partners: ['viator', 'getyourguide', 'civitatis', 'fever'],
     },
   ],
 };

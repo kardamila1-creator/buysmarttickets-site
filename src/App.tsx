@@ -565,13 +565,15 @@ export function App() {
 
   return (
     <div className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9] text-[#0B132B]">
-      <SeoHead
-        activeCity={activeCity}
-        activeAttraction={activeAttraction}
-        locale={locale}
-        ui={ui}
-        cities={localizedCities}
-      />
+      {!activeCity && (
+        <SeoHead
+          activeCity={null}
+          activeAttraction={null}
+          locale={locale}
+          ui={ui}
+          cities={localizedCities}
+        />
+      )}
       <Header
         locale={locale}
         labels={ui.header}

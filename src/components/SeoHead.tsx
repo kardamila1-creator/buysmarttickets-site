@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { CITIES } from '../data/cities';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildCanonicalUrl, CANONICAL_ORIGIN } from '../i18n/routing';
@@ -20,88 +20,9 @@ interface SeoHeadProps {
   cities?: CityData[];
 }
 
-const DEFAULT_OG_IMAGE_PATH = '/src/assets/images/hero_europe_travel_1796381221040.jpg';
-
-function upsertMetaTag(
-  selectorAttr: 'name' | 'property',
-  attrValue: string,
-  content: string
-) {
-  let tag = document.head.querySelector<HTMLMetaElement>(
-    `meta[${selectorAttr}="${attrValue}"]`
-  );
-  if (!tag) {
-    tag = document.createElement('meta');
-    tag.setAttribute(selectorAttr, attrValue);
-    document.head.appendChild(tag);
-  }
-  tag.setAttribute('content', content);
-}
-
-function syncAlternateOgLocales(activeLocale: LocaleCode) {
-  document.head
-    .querySelectorAll('meta[property="og:locale:alternate"]')
-    .forEach((node) => node.remove());
-
-  const insertionRef =
-    document.head.querySelector('meta[property="og:locale"]') || null;
-
-  for (const code of SUPPORTED_LOCALES) {
-    if (code === activeLocale) continue;
-    const meta = document.createElement('meta');
-    meta.setAttribute('property', 'og:locale:alternate');
-    meta.setAttribute('content', LOCALE_META[code].ogLocale);
-    if (insertionRef && insertionRef.parentNode) {
-      insertionRef.parentNode.insertBefore(meta, insertionRef.nextSibling);
-    } else {
-      document.head.appendChild(meta);
-    }
-  }
-}
-
-function upsertCanonicalLink(href: string) {
-  let link = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-  if (!link) {
-    link = document.createElement('link');
-    link.setAttribute('rel', 'canonical');
-    document.head.appendChild(link);
-  }
-  link.setAttribute('href', href);
-}
-
-function syncHreflangLinks(
-  cityId?: string | null,
-  attractionId?: string | null
-) {
-  document.head
-    .querySelectorAll('link[rel="alternate"][hreflang]')
-    .forEach((node) => node.remove());
-
-  const canonicalNode = document.head.querySelector('link[rel="canonical"]');
-  const parent = canonicalNode?.parentNode || document.head;
-  let anchor: Node | null = canonicalNode ? canonicalNode.nextSibling : null;
-
-  const entries: Array<{ hreflang: string; href: string }> = [
-    ...SUPPORTED_LOCALES.map((code) => ({
-      hreflang: code,
-      href: buildCanonicalUrl(code, cityId, attractionId),
-    })),
-    {
-      hreflang: 'x-default',
-      href: buildCanonicalUrl('en', cityId, attractionId),
-    },
-  ];
-
-  for (const entry of entries) {
-    const link = document.createElement('link');
-    link.setAttribute('rel', 'alternate');
-    link.setAttribute('hreflang', entry.hreflang);
-    link.setAttribute('href', entry.href);
-    link.setAttribute('data-buysmart-hreflang', 'true');
-    parent.insertBefore(link, anchor);
-    anchor = link.nextSibling;
-  }
-}
+const DEFAULT_OG_IMAGE_PATH =
+  '/src/assets/images/hero_europe_travel_1796381221040.jpg';
+const MERCHANT_COUNTRIES = ['GR', 'ES', 'DE', 'FR', 'IT', 'GB', 'US'];
 
 function resolveImageUrl(imagePath?: string): string {
   const path = imagePath || DEFAULT_OG_IMAGE_PATH;
@@ -118,8 +39,6 @@ function truncateMeta(text: string, maxLength = 155): string {
   return `${safeSlice.replace(/[.,;:\-–]+$/, '')}…`;
 }
 
-const MERCHANT_COUNTRIES = ['GR', 'ES', 'DE', 'FR', 'IT', 'GB', 'US'];
-
 function getAttractionRatingMetrics(
   attraction: AttractionItem
 ): { ratingValue: string; reviewCount: number } {
@@ -134,6 +53,26 @@ function getAttractionRatingMetrics(
   return { ratingValue, reviewCount };
 }
 
+function computeDynamicPriceRange(cities: CityData[]): string | undefined {
+  let min = Number.POSITIVE_INFINITY;
+  let max = 0;
+
+  for (const city of cities) {
+    if (city.region !== 'Europe') continue;
+    for (const attraction of city.attractions) {
+      for (const offer of attraction.offers) {
+        if (typeof offer.priceEur === 'number' && Number.isFinite(offer.priceEur)) {
+          if (offer.priceEur < min) min = offer.priceEur;
+          if (offer.priceEur > max) max = offer.priceEur;
+        }
+      }
+    }
+  }
+
+  if (!Number.isFinite(min) || max <= 0) return undefined;
+  return `€${Math.floor(min)} - €${Math.ceil(max)}`;
+}
+
 export const SeoHead: React.FC<SeoHeadProps> = ({
   activeCity,
   activeAttraction = null,
@@ -143,68 +82,69 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 }) => {
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.head
+      .querySelectorAll('[data-static-seo="true"]')
+      .forEach((node) => node.remove());
+  }, [locale]);
 
-    const baseUrl = buildCanonicalUrl(locale);
-    const isAttractionRoute = Boolean(activeCity && activeAttraction);
+  const baseUrl = buildCanonicalUrl(locale);
+  const isAttractionRoute = Boolean(activeCity && activeAttraction);
+  const pageUrl = buildCanonicalUrl(
+    locale,
+    activeCity?.id,
+    activeAttraction?.id
+  );
+  const pageImage = resolveImageUrl(activeCity?.image);
 
-    const pageUrl = buildCanonicalUrl(
-      locale,
-      activeCity?.id,
-      activeAttraction?.id
-    );
-    const pageImage = resolveImageUrl(activeCity?.image);
+  const pageTitle =
+    activeCity && activeAttraction
+      ? formatTemplate(ui.seo.attractionTitleTemplate, {
+          attraction: activeAttraction.title,
+          city: activeCity.name,
+        })
+      : activeCity
+        ? formatTemplate(ui.seo.cityTitleTemplate, { city: activeCity.name })
+        : ui.seo.homeTitle;
 
-    const pageTitle =
-      activeCity && activeAttraction
-        ? formatTemplate(ui.seo.attractionTitleTemplate, {
-            attraction: activeAttraction.title,
+  const pageDescription =
+    activeCity && activeAttraction
+      ? truncateMeta(
+          formatTemplate(ui.seo.attractionDescriptionTemplate, {
+            description: activeAttraction.description,
+            entryType: activeAttraction.entryType,
+            duration: activeAttraction.duration,
             city: activeCity.name,
-          })
-        : activeCity
-          ? formatTemplate(ui.seo.cityTitleTemplate, { city: activeCity.name })
-          : ui.seo.homeTitle;
-
-    const pageDescription =
-      activeCity && activeAttraction
+          }),
+          155
+        )
+      : activeCity
         ? truncateMeta(
-            formatTemplate(ui.seo.attractionDescriptionTemplate, {
-              description: activeAttraction.description,
-              entryType: activeAttraction.entryType,
-              duration: activeAttraction.duration,
-              city: activeCity.name,
+            formatTemplate(ui.seo.cityDescriptionTemplate, {
+              tagline: activeCity.tagline,
+              topSpots: activeCity.attractions
+                .slice(0, 3)
+                .map((a) => a.title)
+                .join(', '),
             }),
             155
           )
-        : activeCity
-          ? truncateMeta(
-              formatTemplate(ui.seo.cityDescriptionTemplate, {
-                tagline: activeCity.tagline,
-                topSpots: activeCity.attractions
-                  .slice(0, 3)
-                  .map((a) => a.title)
-                  .join(', '),
-              }),
-              155
-            )
-          : ui.seo.homeDescription;
+        : ui.seo.homeDescription;
 
-    document.title = pageTitle;
-    upsertMetaTag('name', 'description', pageDescription);
-    upsertMetaTag('property', 'og:type', 'website');
-    upsertMetaTag('property', 'og:site_name', 'BuySmartTickets');
-    upsertMetaTag('property', 'og:locale', LOCALE_META[locale].ogLocale);
-    syncAlternateOgLocales(locale);
-    upsertMetaTag('property', 'og:title', pageTitle);
-    upsertMetaTag('property', 'og:description', pageDescription);
-    upsertMetaTag('property', 'og:url', pageUrl);
-    upsertMetaTag('property', 'og:image', pageImage);
-    upsertMetaTag('name', 'twitter:card', 'summary_large_image');
-    upsertMetaTag('name', 'twitter:title', pageTitle);
-    upsertMetaTag('name', 'twitter:description', pageDescription);
-    upsertMetaTag('name', 'twitter:image', pageImage);
-    upsertCanonicalLink(pageUrl);
-    syncHreflangLinks(activeCity?.id, activeAttraction?.id);
+  const hreflangEntries = useMemo(
+    () => [
+      ...SUPPORTED_LOCALES.map((code) => ({
+        hreflang: code,
+        href: buildCanonicalUrl(code, activeCity?.id, activeAttraction?.id),
+      })),
+      {
+        hreflang: 'x-default',
+        href: buildCanonicalUrl('en', activeCity?.id, activeAttraction?.id),
+      },
+    ],
+    [activeCity?.id, activeAttraction?.id]
+  );
 
+  const jsonLdString = useMemo(() => {
     const faqSchemaNode = {
       '@type': 'FAQPage',
       inLanguage: locale,
@@ -218,6 +158,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       })),
     };
 
+    const dynamicPriceRange = computeDynamicPriceRange(cities);
     let routeSpecificNodes: Record<string, unknown>[] = [];
 
     if (activeCity && activeAttraction) {
@@ -330,6 +271,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             image: pageImage,
             url: pageUrl,
             touristType: activeAttraction.category,
+            ...(activeAttraction.openingHours
+              ? {
+                  openingHours: `Mo-Su until ${activeAttraction.openingHours.openUntil}`,
+                }
+              : {}),
             address: {
               '@type': 'PostalAddress',
               addressLocality: activeCity.name,
@@ -479,6 +425,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             image: cityImageUrl,
             url: attractionUrl,
             touristType: attraction.category,
+            ...(attraction.openingHours
+              ? {
+                  openingHours: `Mo-Su until ${attraction.openingHours.openUntil}`,
+                }
+              : {}),
             address: {
               '@type': 'PostalAddress',
               addressLocality: activeCity.name,
@@ -596,6 +547,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           url: baseUrl,
           inLanguage: locale,
           description: ui.seo.homeDescription,
+          ...(dynamicPriceRange ? { priceRange: dynamicPriceRange } : {}),
         },
         {
           '@type': 'WebPage',
@@ -612,17 +564,56 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       ],
     };
 
-    let script = document.head.querySelector<HTMLScriptElement>(
-      'script#buysmart-jsonld'
-    );
-    if (!script) {
-      script = document.createElement('script');
-      script.id = 'buysmart-jsonld';
-      script.type = 'application/ld+json';
-      document.head.appendChild(script);
-    }
-    script.textContent = JSON.stringify(structuredData);
-  }, [activeCity, activeAttraction, locale, ui, cities]);
+    return JSON.stringify(structuredData).replace(/</g, '\\u003c');
+  }, [
+    activeCity,
+    activeAttraction,
+    locale,
+    ui,
+    cities,
+    baseUrl,
+    pageUrl,
+    pageTitle,
+    pageDescription,
+    pageImage,
+    isAttractionRoute,
+  ]);
 
-  return null;
+  return (
+    <>
+      <title>{pageTitle}</title>
+      <meta name="description" content={pageDescription} />
+      <link rel="canonical" href={pageUrl} />
+      {hreflangEntries.map((entry) => (
+        <link
+          key={entry.hreflang}
+          rel="alternate"
+          hrefLang={entry.hreflang}
+          href={entry.href}
+          data-buysmart-hreflang="true"
+        />
+      ))}
+      <meta property="og:type" content="website" />
+      <meta property="og:site_name" content="BuySmartTickets" />
+      <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
+      {SUPPORTED_LOCALES.filter((code) => code !== locale).map((code) => (
+        <meta
+          key={code}
+          property="og:locale:alternate"
+          content={LOCALE_META[code].ogLocale}
+        />
+      ))}
+      <meta property="og:title" content={pageTitle} />
+      <meta property="og:description" content={pageDescription} />
+      <meta property="og:url" content={pageUrl} />
+      <meta property="og:image" content={pageImage} />
+      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={pageTitle} />
+      <meta name="twitter:description" content={pageDescription} />
+      <meta name="twitter:image" content={pageImage} />
+      <script id="buysmart-jsonld" type="application/ld+json">
+        {jsonLdString}
+      </script>
+    </>
+  );
 };

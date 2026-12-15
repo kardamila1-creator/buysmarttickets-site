@@ -63,6 +63,7 @@ export interface TicketOffer {
   partnerId: string;
   priceEur: number;
   originalPriceEur?: number;
+  url?: string;
   skipTheLine: boolean;
   instantMobile: boolean;
   freeCancellation: boolean;

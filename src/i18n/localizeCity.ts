@@ -1,3 +1,4 @@
+import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import type { AttractionItem, CityData } from '../types';
 import type { LocaleBundle, LocaleCode, LocaleUi } from './types';
 
@@ -54,8 +55,10 @@ function buildLocalizedDescription(
     tmpl.rangePhrases[attraction.duration] ||
     ui.cityDetail.durations[attraction.duration] ||
     attraction.duration;
-  const openUntil = attraction.openingHours?.openUntil ?? '18:00';
-  const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+  const openUntil =
+    attraction.openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
+  const lastEntry =
+    attraction.openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
 
   let logisticsSentence: string;
   if (attraction.entryMode === 'flexible') {

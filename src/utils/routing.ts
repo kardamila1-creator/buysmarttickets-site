@@ -432,6 +432,7 @@ export function evaluateOffers(
         activeRoutingConfig.trackingCodes[partner.id] || `bst_${partner.id}`;
 
       const pastedAttractionUrl =
+        offer.url?.trim() ||
         activeRoutingConfig.attractionLinks?.[attractionId]?.trim() ||
         CUSTOM_ATTRACTION_AFFILIATE_LINKS[attractionId]?.trim();
       const basePartnerUrl =

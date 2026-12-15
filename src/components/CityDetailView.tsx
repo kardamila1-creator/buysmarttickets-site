@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
 import { LOCALE_META, type LocaleCode, type LocaleUi } from '../i18n/types';
@@ -49,6 +50,7 @@ import { LandmarkVisual } from './LandmarkArtwork';
 import type { LegalTab } from './LegalModal';
 import ProductFaq from './ProductFaq';
 import { SafeParenText } from './SafeParenText';
+import { SeoHead } from './SeoHead';
 import {
   formatReadableDate,
   formatShortDate,
@@ -126,7 +128,8 @@ function isFlexibleUnavailableOnDate(
   if (attraction.unavailableDates?.includes(dateKey)) {
     return { available: false, reason: modalLabels.soldOutDateReason };
   }
-  const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+  const lastEntry =
+    attraction.openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
   const todayKey = toLocalDateKey(now);
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const durationKey = attraction.rawDuration || attraction.duration;
@@ -190,8 +193,10 @@ function getDateAvailabilitySummary(
   flexibleUnavailableReason?: string;
 } {
   if (attraction.entryMode === 'flexible') {
-    const openUntil = attraction.openingHours?.openUntil ?? '18:00';
-    const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+    const openUntil =
+      attraction.openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
+    const lastEntry =
+      attraction.openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
     const flexCheck = isFlexibleUnavailableOnDate(
       attraction,
       dateKey,
@@ -564,8 +569,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     const activeDate = rawDate < todayKey ? todayKey : rawDate;
     const cardGuestCount = cardGuests[attraction.id] ?? 1;
     const isFlexible = attraction.entryMode === 'flexible';
-    const openUntil = attraction.openingHours?.openUntil ?? '18:00';
-    const lastEntry = attraction.openingHours?.lastEntry ?? '17:00';
+    const openUntil =
+      attraction.openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
+    const lastEntry =
+      attraction.openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
 
     const baseAvailability = attraction.offers[0]?.availability || 'Available';
     const dateAvailability = getDateAvailabilitySummary(
@@ -1513,6 +1520,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
   return (
     <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9]">
+      <SeoHead
+        activeCity={city}
+        activeAttraction={modalAttraction}
+        locale={locale}
+        ui={ui}
+      />
       {/* Sticky City Top Navigation & Instant Landmark Search Bar */}
       <div className="sticky top-16 z-30 border-b border-slate-200 bg-white/95 shadow-xs backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-col gap-2.5 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
