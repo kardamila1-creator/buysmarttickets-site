@@ -15,7 +15,10 @@ function isHttpUrl(value) {
 }
 
 function isDirectProductUrl(value) {
-  return isHttpUrl(value) && !/viator\.com\/searchResults/i.test(value);
+  return (
+    isHttpUrl(value) &&
+    !/viator\.com\/searchResults|getyourguide\.com\/s(?:\/|\?|$)/i.test(value)
+  );
 }
 
 function parseNumericPrice(raw) {

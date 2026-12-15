@@ -1657,10 +1657,18 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                         signupStatus: saved?.signupStatus || 'not_started',
                         trackingId:
                           saved?.trackingId ||
-                          (p.id === 'viator' ? 'P00337266' : ''),
+                          (p.id === 'viator'
+                            ? 'P00337266'
+                            : p.id === 'getyourguide'
+                              ? 'JZDJSIG'
+                              : ''),
                         customParam:
                           saved?.customParam ||
-                          (p.id === 'viator' ? 'pid' : 'aff_id'),
+                          (p.id === 'viator'
+                            ? 'pid'
+                            : p.id === 'getyourguide'
+                              ? 'partner_id'
+                              : 'aff_id'),
                         enabled: saved ? saved.enabled : true,
                       };
 
@@ -1733,7 +1741,9 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                               placeholder={
                                 p.id === 'viator'
                                   ? 'P00337266'
-                                  : `bst_${p.id}`
+                                  : p.id === 'getyourguide'
+                                    ? 'JZDJSIG'
+                                    : `bst_${p.id}`
                               }
                               onChange={(e) =>
                                 updateDraft({ trackingId: e.target.value })
@@ -1877,7 +1887,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                                 [attr.id]: e.target.value,
                               }))
                             }
-                            placeholder="https://www.viator.com/tours/... or https://www.tiqets.com/... or https://www.getyourguide.com/..."
+                            placeholder="https://www.getyourguide.com/...-t12345/?partner_id=JZDJSIG or https://www.viator.com/tours/..."
                             aria-label={`Direct checkout URL for ${attr.title}`}
                             className="min-h-[44px] w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-[#0B132B] placeholder:text-slate-400"
                           />

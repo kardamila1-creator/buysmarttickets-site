@@ -12,7 +12,7 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     epcRating: 48,
     deepLinkReady: true,
     signupUrl: 'https://partner.getyourguide.com/',
-    baseTrackUrl: 'https://www.getyourguide.com/s/',
+    baseTrackUrl: 'https://www.getyourguide.com/s/?partner_id=JZDJSIG',
     tier: 'Global Aggregator',
     acceptedCards: ['Visa', 'Mastercard', 'Amex'],
     paymentMethods: ['card', 'apple_pay', 'google_pay', 'paypal'],

@@ -3,7 +3,10 @@ import {
   CUSTOM_PARTNER_BASE_URLS,
 } from '../config/affiliateLinks';
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
-import { VIATOR_TRACKING_CONFIG } from '../data/cityHelpers';
+import {
+  GETYOURGUIDE_TRACKING_CONFIG,
+  VIATOR_TRACKING_CONFIG,
+} from '../data/cityHelpers';
 import type {
   AttractionItem,
   CityData,
@@ -207,8 +210,19 @@ function isViatorUrl(rawUrl: string): boolean {
   }
 }
 
+function isGetYourGuideUrl(rawUrl: string): boolean {
+  try {
+    return /(^|\.)getyourguide\.com$/i.test(new URL(rawUrl).hostname);
+  } catch {
+    return /getyourguide\.com/i.test(rawUrl);
+  }
+}
+
 function isSearchFallbackUrl(rawUrl: string): boolean {
-  return /viator\.com\/searchResults/i.test(rawUrl);
+  return (
+    /viator\.com\/searchResults/i.test(rawUrl) ||
+    /getyourguide\.com\/s(?:\/|\?|$)/i.test(rawUrl)
+  );
 }
 
 function matchesPartnerDomain(rawUrl: string, partnerId: string): boolean {
@@ -242,6 +256,25 @@ function applyViatorTrackingParams(
       url.searchParams.set('text', searchQuery);
     }
     url.searchParams.delete('q');
+  }
+
+  return url.toString();
+}
+
+function applyGetYourGuideTrackingParams(
+  url: URL,
+  trackingCode: string,
+  searchQuery?: string
+): string {
+  const partnerId =
+    trackingCode && trackingCode !== 'bst_getyourguide'
+      ? trackingCode
+      : GETYOURGUIDE_TRACKING_CONFIG.partner_id;
+
+  url.searchParams.set('partner_id', partnerId);
+
+  if (/^\/s\/?$/i.test(url.pathname) && searchQuery && !url.searchParams.has('q')) {
+    url.searchParams.set('q', searchQuery);
   }
 
   return url.toString();
@@ -284,11 +317,16 @@ function buildPartnerDeepLink(
   } = params;
 
   const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
+  const targetIsGetYourGuide =
+    partnerId === 'getyourguide' || isGetYourGuideUrl(baseUrl);
 
   try {
     const url = new URL(baseUrl);
     if (targetIsViator) {
       return applyViatorTrackingParams(url, trackingCode, query);
+    }
+    if (targetIsGetYourGuide) {
+      return applyGetYourGuideTrackingParams(url, trackingCode, query);
     }
 
     if (!isCustomAttractionUrl && query && !url.searchParams.has('q')) {
@@ -358,6 +396,25 @@ function buildPartnerDeepLink(
       return viatorPairs.length > 0
         ? `${baseUrl}${sep}${viatorPairs.join('&')}`
         : baseUrl;
+    }
+
+    if (targetIsGetYourGuide) {
+      const gygPartnerId =
+        trackingCode && trackingCode !== 'bst_getyourguide'
+          ? trackingCode
+          : GETYOURGUIDE_TRACKING_CONFIG.partner_id;
+      const gygPairs: string[] = [];
+      if (
+        /getyourguide\.com\/s(?:\/|\?|$)/i.test(baseUrl) &&
+        query &&
+        !baseUrl.includes('q=')
+      ) {
+        gygPairs.push(`q=${encodeURIComponent(query)}`);
+      }
+      if (!baseUrl.includes('partner_id=')) {
+        gygPairs.push(`partner_id=${encodeURIComponent(gygPartnerId)}`);
+      }
+      return gygPairs.length > 0 ? `${baseUrl}${sep}${gygPairs.join('&')}` : baseUrl;
     }
 
     const pairs: string[] = [];
@@ -529,12 +586,18 @@ export function evaluateOffers(
 
       const customParam =
         activeRoutingConfig.trackingParams[partner.id] ||
-        (partner.id === 'viator' ? 'pid' : 'aff_id');
+        (partner.id === 'viator'
+          ? 'pid'
+          : partner.id === 'getyourguide'
+            ? 'partner_id'
+            : 'aff_id');
       const trackingCode =
         activeRoutingConfig.trackingCodes[partner.id] ||
         (partner.id === 'viator'
           ? VIATOR_TRACKING_CONFIG.pid
-          : `bst_${partner.id}`);
+          : partner.id === 'getyourguide'
+            ? GETYOURGUIDE_TRACKING_CONFIG.partner_id
+            : `bst_${partner.id}`);
 
       const offerUrl = offer.url?.trim() || '';
       const dashboardAttractionUrl =
