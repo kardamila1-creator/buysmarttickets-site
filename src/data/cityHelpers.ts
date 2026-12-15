@@ -34,6 +34,10 @@ export interface GetYourGuideTrackingConfig {
   partner_id: string;
 }
 
+export interface KlookTrackingConfig {
+  aid: string;
+}
+
 export interface TicketsJsonCatalog {
   defaults: {
     flexibleHours: FlexibleOpeningHours;
@@ -42,6 +46,7 @@ export interface TicketsJsonCatalog {
     affiliateTracking?: {
       viator?: ViatorTrackingConfig;
       getyourguide?: GetYourGuideTrackingConfig;
+      klook?: KlookTrackingConfig;
     };
   };
   tickets: Record<string, TicketJsonEntry>;
@@ -59,6 +64,9 @@ export const GETYOURGUIDE_TRACKING_CONFIG: GetYourGuideTrackingConfig = {
   partner_id:
     TICKETS_CATALOG.defaults.affiliateTracking?.getyourguide?.partner_id ||
     'JZDJSIG',
+};
+export const KLOOK_TRACKING_CONFIG: KlookTrackingConfig = {
+  aid: TICKETS_CATALOG.defaults.affiliateTracking?.klook?.aid || '148136',
 };
 
 export const CORE_PARTNERS = [

@@ -1661,14 +1661,18 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                             ? 'P00337266'
                             : p.id === 'getyourguide'
                               ? 'JZDJSIG'
-                              : ''),
+                              : p.id === 'klook'
+                                ? '148136'
+                                : ''),
                         customParam:
                           saved?.customParam ||
                           (p.id === 'viator'
                             ? 'pid'
                             : p.id === 'getyourguide'
                               ? 'partner_id'
-                              : 'aff_id'),
+                              : p.id === 'klook'
+                                ? 'aid'
+                                : 'aff_id'),
                         enabled: saved ? saved.enabled : true,
                       };
 
@@ -1743,7 +1747,9 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                                   ? 'P00337266'
                                   : p.id === 'getyourguide'
                                     ? 'JZDJSIG'
-                                    : `bst_${p.id}`
+                                    : p.id === 'klook'
+                                      ? '148136'
+                                      : `bst_${p.id}`
                               }
                               onChange={(e) =>
                                 updateDraft({ trackingId: e.target.value })
@@ -1887,7 +1893,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                                 [attr.id]: e.target.value,
                               }))
                             }
-                            placeholder="https://www.getyourguide.com/...-t12345/?partner_id=JZDJSIG or https://www.viator.com/tours/..."
+                            placeholder="https://www.getyourguide.com/...-t12345/?partner_id=JZDJSIG or https://www.klook.com/activity/.../?aid=148136"
                             aria-label={`Direct checkout URL for ${attr.title}`}
                             className="min-h-[44px] w-full min-w-0 rounded-lg border border-slate-200 bg-white px-3 py-2 font-mono text-xs text-[#0B132B] placeholder:text-slate-400"
                           />

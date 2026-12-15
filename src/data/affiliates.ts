@@ -88,7 +88,7 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     epcRating: 44,
     deepLinkReady: true,
     signupUrl: 'https://affiliate.klook.com/',
-    baseTrackUrl: 'https://www.klook.com/search/result/',
+    baseTrackUrl: 'https://www.klook.com/search/result/?aid=148136',
     tier: 'Global Aggregator',
     acceptedCards: ['Visa', 'Mastercard', 'Amex'],
     paymentMethods: ['card', 'apple_pay', 'google_pay', 'paypal'],

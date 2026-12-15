@@ -17,7 +17,9 @@ function isHttpUrl(value) {
 function isDirectProductUrl(value) {
   return (
     isHttpUrl(value) &&
-    !/viator\.com\/searchResults|getyourguide\.com\/s(?:\/|\?|$)/i.test(value)
+    !/viator\.com\/searchResults|getyourguide\.com\/s(?:\/|\?|$)|klook\.com\/search\/result/i.test(
+      value
+    )
   );
 }
 

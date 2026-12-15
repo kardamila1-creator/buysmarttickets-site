@@ -5,6 +5,7 @@ import {
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
 import {
   GETYOURGUIDE_TRACKING_CONFIG,
+  KLOOK_TRACKING_CONFIG,
   VIATOR_TRACKING_CONFIG,
 } from '../data/cityHelpers';
 import type {
@@ -218,10 +219,19 @@ function isGetYourGuideUrl(rawUrl: string): boolean {
   }
 }
 
+function isKlookUrl(rawUrl: string): boolean {
+  try {
+    return /(^|\.)klook\.com$/i.test(new URL(rawUrl).hostname);
+  } catch {
+    return /klook\.com/i.test(rawUrl);
+  }
+}
+
 function isSearchFallbackUrl(rawUrl: string): boolean {
   return (
     /viator\.com\/searchResults/i.test(rawUrl) ||
-    /getyourguide\.com\/s(?:\/|\?|$)/i.test(rawUrl)
+    /getyourguide\.com\/s(?:\/|\?|$)/i.test(rawUrl) ||
+    /klook\.com\/search\/result/i.test(rawUrl)
   );
 }
 
@@ -280,6 +290,32 @@ function applyGetYourGuideTrackingParams(
   return url.toString();
 }
 
+function applyKlookTrackingParams(
+  url: URL,
+  trackingCode: string,
+  searchQuery?: string
+): string {
+  const aid =
+    trackingCode && trackingCode !== 'bst_klook'
+      ? trackingCode
+      : KLOOK_TRACKING_CONFIG.aid;
+
+  url.searchParams.set('aid', aid);
+
+  if (
+    /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result\/?$/i.test(url.pathname) &&
+    searchQuery &&
+    !url.searchParams.has('query')
+  ) {
+    url.searchParams.set('query', searchQuery);
+  }
+  if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result\/?$/i.test(url.pathname)) {
+    url.searchParams.delete('q');
+  }
+
+  return url.toString();
+}
+
 function buildPartnerDeepLink(
   baseUrl: string,
   params: {
@@ -319,6 +355,7 @@ function buildPartnerDeepLink(
   const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
   const targetIsGetYourGuide =
     partnerId === 'getyourguide' || isGetYourGuideUrl(baseUrl);
+  const targetIsKlook = partnerId === 'klook' || isKlookUrl(baseUrl);
 
   try {
     const url = new URL(baseUrl);
@@ -327,6 +364,9 @@ function buildPartnerDeepLink(
     }
     if (targetIsGetYourGuide) {
       return applyGetYourGuideTrackingParams(url, trackingCode, query);
+    }
+    if (targetIsKlook) {
+      return applyKlookTrackingParams(url, trackingCode, query);
     }
 
     if (!isCustomAttractionUrl && query && !url.searchParams.has('q')) {
@@ -415,6 +455,25 @@ function buildPartnerDeepLink(
         gygPairs.push(`partner_id=${encodeURIComponent(gygPartnerId)}`);
       }
       return gygPairs.length > 0 ? `${baseUrl}${sep}${gygPairs.join('&')}` : baseUrl;
+    }
+
+    if (targetIsKlook) {
+      const klookAid =
+        trackingCode && trackingCode !== 'bst_klook'
+          ? trackingCode
+          : KLOOK_TRACKING_CONFIG.aid;
+      const klookPairs: string[] = [];
+      if (
+        /klook\.com\/search\/result/i.test(baseUrl) &&
+        query &&
+        !baseUrl.includes('query=')
+      ) {
+        klookPairs.push(`query=${encodeURIComponent(query)}`);
+      }
+      if (!baseUrl.includes('aid=')) {
+        klookPairs.push(`aid=${encodeURIComponent(klookAid)}`);
+      }
+      return klookPairs.length > 0 ? `${baseUrl}${sep}${klookPairs.join('&')}` : baseUrl;
     }
 
     const pairs: string[] = [];
@@ -590,14 +649,18 @@ export function evaluateOffers(
           ? 'pid'
           : partner.id === 'getyourguide'
             ? 'partner_id'
-            : 'aff_id');
+            : partner.id === 'klook'
+              ? 'aid'
+              : 'aff_id');
       const trackingCode =
         activeRoutingConfig.trackingCodes[partner.id] ||
         (partner.id === 'viator'
           ? VIATOR_TRACKING_CONFIG.pid
           : partner.id === 'getyourguide'
             ? GETYOURGUIDE_TRACKING_CONFIG.partner_id
-            : `bst_${partner.id}`);
+            : partner.id === 'klook'
+              ? KLOOK_TRACKING_CONFIG.aid
+              : `bst_${partner.id}`);
 
       const offerUrl = offer.url?.trim() || '';
       const dashboardAttractionUrl =
