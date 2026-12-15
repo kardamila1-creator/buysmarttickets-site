@@ -2,11 +2,12 @@ import 'dotenv/config';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import process from 'node:process';
-import nodemailer from 'nodemailer';
 import puppeteer from 'puppeteer';
 
 const TICKETS_FILE_PATH = path.resolve(process.cwd(), 'src/data/tickets.json');
+const ALERT_SENDER = 'BuySmartTickets Sync <onboarding@resend.dev>';
 const ALERT_RECIPIENT = 'support@buysmarttickets.com';
+const RESEND_API_URL = 'https://api.resend.com/emails';
 const PAGE_TIMEOUT_MS = 30000;
 
 function isHttpUrl(value) {
@@ -320,37 +321,41 @@ async function sendAlertEmail({ changes, brokenLinks, warnings }) {
 
   const textBody = lines.join('\n');
 
-  const smtpHost = process.env.SMTP_HOST?.trim();
-  const smtpPort = Number.parseInt(process.env.SMTP_PORT || '587', 10);
-  const smtpUser = process.env.SMTP_USER?.trim();
-  const smtpPass = process.env.SMTP_PASS?.trim();
+  const resendApiKey = process.env.RESEND_API_KEY?.trim();
 
-  if (!smtpHost || !smtpUser || !smtpPass) {
+  if (!resendApiKey) {
     console.warn(
-      '[sync-partners] SMTP_HOST / SMTP_USER / SMTP_PASS not set. Skipping email send. Report below:\n'
+      '[sync-partners] RESEND_API_KEY not set. Skipping email send. Report below:\n'
     );
     console.log(textBody);
     return;
   }
 
-  const transporter = nodemailer.createTransport({
-    host: smtpHost,
-    port: Number.isFinite(smtpPort) ? smtpPort : 587,
-    secure: smtpPort === 465,
-    auth: {
-      user: smtpUser,
-      pass: smtpPass,
+  const response = await fetch(RESEND_API_URL, {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${resendApiKey}`,
+      'Content-Type': 'application/json',
     },
+    body: JSON.stringify({
+      from: ALERT_SENDER,
+      to: [ALERT_RECIPIENT],
+      subject,
+      text: textBody,
+    }),
   });
 
-  await transporter.sendMail({
-    from: `"BuySmartTickets Sync" <${smtpUser}>`,
-    to: ALERT_RECIPIENT,
-    subject,
-    text: textBody,
-  });
+  if (!response.ok) {
+    const errorBody = await response.text().catch(() => '');
+    throw new Error(
+      `Resend API request failed with HTTP ${response.status}: ${errorBody || response.statusText}`
+    );
+  }
 
-  console.log(`[sync-partners] Alert email sent to ${ALERT_RECIPIENT}.`);
+  const result = await response.json().catch(() => ({}));
+  console.log(
+    `[sync-partners] Alert email sent via Resend to ${ALERT_RECIPIENT}${result?.id ? ` (id: ${result.id})` : ''}.`
+  );
 }
 
 async function main() {
