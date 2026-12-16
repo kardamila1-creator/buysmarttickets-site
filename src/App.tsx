@@ -553,6 +553,7 @@ export function App() {
         shortName: displayName,
         startingPrice,
         partnerCurrency,
+        promoHint: resolvedOption?.partner.promoHint,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
   }, [routingConfigLoaded, localizedCities, locale]);
@@ -1044,7 +1045,7 @@ export function App() {
             </div>
 
             <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
-              {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency }) => (
+              {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency, promoHint }) => (
                 <article
                   key={attraction.id}
                   className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
@@ -1082,6 +1083,13 @@ export function App() {
                         <SafeParenText text={attraction.description} />
                       </p>
                     </div>
+
+                    {promoHint && (
+                      <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/85 px-2.5 py-1.5 text-[11px] font-semibold text-amber-950">
+                        <Ticket className="h-3 w-3 shrink-0 text-amber-600" aria-hidden="true" />
+                        <span>{promoHint}</span>
+                      </div>
+                    )}
 
                     <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">

@@ -348,6 +348,11 @@ function buildPartnerDeepLink(
     return null;
   }
 
+  if (partnerId === 'raynatours') {
+    const raynaUrl = isCustomAttractionUrl ? baseUrl : undefined;
+    return resolveBookingUrl([{ partnerId, url: raynaUrl }], query) || partnerConfig.baseSearchUrl;
+  }
+
   const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
   const targetIsGetYourGuide =
     partnerId === 'getyourguide' || isGetYourGuideUrl(baseUrl);
@@ -393,6 +398,10 @@ function buildPartnerDeepLink(
         : partnerConfig.trackingParams.aid || KLOOK_TRACKING_CONFIG.aid;
       url.searchParams.set('aid', aid);
       return url.toString();
+    }
+
+    if (partnerId === 'raynatours') {
+      return resolvedBaseUrl;
     }
 
     // Future newly-activated partners (once isActive is flipped to true)

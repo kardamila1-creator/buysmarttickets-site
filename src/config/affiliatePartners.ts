@@ -27,6 +27,8 @@ export interface AffiliatePartnerEntry {
   trackingParams: Record<string, string>;
   baseSearchUrl: string;
   searchQueryParam: string;
+  promoHint?: string;
+  isGlobalFallback?: boolean;
 }
 
 export interface TicketOptionCandidate {
@@ -335,12 +337,14 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
   raynatours: {
     id: 'raynatours',
     name: 'Rayna Tours UAE',
-    isActive: false,
-    commissionRate: 14.0,
-    cookieDays: 45,
+    isActive: true,
+    commissionRate: 10.0,
+    cookieDays: 30,
     trackingParams: {},
-    baseSearchUrl: 'https://www.raynatours.com/',
+    baseSearchUrl: 'https://raynatours.com',
     searchQueryParam: 'q',
+    promoHint: 'Use code LEONIDAS10 for 10% OFF',
+    isGlobalFallback: false,
   },
   hellotickets: {
     id: 'hellotickets',
@@ -556,6 +560,12 @@ export function buildTrackedSearchUrl(
   itemTitle = '',
   cityName = ''
 ): string | null {
+  if (partner.id === 'raynatours') {
+    return Object.keys(partner.trackingParams).length > 0
+      ? appendTrackingParams(partner.baseSearchUrl, partner.trackingParams)
+      : partner.baseSearchUrl;
+  }
+
   const searchQuery = [itemTitle.trim(), cityName.trim()]
     .filter(Boolean)
     .join(' ')
@@ -578,13 +588,13 @@ export function buildTrackedSearchUrl(
 }
 
 /**
- * Returns active partners sorted by highest `commissionRate`, then longest `cookieDays`.
+ * Returns active global-fallback partners sorted by highest `commissionRate`, then longest `cookieDays`.
  */
 export function getRankedActivePartners(
   excludedPartnerIds: ReadonlySet<string> = new Set()
 ): AffiliatePartnerEntry[] {
   return ACTIVE_AFFILIATE_PARTNERS.filter(
-    (p) => !excludedPartnerIds.has(p.id)
+    (p) => p.isGlobalFallback !== false && !excludedPartnerIds.has(p.id)
   ).sort((a, b) => {
     if (b.commissionRate !== a.commissionRate) {
       return b.commissionRate - a.commissionRate;

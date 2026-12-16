@@ -342,6 +342,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     partnerName: string;
     url: string;
     price: string;
+    promoHint?: string;
     secondsLeft: number;
     ready: boolean;
   } | null>(null);
@@ -607,6 +608,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     );
     const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (!winner) return null;
+
+    const resolvedModalBooking = resolveBestBookingOption(
+      evaluated.map((item) => ({
+        partnerId: item.partner.id,
+        price: item.offer.priceEur,
+        url: item.affiliateDeepLink,
+      })),
+      attraction.title,
+      city.name
+    );
 
     const totalNumeric = Number(
       (winner.offer.priceEur * cardGuestCount).toFixed(2)
@@ -1356,46 +1367,49 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     </span>
                   </button>
                 ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      const resolvedBooking = resolveBestBookingOption(
-                        evaluated.map((item) => ({
-                          partnerId: item.partner.id,
-                          price: item.offer.priceEur,
-                          url: item.affiliateDeepLink,
-                        })),
-                        attraction.title,
-                        city.name
-                      );
-                      if (!resolvedBooking) return;
+                  <>
+                    {resolvedModalBooking?.partner.promoHint && (
+                      <div
+                        role="note"
+                        className="mb-2.5 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-center text-xs font-semibold text-amber-950"
+                      >
+                        <Ticket className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                        <span>{resolvedModalBooking.partner.promoHint}</span>
+                      </div>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!resolvedModalBooking) return;
 
-                      handleAffiliateClick(
-                        attraction,
-                        winner,
-                        activeOption,
-                        cardGuestCount,
-                        activeDate
-                      );
-                      setRedirectPending({
-                        partnerName: resolvedBooking.partner.name,
-                        url: resolvedBooking.url,
-                        price: formattedTotalPrice,
-                        secondsLeft: 2,
-                        ready: false,
-                      });
-                    }}
-                    className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal wrap-break-word"
-                  >
-                    <span>
-                      <SafeParenText
-                        text={formatTemplate(ui.modal.continueToPayment, {
+                        handleAffiliateClick(
+                          attraction,
+                          winner,
+                          activeOption,
+                          cardGuestCount,
+                          activeDate
+                        );
+                        setRedirectPending({
+                          partnerName: resolvedModalBooking.partner.name,
+                          url: resolvedModalBooking.url,
                           price: formattedTotalPrice,
-                        })}
-                      />
-                    </span>
-                    <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  </button>
+                          promoHint: resolvedModalBooking.partner.promoHint,
+                          secondsLeft: 2,
+                          ready: false,
+                        });
+                      }}
+                      className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal wrap-break-word"
+                    >
+                      <span>
+                        <SafeParenText
+                          text={formatTemplate(ui.modal.continueToPayment, {
+                            price: formattedTotalPrice,
+                          })}
+                        />
+                      </span>
+                      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    </button>
+                  </>
                 )}
 
                 {/* 3 Trust Badges Below Payment Button */}
@@ -1503,6 +1517,16 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     }`}
                   />
                 </div>
+
+                {redirectPending.promoHint && (
+                  <div
+                    role="note"
+                    className="mt-3 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-950"
+                  >
+                    <Ticket className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                    <span>{redirectPending.promoHint}</span>
+                  </div>
+                )}
 
                 <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                   <a
@@ -1836,7 +1860,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </div>
 
                   {/* Card Footer: Per-Adult Price & Action CTA */}
-                  <div className="mt-5 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
+                  {resolvedCardOption?.partner.promoHint && (
+                    <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/85 px-2.5 py-1.5 text-[11px] font-semibold text-amber-950">
+                      <Ticket className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
+                      <span>{resolvedCardOption.partner.promoHint}</span>
+                    </div>
+                  )}
+                  <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
                       <div className="text-[11px] font-semibold text-slate-600 wrap-break-word">
                         <SafeParenText text={ui.cityDetail.standardAdultTicket} />
