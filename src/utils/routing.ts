@@ -353,6 +353,14 @@ function buildPartnerDeepLink(
     return resolveBookingUrl([{ partnerId, url: raynaUrl }], query) || partnerConfig.baseSearchUrl;
   }
 
+  if (partnerId === 'fever') {
+    const feverUrl = isCustomAttractionUrl ? baseUrl : undefined;
+    return (
+      resolveBookingUrl([{ partnerId, url: feverUrl }], query) ||
+      partnerConfig.baseSearchUrl
+    );
+  }
+
   const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
   const targetIsGetYourGuide =
     partnerId === 'getyourguide' || isGetYourGuideUrl(baseUrl);

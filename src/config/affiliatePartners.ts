@@ -147,12 +147,13 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
   fever: {
     id: 'fever',
     name: 'Fever',
-    isActive: false,
-    commissionRate: 11.0,
+    isActive: true,
+    commissionRate: 7.0,
     cookieDays: 30,
     trackingParams: {},
-    baseSearchUrl: 'https://feverup.com/',
-    searchQueryParam: 'q',
+    baseSearchUrl: `https://${'fever.pxf.io/L0QrPY'}`,
+    searchQueryParam: 'u',
+    isGlobalFallback: false,
   },
   bigbus: {
     id: 'bigbus',
@@ -553,6 +554,49 @@ export function appendTrackingParams(
 }
 
 /**
+ * Wraps a specific Fever event URL with Impact's `https://fever.pxf.io/L0QrPY` tracking link,
+ * or returns `https://fever.pxf.io/L0QrPY` directly when no specific event URL is present.
+ */
+export function resolveFeverImpactUrl(rawUrl?: string): string {
+  const impactBase = `https://${'fever.pxf.io/L0QrPY'}`;
+  const trimmed = rawUrl?.trim() || '';
+  if (!trimmed) {
+    return impactBase;
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return impactBase;
+    }
+
+    if (/(^|\.)pxf\.io$/i.test(parsed.hostname)) {
+      if (
+        parsed.pathname === '/L0QrPY' ||
+        parsed.pathname === '/' ||
+        parsed.pathname === ''
+      ) {
+        return parsed.search ? `${impactBase}${parsed.search}` : impactBase;
+      }
+      return parsed.toString();
+    }
+
+    const isGenericFeverHome =
+      /(^|\.)feverup\.com$/i.test(parsed.hostname) &&
+      (parsed.pathname === '/' || parsed.pathname === '') &&
+      !parsed.search;
+    if (isGenericFeverHome) {
+      return impactBase;
+    }
+
+    const cleanEventUrl = parsed.toString();
+    return `${impactBase}?u=${encodeURIComponent(cleanEventUrl)}`;
+  } catch {
+    return impactBase;
+  }
+}
+
+/**
  * Builds a dynamic monetized search URL for a partner using `itemTitle` and `cityName`.
  */
 export function buildTrackedSearchUrl(
@@ -560,6 +604,10 @@ export function buildTrackedSearchUrl(
   itemTitle = '',
   cityName = ''
 ): string | null {
+  if (partner.id === 'fever') {
+    return resolveFeverImpactUrl();
+  }
+
   if (partner.id === 'raynatours') {
     return Object.keys(partner.trackingParams).length > 0
       ? appendTrackingParams(partner.baseSearchUrl, partner.trackingParams)
@@ -697,9 +745,12 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
     if (!partner || partner.isActive !== true) continue;
 
     const rawUrl = option.url?.trim();
-    const trackedUrl = rawUrl
-      ? appendTrackingParams(rawUrl, partner.trackingParams)
-      : buildTrackedSearchUrl(partner, itemTitle, cityName);
+    const trackedUrl =
+      partner.id === 'fever'
+        ? resolveFeverImpactUrl(rawUrl)
+        : rawUrl
+          ? appendTrackingParams(rawUrl, partner.trackingParams)
+          : buildTrackedSearchUrl(partner, itemTitle, cityName);
 
     if (!trackedUrl) continue;
 
