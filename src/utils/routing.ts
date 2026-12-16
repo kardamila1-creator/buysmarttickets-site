@@ -1,4 +1,13 @@
 import {
+  appendTrackingParams,
+  buildTrackedSearchUrl,
+  compareCustomerFirstProfitSecond,
+  getAffiliatePartnerConfig,
+  getRankedActivePartners,
+  isAffiliatePartnerActive,
+  resolveBookingUrl,
+} from '../config/affiliatePartners';
+import {
   CUSTOM_ATTRACTION_AFFILIATE_LINKS,
   CUSTOM_PARTNER_BASE_URLS,
 } from '../config/affiliateLinks';
@@ -247,73 +256,55 @@ function matchesPartnerDomain(rawUrl: string, partnerId: string): boolean {
   }
 }
 
-function applyViatorTrackingParams(
-  url: URL,
-  trackingCode: string,
+function isBstFallbackCode(code: string | undefined): boolean {
+  return !code || /^bst_/i.test(code.trim());
+}
+
+function applySearchQueryToUrl(
+  rawUrl: string,
+  partnerId: string,
   searchQuery?: string
 ): string {
-  const pid =
-    trackingCode && trackingCode !== 'bst_viator'
-      ? trackingCode
-      : VIATOR_TRACKING_CONFIG.pid;
+  if (!searchQuery) return rawUrl;
 
-  url.searchParams.set('pid', pid);
-  url.searchParams.set('mcid', VIATOR_TRACKING_CONFIG.mcid);
-  url.searchParams.set('medium', VIATOR_TRACKING_CONFIG.medium);
-
-  if (url.pathname.includes('/searchResults')) {
-    if (searchQuery && !url.searchParams.has('text')) {
-      url.searchParams.set('text', searchQuery);
+  try {
+    const url = new URL(rawUrl);
+    if (
+      (partnerId === 'viator' || isViatorUrl(rawUrl)) &&
+      url.pathname.includes('/searchResults')
+    ) {
+      if (!url.searchParams.has('text')) {
+        url.searchParams.set('text', searchQuery);
+      }
+      url.searchParams.delete('q');
+      return url.toString();
     }
-    url.searchParams.delete('q');
+
+    if (
+      (partnerId === 'getyourguide' || isGetYourGuideUrl(rawUrl)) &&
+      /^\/s\/?$/i.test(url.pathname)
+    ) {
+      if (!url.searchParams.has('q')) {
+        url.searchParams.set('q', searchQuery);
+      }
+      return url.toString();
+    }
+
+    if (
+      (partnerId === 'klook' || isKlookUrl(rawUrl)) &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result\/?$/i.test(url.pathname)
+    ) {
+      if (!url.searchParams.has('query')) {
+        url.searchParams.set('query', searchQuery);
+      }
+      url.searchParams.delete('q');
+      return url.toString();
+    }
+
+    return url.toString();
+  } catch {
+    return rawUrl;
   }
-
-  return url.toString();
-}
-
-function applyGetYourGuideTrackingParams(
-  url: URL,
-  trackingCode: string,
-  searchQuery?: string
-): string {
-  const partnerId =
-    trackingCode && trackingCode !== 'bst_getyourguide'
-      ? trackingCode
-      : GETYOURGUIDE_TRACKING_CONFIG.partner_id;
-
-  url.searchParams.set('partner_id', partnerId);
-
-  if (/^\/s\/?$/i.test(url.pathname) && searchQuery && !url.searchParams.has('q')) {
-    url.searchParams.set('q', searchQuery);
-  }
-
-  return url.toString();
-}
-
-function applyKlookTrackingParams(
-  url: URL,
-  trackingCode: string,
-  searchQuery?: string
-): string {
-  const aid =
-    trackingCode && trackingCode !== 'bst_klook'
-      ? trackingCode
-      : KLOOK_TRACKING_CONFIG.aid;
-
-  url.searchParams.set('aid', aid);
-
-  if (
-    /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result\/?$/i.test(url.pathname) &&
-    searchQuery &&
-    !url.searchParams.has('query')
-  ) {
-    url.searchParams.set('query', searchQuery);
-  }
-  if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result\/?$/i.test(url.pathname)) {
-    url.searchParams.delete('q');
-  }
-
-  return url.toString();
 }
 
 function buildPartnerDeepLink(
@@ -334,7 +325,7 @@ function buildPartnerDeepLink(
     trackingCode: string;
     isCustomAttractionUrl: boolean;
   }
-): string {
+): string | null {
   const {
     partnerId,
     query,
@@ -352,23 +343,59 @@ function buildPartnerDeepLink(
     isCustomAttractionUrl,
   } = params;
 
+  const partnerConfig = getAffiliatePartnerConfig(partnerId);
+  if (!partnerConfig || partnerConfig.isActive !== true) {
+    return null;
+  }
+
   const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
   const targetIsGetYourGuide =
     partnerId === 'getyourguide' || isGetYourGuideUrl(baseUrl);
   const targetIsKlook = partnerId === 'klook' || isKlookUrl(baseUrl);
 
+  const preparedBaseUrl = applySearchQueryToUrl(baseUrl, partnerId, query);
+
+  // Use centralized resolveBookingUrl() for approved tracking parameters
+  const resolvedBaseUrl =
+    resolveBookingUrl([{ partnerId, url: preparedBaseUrl }]) || preparedBaseUrl;
+
   try {
-    const url = new URL(baseUrl);
+    const url = new URL(resolvedBaseUrl);
+
     if (targetIsViator) {
-      return applyViatorTrackingParams(url, trackingCode, query);
-    }
-    if (targetIsGetYourGuide) {
-      return applyGetYourGuideTrackingParams(url, trackingCode, query);
-    }
-    if (targetIsKlook) {
-      return applyKlookTrackingParams(url, trackingCode, query);
+      const pid = !isBstFallbackCode(trackingCode)
+        ? trackingCode
+        : partnerConfig.trackingParams.pid || VIATOR_TRACKING_CONFIG.pid;
+      url.searchParams.set('pid', pid);
+      url.searchParams.set(
+        'mcid',
+        partnerConfig.trackingParams.mcid || VIATOR_TRACKING_CONFIG.mcid
+      );
+      url.searchParams.set(
+        'medium',
+        partnerConfig.trackingParams.medium || VIATOR_TRACKING_CONFIG.medium
+      );
+      return url.toString();
     }
 
+    if (targetIsGetYourGuide) {
+      const partnerCode = !isBstFallbackCode(trackingCode)
+        ? trackingCode
+        : partnerConfig.trackingParams.partner_id ||
+          GETYOURGUIDE_TRACKING_CONFIG.partner_id;
+      url.searchParams.set('partner_id', partnerCode);
+      return url.toString();
+    }
+
+    if (targetIsKlook) {
+      const aid = !isBstFallbackCode(trackingCode)
+        ? trackingCode
+        : partnerConfig.trackingParams.aid || KLOOK_TRACKING_CONFIG.aid;
+      url.searchParams.set('aid', aid);
+      return url.toString();
+    }
+
+    // Future newly-activated partners (once isActive is flipped to true)
     if (!isCustomAttractionUrl && query && !url.searchParams.has('q')) {
       url.searchParams.set('q', query);
     }
@@ -395,6 +422,7 @@ function buildPartnerDeepLink(
       url.searchParams.set('utm_source', 'buysmarttickets.com');
     }
     if (
+      !isBstFallbackCode(trackingCode) &&
       !url.searchParams.has(customParam) &&
       !url.searchParams.has('partner_id') &&
       !url.searchParams.has('partner')
@@ -404,118 +432,12 @@ function buildPartnerDeepLink(
     if (!url.searchParams.has('sub_id')) {
       url.searchParams.set('sub_id', `${cityId}_${attractionId}${tierSlug}`);
     }
-    return url.toString();
-  } catch {
-    const sep = baseUrl.includes('?') ? '&' : '?';
-    if (targetIsViator) {
-      const pid =
-        trackingCode && trackingCode !== 'bst_viator'
-          ? trackingCode
-          : VIATOR_TRACKING_CONFIG.pid;
-      const viatorPairs: string[] = [];
-      if (
-        baseUrl.includes('/searchResults') &&
-        query &&
-        !baseUrl.includes('text=')
-      ) {
-        viatorPairs.push(`text=${encodeURIComponent(query)}`);
-      }
-      if (!baseUrl.includes('pid=')) {
-        viatorPairs.push(`pid=${encodeURIComponent(pid)}`);
-      }
-      if (!baseUrl.includes('mcid=')) {
-        viatorPairs.push(
-          `mcid=${encodeURIComponent(VIATOR_TRACKING_CONFIG.mcid)}`
-        );
-      }
-      if (!baseUrl.includes('medium=')) {
-        viatorPairs.push(
-          `medium=${encodeURIComponent(VIATOR_TRACKING_CONFIG.medium)}`
-        );
-      }
-      return viatorPairs.length > 0
-        ? `${baseUrl}${sep}${viatorPairs.join('&')}`
-        : baseUrl;
-    }
-
-    if (targetIsGetYourGuide) {
-      const gygPartnerId =
-        trackingCode && trackingCode !== 'bst_getyourguide'
-          ? trackingCode
-          : GETYOURGUIDE_TRACKING_CONFIG.partner_id;
-      const gygPairs: string[] = [];
-      if (
-        /getyourguide\.com\/s(?:\/|\?|$)/i.test(baseUrl) &&
-        query &&
-        !baseUrl.includes('q=')
-      ) {
-        gygPairs.push(`q=${encodeURIComponent(query)}`);
-      }
-      if (!baseUrl.includes('partner_id=')) {
-        gygPairs.push(`partner_id=${encodeURIComponent(gygPartnerId)}`);
-      }
-      return gygPairs.length > 0 ? `${baseUrl}${sep}${gygPairs.join('&')}` : baseUrl;
-    }
-
-    if (targetIsKlook) {
-      const klookAid =
-        trackingCode && trackingCode !== 'bst_klook'
-          ? trackingCode
-          : KLOOK_TRACKING_CONFIG.aid;
-      const klookPairs: string[] = [];
-      if (
-        /klook\.com\/search\/result/i.test(baseUrl) &&
-        query &&
-        !baseUrl.includes('query=')
-      ) {
-        klookPairs.push(`query=${encodeURIComponent(query)}`);
-      }
-      if (!baseUrl.includes('aid=')) {
-        klookPairs.push(`aid=${encodeURIComponent(klookAid)}`);
-      }
-      return klookPairs.length > 0 ? `${baseUrl}${sep}${klookPairs.join('&')}` : baseUrl;
-    }
-
-    const pairs: string[] = [];
-    if (!isCustomAttractionUrl && query) {
-      pairs.push(`q=${encodeURIComponent(query)}`);
-    }
-    if (visitDate) pairs.push(`date=${encodeURIComponent(visitDate)}`);
-    if (timeSlot) pairs.push(`time=${encodeURIComponent(timeSlot)}`);
-    if (guests && guests > 0) {
-      pairs.push(
-        `quantity=${guests}`,
-        `pax=${guests}`,
-        `guests=${guests}`,
-        `persons=${guests}`
-      );
-    }
-    pairs.push(
-      `lang=${encodeURIComponent(locale)}`,
-      `locale=${encodeURIComponent(locale)}`
+    return (
+      appendTrackingParams(url.toString(), partnerConfig.trackingParams) ||
+      url.toString()
     );
-    if (paymentMethod) {
-      pairs.push(`payment_method=${encodeURIComponent(paymentMethod)}`);
-    }
-    pairs.push(`currency=${encodeURIComponent(partnerCurrency)}`);
-    if (!isCustomAttractionUrl) {
-      pairs.push('utm_source=buysmarttickets.com');
-    }
-    if (
-      !baseUrl.includes(`${customParam}=`) &&
-      !baseUrl.includes('partner_id=') &&
-      !baseUrl.includes('partner=')
-    ) {
-      pairs.push(
-        `${encodeURIComponent(customParam)}=${encodeURIComponent(trackingCode)}`
-      );
-    }
-    if (!baseUrl.includes('sub_id=')) {
-      pairs.push(
-        `sub_id=${encodeURIComponent(`${cityId}_${attractionId}${tierSlug}`)}`
-      );
-    }
-    return `${baseUrl}${sep}${pairs.join('&')}`;
+  } catch {
+    return null;
   }
 }
 
@@ -566,14 +488,15 @@ export function comparePartnerOffers(
 }
 
 /**
- * Silent Smart Routing Engine for buysmarttickets.com (Part B):
- * 1. Customer First: Evaluates official partner rates across authorized ticket providers
- *    and always selects the lowest ticket price (`price` ascending).
- * 2. First Tie-Breaker: Whenever multiple partners share identical lowest pricing,
- *    selects the partner with the highest commission rate (`commissionRate` descending).
- * 3. Second Tie-Breaker: If still tied on price and commission rate,
- *    selects the partner with the longest cookie duration (`cookieDurationDays` descending).
- * Note: Commission percentages and internal scoring are never exposed in customer UI.
+ * Silent Smart Routing Engine for buysmarttickets.com:
+ * 1. Active Gate: Evaluates ONLY providers registered in `src/config/affiliatePartners.ts`
+ *    with `isActive === true`. Unknown future partners are safely treated as `isActive: false`.
+ * 2. Customer-First, Profit-Second Ranking:
+ *    - Lowest price ascending (with €0.50 rounding tolerance)
+ *    - Highest `commissionRate` descending
+ *    - Longest `cookieDays` descending
+ * 3. Dynamic Automatic Fallback: If an attraction/event has zero active providers,
+ *    dynamically routes to the highest-ranking active partner using `itemTitle` + `cityName`.
  */
 export function evaluateOffers(
   offers: TicketOffer[],
@@ -585,12 +508,14 @@ export function evaluateOffers(
   paymentMethod?: PaymentMethodId,
   timeSlot?: string,
   partnerCurrency: PartnerCurrency = 'EUR',
-  locale = 'en'
+  locale = 'en',
+  itemTitle?: string,
+  cityName?: string
 ): EvaluatedOffer[] {
-  if (!Array.isArray(offers) || offers.length === 0) return [];
+  const safeOffers = Array.isArray(offers) ? offers : [];
 
   const delta = toSafeNumber(optionTier?.priceDeltaEur, 0);
-  const adjustedOffers: TicketOffer[] = offers.map((o) => {
+  const adjustedOffers: TicketOffer[] = safeOffers.map((o) => {
     const basePrice = toSafeNumber(o.priceEur, Number.POSITIVE_INFINITY);
     const hasOriginal =
       typeof o.originalPriceEur === 'number' &&
@@ -610,57 +535,94 @@ export function evaluateOffers(
 
   const disabledSet = new Set(activeRoutingConfig.disabledPartnerIds);
 
-  const deepLinkReadyOffers = adjustedOffers.filter((o) => {
+  const derivedItem =
+    itemTitle?.trim() ||
+    (attractionId.startsWith(`${cityId}-`)
+      ? attractionId.slice(cityId.length + 1).replace(/-/g, ' ')
+      : attractionId.replace(/-/g, ' '));
+  const derivedCity = cityName?.trim() || cityId.replace(/-/g, ' ');
+  const query = [derivedItem, derivedCity].filter(Boolean).join(' ').trim();
+
+  // Filter strictly for active registered providers (`isActive === true`)
+  const activeOffers = adjustedOffers.filter((o) => {
     const partner = AFFILIATE_PARTNERS[o.partnerId];
-    return Boolean(partner && partner.deepLinkReady !== false);
+    return Boolean(
+      partner &&
+        partner.deepLinkReady !== false &&
+        isAffiliatePartnerActive(o.partnerId) &&
+        !disabledSet.has(o.partnerId)
+    );
   });
 
-  const eligibleOffers =
-    deepLinkReadyOffers.length > 0 ? deepLinkReadyOffers : adjustedOffers;
+  // Dynamic Automatic Fallback when zero active providers exist in `offers`
+  let candidateOffers: TicketOffer[] = activeOffers;
+  if (candidateOffers.length === 0) {
+    const baseFinitePrices = adjustedOffers
+      .map((o) => o.priceEur)
+      .filter((p) => Number.isFinite(p));
+    const fallbackPrice =
+      baseFinitePrices.length > 0 ? Math.min(...baseFinitePrices) : 0;
+    const referenceOffer = adjustedOffers[0];
+    const rankedActive = getRankedActivePartners(disabledSet);
 
-  const enabledOffers = eligibleOffers.filter(
-    (o) => !disabledSet.has(o.partnerId)
-  );
+    candidateOffers = rankedActive
+      .map((fallbackPartner): TicketOffer | null => {
+        const fallbackUrl = buildTrackedSearchUrl(
+          fallbackPartner,
+          derivedItem,
+          derivedCity
+        );
+        if (!fallbackUrl) return null;
+        return {
+          partnerId: fallbackPartner.id,
+          priceEur: fallbackPrice,
+          ...(referenceOffer?.originalPriceEur !== undefined
+            ? { originalPriceEur: referenceOffer.originalPriceEur }
+            : {}),
+          url: fallbackUrl,
+          skipTheLine: referenceOffer?.skipTheLine ?? true,
+          instantMobile: referenceOffer?.instantMobile ?? true,
+          freeCancellation: optionTier
+            ? optionTier.freeCancellation
+            : referenceOffer?.freeCancellation ?? true,
+          availability: referenceOffer?.availability ?? 'Available',
+        };
+      })
+      .filter((item): item is TicketOffer => item !== null);
+  }
 
-  const candidateOffers =
-    enabledOffers.length > 0 ? enabledOffers : eligibleOffers;
+  const tierSlug = optionTier ? `_${optionTier.id}` : '';
 
   const scored = candidateOffers
     .map((offer) => {
       const partner = AFFILIATE_PARTNERS[offer.partnerId];
-      if (!partner) return null;
+      const partnerConfig = getAffiliatePartnerConfig(offer.partnerId);
+      if (!partner || !partnerConfig || partnerConfig.isActive !== true) {
+        return null;
+      }
 
-      const commissionRate = toSafeNumber(partner.commissionPct, 0);
-      const cookieDurationDays = toSafeNumber(partner.cookieDays, 0);
+      const commissionRate = toSafeNumber(
+        partnerConfig.commissionRate ?? partner.commissionPct,
+        0
+      );
+      const cookieDurationDays = toSafeNumber(
+        partnerConfig.cookieDays ?? partner.cookieDays,
+        0
+      );
       const epcRating = toSafeNumber(partner.epcRating, 0);
 
       const ownerScore =
         commissionRate * 100 + cookieDurationDays * 5 + epcRating * 0.5;
 
-      const tierSlug = optionTier ? `_${optionTier.id}` : '';
-      const rawQuery = attractionId.startsWith(`${cityId}-`)
-        ? `${attractionId.slice(cityId.length + 1).replace(/-/g, ' ')} ${cityId.replace(/-/g, ' ')}`
-        : `${attractionId.replace(/-/g, ' ')} ${cityId.replace(/-/g, ' ')}`;
-      const query = rawQuery.trim();
-
       const customParam =
         activeRoutingConfig.trackingParams[partner.id] ||
-        (partner.id === 'viator'
-          ? 'pid'
-          : partner.id === 'getyourguide'
-            ? 'partner_id'
-            : partner.id === 'klook'
-              ? 'aid'
-              : 'aff_id');
-      const trackingCode =
-        activeRoutingConfig.trackingCodes[partner.id] ||
-        (partner.id === 'viator'
-          ? VIATOR_TRACKING_CONFIG.pid
-          : partner.id === 'getyourguide'
-            ? GETYOURGUIDE_TRACKING_CONFIG.partner_id
-            : partner.id === 'klook'
-              ? KLOOK_TRACKING_CONFIG.aid
-              : `bst_${partner.id}`);
+        Object.keys(partnerConfig.trackingParams)[0] ||
+        'aff_id';
+      const configuredTrackingCode =
+        activeRoutingConfig.trackingCodes[partner.id];
+      const trackingCode = !isBstFallbackCode(configuredTrackingCode)
+        ? configuredTrackingCode
+        : partnerConfig.trackingParams[customParam] || '';
 
       const offerUrl = offer.url?.trim() || '';
       const dashboardAttractionUrl =
@@ -685,7 +647,9 @@ export function evaluateOffers(
         matchingStaticUrl ||
         offerUrl;
       const basePartnerUrl =
-        CUSTOM_PARTNER_BASE_URLS[partner.id]?.trim() || partner.baseTrackUrl;
+        CUSTOM_PARTNER_BASE_URLS[partner.id]?.trim() ||
+        partnerConfig.baseSearchUrl ||
+        partner.baseTrackUrl;
 
       const affiliateDeepLink = buildPartnerDeepLink(
         pastedAttractionUrl || basePartnerUrl,
@@ -707,9 +671,17 @@ export function evaluateOffers(
         }
       );
 
+      if (!affiliateDeepLink) {
+        return null;
+      }
+
       return {
         offer,
-        partner,
+        partner: {
+          ...partner,
+          commissionPct: commissionRate,
+          cookieDays: cookieDurationDays,
+        },
         ownerScore,
         isLowestPrice: false,
         isSmartPick: false,
@@ -720,13 +692,31 @@ export function evaluateOffers(
 
   if (scored.length === 0) return [];
 
-  scored.sort(comparePartnerOffers);
-
   const finitePrices = scored
     .map((item) => item.offer.priceEur)
     .filter((price) => Number.isFinite(price));
   const minPrice =
     finitePrices.length > 0 ? Math.min(...finitePrices) : Number.POSITIVE_INFINITY;
+
+  scored.sort((a, b) => {
+    const cfgA = getAffiliatePartnerConfig(a.partner.id);
+    const cfgB = getAffiliatePartnerConfig(b.partner.id);
+    return compareCustomerFirstProfitSecond(
+      {
+        price: toSafeNumber(a.offer.priceEur, Number.POSITIVE_INFINITY),
+        commissionRate:
+          cfgA?.commissionRate ?? toSafeNumber(a.partner.commissionPct, 0),
+        cookieDays: cfgA?.cookieDays ?? toSafeNumber(a.partner.cookieDays, 0),
+      },
+      {
+        price: toSafeNumber(b.offer.priceEur, Number.POSITIVE_INFINITY),
+        commissionRate:
+          cfgB?.commissionRate ?? toSafeNumber(b.partner.commissionPct, 0),
+        cookieDays: cfgB?.cookieDays ?? toSafeNumber(b.partner.cookieDays, 0),
+      },
+      minPrice
+    );
+  });
 
   for (const item of scored) {
     item.isLowestPrice =
@@ -758,7 +748,9 @@ export function getAttractionLowestOffer(
       'card',
       undefined,
       partnerCurrency,
-      locale
+      locale,
+      attraction.title,
+      city.name
     );
     const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (

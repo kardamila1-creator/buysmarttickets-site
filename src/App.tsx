@@ -35,6 +35,7 @@ import {
   formatPartnerAmount,
   getPartnerCurrency,
 } from './utils/currency';
+import { resolveBestBookingOption } from './config/affiliatePartners';
 import {
   getAttractionLowestOffer,
   getCityLowestStartingPrice,
@@ -538,7 +539,12 @@ export function App() {
         partnerCurrency,
         locale
       );
-      const startingPrice = best?.offer.priceEur ?? 0;
+      const resolvedOption = resolveBestBookingOption(
+        attraction.offers,
+        attraction.title,
+        city.name
+      );
+      const startingPrice = best?.offer.priceEur ?? resolvedOption?.price ?? 0;
       const displayName =
         locale === 'en' ? ref.shortName : attraction.title;
       return {

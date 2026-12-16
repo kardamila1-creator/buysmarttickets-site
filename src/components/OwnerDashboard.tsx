@@ -24,6 +24,7 @@ import {
   TrendingUp,
   Users,
 } from 'lucide-react';
+import { AFFILIATE_PARTNERS_CONFIG } from '../config/affiliatePartners';
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
 import { CITIES } from '../data/cities';
 import { SafeParenText } from './SafeParenText';
@@ -1673,7 +1674,9 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                               : p.id === 'klook'
                                 ? 'aid'
                                 : 'aff_id'),
-                        enabled: saved ? saved.enabled : true,
+                        enabled: saved
+                          ? saved.enabled
+                          : Boolean(AFFILIATE_PARTNERS_CONFIG[p.id]?.isActive),
                       };
 
                       const updateDraft = (patch: Partial<typeof draft>) => {
@@ -1749,7 +1752,7 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                                     ? 'JZDJSIG'
                                     : p.id === 'klook'
                                       ? '148136'
-                                      : `bst_${p.id}`
+                                      : 'Inactive — add approved ID'
                               }
                               onChange={(e) =>
                                 updateDraft({ trackingId: e.target.value })

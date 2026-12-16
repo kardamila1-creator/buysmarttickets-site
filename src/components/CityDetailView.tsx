@@ -19,6 +19,7 @@ import {
   Users,
   X,
 } from 'lucide-react';
+import { resolveBestBookingOption } from '../config/affiliatePartners';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
@@ -600,7 +601,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       'card',
       activeSlot,
       partnerCurrency,
-      locale
+      locale,
+      attraction.title,
+      city.name
     );
     const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (!winner) return null;
@@ -987,7 +990,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     'card',
                     activeSlot,
                     partnerCurrency,
-                    locale
+                    locale,
+                    attraction.title,
+                    city.name
                   );
                   const tierEval =
                     tierOffers.find((item) => item.isSmartPick) ?? tierOffers[0];
@@ -1354,6 +1359,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <button
                     type="button"
                     onClick={() => {
+                      const resolvedBooking = resolveBestBookingOption(
+                        evaluated.map((item) => ({
+                          partnerId: item.partner.id,
+                          price: item.offer.priceEur,
+                          url: item.affiliateDeepLink,
+                        })),
+                        attraction.title,
+                        city.name
+                      );
+                      if (!resolvedBooking) return;
+
                       handleAffiliateClick(
                         attraction,
                         winner,
@@ -1362,8 +1378,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         activeDate
                       );
                       setRedirectPending({
-                        partnerName: winner.partner.name,
-                        url: winner.affiliateDeepLink,
+                        partnerName: resolvedBooking.partner.name,
+                        url: resolvedBooking.url,
                         price: formattedTotalPrice,
                         secondsLeft: 2,
                         ready: false,
@@ -1493,7 +1509,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     ref={redirectLinkRef}
                     href={redirectPending.url}
                     target="_blank"
-                    rel="nofollow sponsored noopener"
+                    rel="noopener noreferrer sponsored"
                     onClick={() => {
                       window.setTimeout(() => setRedirectPending(null), 150);
                     }}
@@ -1744,7 +1760,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 partnerCurrency,
                 locale
               );
-              const adultPrice = lowestEval?.offer.priceEur ?? 0;
+              const resolvedCardOption = resolveBestBookingOption(
+                attraction.offers,
+                attraction.title,
+                city.name
+              );
+              const adultPrice =
+                lowestEval?.offer.priceEur ?? resolvedCardOption?.price ?? 0;
               const isFlexible = attraction.entryMode === 'flexible';
               const attractionHref = buildLocalizedPath(
                 locale,
