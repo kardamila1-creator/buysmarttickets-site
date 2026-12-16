@@ -29,9 +29,58 @@ function isMultiDayPassValidity(rawDuration: string): boolean {
   );
 }
 
+const GREEK_CITY_IN_MAP: Record<string, string> = {
+  Αθήνα: 'στην Αθήνα',
+  Κωνσταντινούπολη: 'στην Κωνσταντινούπολη',
+  Λονδίνο: 'στο Λονδίνο',
+  Παρίσι: 'στο Παρίσι',
+  Ρώμη: 'στη Ρώμη',
+  Βαρκελώνη: 'στη Βαρκελώνη',
+  Άμστερνταμ: 'στο Άμστερνταμ',
+  Βενετία: 'στη Βενετία',
+  Φλωρεντία: 'στη Φλωρεντία',
+  Μαδρίτη: 'στη Μαδρίτη',
+  Βιέννη: 'στη Βιέννη',
+  Πράγα: 'στην Πράγα',
+  Λισαβόνα: 'στη Λισαβόνα',
+  Βερολίνο: 'στο Βερολίνο',
+  Μόναχο: 'στο Μόναχο',
+  Μιλάνο: 'στο Μιλάνο',
+  Εδιμβούργο: 'στο Εδιμβούργο',
+  Δουβλίνο: 'στο Δουβλίνο',
+  Βουδαπέστη: 'στη Βουδαπέστη',
+  Κρακοβία: 'στην Κρακοβία',
+  Σαντορίνη: 'στη Σαντορίνη',
+  Ντουμπρόβνικ: 'στο Ντουμπρόβνικ',
+  Κοπεγχάγη: 'στην Κοπεγχάγη',
+  Σεβίλλη: 'στη Σεβίλλη',
+  'Νέα Υόρκη': 'στη Νέα Υόρκη',
+  Τόκιο: 'στο Τόκιο',
+  Ντουμπάι: 'στο Ντουμπάι',
+  Σιγκαπούρη: 'στη Σιγκαπούρη',
+  Μπανγκόκ: 'στην Μπανγκόκ',
+  Κάιρο: 'στο Κάιρο',
+  Σίδνεϊ: 'στο Σίδνεϊ',
+  'Ρίο ντε Τζανέιρο': 'στο Ρίο ντε Τζανέιρο',
+  Μαρακές: 'στο Μαρακές',
+  Κιότο: 'στο Κιότο',
+  'Λος Άντζελες': 'στο Λος Άντζελες',
+  Τορόντο: 'στο Τορόντο',
+};
+
+function cleanSubtitlePreservingAbbreviations(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  if (/(?:κ\.ά\.|π\.Χ\.|μ\.Χ\.|αι\.|etc\.|U\.S\.)$/i.test(trimmed)) {
+    return trimmed;
+  }
+  return trimmed.replace(/[.!?]+$/, '');
+}
+
 function buildLocalizedDescription(
   ui: LocaleUi,
   cityName: string,
+  lang: LocaleCode,
   attraction: AttractionItem,
   idx: number,
   translatedSubtitle: string,
@@ -39,17 +88,36 @@ function buildLocalizedDescription(
 ): string {
   const tmpl = ui.descriptionTemplates;
   const baseDesc = ensureSentenceEnd(translatedBaseDescription);
-  const subClean = translatedSubtitle.trim().replace(/[.!?]+$/, '');
+  let subClean = cleanSubtitlePreservingAbbreviations(translatedSubtitle);
   const hash =
     idx +
     attraction.id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
 
-  const highlightSentence = subClean
-    ? formatTemplate(
-        tmpl.highlightsInclude[hash % tmpl.highlightsInclude.length],
-        { subtitle: subClean, city: cityName }
-      )
-    : formatTemplate(tmpl.idealForGuests, { city: cityName });
+  const cityDisplay =
+    lang === 'el' ? GREEK_CITY_IN_MAP[cityName] || `σε ${cityName}` : cityName;
+
+  if (lang === 'el' && /^Περιλαμβάνει\s+/i.test(subClean)) {
+    subClean = subClean.replace(/^Περιλαμβάνει\s+/i, '');
+  }
+
+  let highlightIdx = hash % tmpl.highlightsInclude.length;
+  if (
+    lang === 'el' &&
+    subClean &&
+    (subClean.toLocaleLowerCase('el').includes(cityName.toLocaleLowerCase('el')) ||
+      /^(?:Εκδρομή|Ημερήσια|Ταΐστε|Δείτε|Περπατήστε)\b/i.test(subClean)) &&
+    (highlightIdx === 0 || highlightIdx === 3)
+  ) {
+    highlightIdx = 1;
+  }
+
+  const rawHighlight = subClean
+    ? formatTemplate(tmpl.highlightsInclude[highlightIdx], {
+        subtitle: subClean,
+        city: cityDisplay,
+      })
+    : formatTemplate(tmpl.idealForGuests, { city: cityDisplay });
+  const highlightSentence = rawHighlight.replace(/(?<!\.)\.\.(?!\.)/g, '.');
 
   const rangePhrase =
     tmpl.rangePhrases[attraction.duration] ||
@@ -66,7 +134,7 @@ function buildLocalizedDescription(
       const arr = tmpl.passValidity;
       logisticsSentence = formatTemplate(arr[hash % arr.length], {
         range: rangePhrase,
-        city: cityName,
+        city: cityDisplay,
         lastEntry,
         openUntil,
       });
@@ -125,6 +193,7 @@ export function localizeCityData(
       ? buildLocalizedDescription(
           bundle.ui,
           localizedCityName,
+          lang,
           attraction,
           idx,
           subtitle,

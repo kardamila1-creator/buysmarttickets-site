@@ -1854,7 +1854,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       <SafeParenText text={attraction.subtitle} />
                     </p>
 
-                    <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-slate-600 wrap-break-word">
+                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 wrap-break-word">
                       <SafeParenText text={attraction.description} />
                     </p>
                   </div>

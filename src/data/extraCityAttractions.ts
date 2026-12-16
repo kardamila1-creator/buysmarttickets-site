@@ -281,7 +281,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
     {
       slug: 'anne-frank-guided-walk',
       title: 'Anne Frank & Jewish Quarter Guided History Walk',
-      subtitle: 'Exterior House visit + Jordaan canal district tour',
+      subtitle: 'Anne Frank House exterior & Jordaan canal walk',
       description: 'Hear intimate WWII stories through quiet Prinsengracht canals and historical squares with an expert guide.',
       category: 'Events & Tours',
       duration: '2 hours',
@@ -919,7 +919,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       slug: 'red-history-museum',
       title: 'Red History Museum Interactive 20th-Century Exhibition',
       subtitle: 'Retro rooms & vintage everyday objects near Gruž Port',
-      description: 'A playful, immersive modern museum inside the TUP industrial complex.',
+      description: 'Step inside a playful, immersive modern museum housed within the historic TUP industrial complex.',
       category: 'Museums',
       duration: '1.5 hours',
     },

@@ -1079,7 +1079,7 @@ export function App() {
                       <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B] wrap-break-word">
                         <SafeParenText text={shortName} />
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
+                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 wrap-break-word">
                         <SafeParenText text={attraction.description} />
                       </p>
                     </div>

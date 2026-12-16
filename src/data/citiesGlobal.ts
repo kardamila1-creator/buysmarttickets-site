@@ -712,7 +712,7 @@ export const GLOBAL_CITIES: CityData[] = [
         slug: 'featherdale-wildlife',
         title: 'Featherdale Sydney Wildlife Park Entry',
         subtitle: 'Hand-feed wallabies & meet koalas, wombats and quokkas',
-        description: 'Home to Australia’s largest collection of native animals in Western Sydney.',
+        description: 'Visit Western Sydney’s premier wildlife park, home to Australia’s largest collection of native animals.',
         category: 'Events & Tours',
         duration: '2.5 hours',
       },

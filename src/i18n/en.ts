@@ -418,36 +418,32 @@ export const EN_UI: LocaleUi = {
   },
   descriptionTemplates: {
     idealForGuests:
-      'Ideal for travelers who want confirmed mobile entry and straightforward access in {city}.',
+      'Enjoy confirmed mobile entry and straightforward access in {city}.',
     visitLetsYou:
-      'Your visit lets you {subtitle} without the hassle of waiting in standard ticket-desk lines.',
+      'Your ticket lets you {subtitle} at a comfortable pace in {city}.',
     bookAhead:
-      'Book ahead so you can {subtitle} at a comfortable pace during your time in {city}.',
+      'Book ahead to {subtitle} without waiting in standard ticket-desk lines.',
     highlightsInclude: [
-      'Key highlights include {subtitle} for an unforgettable look at {city}.',
-      'Expect memorable views and experiences featuring {subtitle}.',
-      'This pass covers {subtitle} with instant smartphone QR access.',
-      'Designed around {subtitle}, making it a standout stop on any {city} itinerary.',
+      'Highlights include {subtitle} for a memorable stop in {city}.',
+      'Experience {subtitle} up close during your time in {city}.',
+      'This option covers {subtitle} with instant smartphone QR access.',
+      'Expect standout sights featuring {subtitle} with instant mobile entry.',
     ],
     passValidity: [
-      'Activate digitally on your phone for {range}, visiting participating {city} stops on your own schedule before {lastEntry}.',
-      'Enjoy flexible open entry valid across {range} (open until {openUntil}) with no rigid departure slot required.',
+      'Activate digitally on your phone for {range}, visiting {city} stops on your own schedule before {lastEntry}.',
+      'Enjoy flexible open entry valid for {range} (open until {openUntil}) with no fixed departure slot.',
     ],
     flexibleOpen: [
-      'Present your mobile QR ticket anytime during opening hours until {openUntil} (last entry {lastEntry}) and plan roughly {range} on site.',
-      'Flexible open-hour admission lets you arrive when it suits your day before {lastEntry}, with most guests spending {range} exploring.',
-      'No fixed entry slot is needed—scan your smartphone ticket at the gate up to {lastEntry} and take {range} at your own pace.',
+      'Scan your mobile QR ticket anytime until {openUntil} (last entry {lastEntry}) and plan roughly {range} inside.',
+      'Flexible open admission lets you arrive before {lastEntry}, with most guests spending {range} exploring.',
     ],
     eventsAndTours: [
-      'Select your preferred departure slot for confirmed mobile check-in, and set aside around {range} for the full experience.',
-      'Reserve your exact time slot in advance with instant e-ticket confirmation; the experience typically runs {range}.',
-      'Your digital voucher locks in a confirmed departure time and meeting details, spanning approximately {range} from start to finish.',
+      'Select your preferred departure slot for confirmed mobile check-in and allow around {range}.',
+      'Your digital voucher locks in a confirmed departure time, spanning roughly {range} from start to finish.',
     ],
     timedEntry: [
-      'Choosing a dedicated entry slot speeds up arrival past on-site ticket queues, with most visitors spending {range} inside.',
-      'Plan roughly {range} for your visit and present your mobile QR ticket directly at the timed-entry gate.',
-      'Reserved timed admission keeps entry smooth and predictable—allow around {range} to take in all the main sections.',
-      'Instant smartphone delivery lets you head straight to your selected time-slot queue and enjoy {range} inside without rushing.',
+      'Reserved timed entry speeds up arrival past ticket queues, with most visitors spending {range} inside.',
+      'Allow around {range} for your visit and scan your mobile QR ticket at the timed-entry gate.',
     ],
     rangePhrases: {},
   },

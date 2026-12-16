@@ -73,6 +73,51 @@ function computeDynamicPriceRange(cities: CityData[]): string | undefined {
   return `€${Math.floor(min)} - €${Math.ceil(max)}`;
 }
 
+function resolveOfferPriceEur(
+  city: CityData,
+  attraction: AttractionItem,
+  partnerCurrency: ReturnType<typeof getPartnerCurrency>,
+  locale: LocaleCode
+): number | null {
+  const bestOffer = getAttractionLowestOffer(
+    city,
+    attraction,
+    partnerCurrency,
+    locale
+  );
+  if (
+    bestOffer &&
+    typeof bestOffer.offer.priceEur === 'number' &&
+    Number.isFinite(bestOffer.offer.priceEur)
+  ) {
+    return Number(bestOffer.offer.priceEur.toFixed(2));
+  }
+  const finitePrices = attraction.offers
+    .map((o) => o.priceEur)
+    .filter((p): p is number => typeof p === 'number' && Number.isFinite(p));
+  if (finitePrices.length === 0) return null;
+  return Number(Math.min(...finitePrices).toFixed(2));
+}
+
+function upsertMetaTag(
+  attr: 'name' | 'property',
+  key: string,
+  content: string
+): void {
+  const existing = Array.from(
+    document.head.querySelectorAll<HTMLMetaElement>(`meta[${attr}="${key}"]`)
+  );
+  const target = existing[0] ?? document.createElement('meta');
+  if (!existing[0]) {
+    target.setAttribute(attr, key);
+    document.head.appendChild(target);
+  }
+  target.setAttribute('content', content);
+  for (let i = 1; i < existing.length; i += 1) {
+    existing[i].remove();
+  }
+}
+
 export const SeoHead: React.FC<SeoHeadProps> = ({
   activeCity,
   activeAttraction = null,
@@ -80,12 +125,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   ui = EN_UI,
   cities = CITIES,
 }) => {
-  useEffect(() => {
-    document.documentElement.lang = locale;
-    document.head
-      .querySelectorAll('[data-static-seo="true"]')
-      .forEach((node) => node.remove());
-  }, [locale]);
 
   const baseUrl = buildCanonicalUrl(locale);
   const isAttractionRoute = Boolean(activeCity && activeAttraction);
@@ -147,6 +186,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   const jsonLdString = useMemo(() => {
     const faqSchemaNode = {
       '@type': 'FAQPage',
+      name: ui.faq.heading,
+      url: pageUrl,
       inLanguage: locale,
       mainEntity: ui.faq.items.map((item) => ({
         '@type': 'Question',
@@ -169,24 +210,31 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         partnerCurrency,
         locale
       );
+      const resolvedPriceEur = resolveOfferPriceEur(
+        activeCity,
+        activeAttraction,
+        partnerCurrency,
+        locale
+      );
       const isTour = activeAttraction.category === 'Events & Tours';
       const cityUrl = buildCanonicalUrl(locale, activeCity.id);
 
-      const baseOfferSchema = bestOffer
-        ? {
-            '@type': 'Offer',
-            priceCurrency: partnerCurrency,
-            price: String(bestOffer.offer.priceEur),
-            priceValidUntil: '2027-12-31',
-            availability: 'https://schema.org/InStock',
-            url: pageUrl,
-            seller: {
-              '@type': 'Organization',
-              name: 'BuySmartTickets',
-              url: baseUrl,
-            },
-          }
-        : undefined;
+      const baseOfferSchema =
+        resolvedPriceEur !== null
+          ? {
+              '@type': 'Offer',
+              priceCurrency: 'EUR',
+              price: String(resolvedPriceEur),
+              priceValidUntil: '2027-12-31',
+              availability: 'https://schema.org/InStock',
+              url: pageUrl,
+              seller: {
+                '@type': 'Organization',
+                name: 'BuySmartTickets',
+                url: baseUrl,
+              },
+            }
+          : undefined;
 
       const productOfferSchema =
         bestOffer && baseOfferSchema
@@ -360,7 +408,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       const cityImageUrl = resolveImageUrl(activeCity.image);
 
       const schemaItems = activeCity.attractions.map((attraction, idx) => {
-        const bestOffer = getAttractionLowestOffer(
+        const resolvedPriceEur = resolveOfferPriceEur(
           activeCity,
           attraction,
           partnerCurrency,
@@ -372,6 +420,19 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           attraction.id
         );
         const isTour = attraction.category === 'Events & Tours';
+
+        const itemOffer =
+          resolvedPriceEur !== null
+            ? {
+                offers: {
+                  '@type': 'Offer',
+                  priceCurrency: 'EUR',
+                  price: String(resolvedPriceEur),
+                  availability: 'https://schema.org/InStock',
+                  url: attractionUrl,
+                },
+              }
+            : {};
 
         if (isTour) {
           return {
@@ -399,17 +460,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
                 name: 'BuySmartTickets',
                 url: baseUrl,
               },
-              ...(bestOffer
-                ? {
-                    offers: {
-                      '@type': 'Offer',
-                      priceCurrency: partnerCurrency,
-                      price: String(bestOffer.offer.priceEur),
-                      availability: 'https://schema.org/InStock',
-                      url: attractionUrl,
-                    },
-                  }
-                : {}),
+              ...itemOffer,
             },
           };
         }
@@ -435,17 +486,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: activeCity.name,
               addressCountry: activeCity.country,
             },
-            ...(bestOffer
-              ? {
-                  offers: {
-                    '@type': 'Offer',
-                    priceCurrency: partnerCurrency,
-                    price: String(bestOffer.offer.priceEur),
-                    availability: 'https://schema.org/InStock',
-                    url: attractionUrl,
-                  },
-                }
-              : {}),
+            ...itemOffer,
           },
         };
       });
@@ -475,6 +516,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           name: formatTemplate(ui.seo.cityItemListTemplate, {
             city: activeCity.name,
           }),
+          url: pageUrl,
+          inLanguage: locale,
           numberOfItems: schemaItems.length,
           itemListElement: schemaItems,
         },
@@ -484,9 +527,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       const schemaItems = cities.slice(0, 12).map((city, idx) => {
         const primaryAttr = city.attractions[0];
         const partnerCurrency = getPartnerCurrency(city.region);
-        const bestOffer = primaryAttr
-          ? getAttractionLowestOffer(city, primaryAttr, partnerCurrency, locale)
-          : undefined;
+        const resolvedPriceEur = primaryAttr
+          ? resolveOfferPriceEur(city, primaryAttr, partnerCurrency, locale)
+          : null;
         const attractionUrl = primaryAttr
           ? buildCanonicalUrl(locale, city.id, primaryAttr.id)
           : buildCanonicalUrl(locale, city.id);
@@ -506,12 +549,12 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: city.name,
               addressCountry: city.country,
             },
-            ...(bestOffer
+            ...(resolvedPriceEur !== null
               ? {
                   offers: {
                     '@type': 'Offer',
-                    priceCurrency: partnerCurrency,
-                    price: String(bestOffer.offer.priceEur),
+                    priceCurrency: 'EUR',
+                    price: String(resolvedPriceEur),
                     availability: 'https://schema.org/InStock',
                     url: attractionUrl,
                   },
@@ -525,6 +568,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         {
           '@type': 'ItemList',
           name: ui.seo.homeItemListName,
+          url: pageUrl,
+          inLanguage: locale,
           numberOfItems: schemaItems.length,
           itemListElement: schemaItems,
         },
@@ -579,41 +624,94 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     isAttractionRoute,
   ]);
 
-  return (
-    <>
-      <title>{pageTitle}</title>
-      <meta name="description" content={pageDescription} />
-      <link rel="canonical" href={pageUrl} />
-      {hreflangEntries.map((entry) => (
-        <link
-          key={entry.hreflang}
-          rel="alternate"
-          hrefLang={entry.hreflang}
-          href={entry.href}
-          data-buysmart-hreflang="true"
-        />
-      ))}
-      <meta property="og:type" content="website" />
-      <meta property="og:site_name" content="BuySmartTickets" />
-      <meta property="og:locale" content={LOCALE_META[locale].ogLocale} />
-      {SUPPORTED_LOCALES.filter((code) => code !== locale).map((code) => (
-        <meta
-          key={code}
-          property="og:locale:alternate"
-          content={LOCALE_META[code].ogLocale}
-        />
-      ))}
-      <meta property="og:title" content={pageTitle} />
-      <meta property="og:description" content={pageDescription} />
-      <meta property="og:url" content={pageUrl} />
-      <meta property="og:image" content={pageImage} />
-      <meta name="twitter:card" content="summary_large_image" />
-      <meta name="twitter:title" content={pageTitle} />
-      <meta name="twitter:description" content={pageDescription} />
-      <meta name="twitter:image" content={pageImage} />
-      <script id="buysmart-jsonld" type="application/ld+json">
-        {jsonLdString}
-      </script>
-    </>
-  );
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.head
+      .querySelectorAll('[data-static-seo="true"]')
+      .forEach((node) => node.remove());
+
+    const titles = Array.from(document.head.querySelectorAll('title'));
+    for (let i = 1; i < titles.length; i += 1) {
+      titles[i].remove();
+    }
+    document.title = pageTitle;
+
+    upsertMetaTag('name', 'description', pageDescription);
+
+    const canonicals = Array.from(
+      document.head.querySelectorAll<HTMLLinkElement>('link[rel="canonical"]')
+    );
+    const canonicalEl = canonicals[0] ?? document.createElement('link');
+    if (!canonicals[0]) {
+      canonicalEl.rel = 'canonical';
+      document.head.appendChild(canonicalEl);
+    }
+    canonicalEl.href = pageUrl;
+    for (let i = 1; i < canonicals.length; i += 1) {
+      canonicals[i].remove();
+    }
+
+    document.head
+      .querySelectorAll('link[rel="alternate"][hreflang]')
+      .forEach((node) => node.remove());
+    for (const entry of hreflangEntries) {
+      const link = document.createElement('link');
+      link.rel = 'alternate';
+      link.hreflang = entry.hreflang;
+      link.href = entry.href;
+      link.setAttribute('data-buysmart-hreflang', 'true');
+      document.head.appendChild(link);
+    }
+
+    upsertMetaTag('property', 'og:type', 'website');
+    upsertMetaTag('property', 'og:site_name', 'BuySmartTickets');
+    upsertMetaTag('property', 'og:locale', LOCALE_META[locale].ogLocale);
+
+    document.head
+      .querySelectorAll('meta[property="og:locale:alternate"]')
+      .forEach((node) => node.remove());
+    for (const code of SUPPORTED_LOCALES) {
+      if (code === locale) continue;
+      const meta = document.createElement('meta');
+      meta.setAttribute('property', 'og:locale:alternate');
+      meta.setAttribute('content', LOCALE_META[code].ogLocale);
+      document.head.appendChild(meta);
+    }
+
+    upsertMetaTag('property', 'og:title', pageTitle);
+    upsertMetaTag('property', 'og:description', pageDescription);
+    upsertMetaTag('property', 'og:url', pageUrl);
+    upsertMetaTag('property', 'og:image', pageImage);
+    upsertMetaTag('name', 'twitter:card', 'summary_large_image');
+    upsertMetaTag('name', 'twitter:title', pageTitle);
+    upsertMetaTag('name', 'twitter:description', pageDescription);
+    upsertMetaTag('name', 'twitter:image', pageImage);
+
+    let scriptEl = document.head.querySelector<HTMLScriptElement>(
+      'script#buysmart-jsonld[type="application/ld+json"]'
+    );
+    if (!scriptEl) {
+      scriptEl = document.createElement('script');
+      scriptEl.id = 'buysmart-jsonld';
+      scriptEl.type = 'application/ld+json';
+      document.head.appendChild(scriptEl);
+    }
+    scriptEl.textContent = jsonLdString;
+
+    return () => {
+      document.head
+        .querySelectorAll('script#buysmart-jsonld')
+        .forEach((node) => node.remove());
+    };
+  }, [
+    locale,
+    pageTitle,
+    pageDescription,
+    pageUrl,
+    pageImage,
+    hreflangEntries,
+    jsonLdString,
+  ]);
+
+  return null;
 };
