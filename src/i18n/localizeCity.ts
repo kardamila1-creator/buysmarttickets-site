@@ -68,13 +68,23 @@ const GREEK_CITY_IN_MAP: Record<string, string> = {
   Τορόντο: 'στο Τορόντο',
 };
 
-function cleanSubtitlePreservingAbbreviations(raw: string): string {
+function formatStandaloneSentence(raw: string, lang: LocaleCode): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
-  if (/(?:κ\.ά\.|π\.Χ\.|μ\.Χ\.|αι\.|etc\.|U\.S\.)$/i.test(trimmed)) {
-    return trimmed;
+  const firstChar = trimmed.charAt(0);
+  const upperFirst = firstChar.toLocaleUpperCase(lang);
+  const capitalized =
+    firstChar !== upperFirst ? upperFirst + trimmed.slice(1) : trimmed;
+
+  if (
+    /(?:κ\.ά\.|π\.Χ\.|μ\.Χ\.|αι\.|etc\.|U\.S\.|e\.g\.|i\.e\.|z\.\s*B\.|ca\.|Jh\.|sec\.|a\.C\.|d\.C\.)$/i.test(
+      capitalized
+    )
+  ) {
+    return capitalized;
   }
-  return trimmed.replace(/[.!?]+$/, '');
+  const clean = capitalized.replace(/[.!?]+$/, '');
+  return clean ? `${clean}.` : '';
 }
 
 function buildLocalizedDescription(
@@ -88,7 +98,6 @@ function buildLocalizedDescription(
 ): string {
   const tmpl = ui.descriptionTemplates;
   const baseDesc = ensureSentenceEnd(translatedBaseDescription);
-  let subClean = cleanSubtitlePreservingAbbreviations(translatedSubtitle);
   const hash =
     idx +
     attraction.id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
@@ -96,28 +105,9 @@ function buildLocalizedDescription(
   const cityDisplay =
     lang === 'el' ? GREEK_CITY_IN_MAP[cityName] || `σε ${cityName}` : cityName;
 
-  if (lang === 'el' && /^Περιλαμβάνει\s+/i.test(subClean)) {
-    subClean = subClean.replace(/^Περιλαμβάνει\s+/i, '');
-  }
-
-  let highlightIdx = hash % tmpl.highlightsInclude.length;
-  if (
-    lang === 'el' &&
-    subClean &&
-    (subClean.toLocaleLowerCase('el').includes(cityName.toLocaleLowerCase('el')) ||
-      /^(?:Εκδρομή|Ημερήσια|Ταΐστε|Δείτε|Περπατήστε)\b/i.test(subClean)) &&
-    (highlightIdx === 0 || highlightIdx === 3)
-  ) {
-    highlightIdx = 1;
-  }
-
-  const rawHighlight = subClean
-    ? formatTemplate(tmpl.highlightsInclude[highlightIdx], {
-        subtitle: subClean,
-        city: cityDisplay,
-      })
-    : formatTemplate(tmpl.idealForGuests, { city: cityDisplay });
-  const highlightSentence = rawHighlight.replace(/(?<!\.)\.\.(?!\.)/g, '.');
+  const highlightSentence =
+    formatStandaloneSentence(translatedSubtitle, lang) ||
+    formatTemplate(tmpl.idealForGuests, { city: cityDisplay });
 
   const rangePhrase =
     tmpl.rangePhrases[attraction.duration] ||

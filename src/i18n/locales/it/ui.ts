@@ -516,16 +516,9 @@ export const IT_UI: LocaleUi = {
   descriptionTemplates: {
     idealForGuests:
       'Ideale per chi desidera ingresso mobile confermato e accesso senza intoppi a {city}.',
-    visitLetsYou:
-      'La visita ti permette di vivere {subtitle} evitando le lunghe code alle biglietterie tradizionali.',
-    bookAhead:
-      'Prenota in anticipo per goderti {subtitle} al tuo ritmo durante il soggiorno a {city}.',
-    highlightsInclude: [
-      'Tra i punti salienti spicca {subtitle} per uno sguardo indimenticabile su {city}.',
-      'Ti attendono panorami e momenti memorabili con {subtitle}.',
-      'Questo biglietto include {subtitle} con accesso QR immediato su smartphone.',
-      'Pensato attorno a {subtitle}, una tappa imperdibile in ogni itinerario a {city}.',
-    ],
+    visitLetsYou: '{subtitle}.',
+    bookAhead: '{subtitle}.',
+    highlightsInclude: ['{subtitle}.'],
     passValidity: [
       'Attivalo in digitale sul tuo telefono per {range} e visita le attrazioni aderenti a {city} in libertà prima delle {lastEntry}.',
       'Goditi un ingresso flessibile valido per {range} (aperto fino alle {openUntil}) senza orari di partenza rigidi.',

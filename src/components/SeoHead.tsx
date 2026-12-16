@@ -18,6 +18,7 @@ interface SeoHeadProps {
   locale?: LocaleCode;
   ui?: LocaleUi;
   cities?: CityData[];
+  localeReady?: boolean;
 }
 
 const DEFAULT_OG_IMAGE_PATH =
@@ -124,7 +125,9 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   locale = 'en',
   ui = EN_UI,
   cities = CITIES,
+  localeReady,
 }) => {
+  const effectiveLocaleReady = localeReady ?? (locale === 'en' || ui !== EN_UI);
 
   const baseUrl = buildCanonicalUrl(locale);
   const isAttractionRoute = Boolean(activeCity && activeAttraction);
@@ -626,6 +629,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    if (!effectiveLocaleReady) {
+      document.documentElement.setAttribute('data-seo-locale', 'loading');
+      return;
+    }
+
     document.head
       .querySelectorAll('[data-static-seo="true"]')
       .forEach((node) => node.remove());
@@ -697,6 +705,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       document.head.appendChild(scriptEl);
     }
     scriptEl.textContent = jsonLdString;
+    document.documentElement.setAttribute('data-seo-locale', locale);
 
     return () => {
       document.head
@@ -705,6 +714,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     };
   }, [
     locale,
+    effectiveLocaleReady,
     pageTitle,
     pageDescription,
     pageUrl,

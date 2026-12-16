@@ -430,152 +430,17 @@ function ensurePeriod(text: string): string {
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
-const PROPER_LEADING_SUBTITLE_WORDS = new Set([
-  'AC',
-  'Acropolis',
-  'Alexander',
-  'Anne',
-  'Antiquarium',
-  'Arne',
-  'Beethoven',
-  'Berber',
-  'Bernini',
-  'Botticelli',
-  'Brandenburg',
-  'Bruegel',
-  'Brunelleschi',
-  'CN',
-  'Calatrava',
-  'Caravaggio',
-  'Chagall',
-  'Colosseum',
-  'Columbus',
-  'Daniel',
-  'Disneyland',
-  'Dubai',
-  'Dublin',
-  'Duomo',
-  'El',
-  'Empire',
-  'Europe',
-  'Foucault',
-  'Frank',
-  'Galileo',
-  'Giza',
-  'Gothic',
-  'Hadrian',
-  'Heian',
-  'Hellenistic',
-  'Hollywood',
-  'Ireland',
-  'Japan',
-  'Koločep',
-  'Kusama',
-  'Königsplatz',
-  'Louvre',
-  'Maiko',
-  'Majorelle',
-  'Mantegna',
-  'Medici',
-  'Mediterranean',
-  'Meissen',
-  'Monet',
-  'Mudéjar',
-  'Murillo',
-  'NFL',
-  'Neues',
-  'Nordic',
-  'Nyhavn',
-  'Oscar',
-  'Osman',
-  'Ottoman',
-  'Picasso',
-  'Pinault',
-  'Prado',
-  'Prussian',
-  'Puente',
-  'Reichstag',
-  'Rembrandt',
-  'Renaissance',
-  'Residenz',
-  'Rijksmuseum',
-  'Rocky',
-  'Roman',
-  'Romanesque',
-  'Romanticism',
-  'Rosetta',
-  'Rubens',
-  'SANAA',
-  'Sagrada',
-  'Samurai',
-  'Schindler',
-  'Shakespeare',
-  'Spanish',
-  'Superman',
-  'T-Rex',
-  'Tang',
-  'Taunay',
-  'Tiepolo',
-  'Titian',
-  'Tivoli',
-  'Torre',
-  'UNESCO',
-  'Universal',
-  'Van',
-  'Varvakios',
-  'Velázquez',
-  'Victorian',
-  'Viking',
-  'Warner',
-]);
-
-const PROPER_MULTIWORD_PREFIX =
-  /^(?:Art Nouveau\b|Concert Hall\b|Crown Jewels\b|Dugong Island\b|Emperor [A-Z]|Gold Mask\b|Grand [A-Z]|Great [A-Z]|Hanging Church\b|Holy Crown\b|Leaning Tower\b|Little Mermaid\b|New Town\b|Northern Europe\b|Old Royal\b|Old Port\b|Old Town\b|Opera House\b|Real Madrid\b|Red Beach\b|Royal [A-Z]|Shark Lagoon\b|South America\b|South Tower\b|Southeast Asian\b|Space Shuttle\b|Submarine Toti\b|Super Nintendo\b|The Thinker\b|Throne Room\b|Western Europe\b|Western Hemisphere\b|Whispering Gallery\b)/;
-
-function lowerSubtitleMidSentence(phrase: string): string {
+function formatStandaloneSentence(phrase: string): string {
   const trimmed = phrase.trim();
   if (!trimmed) return '';
-  const firstWordRaw = trimmed.split(/\s+/)[0];
-  const baseWord = firstWordRaw.replace(/[’',.:;!?]+$/g, '').replace(/’s$/i, '');
-  if (
-    /^[A-Z0-9]{2,}[0-9°]*$/.test(baseWord) ||
-    PROPER_LEADING_SUBTITLE_WORDS.has(baseWord) ||
-    PROPER_MULTIWORD_PREFIX.test(trimmed) ||
-    /^[a-z]/.test(firstWordRaw) ||
-    /^[0-9]/.test(firstWordRaw)
-  ) {
-    return trimmed;
+  const capitalized = /^[a-z]/.test(trimmed)
+    ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
+    : trimmed;
+  if (/(?:etc\.|U\.S\.|e\.g\.|i\.e\.)$/i.test(capitalized)) {
+    return capitalized;
   }
-  return trimmed.charAt(0).toLowerCase() + trimmed.slice(1);
-}
-
-function withLeadingArticle(phrase: string): string {
-  if (/^world[’']s\b/i.test(phrase)) {
-    return `the ${phrase}`;
-  }
-  if (
-    /^(?:15-minute boat ride|12-minute Circular Quay ferry|2-hour evening sail|344-step hilltop golden chedi|classic evening screening|coach excursion|coach tour|museum without a map|hilltop travertine museum|solar-powered Ferris|world-famous Montmartre evening performance)\b/i.test(
-      phrase
-    )
-  ) {
-    return `a ${phrase}`;
-  }
-  if (/^intimate evening performance\b/i.test(phrase)) {
-    return `an ${phrase}`;
-  }
-  return phrase;
-}
-
-function startsWithImperativeVerb(phrase: string): boolean {
-  return /^(walk|explore|discover|climb|cruise|taste|ride|visit|see|board|step|enjoy|admire|skip|tour|experience|sail|soar|glide|wander|cross|enter|fly|kayak|watch|bypass|hand-feed|meet|save|travel|spot|capture|relax|dine|snorkel|cycle|swim|ascend|descend|paddle|learn|hear|try|sample|conduct|peek|pick)\b/i.test(
-    phrase.trim()
-  );
-}
-
-function isAccessModeSubtitle(phrase: string): boolean {
-  return /^(timed|priority|dedicated|direct|reserved|instant|hosted|fast-track|flexible|blue priority|unlimited|mandatory|all-inclusive|all-in-one|full-day|half-day|roundtrip|return|hassle-free|small-group|guided|private|express|mobile|open-deck|open-top|scenic|early|evening|sunset)\b/i.test(
-    phrase.trim()
-  );
+  const clean = capitalized.replace(/[.!?]+$/, '');
+  return clean ? `${clean}.` : '';
 }
 
 function buildEnrichedDescription(
@@ -593,91 +458,9 @@ function buildEnrichedDescription(
     idx +
     item.slug.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
 
-  const subClean = item.subtitle.trim().replace(/[.!?]+$/, '');
-
-  const highlightSentence = (() => {
-    if (!subClean) {
-      return `Enjoy confirmed mobile entry and straightforward access in ${cityName}.`;
-    }
-
-    const includesMatch = subClean.match(/^Includes\s+(.+)$/i);
-    if (includesMatch) {
-      const rest = lowerSubtitleMidSentence(includesMatch[1]);
-      return item.category === 'City Passes'
-        ? `Your digital pass includes ${withLeadingArticle(rest)} with instant QR access.`
-        : `Admission includes ${withLeadingArticle(rest)} on one convenient mobile ticket.`;
-    }
-
-    const coversMatch = subClean.match(/^Covers\s+(.+)$/i);
-    if (coversMatch) {
-      const rest = lowerSubtitleMidSentence(coversMatch[1]);
-      return `This ticket covers ${withLeadingArticle(rest)} with instant smartphone entry.`;
-    }
-
-    const fromMatch = subClean.match(/^From\s+(.+)$/i);
-    if (fromMatch) {
-      const rest = lowerSubtitleMidSentence(fromMatch[1]);
-      return `Trace highlights spanning from ${rest} during your visit in ${cityName}.`;
-    }
-
-    const whereMatch = subClean.match(/^Where\s+(.+)$/i);
-    if (whereMatch) {
-      const rest = lowerSubtitleMidSentence(whereMatch[1]);
-      return `See firsthand where ${rest}.`;
-    }
-
-    const lowered = lowerSubtitleMidSentence(subClean);
-
-    if (item.category === 'City Passes' && /^Pick\s+/i.test(subClean)) {
-      return `This digital pass lets you ${lowered} with seamless smartphone QR access.`;
-    }
-
-    if (startsWithImperativeVerb(subClean)) {
-      return hash % 2 === 0
-        ? `Book ahead to ${lowered} without waiting in standard ticket-desk lines.`
-        : `Your ticket lets you ${lowered} at a comfortable pace in ${cityName}.`;
-    }
-
-    if (isAccessModeSubtitle(subClean)) {
-      const accessTemplates = [
-        `Enjoy ${lowered} with instant smartphone QR delivery.`,
-        `This booking provides ${lowered} for smooth entry in ${cityName}.`,
-        `Take advantage of ${lowered} to make the most of your visit.`,
-      ];
-      return accessTemplates[hash % accessTemplates.length];
-    }
-
-    const naturalClause = withLeadingArticle(lowered);
-    if (item.category === 'City Passes') {
-      return `This digital pass covers ${naturalClause} with seamless smartphone QR access.`;
-    }
-
-    const mentionsCity = naturalClause
-      .toLowerCase()
-      .includes(cityName.toLowerCase());
-    if (mentionsCity) {
-      return hash % 2 === 0
-        ? `Highlights include ${naturalClause} with instant mobile entry.`
-        : `Experience ${naturalClause} up close with confirmed smartphone access.`;
-    }
-
-    const isExcursionOrTour =
-      /\b(?:coach tour|coach excursion|boat ride|ferry|evening sail|evening screening|evening performance)\b/i.test(
-        naturalClause
-      );
-    if (isExcursionOrTour) {
-      return hash % 2 === 0
-        ? `Highlights include ${naturalClause} for a memorable stop in ${cityName}.`
-        : `Enjoy ${naturalClause} with confirmed mobile entry.`;
-    }
-
-    const highlightTemplates = [
-      `Highlights include ${naturalClause} for a memorable stop in ${cityName}.`,
-      `Experience ${naturalClause} up close during your time in ${cityName}.`,
-      `Expect standout sights featuring ${naturalClause} with instant mobile entry.`,
-    ];
-    return highlightTemplates[hash % highlightTemplates.length];
-  })();
+  const highlightSentence =
+    formatStandaloneSentence(item.subtitle) ||
+    `Enjoy confirmed mobile entry and straightforward access in ${cityName}.`;
 
   const logisticsSentence = (() => {
     const openUntil = openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;

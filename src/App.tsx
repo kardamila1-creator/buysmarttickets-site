@@ -238,7 +238,11 @@ export function App() {
           next.cityId,
           next.attractionId
         );
-        window.history.replaceState(null, '', cleanPath);
+        window.history.replaceState(
+          null,
+          '',
+          `${cleanPath}${window.location.search}`
+        );
       }
 
       setSelectedCityId(next.cityId);
@@ -579,6 +583,7 @@ export function App() {
           locale={locale}
           ui={ui}
           cities={localizedCities}
+          localeReady={locale === 'en' || loadedBundle?.code === locale}
         />
       )}
       <Header

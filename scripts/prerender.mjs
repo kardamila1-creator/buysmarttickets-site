@@ -9,7 +9,7 @@ const ROOT_DIR = process.cwd();
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
 const TICKETS_PATH = path.resolve(ROOT_DIR, 'src/data/tickets.json');
 const CANONICAL_ORIGIN = 'https://buysmarttickets.com';
-const CONCURRENCY = 4;
+const CONCURRENCY = 2;
 
 async function getCityIds() {
   const raw = await fs.readFile(TICKETS_PATH, 'utf8');
@@ -106,6 +106,9 @@ async function renderRoute(page, origin, route) {
   await page.waitForFunction(
     (expectedLang, expectedCanonical) => {
       if (document.documentElement.lang !== expectedLang) return false;
+      if (document.documentElement.getAttribute('data-seo-locale') !== expectedLang) {
+        return false;
+      }
       if (document.querySelector('[data-static-seo="true"]')) return false;
 
       const canonicalEl = document.querySelector('link[rel="canonical"]');
@@ -123,7 +126,7 @@ async function renderRoute(page, origin, route) {
 
       return true;
     },
-    { timeout: 15000 },
+    { timeout: 30000 },
     route.lang,
     route.canonical
   );

@@ -28,6 +28,20 @@ function isMultiDayPassValidity(rawDuration: string): boolean {
   );
 }
 
+function formatStandaloneSentence(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  const firstChar = trimmed.charAt(0);
+  const upperFirst = firstChar.toLocaleUpperCase();
+  const capitalized =
+    firstChar !== upperFirst ? upperFirst + trimmed.slice(1) : trimmed;
+  if (/(?:κ\.ά\.|π\.Χ\.|μ\.Χ\.|αι\.|etc\.|U\.S\.)$/i.test(capitalized)) {
+    return capitalized;
+  }
+  const clean = capitalized.replace(/[.!?]+$/, '');
+  return clean ? `${clean}.` : '';
+}
+
 function buildLocalizedDescription(
   ui: LocaleUi,
   cityName: string,
@@ -38,17 +52,13 @@ function buildLocalizedDescription(
 ): string {
   const tmpl = ui.descriptionTemplates;
   const baseDesc = ensureSentenceEnd(translatedBaseDescription);
-  const subClean = translatedSubtitle.trim().replace(/[.!?]+$/, '');
   const hash =
     idx +
     attraction.id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
 
-  const highlightSentence = subClean
-    ? formatTemplate(
-        tmpl.highlightsInclude[hash % tmpl.highlightsInclude.length],
-        { subtitle: subClean, city: cityName }
-      )
-    : formatTemplate(tmpl.idealForGuests, { city: cityName });
+  const highlightSentence =
+    formatStandaloneSentence(translatedSubtitle) ||
+    formatTemplate(tmpl.idealForGuests, { city: cityName });
 
   const rangePhrase =
     tmpl.rangePhrases[attraction.duration] ||

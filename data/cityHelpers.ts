@@ -631,10 +631,17 @@ function ensurePeriod(text: string): string {
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
-function startsWithImperativeVerb(phrase: string): boolean {
-  return /^(walk|explore|discover|climb|cruise|taste|ride|visit|see|board|step|enjoy|admire|skip|tour|experience|sail|soar|glide|wander|cross|enter|fly|kayak|watch)\b/i.test(
-    phrase.trim()
-  );
+function formatStandaloneSentence(phrase: string): string {
+  const trimmed = phrase.trim();
+  if (!trimmed) return '';
+  const capitalized = /^[a-z]/.test(trimmed)
+    ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
+    : trimmed;
+  if (/(?:etc\.|U\.S\.|e\.g\.|i\.e\.)$/i.test(capitalized)) {
+    return capitalized;
+  }
+  const clean = capitalized.replace(/[.!?]+$/, '');
+  return clean ? `${clean}.` : '';
 }
 
 function buildEnrichedDescription(
@@ -652,28 +659,9 @@ function buildEnrichedDescription(
     idx +
     item.slug.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
 
-  const subClean = item.subtitle.trim().replace(/[.!?]+$/, '');
-  const lowerFirstSub = subClean
-    ? subClean.charAt(0).toLowerCase() + subClean.slice(1)
-    : '';
-
-  const highlightSentence = (() => {
-    if (!subClean) {
-      return `Ideal for travelers who want confirmed mobile entry and straightforward access in ${cityName}.`;
-    }
-    if (startsWithImperativeVerb(subClean)) {
-      return hash % 2 === 0
-        ? `Your visit lets you ${lowerFirstSub} without the hassle of waiting in standard ticket-desk lines.`
-        : `Book ahead so you can ${lowerFirstSub} at a comfortable pace during your time in ${cityName}.`;
-    }
-    const templates = [
-      `Key highlights include ${subClean} for an unforgettable look at ${cityName}.`,
-      `Expect memorable views and experiences featuring ${subClean}.`,
-      `This pass covers ${subClean} with instant smartphone QR access.`,
-      `Designed around ${subClean}, making it a standout stop on any ${cityName} itinerary.`,
-    ];
-    return templates[hash % templates.length];
-  })();
+  const highlightSentence =
+    formatStandaloneSentence(item.subtitle) ||
+    `Ideal for travelers who want confirmed mobile entry and straightforward access in ${cityName}.`;
 
   const logisticsSentence = (() => {
     const openUntil = openingHours?.openUntil ?? '18:00';

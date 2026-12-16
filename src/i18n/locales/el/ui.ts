@@ -521,16 +521,9 @@ export const EL_UI: LocaleUi = {
   descriptionTemplates: {
     idealForGuests:
       'Ιδανική επιλογή για ταξιδιώτες που θέλουν επιβεβαιωμένη είσοδο από το κινητό {city}.',
-    visitLetsYou:
-      'Η κράτησή σας εξασφαλίζει άνετη πρόσβαση ({subtitle}) χωρίς αναμονή στα εκδοτήρια.',
-    bookAhead:
-      'Κλείστε εκ των προτέρων ({subtitle}) και απολαύστε την επίσκεψή σας {city} με άνετο ρυθμό.',
-    highlightsInclude: [
-      'Περιλαμβάνει: {subtitle} — για μια ολοκληρωμένη εμπειρία {city}.',
-      'Ξεχωρίζουν: {subtitle}, με άμεσο εισιτήριο QR στο κινητό σας.',
-      'Βασικό στοιχείο της εμπειρίας: {subtitle}, με εύκολη είσοδο από το smartphone.',
-      'Αποτελεί κορυφαία στάση {city}, με επίκεντρο: {subtitle}.',
-    ],
+    visitLetsYou: '{subtitle}.',
+    bookAhead: '{subtitle}.',
+    highlightsInclude: ['{subtitle}.'],
     passValidity: [
       'Ενεργοποιήστε το ψηφιακά στο κινητό σας για {range} και επισκεφθείτε τα αξιοθέατα {city} με τον δικό σας ρυθμό πριν από τις {lastEntry}.',
       'Απολαύστε ευέλικτη είσοδο με ισχύ {range} (ανοιχτά έως {openUntil}) χωρίς δεσμευτική ώρα.',
