@@ -1,0 +1,26 @@
+# BuySmartTickets.com
+
+> Independent global price comparison platform for museum tickets, landmark skip-the-line passes, tours, and live events across 36 top cities worldwide, with continuous expansion to additional cities and events.
+
+## Overview
+- Site Name: BuySmartTickets.com
+- Website: https://buysmarttickets.com/
+- Description: Compare official partner prices, entry options, and availability for skip-the-line museum tickets, iconic landmark passes, guided tours, and live events across 36 leading tourist cities worldwide, with instant mobile QR delivery and no extra booking fees.
+- Sitemap: https://buysmarttickets.com/sitemap.xml
+
+## Supported Languages
+- English (Default): https://buysmarttickets.com/
+- Greek (Ελληνικά): https://buysmarttickets.com/el/
+- Additional Languages Supported: Spanish (`/es`), German (`/de`), French (`/fr`), and Italian (`/it`).
+
+## Authorized Ticket Partners Compared
+- GetYourGuide
+- Viator
+- Fever
+- Klook
+- Rayna Tours UAE
+
+## Key Resources
+- [English Homepage](https://buysmarttickets.com/): Browse 36 top tourist destinations, compare official partner rates, and filter by skip-the-line tickets, museums, events, tours, and city passes.
+- [Greek Homepage (Ελληνικά)](https://buysmarttickets.com/el/): Full Greek interface for comparing museum tickets, landmark passes, tours, and events worldwide.
+- [XML Sitemap](https://buysmarttickets.com/sitemap.xml): Complete index of city and attraction ticket pages.
