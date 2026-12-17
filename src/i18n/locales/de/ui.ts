@@ -514,11 +514,6 @@ export const DE_UI: LocaleUi = {
     },
   },
   descriptionTemplates: {
-    idealForGuests:
-      'Ideal für Reisende, die bestätigten Mobile-Einlass und unkomplizierten Zugang in {city} wünschen.',
-    visitLetsYou: '{subtitle}.',
-    bookAhead: '{subtitle}.',
-    highlightsInclude: ['{subtitle}.'],
     passValidity: [
       'Aktivieren Sie den Pass digital auf dem Smartphone für {range} und besuchen Sie teilnehmende Stationen in {city} flexibel bis {lastEntry}.',
       'Genießen Sie flexiblen Einlass gültig für {range} (geöffnet bis {openUntil}) ohne starre Abfahrtszeit.',

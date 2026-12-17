@@ -210,11 +210,15 @@ export function App() {
       return;
     }
     let cancelled = false;
-    void loadLocaleBundle(locale).then((bundle) => {
-      if (!cancelled) {
-        setLoadedBundle(bundle);
-      }
-    });
+    void loadLocaleBundle(locale)
+      .then((bundle) => {
+        if (!cancelled) {
+          setLoadedBundle(bundle);
+        }
+      })
+      .catch((err) => {
+        console.error('Failed to load locale bundle:', err);
+      });
     return () => {
       cancelled = true;
     };
@@ -231,6 +235,14 @@ export function App() {
       }
       setOwnerViewOpen(false);
       setLocale(next.lang);
+      if (next.lang === 'en') {
+        setLoadedBundle(null);
+      } else {
+        const cached = getCachedLocaleBundle(next.lang);
+        if (cached) {
+          setLoadedBundle(cached);
+        }
+      }
 
       if (next.shouldReplaceUrl) {
         const cleanPath = buildLocalizedPath(
@@ -336,6 +348,14 @@ export function App() {
       window.history.pushState(null, '', targetPath);
     }
     setLocale(nextLang);
+    if (nextLang === 'en') {
+      setLoadedBundle(null);
+    } else {
+      const cached = getCachedLocaleBundle(nextLang);
+      if (cached) {
+        setLoadedBundle(cached);
+      }
+    }
     setSearchNotFound(false);
   };
 

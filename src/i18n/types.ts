@@ -414,10 +414,6 @@ export interface LocaleUi {
     };
   };
   descriptionTemplates: {
-    idealForGuests: string; // uses {city}
-    visitLetsYou: string; // uses {subtitle}
-    bookAhead: string; // uses {subtitle}, {city}
-    highlightsInclude: string[]; // uses {subtitle}, {city}
     passValidity: string[]; // uses {range}, {city}, {lastEntry}, {openUntil}
     flexibleOpen: string[]; // uses {range}, {lastEntry}, {openUntil}
     eventsAndTours: string[]; // uses {range}

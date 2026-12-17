@@ -1,4 +1,5 @@
 import { EN_UI } from './en';
+import EL_BUNDLE from './locales/el/index';
 import type { LocaleBundle, LocaleCode } from './types';
 
 const BUNDLE_CACHE = new Map<LocaleCode, LocaleBundle>();
@@ -12,6 +13,7 @@ const EN_BUNDLE: LocaleBundle = {
 };
 
 BUNDLE_CACHE.set('en', EN_BUNDLE);
+BUNDLE_CACHE.set('el', EL_BUNDLE);
 
 export function getCachedLocaleBundle(lang: LocaleCode): LocaleBundle | null {
   return BUNDLE_CACHE.get(lang) || null;
@@ -30,8 +32,7 @@ export async function loadLocaleBundle(
     let mod: { default: LocaleBundle };
     switch (lang) {
       case 'el':
-        mod = await import('./locales/el/index');
-        break;
+        return EL_BUNDLE;
       case 'es':
         mod = await import('./locales/es/index');
         break;

@@ -84,22 +84,36 @@ export function parseLocalizedRoute(
 ): ParsedRoute {
   // Handle legacy #city/... hashes (with optional /:lang prefix)
   let lang: LocaleCode = 'en';
-  let restPath = pathname || '/';
-  let shouldReplaceUrl = false;
+  const rawPath = pathname || '/';
+  let restPath = rawPath.replace(/\/{2,}/g, '/');
+  let shouldReplaceUrl = restPath !== rawPath;
 
-  const enPrefixMatch = restPath.match(/^\/en(?:\/(.*))?$/);
+  if (restPath === '/index.html') {
+    restPath = '/';
+    shouldReplaceUrl = true;
+  } else if (restPath.endsWith('/index.html')) {
+    restPath = restPath.slice(0, -'/index.html'.length) || '/';
+    shouldReplaceUrl = true;
+  }
+
+  const enPrefixMatch = restPath.match(/^\/en(?:\/(.*))?$/i);
   if (enPrefixMatch) {
     lang = 'en';
     restPath = enPrefixMatch[1] ? `/${enPrefixMatch[1]}` : '/';
     shouldReplaceUrl = true;
   } else {
-    const langMatch = restPath.match(/^\/(el|es|de|fr|it)(?:\/(.*))?$/);
-    if (langMatch && isNonDefaultLocale(langMatch[1])) {
-      lang = langMatch[1];
-      restPath = langMatch[2] ? `/${langMatch[2]}` : '/';
-      // Normalize trailing slash on /:lang/ -> /:lang
-      if (pathname === `/${lang}/`) {
-        shouldReplaceUrl = true;
+    const langMatch = restPath.match(/^\/(el|es|de|fr|it)(?:\/(.*))?$/i);
+    if (langMatch) {
+      const matchedLang = langMatch[1].toLowerCase();
+      if (isNonDefaultLocale(matchedLang)) {
+        lang = matchedLang;
+        restPath = langMatch[2] ? `/${langMatch[2]}` : '/';
+        if (
+          rawPath !== `/${lang}` &&
+          (restPath === '/' || langMatch[1] !== matchedLang)
+        ) {
+          shouldReplaceUrl = true;
+        }
       }
     }
   }

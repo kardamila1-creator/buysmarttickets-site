@@ -413,34 +413,10 @@ function getDurationDetails(rawDuration: string): DurationDetails {
   };
 }
 
-function countSentences(text: string): number {
-  const masked = text
-    .replace(/\b(St|Mt|Dr|Mr|Mrs|Ms|No|Approx|vs)\./gi, '$1_')
-    .replace(/\b([ap])\.m\./gi, '$1m_')
-    .replace(/\b(e\.g|i\.e)\./gi, '$1_');
-  return masked
-    .split(/(?<=[.!?])\s+/)
-    .map((s) => s.trim())
-    .filter(Boolean).length;
-}
-
 function ensurePeriod(text: string): string {
   const trimmed = text.trim();
   if (!trimmed) return '';
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
-}
-
-function formatStandaloneSentence(phrase: string): string {
-  const trimmed = phrase.trim();
-  if (!trimmed) return '';
-  const capitalized = /^[a-z]/.test(trimmed)
-    ? trimmed.charAt(0).toUpperCase() + trimmed.slice(1)
-    : trimmed;
-  if (/(?:etc\.|U\.S\.|e\.g\.|i\.e\.)$/i.test(capitalized)) {
-    return capitalized;
-  }
-  const clean = capitalized.replace(/[.!?]+$/, '');
-  return clean ? `${clean}.` : '';
 }
 
 function buildEnrichedDescription(
@@ -453,14 +429,9 @@ function buildEnrichedDescription(
 ): string {
   const cityName = formatCityDisplayName(citySlug);
   const baseDesc = ensurePeriod(item.description);
-  const existingCount = countSentences(baseDesc);
   const hash =
     idx +
     item.slug.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
-
-  const highlightSentence =
-    formatStandaloneSentence(item.subtitle) ||
-    `Enjoy confirmed mobile entry and straightforward access in ${cityName}.`;
 
   const logisticsSentence = (() => {
     const openUntil = openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
@@ -496,11 +467,7 @@ function buildEnrichedDescription(
     return timedTemplates[hash % timedTemplates.length];
   })();
 
-  if (existingCount >= 2) {
-    return `${baseDesc} ${logisticsSentence}`;
-  }
-
-  return `${baseDesc} ${highlightSentence} ${logisticsSentence}`;
+  return `${baseDesc} ${logisticsSentence}`;
 }
 
 export function createCityAttractions(
