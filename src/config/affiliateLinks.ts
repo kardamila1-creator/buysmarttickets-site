@@ -24,6 +24,8 @@ export const GETYOURGUIDE_TRACKING_PARAMS = `partner_id=${GETYOURGUIDE_PARTNER_I
 export const KLOOK_PARTNER_ID = '148136';
 export const KLOOK_TRACKING_PARAMS = `aid=${KLOOK_PARTNER_ID}`;
 
+export const AWIN_PUBLISHER_ID = 3191311;
+
 export const CUSTOM_ATTRACTION_AFFILIATE_LINKS: Record<string, string> = {
   // Example:
   // 'athens-acropolis-parthenon': `https://www.getyourguide.com/athens-l91/acropolis-skip-the-line-t12345/?${GETYOURGUIDE_TRACKING_PARAMS}`,
