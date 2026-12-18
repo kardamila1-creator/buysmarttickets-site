@@ -8,7 +8,7 @@ import { LegalModal, type LegalTab } from './components/LegalModal';
 import { OwnerDashboard } from './components/OwnerDashboard';
 import { SafeParenText } from './components/SafeParenText';
 import { SeoHead } from './components/SeoHead';
-import { getTodayDateKey } from './components/VisitCalendar';
+import { getTomorrowDateKey } from './components/VisitCalendar';
 import { CITIES } from './data/cities';
 import {
   EN_UI,
@@ -175,7 +175,7 @@ export function App() {
   const [searchNotFound, setSearchNotFound] = useState(false);
   const [highlightedCityId, setHighlightedCityId] = useState<string | null>(null);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [selectedDate] = useState<string>(getTodayDateKey);
+  const [selectedDate] = useState<string>(getTomorrowDateKey);
   const [legalModalTab, setLegalModalTab] = useState<LegalTab | null>(null);
   const [consentChoice, setConsentChoice] = useState<StoredConsentState>(() =>
     getStoredCookieConsent()
@@ -625,6 +625,7 @@ export function App() {
           selectedDate={selectedDate}
           focusAttractionId={focusAttractionId}
           onBack={navigateHome}
+          onSelectCity={(cityId) => openCity(cityId)}
           onAttractionChange={handleAttractionRouteChange}
           onOpenLegal={setLegalModalTab}
         />
@@ -1208,7 +1209,9 @@ export function App() {
         className={`border-t border-slate-200 bg-white pt-10 ${
           consentChoice === null && !cookieSettingsOpen
             ? 'pb-44 sm:pb-32 lg:pb-24'
-            : 'pb-10'
+            : activeAttraction
+              ? 'pb-24 lg:pb-10'
+              : 'pb-10'
         }`}
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

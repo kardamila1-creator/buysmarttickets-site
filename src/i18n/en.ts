@@ -3,17 +3,18 @@ import type { LocaleUi } from './types';
 
 export const EN_UI: LocaleUi = {
   seo: {
-    homeTitle: 'BuySmartTickets | Skip-the-Line Museum Tickets & City Passes',
+    homeTitle:
+      'Skip-the-Line Museum Tickets & Passes ({year}) | BuySmartTickets',
     homeDescription:
-      'Compare skip-the-line museum tickets, attraction passes, and guided tours across 36 top cities worldwide at official partner rates with instant entry.',
+      'Book skip-the-line museum tickets, city passes & tours across 36 top destinations ({year}). Compare official rates with instant mobile entry.',
     cityTitleTemplate:
-      '{city} Skip-the-Line Tickets & Attraction Passes | BuySmartTickets',
+      'Best {city} Attraction Tickets & Skip-the-Line Passes ({year})',
     cityDescriptionTemplate:
-      '{tagline} Book {topSpots} at official partner rates.',
+      'Book {city} attraction tickets online ({year}). Skip the line at {topSpots}, compare official prices & get instant mobile QR entry.',
     attractionTitleTemplate:
-      '{attraction} Tickets – Skip the Line & Fast Entry | BuySmartTickets',
+      '{attraction} Tickets ({year}) – Skip the Line & Best Prices',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} in {city}. Book fast entry at official partner rates.',
+      'Book {attraction} tickets online ({year}). Skip the ticket line, compare official & guided tour prices, and get instant mobile entry in {city}.',
     cityItemListTemplate:
       '{city} Skip-the-Line Museum Tickets & Attraction Passes',
     homeItemListName:
@@ -133,6 +134,7 @@ export const EN_UI: LocaleUi = {
   },
   cityDetail: {
     allCitiesBtn: 'All 36 Cities',
+    backToCityBtn: 'All {city} Attractions',
     experiencesInCityShort: '{filtered}/{total} in {city}',
     experiencesOfTotal: '{filtered} of {total}',
     searchPlaceholder: 'Search landmark in {city}...',
@@ -146,7 +148,7 @@ export const EN_UI: LocaleUi = {
     bulletInstantQr: 'Instant mobile QR tickets',
     availableTicketTypesIn: 'Available ticket types in {city}:',
     curatedHeading:
-      'Curated {city} Essentials · Official Partner Tickets Selected',
+      '{city} Ticket Options & Prices · Official Partner Rates',
     curatedBodyPrefix:
       'Click any experience below to select your visit date, entry time, ticket option, and number of adults.',
     affiliateDisclosureStrong: 'Affiliate Disclosure:',
@@ -161,6 +163,42 @@ export const EN_UI: LocaleUi = {
     standardAdultTicket: 'Standard Adult Ticket',
     perAdultUnit: '/ adult',
     selectTicketsBtn: 'Select Tickets',
+    ticketOptionsHeading: 'Ticket Options & Prices',
+    whyBookHeading: 'Why Book Skip-the-Line {attraction} Tickets',
+    whyBookCityHeading: 'Why Book {city} Skip-the-Line Tickets',
+    whyBookPoints: [
+      {
+        title: 'Skip the Ticket-Counter Queue',
+        body: 'Reserve priority mobile access online instead of waiting in on-site cashier lines.',
+      },
+      {
+        title: 'Compare Official Partner Rates',
+        body: 'View Standard, Audio Guide, and Live Guided Tour prices from vetted ticket partners with zero hidden fees.',
+      },
+      {
+        title: 'Instant Smartphone QR Delivery',
+        body: 'Receive your digital voucher immediately after checkout and scan directly on your phone.',
+      },
+      {
+        title: 'Flexible Cancellation Terms',
+        body: 'Many tickets include free 24-hour cancellation or easy date changes shown before checkout.',
+      },
+    ],
+    visitorInfoHeading: 'Visitor Information & Tips',
+    visitorInfoLocationLabel: 'Destination',
+    visitorInfoEntryLabel: 'Entry Format',
+    visitorInfoHoursLabel: 'Opening & Entry Hours',
+    visitorInfoDurationLabel: 'Suggested Duration',
+    visitorInfoTipLabel: 'Visitor Tip',
+    visitorInfoTipText:
+      'Arrive 15 minutes before your selected entry time for mandatory venue security screening, have your digital QR code ready on your phone, and carry photo ID if booking concessions.',
+    timedHoursNote:
+      'Confirmed entry slots vary by date — live departure times are shown in Step 1 above.',
+    relatedHeading: 'More Attractions in {city}',
+    cityTipsHeading: '{city} Visitor Information & Tips',
+    cityTipsBody:
+      'Plan your {city} visit around top sights like {landmark} by booking timed-entry museums and skip-the-line passes online across {count} verified experiences. Mobile QR tickets work straight from your smartphone, and multi-attraction passes help bundle major landmarks.',
+    exploreOtherCitiesHeading: 'Explore Other Popular Cities',
     categories: {
       All: 'All',
       'Skip-the-Line': 'Skip-the-Line',

@@ -2,17 +2,18 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 
 export const IT_UI: LocaleUi = {
   seo: {
-    homeTitle: 'BuySmartTickets | Biglietti Salta la Fila Musei & City Pass',
+    homeTitle:
+      'Biglietti Salta la Fila Musei & City Pass ({year}) | BuySmartTickets',
     homeDescription:
-      'Confronta biglietti salta la fila per musei, pass attrazioni e tour guidati in 36 città top nel mondo alle tariffe ufficiali dei partner con ingresso immediato.',
+      'Prenota biglietti salta la fila per musei, city pass e tour in 36 città ({year}). Confronta tariffe ufficiali con ingresso QR mobile.',
     cityTitleTemplate:
-      '{city} Biglietti Salta la Fila & Pass Attrazioni | BuySmartTickets',
+      'Migliori Biglietti {city} e Pass Salta la Fila ({year})',
     cityDescriptionTemplate:
-      '{tagline} Prenota {topSpots} alle tariffe ufficiali dei partner.',
+      'Prenota biglietti a {city} online ({year}). Salta la fila per {topSpots}, confronta prezzi ufficiali e ottieni QR mobile.',
     attractionTitleTemplate:
-      'Biglietti {attraction} – Salta la Fila & Ingresso Rapido | BuySmartTickets',
+      'Biglietti {attraction} ({year}) – Salta la Fila & Migliori Prezzi',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} a {city}. Prenota ingresso rapido alle tariffe ufficiali dei partner.',
+      'Prenota biglietti {attraction} online ({year}). Salta la fila, confronta prezzi ufficiali e tour guidati con ingresso mobile a {city}.',
     cityItemListTemplate:
       '{city} Biglietti Salta la Fila Musei & Pass Attrazioni',
     homeItemListName:
@@ -132,6 +133,7 @@ export const IT_UI: LocaleUi = {
   },
   cityDetail: {
     allCitiesBtn: 'Tutte le 36 Città',
+    backToCityBtn: 'Tutte le attrazioni di {city}',
     experiencesInCityShort: '{filtered}/{total} a {city}',
     experiencesOfTotal: '{filtered} di {total}',
     searchPlaceholder: 'Cerca attrazione a {city}...',
@@ -145,7 +147,7 @@ export const IT_UI: LocaleUi = {
     bulletInstantQr: 'Biglietti QR mobili istantanei',
     availableTicketTypesIn: 'Tipologie di biglietto disponibili a {city}:',
     curatedHeading:
-      'Selezione {city} · Biglietti Ufficiali dei Partner Selezionati',
+      '{city}: Opzioni Biglietti & Tariffe Ufficiali',
     curatedBodyPrefix:
       'Clicca su qualsiasi esperienza qui sotto per selezionare data di visita, fascia oraria, opzione e numero di adulti.',
     affiliateDisclosureStrong: 'Informativa Affiliazione:',
@@ -160,6 +162,42 @@ export const IT_UI: LocaleUi = {
     standardAdultTicket: 'Biglietto Adulto Standard',
     perAdultUnit: '/ adulto',
     selectTicketsBtn: 'Scegli Biglietti',
+    ticketOptionsHeading: 'Opzioni Biglietti e Prezzi',
+    whyBookHeading: 'Perché prenotare biglietti {attraction} salta la fila',
+    whyBookCityHeading: 'Perché prenotare biglietti salta la fila a {city}',
+    whyBookPoints: [
+      {
+        title: 'Salta la fila alle casse',
+        body: 'Prenota online l’accesso prioritario evitando l’attesa alle biglietterie in loco.',
+      },
+      {
+        title: 'Confronta le tariffe ufficiali',
+        body: 'Scegli tra ingresso Standard, Audioguida e Tour Guidato di partner ufficiali senza costi nascosti.',
+      },
+      {
+        title: 'Biglietto QR su smartphone',
+        body: 'Ricevi subito il voucher digitale dopo il pagamento e mostralo direttamente dal telefono.',
+      },
+      {
+        title: 'Cancellazione flessibile',
+        body: 'Molte opzioni includono cancellazione gratuita fino a 24 ore prima, mostrata prima del pagamento.',
+      },
+    ],
+    visitorInfoHeading: 'Informazioni Utili e Consigli',
+    visitorInfoLocationLabel: 'Destinazione',
+    visitorInfoEntryLabel: 'Tipo di Ingresso',
+    visitorInfoHoursLabel: 'Orari di Apertura e Accesso',
+    visitorInfoDurationLabel: 'Durata Consigliata',
+    visitorInfoTipLabel: 'Consiglio di Visita',
+    visitorInfoTipText:
+      'Arriva 15 minuti prima della fascia oraria per i controlli di sicurezza, tieni pronto il codice QR sullo smartphone e porta un documento se applicabile.',
+    timedHoursNote:
+      'Le fasce orarie disponibili in tempo reale sono visibili al Passo 1 sopra.',
+    relatedHeading: 'Altre Attrazioni a {city}',
+    cityTipsHeading: 'Informazioni Utili e Consigli per {city}',
+    cityTipsBody:
+      'Organizza la visita a {city} tra i luoghi iconici come {landmark}, prenotando biglietti orari e pass salta la fila tra {count} esperienze verificate con QR mobile.',
+    exploreOtherCitiesHeading: 'Esplora Altre Città Popolari',
     categories: {
       All: 'Tutto',
       'Skip-the-Line': 'Salta la Fila',

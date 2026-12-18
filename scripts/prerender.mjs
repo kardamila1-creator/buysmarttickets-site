@@ -7,55 +7,110 @@ import sirv from 'sirv';
 
 const ROOT_DIR = process.cwd();
 const DIST_DIR = path.resolve(ROOT_DIR, 'dist');
-const TICKETS_PATH = path.resolve(ROOT_DIR, 'src/data/tickets.json');
+const SITEMAP_PATHS = [
+  path.join(DIST_DIR, 'sitemap.xml'),
+  path.resolve(ROOT_DIR, 'public/sitemap.xml'),
+];
 const CANONICAL_ORIGIN = 'https://buysmarttickets.com';
 const CONCURRENCY = 2;
 
-async function getCityIds() {
-  const raw = await fs.readFile(TICKETS_PATH, 'utf8');
-  const data = JSON.parse(raw);
-  const tickets = data?.tickets || {};
-  const cityIds = new Set();
-  for (const ticket of Object.values(tickets)) {
-    if (ticket && typeof ticket.cityId === 'string' && ticket.cityId.trim()) {
-      cityIds.add(ticket.cityId.trim());
+const EXPECTED_HREFLANGS = ['en', 'el', 'es', 'de', 'fr', 'it', 'x-default'];
+
+async function readSitemapXml() {
+  for (const candidate of SITEMAP_PATHS) {
+    try {
+      return await fs.readFile(candidate, 'utf8');
+    } catch {
+      // Try next path
     }
   }
-  return Array.from(cityIds);
+  throw new Error(
+    'Unable to locate sitemap.xml in dist/ or public/. Run "npm run sitemap" first.'
+  );
 }
 
-function buildRoutes(cityIds) {
-  const routes = [
-    {
-      urlPath: '/',
-      outputFile: path.join(DIST_DIR, 'index.html'),
-      lang: 'en',
-      canonical: `${CANONICAL_ORIGIN}/`,
-    },
-    {
-      urlPath: '/el',
-      outputFile: path.join(DIST_DIR, 'el', 'index.html'),
-      lang: 'el',
-      canonical: `${CANONICAL_ORIGIN}/el`,
-    },
-  ];
+function buildRouteEntry(urlString) {
+  const parsed = new URL(urlString);
+  const rawPathname = parsed.pathname || '/';
+  const pathname =
+    rawPathname.length > 1 && rawPathname.endsWith('/')
+      ? rawPathname.slice(0, -1)
+      : rawPathname;
 
-  for (const cityId of cityIds) {
-    routes.push({
-      urlPath: `/city/${cityId}`,
-      outputFile: path.join(DIST_DIR, 'city', cityId, 'index.html'),
-      lang: 'en',
-      canonical: `${CANONICAL_ORIGIN}/city/${encodeURIComponent(cityId)}`,
-    });
-    routes.push({
-      urlPath: `/el/city/${cityId}`,
-      outputFile: path.join(DIST_DIR, 'el', 'city', cityId, 'index.html'),
-      lang: 'el',
-      canonical: `${CANONICAL_ORIGIN}/el/city/${encodeURIComponent(cityId)}`,
-    });
+  const isGreek = pathname === '/el' || pathname.startsWith('/el/');
+  const lang = isGreek ? 'el' : 'en';
+  const unprefixed = isGreek
+    ? pathname === '/el'
+      ? '/'
+      : pathname.slice(3) || '/'
+    : pathname;
+
+  let type = 'home';
+  let cityId = null;
+  let attractionId = null;
+  let groupKey = '__home__';
+
+  const parts = unprefixed.split('/').filter(Boolean);
+  if (parts[0] === 'city' && parts[1]) {
+    cityId = decodeURIComponent(parts[1]);
+    groupKey = cityId;
+    if (parts[2]) {
+      type = 'attraction';
+      attractionId = decodeURIComponent(parts[2]);
+    } else {
+      type = 'city';
+    }
+  }
+
+  const outputParts = pathname.split('/').filter(Boolean);
+  const outputFile = path.join(DIST_DIR, ...outputParts, 'index.html');
+
+  return {
+    urlPath: pathname,
+    outputFile,
+    lang,
+    type,
+    cityId,
+    attractionId,
+    groupKey,
+    canonical: `${CANONICAL_ORIGIN}${pathname}`,
+  };
+}
+
+async function buildRoutesFromSitemap() {
+  const xml = await readSitemapXml();
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const seen = new Set();
+  const routes = [];
+
+  for (const loc of locs) {
+    if (
+      loc !== `${CANONICAL_ORIGIN}/` &&
+      loc !== `${CANONICAL_ORIGIN}/el` &&
+      !loc.startsWith(`${CANONICAL_ORIGIN}/city/`) &&
+      !loc.startsWith(`${CANONICAL_ORIGIN}/el/city/`)
+    ) {
+      continue;
+    }
+    if (seen.has(loc)) continue;
+    seen.add(loc);
+    routes.push(buildRouteEntry(loc));
   }
 
   return routes;
+}
+
+function groupRoutesByCity(routes) {
+  const groups = new Map();
+  for (const route of routes) {
+    const existing = groups.get(route.groupKey);
+    if (existing) {
+      existing.push(route);
+    } else {
+      groups.set(route.groupKey, [route]);
+    }
+  }
+  return Array.from(groups.values());
 }
 
 function startStaticServer(templateHtml) {
@@ -96,15 +151,15 @@ function startStaticServer(templateHtml) {
   });
 }
 
-async function renderRoute(page, origin, route) {
-  const targetUrl = `${origin}${route.urlPath}`;
-  await page.goto(targetUrl, {
-    waitUntil: 'domcontentloaded',
-    timeout: 30000,
-  });
-
+async function waitForRouteDom(page, route) {
   await page.waitForFunction(
-    (expectedLang, expectedCanonical) => {
+    (
+      expectedLang,
+      expectedCanonical,
+      expectedType,
+      expectedAttractionId,
+      expectedHreflangs
+    ) => {
       if (document.documentElement.lang !== expectedLang) return false;
       if (document.documentElement.getAttribute('data-seo-locale') !== expectedLang) {
         return false;
@@ -116,9 +171,56 @@ async function renderRoute(page, origin, route) {
         return false;
       }
 
+      const alternateEls = Array.from(
+        document.querySelectorAll('link[rel="alternate"][hreflang]')
+      );
+      if (alternateEls.length !== expectedHreflangs.length) return false;
+      const presentLangs = new Set(
+        alternateEls.map((el) => el.getAttribute('hreflang'))
+      );
+      for (const code of expectedHreflangs) {
+        if (!presentLangs.has(code)) return false;
+      }
+
+      const h1s = document.querySelectorAll('h1');
+      if (h1s.length !== 1) return false;
+      if (!h1s[0].textContent || !h1s[0].textContent.trim()) return false;
+
       const jsonLdEl = document.querySelector('#buysmart-jsonld');
-      if (!jsonLdEl?.textContent?.includes(`"inLanguage":"${expectedLang}"`)) {
+      if (!jsonLdEl?.textContent) return false;
+
+      let parsed;
+      try {
+        parsed = JSON.parse(jsonLdEl.textContent);
+      } catch {
         return false;
+      }
+
+      const graph = Array.isArray(parsed?.['@graph']) ? parsed['@graph'] : [];
+      const webPage = graph.find((node) => node?.['@type'] === 'WebPage');
+      if (!webPage || webPage.url !== expectedCanonical || webPage.inLanguage !== expectedLang) {
+        return false;
+      }
+
+      if (expectedType === 'city' || expectedType === 'attraction') {
+        const breadcrumb = graph.find((node) => node?.['@type'] === 'BreadcrumbList');
+        const faq = graph.find((node) => node?.['@type'] === 'FAQPage');
+        if (!breadcrumb || !faq || faq.url !== expectedCanonical) return false;
+      }
+
+      if (expectedType === 'attraction') {
+        const product = graph.find((node) => node?.['@type'] === 'Product');
+        if (!product || product.sku !== expectedAttractionId || product.url !== expectedCanonical) {
+          return false;
+        }
+        if (
+          !product.offers ||
+          !product.offers.validFrom ||
+          !product.offers.hasMerchantReturnPolicy ||
+          !product.offers.shippingDetails
+        ) {
+          return false;
+        }
       }
 
       const rootEl = document.querySelector('#root');
@@ -126,13 +228,45 @@ async function renderRoute(page, origin, route) {
 
       return true;
     },
-    { timeout: 30000 },
+    { timeout: 30000, polling: 16 },
     route.lang,
-    route.canonical
+    route.canonical,
+    route.type,
+    route.attractionId,
+    EXPECTED_HREFLANGS
   );
+}
 
-  // Allow microtasks/React 19 head hoisting to settle cleanly
-  await new Promise((resolve) => setTimeout(resolve, 40));
+async function renderRoute(page, origin, route, useClientTransition) {
+  if (useClientTransition) {
+    await page.evaluate((nextUrlPath) => {
+      window.history.pushState(null, '', nextUrlPath);
+      window.dispatchEvent(new PopStateEvent('popstate'));
+    }, route.urlPath);
+  } else {
+    await page.goto(`${origin}${route.urlPath}`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30000,
+    });
+  }
+
+  try {
+    await waitForRouteDom(page, route);
+  } catch (err) {
+    if (!useClientTransition) throw err;
+    await page.goto(`${origin}${route.urlPath}`, {
+      waitUntil: 'domcontentloaded',
+      timeout: 30000,
+    });
+    await waitForRouteDom(page, route);
+  }
+
+  await page.evaluate(
+    () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(() => resolve());
+      })
+  );
 
   const html = await page.content();
   await fs.mkdir(path.dirname(route.outputFile), { recursive: true });
@@ -142,22 +276,33 @@ async function renderRoute(page, origin, route) {
 async function main() {
   const startedAt = Date.now();
   const templateHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8');
-  const cityIds = await getCityIds();
-  const routes = buildRoutes(cityIds);
+  const routes = await buildRoutesFromSitemap();
+  const groups = groupRoutesByCity(routes);
+
+  const cityCount = routes.filter((r) => r.type === 'city' && r.lang === 'en').length;
+  const attractionCount = routes.filter(
+    (r) => r.type === 'attraction' && r.lang === 'en'
+  ).length;
 
   console.log(
-    `[prerender] Starting prerender for ${routes.length} routes (${cityIds.length} cities in en & el)...`
+    `[prerender] Starting prerender for ${routes.length} routes (home + ${cityCount} cities + ${attractionCount} attractions in en & el)...`
   );
 
   const { server, origin } = await startStaticServer(templateHtml);
   const browser = await puppeteer.launch({
     headless: true,
-    args: ['--no-sandbox', '--disable-setuid-sandbox', '--disable-dev-shm-usage', '--disable-gpu'],
+    args: [
+      '--no-sandbox',
+      '--disable-setuid-sandbox',
+      '--disable-dev-shm-usage',
+      '--disable-gpu',
+    ],
   });
 
   try {
-    let cursor = 0;
-    const workerCount = Math.min(CONCURRENCY, routes.length);
+    let groupCursor = 0;
+    let completedRoutes = 0;
+    const workerCount = Math.min(CONCURRENCY, groups.length);
 
     const workers = Array.from({ length: workerCount }, async () => {
       const page = await browser.newPage();
@@ -178,12 +323,20 @@ async function main() {
 
       try {
         while (true) {
-          const index = cursor;
-          cursor += 1;
-          if (index >= routes.length) break;
+          const index = groupCursor;
+          groupCursor += 1;
+          if (index >= groups.length) break;
 
-          const route = routes[index];
-          await renderRoute(page, origin, route);
+          const group = groups[index];
+          for (let i = 0; i < group.length; i += 1) {
+            await renderRoute(page, origin, group[i], i > 0);
+            completedRoutes += 1;
+          }
+          if (completedRoutes % 200 < group.length || index === groups.length - 1) {
+            console.log(
+              `[prerender] Progress: ${completedRoutes}/${routes.length} static HTML files rendered`
+            );
+          }
         }
       } finally {
         await page.close();
@@ -192,7 +345,9 @@ async function main() {
 
     await Promise.all(workers);
     const elapsedSec = ((Date.now() - startedAt) / 1000).toFixed(2);
-    console.log(`[prerender] Completed ${routes.length} static HTML files in ${elapsedSec}s.`);
+    console.log(
+      `[prerender] Completed ${routes.length} static HTML files in ${elapsedSec}s.`
+    );
   } finally {
     await browser.close();
     await new Promise((resolve) => server.close(resolve));

@@ -3,17 +3,17 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 export const ES_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'BuySmartTickets | Entradas Sin Colas a Museos y Pases Turísticos',
+      'Entradas Sin Colas a Museos y Pases ({year}) | BuySmartTickets',
     homeDescription:
-      'Compara entradas sin colas a museos, pases turísticos y visitas guiadas en 36 grandes ciudades del mundo con tarifas oficiales de socios y entrada instantánea.',
+      'Reserva entradas sin colas a museos, pases turísticos y tours en 36 ciudades top ({year}). Compara precios oficiales con acceso móvil QR.',
     cityTitleTemplate:
-      '{city}: Entradas Sin Colas y Pases Turísticos | BuySmartTickets',
+      'Mejores Entradas en {city} y Pases Sin Colas ({year})',
     cityDescriptionTemplate:
-      '{tagline} Reserva {topSpots} con tarifas oficiales de socios.',
+      'Reserva entradas en {city} online ({year}). Evita colas en {topSpots}, compara precios oficiales y obtén acceso móvil QR.',
     attractionTitleTemplate:
-      'Entradas {attraction} – Acceso Rápido Sin Colas | BuySmartTickets',
+      'Entradas {attraction} ({year}) – Sin Colas y Mejores Precios',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} en {city}. Reserva entrada rápida con tarifas oficiales de socios.',
+      'Reserva entradas para {attraction} online ({year}). Evita colas, compara precios oficiales y visitas guiadas con acceso móvil en {city}.',
     cityItemListTemplate:
       '{city}: Entradas Sin Colas a Museos y Pases Turísticos',
     homeItemListName:
@@ -133,6 +133,7 @@ export const ES_UI: LocaleUi = {
   },
   cityDetail: {
     allCitiesBtn: 'Las 36 Ciudades',
+    backToCityBtn: 'Todas las atracciones de {city}',
     experiencesInCityShort: '{filtered}/{total} en {city}',
     experiencesOfTotal: '{filtered} de {total}',
     searchPlaceholder: 'Buscar monumento en {city}...',
@@ -146,7 +147,7 @@ export const ES_UI: LocaleUi = {
     bulletInstantQr: 'Entradas QR móviles al instante',
     availableTicketTypesIn: 'Tipos de entrada disponibles en {city}:',
     curatedHeading:
-      'Selección Esencial en {city} · Entradas Oficiales de Socios Seleccionadas',
+      '{city}: Opciones de Entradas y Precios Oficiales',
     curatedBodyPrefix:
       'Haz clic en cualquier experiencia abajo para elegir fecha, hora de entrada, opción de billete y adultos.',
     affiliateDisclosureStrong: 'Divulgación de Afiliados:',
@@ -161,6 +162,42 @@ export const ES_UI: LocaleUi = {
     standardAdultTicket: 'Entrada Estándar Adulto',
     perAdultUnit: '/ adulto',
     selectTicketsBtn: 'Elegir Entradas',
+    ticketOptionsHeading: 'Opciones de Entradas y Precios',
+    whyBookHeading: 'Por qué reservar entradas sin colas para {attraction}',
+    whyBookCityHeading: 'Por qué reservar entradas sin colas en {city}',
+    whyBookPoints: [
+      {
+        title: 'Evita las colas de taquilla',
+        body: 'Reserva acceso prioritario móvil online en lugar de esperar en taquillas presenciales.',
+      },
+      {
+        title: 'Compara tarifas oficiales',
+        body: 'Consulta precios Estándar, con Audioguía y Visita Guiada de socios autorizados sin cargos ocultos.',
+      },
+      {
+        title: 'Entrega QR móvil al instante',
+        body: 'Recibe tu billete digital de inmediato y escanéalo directamente desde tu smartphone.',
+      },
+      {
+        title: 'Cancelación flexible',
+        body: 'Muchas entradas incluyen cancelación gratuita hasta 24 horas antes mostrada antes del pago.',
+      },
+    ],
+    visitorInfoHeading: 'Información y Consejos para Visitantes',
+    visitorInfoLocationLabel: 'Destino',
+    visitorInfoEntryLabel: 'Formato de Entrada',
+    visitorInfoHoursLabel: 'Horario y Acceso',
+    visitorInfoDurationLabel: 'Duración Sugerida',
+    visitorInfoTipLabel: 'Consejo de Visita',
+    visitorInfoTipText:
+      'Llega 15 minutos antes de tu hora elegida para el control de seguridad y lleva tu código QR en el móvil junto con documento de identidad si aplica.',
+    timedHoursNote:
+      'Las franjas horarias disponibles aparecen en vivo en el Paso 1 arriba.',
+    relatedHeading: 'Más Atracciones en {city}',
+    cityTipsHeading: 'Información y Consejos para Visitar {city}',
+    cityTipsBody:
+      'Planifica tu visita a {city} alrededor de lugares como {landmark} reservando entradas con hora fija y pases sin colas entre {count} experiencias verificadas con acceso QR móvil.',
+    exploreOtherCitiesHeading: 'Explorar Otras Ciudades Populares',
     categories: {
       All: 'Todas',
       'Skip-the-Line': 'Sin Colas',

@@ -2,17 +2,18 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 
 export const DE_UI: LocaleUi = {
   seo: {
-    homeTitle: 'BuySmartTickets | Museumstickets Ohne Anstehen & City Pässe',
+    homeTitle:
+      'Museumstickets Ohne Anstehen & City-Pässe ({year}) | BuySmartTickets',
     homeDescription:
-      'Vergleichen Sie Museumstickets ohne Anstehen, Attraktionspässe und Führungen in 36 Top-Städten weltweit zu offiziellen Partnertarifen mit Sofort-Einlass.',
+      'Museumstickets ohne Anstehen, City-Pässe & Führungen in 36 Top-Städten ({year}) buchen. Offizielle Partnertarife mit Sofort-Handyticket.',
     cityTitleTemplate:
-      '{city} Tickets Ohne Anstehen & Attraktionspässe | BuySmartTickets',
+      'Beste {city} Tickets & Pässe Ohne Anstehen ({year})',
     cityDescriptionTemplate:
-      '{tagline} Buchen Sie {topSpots} zu offiziellen Partnertarifen.',
+      '{city} Tickets online buchen ({year}). Ohne Anstehen bei {topSpots}, offizielle Preise vergleichen & sofort per QR eintreten.',
     attractionTitleTemplate:
-      '{attraction} Tickets – Ohne Anstehen & Schnelleinlass | BuySmartTickets',
+      '{attraction} Tickets ({year}) – Ohne Anstehen & Beste Preise',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} in {city}. Schnelleinlass zu offiziellen Partnertarifen buchen.',
+      '{attraction} Tickets online buchen ({year}). Warteschlange überspringen, offizielle Preise & Touren vergleichen mit mobilem QR-Einlass in {city}.',
     cityItemListTemplate:
       '{city} Museumstickets Ohne Anstehen & Attraktionspässe',
     homeItemListName:
@@ -132,6 +133,7 @@ export const DE_UI: LocaleUi = {
   },
   cityDetail: {
     allCitiesBtn: 'Alle 36 Städte',
+    backToCityBtn: 'Alle {city}-Attraktionen',
     experiencesInCityShort: '{filtered}/{total} in {city}',
     experiencesOfTotal: '{filtered} von {total}',
     searchPlaceholder: 'Sehenswürdigkeit in {city} suchen...',
@@ -145,7 +147,7 @@ export const DE_UI: LocaleUi = {
     bulletInstantQr: 'Sofortige mobile QR-Tickets',
     availableTicketTypesIn: 'Verfügbare Ticketarten in {city}:',
     curatedHeading:
-      'Kuratierte {city}-Highlights · Offizielle Partnertickets ausgewählt',
+      '{city} Ticket-Optionen & offizielle Partnerpreise',
     curatedBodyPrefix:
       'Klicken Sie auf ein Erlebnis unten, um Besuchstag, Einlasszeit, Ticketoption und Anzahl der Erwachsenen auszuwählen.',
     affiliateDisclosureStrong: 'Affiliate-Hinweis:',
@@ -160,6 +162,42 @@ export const DE_UI: LocaleUi = {
     standardAdultTicket: 'Standardticket Erwachsene',
     perAdultUnit: '/ Erw.',
     selectTicketsBtn: 'Tickets wählen',
+    ticketOptionsHeading: 'Ticket-Optionen & Preise',
+    whyBookHeading: 'Warum {attraction} Tickets ohne Anstehen buchen?',
+    whyBookCityHeading: 'Warum {city} Tickets ohne Anstehen buchen?',
+    whyBookPoints: [
+      {
+        title: 'Kassenschlange überspringen',
+        body: 'Reservieren Sie den schnellen Online-Einlass statt vor Ort an der Kasse zu warten.',
+      },
+      {
+        title: 'Offizielle Partnertarife vergleichen',
+        body: 'Vergleichen Sie Standard-Einlass, Audioguide und geführte Touren ohne versteckte Gebühren.',
+      },
+      {
+        title: 'Sofortiges Smartphone-QR-Ticket',
+        body: 'Erhalten Sie Ihren digitalen Voucher direkt nach der Buchung zum Scannen am Eingang.',
+      },
+      {
+        title: 'Flexible Stornierung',
+        body: 'Viele Tickets bieten kostenlose Stornierung bis 24 Stunden vorab mit klaren Bedingungen.',
+      },
+    ],
+    visitorInfoHeading: 'Besucherinformationen & Tipps',
+    visitorInfoLocationLabel: 'Reiseziel',
+    visitorInfoEntryLabel: 'Einlassformat',
+    visitorInfoHoursLabel: 'Öffnungs- & Einlasszeiten',
+    visitorInfoDurationLabel: 'Empfohlene Dauer',
+    visitorInfoTipLabel: 'Besuchertipp',
+    visitorInfoTipText:
+      'Erscheinen Sie 15 Minuten vor Ihrer Einlasszeit für die Sicherheitskontrolle, halten Sie Ihren QR-Code bereit und führen Sie ggf. einen Ausweis für Ermäßigungen mit.',
+    timedHoursNote:
+      'Verfügbare Zeitfenster werden oben in Schritt 1 tagesaktuell angezeigt.',
+    relatedHeading: 'Weitere Attraktionen in {city}',
+    cityTipsHeading: '{city} Besucherinformationen & Tipps',
+    cityTipsBody:
+      'Planen Sie Ihren Besuch in {city} rund um Highlights wie {landmark} und buchen Sie aus {count} verifizierten Museen, Touren und Pässen mit direktem QR-Einlass.',
+    exploreOtherCitiesHeading: 'Weitere beliebte Städte entdecken',
     categories: {
       All: 'Alle',
       'Skip-the-Line': 'Ohne Anstehen',

@@ -187,6 +187,7 @@ export interface LocaleUi {
   };
   cityDetail: {
     allCitiesBtn: string;
+    backToCityBtn: string; // uses {city}
     experiencesInCityShort: string; // uses {filtered}, {total}, {city}
     experiencesOfTotal: string; // uses {filtered}, {total}
     searchPlaceholder: string; // uses {city}
@@ -211,6 +212,22 @@ export interface LocaleUi {
     standardAdultTicket: string;
     perAdultUnit: string;
     selectTicketsBtn: string;
+    ticketOptionsHeading: string;
+    whyBookHeading: string; // uses {attraction}
+    whyBookCityHeading: string; // uses {city}
+    whyBookPoints: Array<{ title: string; body: string }>;
+    visitorInfoHeading: string;
+    visitorInfoLocationLabel: string;
+    visitorInfoEntryLabel: string;
+    visitorInfoHoursLabel: string;
+    visitorInfoDurationLabel: string;
+    visitorInfoTipLabel: string;
+    visitorInfoTipText: string;
+    timedHoursNote: string;
+    relatedHeading: string; // uses {city}
+    cityTipsHeading: string; // uses {city}
+    cityTipsBody: string; // uses {city}, {landmark}, {count}
+    exploreOtherCitiesHeading: string;
     categories: Record<'All' | AttractionCategory, string>;
     entryTypes: Record<string, string>;
     durations: Record<string, string>;

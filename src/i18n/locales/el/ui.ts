@@ -3,17 +3,17 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 export const EL_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'BuySmartTickets | Εισιτήρια Χωρίς Αναμονή για Μουσεία & Κάρτες Πόλεων',
+      'Εισιτήρια Μουσείων Χωρίς Αναμονή & Κάρτες ({year}) | BuySmartTickets',
     homeDescription:
-      'Συγκρίνετε εισιτήρια χωρίς αναμονή για μουσεία, τουριστικές κάρτες αξιοθέατων και ξεναγήσεις σε 36 κορυφαίες πόλεις παγκοσμίως στις επίσημες τιμές συνεργατών με άμεση είσοδο.',
+      'Κλείστε εισιτήρια χωρίς αναμονή για μουσεία, κάρτες πόλεων & ξεναγήσεις σε 36 κορυφαίες πόλεις ({year}). Συγκρίνετε επίσημες τιμές με άμεσο QR.',
     cityTitleTemplate:
-      '{city}: Εισιτήρια Χωρίς Αναμονή & Κάρτες Αξιοθέατων | BuySmartTickets',
+      'Καλύτερα Εισιτήρια για {city} & Κάρτες Χωρίς Αναμονή ({year})',
     cityDescriptionTemplate:
-      '{tagline} Κλείστε {topSpots} στις επίσημες τιμές συνεργατών.',
+      'Κλείστε εισιτήρια για {city} online ({year}). Αποφύγετε ουρές σε {topSpots}, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR.',
     attractionTitleTemplate:
-      'Εισιτήρια για {attraction} – Γρήγορη Είσοδος | BuySmartTickets',
+      'Εισιτήρια {attraction} ({year}) – Χωρίς Ουρά & Καλύτερες Τιμές',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} ({city}). Άμεση κράτηση στις επίσημες τιμές συνεργατών.',
+      'Κλείστε εισιτήρια {attraction} online ({year}). Χωρίς ουρά, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR σε {city}.',
     cityItemListTemplate:
       '{city}: Εισιτήρια Μουσείων Χωρίς Αναμονή & Κάρτες Αξιοθέατων',
     homeItemListName:
@@ -133,6 +133,7 @@ export const EL_UI: LocaleUi = {
   },
   cityDetail: {
     allCitiesBtn: 'Όλες οι 36 Πόλεις',
+    backToCityBtn: 'Όλα τα Αξιοθέατα ({city})',
     experiencesInCityShort: '{filtered}/{total} σε {city}',
     experiencesOfTotal: '{filtered} από {total}',
     searchPlaceholder: 'Αναζήτηση αξιοθέατου σε {city}...',
@@ -146,7 +147,7 @@ export const EL_UI: LocaleUi = {
     bulletInstantQr: 'Άμεσα εισιτήρια QR στο κινητό',
     availableTicketTypesIn: 'Διαθέσιμοι τύποι εισιτηρίων σε {city}:',
     curatedHeading:
-      'Επιλεγμένα Κορυφαία σε {city} · Επίσημα Εισιτήρια Συνεργατών',
+      '{city}: Επιλογές Εισιτηρίων & Τιμές Συνεργατών',
     curatedBodyPrefix:
       'Πατήστε σε οποιαδήποτε εμπειρία παρακάτω για να επιλέξετε ημερομηνία επίσκεψης, ώρα εισόδου, τύπο εισιτηρίου και αριθμό ενηλίκων.',
     affiliateDisclosureStrong: 'Γνωστοποίηση Συνεργατών:',
@@ -161,6 +162,42 @@ export const EL_UI: LocaleUi = {
     standardAdultTicket: 'Κανονικό Εισιτήριο Ενηλίκου',
     perAdultUnit: '/ ενήλικα',
     selectTicketsBtn: 'Επιλογή Εισιτηρίων',
+    ticketOptionsHeading: 'Επιλογές Εισιτηρίων & Τιμές',
+    whyBookHeading: 'Γιατί να Κλείσετε Εισιτήρια {attraction} Χωρίς Αναμονή',
+    whyBookCityHeading: 'Γιατί να Κλείσετε Εισιτήρια Χωρίς Αναμονή σε {city}',
+    whyBookPoints: [
+      {
+        title: 'Παράκαμψη Ουρών Εκδοτηρίων',
+        body: 'Κλείστε είσοδο προτεραιότητας από το κινητό σας online αντί να περιμένετε στα ταμεία.',
+      },
+      {
+        title: 'Σύγκριση Επίσημων Τιμών Συνεργατών',
+        body: 'Δείτε τιμές για Κανονικό Εισιτήριο, Ηχητική Ξενάγηση και Ζωντανή Ξενάγηση από αξιόπιστους συνεργάτες.',
+      },
+      {
+        title: 'Άμεση Αποστολή QR στο Κινητό',
+        body: 'Λάβετε το ψηφιακό εισιτήριο αμέσως μετά την κράτηση και σκανάρετέ το στην είσοδο.',
+      },
+      {
+        title: 'Ευέλικτοι Όροι Ακύρωσης',
+        body: 'Πολλές επιλογές περιλαμβάνουν δωρεάν ακύρωση έως 24 ώρες πριν με ξεκάθαρους όρους.',
+      },
+    ],
+    visitorInfoHeading: 'Πληροφορίες Επισκεπτών & Συμβουλές',
+    visitorInfoLocationLabel: 'Προορισμός',
+    visitorInfoEntryLabel: 'Τύπος Εισόδου',
+    visitorInfoHoursLabel: 'Ώρες Λειτουργίας & Εισόδου',
+    visitorInfoDurationLabel: 'Προτεινόμενη Διάρκεια',
+    visitorInfoTipLabel: 'Συμβουλή Επισκεπτών',
+    visitorInfoTipText:
+      'Προσέλθετε 15 λεπτά πριν την επιλεγμένη ώρα για τον υποχρεωτικό έλεγχο ασφαλείας, έχετε έτοιμο το QR εισιτήριο στο κινητό και κρατήστε ταυτότητα για τυχόν εκπτώσεις.',
+    timedHoursNote:
+      'Οι διαθέσιμες ώρες εισόδου διαφέρουν ανά ημέρα — δείτε τα ζωντανά slots στο Βήμα 1 παραπάνω.',
+    relatedHeading: 'Περισσότερα Αξιοθέατα σε {city}',
+    cityTipsHeading: 'Πληροφορίες Επισκεπτών & Συμβουλές για {city}',
+    cityTipsBody:
+      'Οργανώστε την επίσκεψή σας σε {city} γύρω από κορυφαία αξιοθέατα όπως {landmark}, κλείνοντας online εισιτήρια με προκαθορισμένη ώρα ή κάρτες πόλης σε {count} επιλεγμένες εμπειρίες με άμεσο QR στο κινητό.',
+    exploreOtherCitiesHeading: 'Εξερευνήστε Άλλες Δημοφιλείς Πόλεις',
     categories: {
       All: 'Όλα',
       'Skip-the-Line': 'Χωρίς Αναμονή',

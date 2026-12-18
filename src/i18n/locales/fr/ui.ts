@@ -2,17 +2,18 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 
 export const FR_UI: LocaleUi = {
   seo: {
-    homeTitle: 'BuySmartTickets | Billets Coupe-File Musées & City Pass',
+    homeTitle:
+      'Billets Coupe-File Musées & City Pass ({year}) | BuySmartTickets',
     homeDescription:
-      'Comparez les billets coupe-file pour musées, pass attractions et visites guidées dans 36 villes du monde aux tarifs partenaires officiels avec entrée immédiate.',
+      'Réservez billets coupe-file musées, city pass et visites dans 36 villes ({year}). Comparez les tarifs officiels avec entrée mobile QR.',
     cityTitleTemplate:
-      '{city} Billets Coupe-File & Pass Attractions | BuySmartTickets',
+      'Meilleurs Billets {city} & Pass Coupe-File ({year})',
     cityDescriptionTemplate:
-      '{tagline} Réservez {topSpots} aux tarifs partenaires officiels.',
+      'Réservez vos billets à {city} ({year}). Coupe-file pour {topSpots}, tarifs officiels comparés et accès QR mobile immédiat.',
     attractionTitleTemplate:
-      'Billets {attraction} – Coupe-File & Entrée Rapide | BuySmartTickets',
+      'Billets {attraction} ({year}) – Coupe-File & Meilleurs Prix',
     attractionDescriptionTemplate:
-      '{description} {entryType} · {duration} à {city}. Réservez votre entrée rapide aux tarifs partenaires officiels.',
+      'Réservez vos billets {attraction} en ligne ({year}). Évitez la file, comparez les tarifs officiels et profitez d’une entrée mobile à {city}.',
     cityItemListTemplate:
       '{city} Billets Coupe-File Musées & Pass Attractions',
     homeItemListName:
@@ -132,6 +133,7 @@ export const FR_UI: LocaleUi = {
   },
   cityDetail: {
     allCitiesBtn: 'Toutes les 36 Villes',
+    backToCityBtn: 'Toutes les attractions à {city}',
     experiencesInCityShort: '{filtered}/{total} à {city}',
     experiencesOfTotal: '{filtered} sur {total}',
     searchPlaceholder: 'Chercher un site à {city}...',
@@ -145,7 +147,7 @@ export const FR_UI: LocaleUi = {
     bulletInstantQr: 'Billets QR mobiles instantanés',
     availableTicketTypesIn: 'Types de billets disponibles à {city} :',
     curatedHeading:
-      'Sélection {city} · Billets Partenaires Officiels Sélectionnés',
+      '{city} : Formules de Billets & Tarifs Officiels',
     curatedBodyPrefix:
       'Cliquez sur une expérience ci-dessous pour choisir votre date, créneau horaire, formule et nombre d’adultes.',
     affiliateDisclosureStrong: 'Transparence d’affiliation :',
@@ -160,6 +162,42 @@ export const FR_UI: LocaleUi = {
     standardAdultTicket: 'Billet Adulte Standard',
     perAdultUnit: '/ adulte',
     selectTicketsBtn: 'Choisir Billets',
+    ticketOptionsHeading: 'Options de Billets & Tarifs',
+    whyBookHeading: 'Pourquoi réserver vos billets {attraction} coupe-file',
+    whyBookCityHeading: 'Pourquoi réserver vos billets coupe-file à {city}',
+    whyBookPoints: [
+      {
+        title: 'Évitez la file aux guichets',
+        body: 'Réservez votre entrée prioritaire en ligne sans attendre aux caisses sur place.',
+      },
+      {
+        title: 'Comparez les tarifs officiels',
+        body: 'Accédez aux formules Standard, Audioguide et Visite Guidée de partenaires agréés sans frais cachés.',
+      },
+      {
+        title: 'Billet QR mobile instantané',
+        body: 'Recevez votre billet numérique aussitôt après paiement et scannez-le sur votre smartphone.',
+      },
+      {
+        title: 'Annulation flexible',
+        body: 'De nombreuses offres incluent l’annulation gratuite jusqu’à 24 h avant, affichée avant paiement.',
+      },
+    ],
+    visitorInfoHeading: 'Informations Pratiques & Conseils',
+    visitorInfoLocationLabel: 'Destination',
+    visitorInfoEntryLabel: 'Format d’entrée',
+    visitorInfoHoursLabel: 'Horaires d’ouverture',
+    visitorInfoDurationLabel: 'Durée conseillée',
+    visitorInfoTipLabel: 'Conseil visiteur',
+    visitorInfoTipText:
+      'Présentez-vous 15 minutes avant votre créneau pour le contrôle de sécurité, préparez votre QR sur téléphone et munissez-vous d’une pièce d’identité si applicable.',
+    timedHoursNote:
+      'Les créneaux horaires disponibles en direct s’affichent à l’Étape 1 ci-dessus.',
+    relatedHeading: 'Autres Attractions à {city}',
+    cityTipsHeading: 'Informations Pratiques & Conseils pour {city}',
+    cityTipsBody:
+      'Organisez votre séjour à {city} autour de sites phares comme {landmark} en réservant vos billets coupe-file parmi {count} expériences vérifiées avec QR mobile.',
+    exploreOtherCitiesHeading: 'Explorer d’Autres Villes Populaires',
     categories: {
       All: 'Tout',
       'Skip-the-Line': 'Coupe-File',

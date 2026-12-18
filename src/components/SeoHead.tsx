@@ -9,8 +9,19 @@ import {
   type LocaleUi,
 } from '../i18n/types';
 import type { AttractionItem, CityData } from '../types';
-import { getPartnerCurrency } from '../utils/currency';
-import { getAttractionLowestOffer } from '../utils/routing';
+import { formatPartnerAmount, getPartnerCurrency } from '../utils/currency';
+import {
+  getAttractionLowestOffer,
+  getCityLowestStartingPrice,
+} from '../utils/routing';
+import {
+  buildAttractionFaqItems,
+  buildCityFaqItems,
+  buildHighCtrDescription,
+  buildHighCtrTitle,
+  formatAttractionHeadlineName,
+  getCurrentSeoYear,
+} from '../utils/seo';
 
 interface SeoHeadProps {
   activeCity: CityData | null;
@@ -71,16 +82,6 @@ function resolveOfferValidFrom(attraction: AttractionItem): string {
 function resolveImageUrl(imagePath?: string): string {
   const path = imagePath || DEFAULT_OG_IMAGE_PATH;
   return new URL(path, CANONICAL_ORIGIN).href;
-}
-
-function truncateMeta(text: string, maxLength = 155): string {
-  const normalized = text.replace(/\s+/g, ' ').trim();
-  if (normalized.length <= maxLength) return normalized;
-  const sliced = normalized.slice(0, maxLength - 1);
-  const lastSpace = sliced.lastIndexOf(' ');
-  const safeSlice =
-    lastSpace > maxLength * 0.6 ? sliced.slice(0, lastSpace) : sliced;
-  return `${safeSlice.replace(/[.,;:\-–]+$/, '')}…`;
 }
 
 function getAttractionRatingMetrics(
@@ -181,39 +182,19 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   );
   const pageImage = resolveImageUrl(activeCity?.image);
 
-  const pageTitle =
-    activeCity && activeAttraction
-      ? formatTemplate(ui.seo.attractionTitleTemplate, {
-          attraction: activeAttraction.title,
-          city: activeCity.name,
-        })
-      : activeCity
-        ? formatTemplate(ui.seo.cityTitleTemplate, { city: activeCity.name })
-        : ui.seo.homeTitle;
+  const pageTitle = buildHighCtrTitle({
+    locale,
+    ui,
+    activeCity,
+    activeAttraction,
+  });
 
-  const pageDescription =
-    activeCity && activeAttraction
-      ? truncateMeta(
-          formatTemplate(ui.seo.attractionDescriptionTemplate, {
-            description: activeAttraction.description,
-            entryType: activeAttraction.entryType,
-            duration: activeAttraction.duration,
-            city: activeCity.name,
-          }),
-          155
-        )
-      : activeCity
-        ? truncateMeta(
-            formatTemplate(ui.seo.cityDescriptionTemplate, {
-              tagline: activeCity.tagline,
-              topSpots: activeCity.attractions
-                .slice(0, 3)
-                .map((a) => a.title)
-                .join(', '),
-            }),
-            155
-          )
-        : ui.seo.homeDescription;
+  const pageDescription = buildHighCtrDescription({
+    locale,
+    ui,
+    activeCity,
+    activeAttraction,
+  });
 
   const hreflangEntries = useMemo(
     () => [
@@ -230,12 +211,12 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   );
 
   const jsonLdString = useMemo(() => {
-    const faqSchemaNode = {
+    const buildFaqNode = (items: Array<{ question: string; answer: string }>) => ({
       '@type': 'FAQPage',
       name: ui.faq.heading,
       url: pageUrl,
       inLanguage: locale,
-      mainEntity: ui.faq.items.map((item) => ({
+      mainEntity: items.map((item) => ({
         '@type': 'Question',
         name: item.question,
         acceptedAnswer: {
@@ -243,18 +224,39 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           text: item.answer,
         },
       })),
-    };
+    });
 
     const dynamicPriceRange = computeDynamicPriceRange(cities);
     let routeSpecificNodes: Record<string, unknown>[] = [];
 
     if (activeCity && activeAttraction) {
       const partnerCurrency = getPartnerCurrency(activeCity.region);
+      const bestOffer = getAttractionLowestOffer(
+        activeCity,
+        activeAttraction,
+        partnerCurrency,
+        locale
+      );
       const resolvedPriceEur = resolveOfferPriceEur(
         activeCity,
         activeAttraction,
         partnerCurrency,
         locale
+      );
+      const startingDisplayPrice =
+        bestOffer?.offer.priceEur ?? resolvedPriceEur ?? 0;
+      const formattedStartingPrice = formatPartnerAmount(
+        startingDisplayPrice,
+        partnerCurrency,
+        Number.isInteger(startingDisplayPrice) ? 0 : 2
+      );
+      const faqSchemaNode = buildFaqNode(
+        buildAttractionFaqItems({
+          locale,
+          city: activeCity,
+          attraction: activeAttraction,
+          formattedStartingPrice,
+        })
       );
       const offerValidFrom = resolveOfferValidFrom(activeAttraction);
       const isTour = activeAttraction.category === 'Events & Tours';
@@ -370,7 +372,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
       const productNode = {
         '@type': 'Product',
-        name: `${activeAttraction.title} ${ui.seo.ticketsSuffix}`,
+        name: formatAttractionHeadlineName(
+          activeAttraction.title,
+          locale,
+          ui.seo.ticketsSuffix
+        ),
         description: `${activeAttraction.description} (${activeAttraction.duration}, ${activeAttraction.entryType})`,
         inLanguage: locale,
         image: pageImage,
@@ -401,7 +407,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             bestRating: '5',
             worstRating: '1',
           },
-          reviewBody: ui.seo.productReviewBody,
+          reviewBody: formatTemplate(ui.seo.productReviewBody, {
+            attraction: activeAttraction.title,
+            city: activeCity.name,
+          }),
         },
         ...(productOfferSchema ? { offers: productOfferSchema } : {}),
       };
@@ -439,6 +448,22 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     } else if (activeCity) {
       const partnerCurrency = getPartnerCurrency(activeCity.region);
       const cityImageUrl = resolveImageUrl(activeCity.image);
+      const cityStartingPrice = getCityLowestStartingPrice(
+        activeCity,
+        partnerCurrency
+      );
+      const formattedCityPrice = formatPartnerAmount(
+        cityStartingPrice,
+        partnerCurrency,
+        Number.isInteger(cityStartingPrice) ? 0 : 2
+      );
+      const faqSchemaNode = buildFaqNode(
+        buildCityFaqItems({
+          locale,
+          city: activeCity,
+          formattedStartingPrice: formattedCityPrice,
+        })
+      );
 
       const schemaItems = activeCity.attractions.map((attraction, idx) => {
         const resolvedPriceEur = resolveOfferPriceEur(
@@ -609,6 +634,10 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       ];
     }
 
+    const resolvedHomeDescription = formatTemplate(ui.seo.homeDescription, {
+      year: String(getCurrentSeoYear()),
+    });
+
     const structuredData = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -617,14 +646,14 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           name: 'BuySmartTickets',
           url: baseUrl,
           inLanguage: locale,
-          description: ui.seo.homeDescription,
+          description: resolvedHomeDescription,
         },
         {
           '@type': 'TravelAgency',
           name: 'BuySmartTickets',
           url: baseUrl,
           inLanguage: locale,
-          description: ui.seo.homeDescription,
+          description: resolvedHomeDescription,
           ...(dynamicPriceRange ? { priceRange: dynamicPriceRange } : {}),
         },
         {
