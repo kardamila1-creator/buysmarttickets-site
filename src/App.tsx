@@ -6,6 +6,7 @@ import { Header } from './components/Header';
 import { LandmarkVisual } from './components/LandmarkArtwork';
 import { LegalModal, type LegalTab } from './components/LegalModal';
 import { OwnerDashboard } from './components/OwnerDashboard';
+import { GetYourGuideBadge, TiqetsBadge } from './components/PartnerTrustBadges';
 import { SafeParenText } from './components/SafeParenText';
 import { SeoHead } from './components/SeoHead';
 import { getTomorrowDateKey } from './components/VisitCalendar';
@@ -1305,6 +1306,22 @@ export function App() {
                 </button>
               </nav>
             </div>
+          </div>
+
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200/80 bg-slate-50/80 px-4 py-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold text-[#0F2B6B]">
+                <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+                {ui.footer.officialPartnersHeading}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                <GetYourGuideBadge size="md" />
+                <TiqetsBadge size="md" />
+              </div>
+            </div>
+            <p className="text-xs font-semibold text-slate-600">
+              {ui.footer.officialPartnersHighlights}
+            </p>
           </div>
 
           <div className="mt-6 border-t border-slate-100 pt-4 text-xs text-slate-400">

@@ -129,6 +129,9 @@ export const EN_UI: LocaleUi = {
     cookiePolicyLink: 'Cookie Policy',
     termsOfUseLink: 'Terms of Use',
     cookieSettingsLink: 'Cookie Settings',
+    officialPartnersHeading: 'Official Ticketing Partners',
+    officialPartnersHighlights:
+      'Authorized Reseller • Instant Mobile Tickets • 24/7 Support',
     copyright:
       '© 2026 BuySmartTickets.com · All rights reserved · 36 Destinations Worldwide',
   },
@@ -284,7 +287,12 @@ export const EN_UI: LocaleUi = {
     selectDateToBook: 'Select {date} to Book',
     selectTomorrowToBook: 'Select Tomorrow ({date}) to Book',
     selectNextDayToBook: 'Select Next Day to Book',
-    continueToPayment: 'Continue to Payment · {price}',
+    continueToPayment: 'Continue to Official Partner Checkout →',
+    officialBookingPartnerLabel: 'Official Booking Partner:',
+    partnerCheckoutHeading: 'Official Booking Partner Checkout',
+    sslEncryptedBadge: '256-bit SSL Encrypted',
+    partnerCheckoutReassurance:
+      'You will complete your payment securely via our Official Partner (GetYourGuide / Tiqets). Same official price, zero extra fees & instant mobile ticket.',
     trustInstantTicket: 'Instant Digital Ticket',
     trustOfficialCheckout: 'Official Partner Checkout',
     trustFreeCancellation: 'Free Cancellation (24h)',

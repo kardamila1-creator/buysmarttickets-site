@@ -128,6 +128,9 @@ export const EL_UI: LocaleUi = {
     cookiePolicyLink: 'Πολιτική Cookies',
     termsOfUseLink: 'Όροι Χρήσης',
     cookieSettingsLink: 'Ρυθμίσεις Cookies',
+    officialPartnersHeading: 'Επίσημοι Συνεργάτες Εισιτηρίων',
+    officialPartnersHighlights:
+      'Εξουσιοδοτημένος Συνεργάτης • Άμεσα Εισιτήρια Κινητού • Υποστήριξη 24/7',
     copyright:
       '© 2026 BuySmartTickets.com · Με επιφύλαξη παντός δικαιώματος · 36 Προορισμοί Παγκοσμίως',
   },
@@ -360,10 +363,15 @@ export const EL_UI: LocaleUi = {
     selectDateToBook: 'Επιλέξτε {date} για Κράτηση',
     selectTomorrowToBook: 'Επιλέξτε Αύριο ({date}) για Κράτηση',
     selectNextDayToBook: 'Επιλέξτε Επόμενη Ημέρα για Κράτηση',
-    continueToPayment: 'Συνέχεια στην Πληρωμή · {price}',
+    continueToPayment: 'Συνέχεια στο Ασφαλές Ταμείο Συνεργάτη →',
+    officialBookingPartnerLabel: 'Επίσημος Συνεργάτης Κρατήσεων:',
+    partnerCheckoutHeading: 'Ασφαλής Κράτηση μέσω Επίσημου Συνεργάτη',
+    sslEncryptedBadge: 'Κρυπτογράφηση SSL 256-bit',
+    partnerCheckoutReassurance:
+      'Η πληρωμή σας ολοκληρώνεται με απόλυτη ασφάλεια μέσω του Επίσημου Συνεργάτη μας (GetYourGuide / Tiqets). Επίσημη τιμή, μηδενικές έξτρα χρεώσεις & άμεσο εισιτήριο στο κινητό.',
     redirectTitle: 'Μετάβαση στο Ασφαλές Ταμείο Συνεργάτη',
     redirectResponsibilityMessage:
-      'Οδηγείστε στο ασφαλές περιβάλλον πληρωής του επίσημου συνεργάτη μας. Η ολοκλήρωση της πληρωμής και η ευθύνη της συναλλαγής ανήκουν αποκλειστικά στον συνεργαζόμενο πάροχο.',
+      'Οδηγείστε στο ασφαλές περιβάλλον πληρωής του επίσημου συνεργάτη μας. Η ολοκλήρωση της πληρωής και η ευθύνη της συναλλαγής ανήκουν αποκλειστικά στον συνεργαζόμενο πάροχο.',
     redirectCountdownNote:
       'Αυτόματη ανακατεύθυνση σε {seconds} δευτ. — ή πατήστε Συνέχεια.',
     redirectReadyNote: 'Το ασφαλές ταμείο του συνεργάτη είναι έτοιμο.',

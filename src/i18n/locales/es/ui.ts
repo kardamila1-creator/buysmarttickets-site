@@ -128,6 +128,9 @@ export const ES_UI: LocaleUi = {
     cookiePolicyLink: 'Política de Cookies',
     termsOfUseLink: 'Condiciones de Uso',
     cookieSettingsLink: 'Configuración de Cookies',
+    officialPartnersHeading: 'Socios Oficiales de Entradas',
+    officialPartnersHighlights:
+      'Distribuidor Autorizado • Entradas Móviles al Instante • Soporte 24/7',
     copyright:
       '© 2026 BuySmartTickets.com · Todos los derechos reservados · 36 Destinos Mundiales',
   },
@@ -360,7 +363,12 @@ export const ES_UI: LocaleUi = {
     selectDateToBook: 'Elegir {date} para Reservar',
     selectTomorrowToBook: 'Elegir Mañana ({date}) para Reservar',
     selectNextDayToBook: 'Elegir Día Siguiente para Reservar',
-    continueToPayment: 'Continuar al Pago · {price}',
+    continueToPayment: 'Continuar al Pago Oficial del Socio →',
+    officialBookingPartnerLabel: 'Socio Oficial de Reservas:',
+    partnerCheckoutHeading: 'Pago Seguro con Socio Oficial',
+    sslEncryptedBadge: 'Cifrado SSL de 256 bits',
+    partnerCheckoutReassurance:
+      'Completarás tu pago de forma segura a través de nuestro Socio Oficial (GetYourGuide / Tiqets). Mismo precio oficial, cero cargos extra y entrada móvil al instante.',
     redirectTitle: 'Redirección al Pago Seguro del Socio',
     redirectResponsibilityMessage:
       'Estás siendo redirigido a la página de pago segura de nuestro socio oficial. El procesamiento del pago y la responsabilidad de la transacción corresponden exclusivamente al proveedor asociado.',

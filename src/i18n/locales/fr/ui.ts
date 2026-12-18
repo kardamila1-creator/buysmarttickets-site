@@ -128,6 +128,9 @@ export const FR_UI: LocaleUi = {
     cookiePolicyLink: 'Politique de Cookies',
     termsOfUseLink: 'Conditions d’Utilisation',
     cookieSettingsLink: 'Paramètres des Cookies',
+    officialPartnersHeading: 'Partenaires Billetterie Officiels',
+    officialPartnersHighlights:
+      'Revendeur Agréé • Billets Mobiles Instantanés • Support 24/7',
     copyright:
       '© 2026 BuySmartTickets.com · Tous droits réservés · 36 Destinations Mondiales',
   },
@@ -359,7 +362,12 @@ export const FR_UI: LocaleUi = {
     selectDateToBook: 'Choisir {date} pour réserver',
     selectTomorrowToBook: 'Choisir demain ({date}) pour réserver',
     selectNextDayToBook: 'Choisir le jour suivant pour réserver',
-    continueToPayment: 'Continuer vers le Paiement · {price}',
+    continueToPayment: 'Continuer vers le Paiement Partenaire Officiel →',
+    officialBookingPartnerLabel: 'Partenaire de Réservation Officiel :',
+    partnerCheckoutHeading: 'Paiement Sécurisé via Partenaire Officiel',
+    sslEncryptedBadge: 'Chiffrement SSL 256 bits',
+    partnerCheckoutReassurance:
+      'Vous finalisez votre paiement en toute sécurité via notre Partenaire Officiel (GetYourGuide / Tiqets). Même tarif officiel, zéro frais caché et billet mobile immédiat.',
     redirectTitle: 'Redirection vers le Paiement Partenaire Sécurisé',
     redirectResponsibilityMessage:
       'Vous êtes redirigé vers la page de paiement sécurisée de notre partenaire officiel. Le traitement du paiement et la responsabilité de la transaction incombent exclusivement au fournisseur partenaire.',

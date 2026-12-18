@@ -183,6 +183,8 @@ export interface LocaleUi {
     cookiePolicyLink: string;
     termsOfUseLink: string;
     cookieSettingsLink: string;
+    officialPartnersHeading: string;
+    officialPartnersHighlights: string;
     copyright: string;
   };
   cityDetail: {
@@ -297,6 +299,10 @@ export interface LocaleUi {
     selectTomorrowToBook: string; // uses {date}
     selectNextDayToBook: string;
     continueToPayment: string; // uses {price}
+    officialBookingPartnerLabel: string;
+    partnerCheckoutHeading: string;
+    sslEncryptedBadge: string;
+    partnerCheckoutReassurance: string;
     trustInstantTicket: string;
     trustOfficialCheckout: string;
     trustFreeCancellation: string;

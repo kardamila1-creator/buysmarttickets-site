@@ -32,7 +32,6 @@ import type {
   AttractionItem,
   CityData,
   EvaluatedOffer,
-  PaymentMethodId,
   TicketOptionTier,
 } from '../types';
 import { recordFunnelEvent } from '../utils/analytics';
@@ -59,6 +58,10 @@ import {
 } from '../utils/seo';
 import { LandmarkVisual } from './LandmarkArtwork';
 import type { LegalTab } from './LegalModal';
+import {
+  OfficialPartnerHeroPill,
+  OrderSummaryTrustCard,
+} from './PartnerTrustBadges';
 import ProductFaq from './ProductFaq';
 import { SafeParenText } from './SafeParenText';
 import { SeoHead } from './SeoHead';
@@ -90,13 +93,6 @@ const CATEGORIES: Array<'All' | AttractionCategory> = [
   'Events & Tours',
   'City Passes',
 ];
-
-function formatSupportedPayments(
-  methods: PaymentMethodId[],
-  paymentLabels: LocaleUi['modal']['paymentMethods']
-): string {
-  return methods.map((m) => paymentLabels[m]).join(' · ');
-}
 
 function toMinutesOfDay(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
@@ -815,7 +811,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <SafeParenText text={headlineText} />
                 </h1>
 
-                <p className="mt-2 text-sm font-bold text-amber-200 wrap-break-word sm:text-base">
+                <OfficialPartnerHeroPill
+                  label={ui.modal.officialBookingPartnerLabel}
+                />
+
+                <p className="mt-3 text-sm font-bold text-amber-200 wrap-break-word sm:text-base">
                   <SafeParenText text={attraction.subtitle} />
                 </p>
 
@@ -1451,12 +1451,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 {ui.modal.currencyDisclaimer}
               </p>
 
-              <div className="mt-3 text-[11px] font-medium text-slate-500">
-                {ui.modal.directPartnerCheckout}{' '}
-                {formatSupportedPayments(
-                  winner.partner.paymentMethods,
-                  ui.modal.paymentMethods
-                )}
+              <div className="mt-3">
+                <OrderSummaryTrustCard
+                  heading={ui.modal.partnerCheckoutHeading}
+                  sslLabel={ui.modal.sslEncryptedBadge}
+                  reassuranceText={ui.modal.partnerCheckoutReassurance}
+                />
               </div>
 
               <div className="mt-4">
@@ -1558,6 +1558,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       }}
                       className="flex min-h-[50px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm hover:bg-[#E04812] transition-colors whitespace-normal wrap-break-word"
                     >
+                      <Lock className="h-4 w-4 shrink-0" aria-hidden="true" />
                       <span>
                         <SafeParenText
                           text={formatTemplate(ui.modal.continueToPayment, {
@@ -1565,7 +1566,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           })}
                         />
                       </span>
-                      <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
                     </button>
                   </>
                 )}

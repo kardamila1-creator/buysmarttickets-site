@@ -128,6 +128,9 @@ export const DE_UI: LocaleUi = {
     cookiePolicyLink: 'Cookie-Richtlinie',
     termsOfUseLink: 'Nutzungsbedingungen',
     cookieSettingsLink: 'Cookie-Einstellungen',
+    officialPartnersHeading: 'Offizielle Ticket-Partner',
+    officialPartnersHighlights:
+      'Autorisierter Anbieter • Sofortige Mobile-Tickets • 24/7 Support',
     copyright:
       '© 2026 BuySmartTickets.com · Alle Rechte vorbehalten · 36 Reiseziele weltweit',
   },
@@ -359,7 +362,12 @@ export const DE_UI: LocaleUi = {
     selectDateToBook: '{date} wählen zum Buchen',
     selectTomorrowToBook: 'Morgen ({date}) wählen zum Buchen',
     selectNextDayToBook: 'Nächsten Tag wählen zum Buchen',
-    continueToPayment: 'Weiter zur Zahlung · {price}',
+    continueToPayment: 'Weiter zum Offiziellen Partner-Checkout →',
+    officialBookingPartnerLabel: 'Offizieller Buchungspartner:',
+    partnerCheckoutHeading: 'Sicherer Checkout über Offiziellen Partner',
+    sslEncryptedBadge: '256-Bit-SSL-Verschlüsselung',
+    partnerCheckoutReassurance:
+      'Sie schließen Ihre Zahlung sicher über unseren offiziellen Partner (GetYourGuide / Tiqets) ab. Gleicher offizieller Preis, null Zusatzgebühren & sofortiges Handyticket.',
     redirectTitle: 'Weiterleitung zum Sicheren Partner-Checkout',
     redirectResponsibilityMessage:
       'Sie werden auf die sichere Zahlungsseite unseres offiziellen Partners weitergeleitet. Die Zahlungsabwicklung und die Verantwortung für die Transaktion liegen ausschließlich beim Partneranbieter.',
