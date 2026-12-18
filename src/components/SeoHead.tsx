@@ -23,7 +23,50 @@ interface SeoHeadProps {
 
 const DEFAULT_OG_IMAGE_PATH =
   '/src/assets/images/hero_europe_travel_1796381221040.jpg';
-const MERCHANT_COUNTRIES = ['GR', 'ES', 'DE', 'FR', 'IT', 'GB', 'US'];
+
+// ============================================================================
+// Merchant Listing Structured Data Configuration (Adjust values as needed)
+// ============================================================================
+// Shipping destination countries (ISO 3166-1 alpha-2 codes: CY, GR, etc.)
+const SHIPPING_COUNTRIES = ['CY', 'GR'];
+const SHIPPING_CURRENCY = 'EUR';
+// Placeholder shipping cost & delivery times (replace 0 with exact values if physical shipping applies)
+const SHIPPING_RATE_VALUE = 0;
+const HANDLING_TIME_MIN_DAYS = 0;
+const HANDLING_TIME_MAX_DAYS = 0;
+const TRANSIT_TIME_MIN_DAYS = 0;
+const TRANSIT_TIME_MAX_DAYS = 0;
+
+// Merchant return policy settings (adjust return days/method/fees to match your exact policy)
+const RETURN_POLICY_COUNTRIES = SHIPPING_COUNTRIES;
+const RETURN_POLICY_CATEGORY =
+  'https://schema.org/MerchantReturnFiniteReturnWindow';
+const RETURN_POLICY_DAYS = 14;
+const RETURN_METHOD = 'https://schema.org/ReturnByMail';
+const RETURN_FEES = 'https://schema.org/ReturnFeesCustomerResponsibility';
+
+// Fallback ISO 8601 date when a product has no explicit start/update date field
+const FALLBACK_OFFER_VALID_FROM = new Date().toISOString().split('T')[0];
+
+type AttractionWithOptionalDates = AttractionItem & {
+  validFrom?: string;
+  saleStartDate?: string;
+  updatedAt?: string;
+  createdAt?: string;
+};
+
+function resolveOfferValidFrom(attraction: AttractionItem): string {
+  const withDates = attraction as AttractionWithOptionalDates;
+  const candidate =
+    withDates.validFrom ||
+    withDates.saleStartDate ||
+    withDates.updatedAt ||
+    withDates.createdAt;
+  if (typeof candidate === 'string' && candidate.trim()) {
+    return candidate.trim();
+  }
+  return FALLBACK_OFFER_VALID_FROM;
+}
 
 function resolveImageUrl(imagePath?: string): string {
   const path = imagePath || DEFAULT_OG_IMAGE_PATH;
@@ -207,18 +250,13 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
     if (activeCity && activeAttraction) {
       const partnerCurrency = getPartnerCurrency(activeCity.region);
-      const bestOffer = getAttractionLowestOffer(
-        activeCity,
-        activeAttraction,
-        partnerCurrency,
-        locale
-      );
       const resolvedPriceEur = resolveOfferPriceEur(
         activeCity,
         activeAttraction,
         partnerCurrency,
         locale
       );
+      const offerValidFrom = resolveOfferValidFrom(activeAttraction);
       const isTour = activeAttraction.category === 'Events & Tours';
       const cityUrl = buildCanonicalUrl(locale, activeCity.id);
 
@@ -228,6 +266,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               '@type': 'Offer',
               priceCurrency: 'EUR',
               price: String(resolvedPriceEur),
+              validFrom: offerValidFrom,
               priceValidUntil: '2027-12-31',
               availability: 'https://schema.org/InStock',
               url: pageUrl,
@@ -239,55 +278,46 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             }
           : undefined;
 
-      const productOfferSchema =
-        bestOffer && baseOfferSchema
-          ? {
-              ...baseOfferSchema,
-              shippingDetails: {
-                '@type': 'OfferShippingDetails',
-                shippingRate: {
-                  '@type': 'MonetaryAmount',
-                  value: 0,
-                  currency: 'EUR',
+      const productOfferSchema = baseOfferSchema
+        ? {
+            ...baseOfferSchema,
+            shippingDetails: {
+              '@type': 'OfferShippingDetails',
+              shippingRate: {
+                '@type': 'MonetaryAmount',
+                value: SHIPPING_RATE_VALUE,
+                currency: SHIPPING_CURRENCY,
+              },
+              shippingDestination: {
+                '@type': 'DefinedRegion',
+                addressCountry: SHIPPING_COUNTRIES,
+              },
+              deliveryTime: {
+                '@type': 'ShippingDeliveryTime',
+                handlingTime: {
+                  '@type': 'QuantitativeValue',
+                  minValue: HANDLING_TIME_MIN_DAYS,
+                  maxValue: HANDLING_TIME_MAX_DAYS,
+                  unitCode: 'DAY',
                 },
-                shippingDestination: {
-                  '@type': 'DefinedRegion',
-                  addressCountry: MERCHANT_COUNTRIES,
-                },
-                deliveryTime: {
-                  '@type': 'ShippingDeliveryTime',
-                  handlingTime: {
-                    '@type': 'QuantitativeValue',
-                    minValue: 0,
-                    maxValue: 0,
-                    unitCode: 'DAY',
-                  },
-                  transitTime: {
-                    '@type': 'QuantitativeValue',
-                    minValue: 0,
-                    maxValue: 0,
-                    unitCode: 'DAY',
-                  },
+                transitTime: {
+                  '@type': 'QuantitativeValue',
+                  minValue: TRANSIT_TIME_MIN_DAYS,
+                  maxValue: TRANSIT_TIME_MAX_DAYS,
+                  unitCode: 'DAY',
                 },
               },
-              hasMerchantReturnPolicy: bestOffer.offer.freeCancellation
-                ? {
-                    '@type': 'MerchantReturnPolicy',
-                    applicableCountry: MERCHANT_COUNTRIES,
-                    returnPolicyCategory:
-                      'https://schema.org/MerchantReturnFiniteReturnWindow',
-                    merchantReturnDays: 1,
-                    returnMethod: 'https://schema.org/ReturnByMail',
-                    returnFees: 'https://schema.org/FreeReturn',
-                  }
-                : {
-                    '@type': 'MerchantReturnPolicy',
-                    applicableCountry: MERCHANT_COUNTRIES,
-                    returnPolicyCategory:
-                      'https://schema.org/MerchantReturnNotPermitted',
-                  },
-            }
-          : undefined;
+            },
+            hasMerchantReturnPolicy: {
+              '@type': 'MerchantReturnPolicy',
+              applicableCountry: RETURN_POLICY_COUNTRIES,
+              returnPolicyCategory: RETURN_POLICY_CATEGORY,
+              merchantReturnDays: RETURN_POLICY_DAYS,
+              returnMethod: RETURN_METHOD,
+              returnFees: RETURN_FEES,
+            },
+          }
+        : undefined;
 
       const attractionNode = isTour
         ? {
