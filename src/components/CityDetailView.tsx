@@ -57,7 +57,6 @@ import {
   stripTrailingAttractionModifiers,
 } from '../utils/seo';
 import { LandmarkVisual } from './LandmarkArtwork';
-import type { LegalTab } from './LegalModal';
 import {
   OfficialPartnerHeroPill,
   OrderSummaryTrustCard,
@@ -83,7 +82,6 @@ interface CityDetailViewProps {
   onBack: () => void;
   onSelectCity?: (cityId: string) => void;
   onAttractionChange?: (attractionId: string | null) => void;
-  onOpenLegal: (tab: LegalTab) => void;
 }
 
 const CATEGORIES: Array<'All' | AttractionCategory> = [
@@ -326,7 +324,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   onBack,
   onSelectCity,
   onAttractionChange,
-  onOpenLegal,
 }) => {
   const intlLocale = LOCALE_META[locale].intlLocale;
   const [categoryFilter, setCategoryFilter] = useState<'All' | AttractionCategory>(
@@ -350,7 +347,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     partnerName: string;
     url: string;
     price: string;
-    promoHint?: string;
     secondsLeft: number;
     ready: boolean;
   } | null>(null);
@@ -784,7 +780,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         {/* Dedicated Attraction Hero */}
         <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B6B] via-[#0055E6] to-[#0088FF] text-white">
           <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8 lg:py-10">
-            <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12 lg:gap-8">
+            <div className="grid grid-cols-1 items-center gap-5 lg:grid-cols-12 lg:gap-8">
               <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
                 <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1.5 text-xs font-semibold">
                   <span className="text-amber-300 wrap-break-word">
@@ -843,7 +839,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
 
               <div className="lg:col-span-5">
-                <div className="h-40 overflow-hidden rounded-2xl border border-white/25 shadow-xl sm:h-52 lg:h-full lg:min-h-[240px]">
+                <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/25 shadow-xl">
                   <LandmarkVisual city={city} className="h-full w-full" priority />
                 </div>
               </div>
@@ -1371,31 +1367,46 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 </div>
               </dl>
 
-              {/* Prominent Total Price Highlight */}
-              <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3.5">
-                <div className="mb-2.5 flex items-center justify-between gap-2 border-b border-blue-200/80 pb-2 text-sm font-semibold text-[#0B132B] tabular-nums">
+              {/* Prominent Total Price Highlight & Compact Currency Estimator */}
+              <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50/80 px-4 py-3">
+                <div className="flex items-center justify-between gap-2 border-b border-blue-200/70 pb-2 text-xs font-semibold text-[#0B132B] tabular-nums">
                   <span className="font-mono">
                     {cardGuestCount} {adultWord} ×{' '}
                     {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
                   </span>
-                  <span className="text-xs font-bold text-[#0F2B6B]">
+                  <span className="font-mono font-bold text-[#0F2B6B]">
                     = {formattedTotalPrice}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-end justify-between gap-3">
-                  <div className="min-w-0">
-                    <div className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]">
+                <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2.5">
+                  <div className="flex min-w-0 flex-wrap items-center gap-2">
+                    <label
+                      htmlFor={`modal-currency-select-${attraction.id}`}
+                      className="text-xs font-extrabold uppercase tracking-wide text-[#0F2B6B]"
+                    >
                       <SafeParenText text={ui.modal.totalPriceLabel} />
-                    </div>
-                    <div className="mt-1 text-[10px] font-bold uppercase tracking-wide text-[#0066FF] wrap-break-word">
-                      <SafeParenText
-                        text={formatTemplate(ui.modal.chargedInPartnerCurrency, {
-                          currency: partnerCurrency,
-                        })}
-                      />
-                    </div>
+                    </label>
+                    <select
+                      id={`modal-currency-select-${attraction.id}`}
+                      value={displayCurrency}
+                      onChange={(e) =>
+                        setDisplayCurrency(e.target.value as DisplayCurrency)
+                      }
+                      title={ui.modal.currencyDisclaimer}
+                      aria-label={formatTemplate(ui.modal.convertCurrencyAria, {
+                        title: attraction.title,
+                      })}
+                      className="h-9 cursor-pointer rounded-md border border-blue-200 bg-white px-2 font-mono text-xs font-bold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
+                    >
+                      {CURRENCY_OPTIONS.map((curr) => (
+                        <option key={curr.code} value={curr.code}>
+                          {curr.optionLabel}
+                        </option>
+                      ))}
+                    </select>
                   </div>
+
                   <div className="text-right shrink-0">
                     {originalTotal && (
                       <div className="font-mono text-sm text-slate-500 line-through opacity-60 tabular-nums">
@@ -1408,34 +1419,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </div>
                 </div>
 
-                {/* Currency Converter Selector & Indicative Estimate */}
-                <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-blue-200/80 pt-2.5">
-                  <div className="flex min-w-0 flex-wrap items-center gap-2">
-                    <label
-                      htmlFor={`modal-currency-select-${attraction.id}`}
-                      className="text-[11px] font-semibold text-slate-600"
-                    >
-                      {ui.modal.estimateInLabel}
-                    </label>
-                    <select
-                      id={`modal-currency-select-${attraction.id}`}
-                      value={displayCurrency}
-                      onChange={(e) =>
-                        setDisplayCurrency(e.target.value as DisplayCurrency)
-                      }
-                      aria-label={formatTemplate(ui.modal.convertCurrencyAria, {
-                        title: attraction.title,
-                      })}
-                      className="min-h-[44px] max-w-full cursor-pointer rounded-md border border-blue-200 bg-white px-2.5 py-1.5 font-mono text-xs font-bold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
-                    >
-                      {CURRENCY_OPTIONS.map((curr) => (
-                        <option key={curr.code} value={curr.code}>
-                          {curr.optionLabel}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div className="font-mono text-xs font-bold text-[#0F2B6B] tabular-nums">
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] leading-snug text-slate-600">
+                  <span>{ui.modal.currencyDisclaimer}</span>
+                  <span className="font-mono font-bold text-[#0F2B6B] tabular-nums">
                     {formatApproxConverted(
                       totalNumeric,
                       partnerCurrency,
@@ -1443,19 +1429,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       ui.modal.approxPrefix,
                       intlLocale
                     )}
-                  </div>
+                  </span>
                 </div>
               </div>
-
-              <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
-                {ui.modal.currencyDisclaimer}
-              </p>
 
               <div className="mt-3">
                 <OrderSummaryTrustCard
                   heading={ui.modal.partnerCheckoutHeading}
-                  sslLabel={ui.modal.sslEncryptedBadge}
                   reassuranceText={ui.modal.partnerCheckoutReassurance}
+                  paymentMethodsAriaLabel={ui.modal.acceptedPaymentMethodsAria}
                 />
               </div>
 
@@ -1526,15 +1508,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </button>
                 ) : (
                   <>
-                    {resolvedModalBooking?.partner.promoHint && (
-                      <div
-                        role="note"
-                        className="mb-2.5 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-center text-xs font-semibold text-amber-950"
-                      >
-                        <Ticket className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
-                        <span>{resolvedModalBooking.partner.promoHint}</span>
-                      </div>
-                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -1551,7 +1524,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           partnerName: resolvedModalBooking.partner.name,
                           url: resolvedModalBooking.url,
                           price: formattedTotalPrice,
-                          promoHint: resolvedModalBooking.partner.promoHint,
                           secondsLeft: 2,
                           ready: false,
                         });
@@ -1762,7 +1734,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           <SafeParenText text={rel.durationBadge} />
                         </span>
                       </div>
-                      <h3 className="font-display mt-2 text-base font-bold text-[#0B132B] group-hover:text-[#0F2B6B]">
+                      <h3 className="font-display mt-2 line-clamp-2 text-base font-bold text-[#0B132B] group-hover:text-[#0F2B6B]">
                         <SafeParenText text={rel.title} />
                       </h3>
                       <p className="mt-1 text-xs leading-relaxed text-slate-600 line-clamp-2">
@@ -1856,16 +1828,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   }`}
                 />
               </div>
-
-              {redirectPending.promoHint && (
-                <div
-                  role="note"
-                  className="mt-3 flex items-center justify-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/90 px-3 py-2 text-xs font-semibold text-amber-950"
-                >
-                  <Ticket className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
-                  <span>{redirectPending.promoHint}</span>
-                </div>
-              )}
 
               <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                 <a
@@ -2017,7 +1979,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       {/* Bright Sunlit City Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0F2B6B] via-[#0055E6] to-[#0088FF] text-white">
         <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
-          <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
+          <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-8">
             <div className="flex min-w-0 flex-col justify-center lg:col-span-7">
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-semibold text-amber-300">
                 <span>{city.country}</span>
@@ -2061,7 +2023,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="group h-52 overflow-hidden rounded-2xl border border-white/25 shadow-xl sm:h-68 lg:h-full lg:min-h-[260px]">
+              <div className="group aspect-video w-full overflow-hidden rounded-2xl border border-white/25 shadow-xl">
                 <LandmarkVisual city={city} className="h-full w-full" priority />
               </div>
             </div>
@@ -2111,31 +2073,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           </div>
         </div>
 
-        {/* Curated Essentials & Affiliate Disclosure Banner */}
-        <div className="mt-6 rounded-2xl border border-blue-200/80 bg-blue-50/70 px-4 py-4 text-sm text-[#0F2B6B] sm:px-5">
-          <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-5 w-5 text-[#0066FF] shrink-0" aria-hidden="true" />
-            <div className="min-w-0 flex-1">
-              <h2
-                id="city-attractions-heading"
-                className="font-display text-base font-bold text-[#0F2B6B] break-words sm:text-lg"
-              >
-                {formatTemplate(ui.cityDetail.curatedHeading, { city: city.name })}
-              </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-700 break-words sm:text-sm">
-                {ui.cityDetail.curatedBodyPrefix}{' '}
-                <strong>{ui.cityDetail.affiliateDisclosureStrong}</strong>{' '}
-                {ui.cityDetail.curatedBodyDisclosure}{' '}
-                <button
-                  type="button"
-                  onClick={() => onOpenLegal('disclaimer')}
-                  className="inline-flex min-h-[44px] cursor-pointer items-center text-left font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F]"
-                >
-                  {ui.cityDetail.readDisclosureBtn}
-                </button>
-              </p>
-            </div>
-          </div>
+        {/* Clean City Attractions Section Header (Affiliate Disclosure resides in Footer) */}
+        <div className="mt-6 border-b border-slate-200 pb-4">
+          <h2
+            id="city-attractions-heading"
+            className="font-display text-lg font-extrabold tracking-tight text-[#0B132B] break-words sm:text-xl"
+          >
+            {formatTemplate(ui.cityDetail.curatedHeading, { city: city.name })}
+          </h2>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600 break-words sm:text-sm">
+            {ui.cityDetail.curatedBodyPrefix}
+          </p>
         </div>
 
         {/* Responsive Attraction Cards Grid */}
@@ -2230,27 +2178,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       }}
                       className="mt-3 block cursor-pointer text-left focus:outline-none focus-visible:underline"
                     >
-                      <h3 className="font-display text-base font-bold leading-snug text-[#0B132B] wrap-break-word group-hover:text-[#0F2B6B] sm:text-lg">
+                      <h3 className="font-display line-clamp-2 text-base font-bold leading-snug text-[#0B132B] wrap-break-word group-hover:text-[#0F2B6B] sm:text-lg">
                         <SafeParenText text={attraction.title} />
                       </h3>
                     </a>
 
-                    <p className="mt-1 text-xs font-semibold text-[#0F2B6B]/75 wrap-break-word">
+                    <p className="mt-1 line-clamp-1 text-xs font-semibold text-[#0F2B6B]/75 wrap-break-word">
                       <SafeParenText text={attraction.subtitle} />
                     </p>
 
-                    <p className="mt-2.5 text-sm leading-relaxed text-slate-600 wrap-break-word">
+                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 wrap-break-word">
                       <SafeParenText text={attraction.description} />
                     </p>
                   </div>
 
                   {/* Card Footer: Per-Adult Price & Action CTA */}
-                  {resolvedCardOption?.partner.promoHint && (
-                    <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/85 px-2.5 py-1.5 text-[11px] font-semibold text-amber-950">
-                      <Ticket className="h-3.5 w-3.5 shrink-0 text-amber-600" aria-hidden="true" />
-                      <span>{resolvedCardOption.partner.promoHint}</span>
-                    </div>
-                  )}
                   <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
                       <div className="text-[11px] font-semibold text-slate-600 wrap-break-word">

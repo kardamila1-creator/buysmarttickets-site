@@ -134,7 +134,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Disfruta cena tradicional, música en vivo y puentes iluminados entre las orillas europea y asiática',
   ],
   'istanbul-istanbul-tourist-pass': [
-    'Istanbul 3-Day All-Inclusive City Pass',
+    'Pase Urbano Estambul Todo Incluido 3 Días',
     '100+ lugares: Santa Sofía, Topkapi y cruceros',
     'Desbloquea acceso sin colas a palacios, museos y cruceros por el Bósforo con un pase QR móvil',
   ],

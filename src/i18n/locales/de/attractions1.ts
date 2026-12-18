@@ -148,7 +148,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Direkt neben dem Topkapi-Palastgarten mit über einer Million Funden aus Troja, Babylon und Ephesos',
   ],
   'istanbul-sapphire-observation-deck': [
-    'Istanbul Sapphire 360° Sky Deck + Skyride 4D',
+    'Istanbul Sapphire 360°-Aussichtsplattform + Skyride 4D',
     '236 Meter hohe Glasterrasse & Hubschraubersimulation',
     'Blicken Sie von Istanbuls Wolkenkratzerterrasse in Levent gleichzeitig über zwei Kontinente',
   ],
@@ -283,7 +283,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-disneyland-paris': [
     'Disneyland Paris – Datierbares 1-Tag- / 2-Parks-Ticket',
-    'Disneyland Park & Walt Disney Studios Park',
+    'Disneyland Park & Walt Disney Studios Freizeitpark',
     'Scannen Sie Ihr Smartphone-Ticket direkt am Drehkreuz für Dornröschenschloss und Avengers Campus',
   ],
   'paris-moulin-rouge-show': [
@@ -416,7 +416,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Reservierter Zeiteinlass in Gaudís farbenfrohen Hügelpark mit Weitblick über Barcelona und das Mittelmeer',
   ],
   'barcelona-casa-batllo': [
-    'Casa Batlló 10D Gaudí Dome Experience',
+    'Casa Batlló 10D Gaudí-Kuppel Erlebnis',
     'Blue Priority Einlass mit smartem AR-Tablet',
     'Entdecken Sie das drachenschuppige Haus des Modernisme am Passeig de Gràcia mit Augmented-Reality-Räumen',
   ],
@@ -457,7 +457,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'barcelona-barcelona-turbopass': [
     'Barcelona 3-Tage City Pass + Metro',
-    'Sagrada Família, Park Güell, Casa Batlló & Hop-on Bus',
+    'Sagrada Família, Park Güell, Casa Batlló & Sightseeing-Bus',
     'Bündeln Sie Gaudís Top-Sehenswürdigkeiten, Hafenrundfahrten und Nahverkehr bequem auf einem Mobile-Pass',
   ],
   'barcelona-mnac-montjuic': [

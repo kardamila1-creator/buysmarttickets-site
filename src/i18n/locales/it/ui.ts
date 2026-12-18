@@ -57,11 +57,11 @@ export const IT_UI: LocaleUi = {
       athens: 'Acropoli',
       istanbul: 'Santa Sofia',
       london: 'Big Ben & Torre',
-      paris: 'Eiffel & Louvre',
+      paris: 'Torre Eiffel & Louvre',
       rome: 'Colosseo & Vaticano',
       barcelona: 'Sagrada Família',
       'new-york': 'Empire State & Libertà',
-      tokyo: 'Shibuya & TeamLab',
+      tokyo: 'Shibuya e teamLab',
     },
   },
   citiesGrid: {
@@ -124,13 +124,15 @@ export const IT_UI: LocaleUi = {
     instantMobileEntry: 'Ingresso Mobile Immediato',
     legalNavAriaLabel: 'Informative legali e conformità',
     legalDisclaimerLink: 'Note Legali',
-    privacyPolicyLink: 'Privacy Policy (GDPR)',
-    cookiePolicyLink: 'Cookie Policy',
+    privacyPolicyLink: 'Informativa sulla Privacy (GDPR)',
+    cookiePolicyLink: 'Informativa sui Cookie',
     termsOfUseLink: 'Termini d’Uso',
     cookieSettingsLink: 'Impostazioni Cookie',
     officialPartnersHeading: 'Partner Ufficiali di Biglietteria',
     officialPartnersHighlights:
       'Rivenditore Autorizzato • Biglietti Mobile Immediati • Supporto 24/7',
+    condensedDisclaimer:
+      'Piattaforma indipendente di confronto e affiliazione senza costi aggiuntivi per te. Prenotazioni, biglietti e rimborsi sono gestiti direttamente dal partner ufficiale al checkout.',
     copyright:
       '© 2026 BuySmartTickets.com · Tutti i diritti riservati · 36 Destinazioni nel Mondo',
   },
@@ -350,8 +352,7 @@ export const IT_UI: LocaleUi = {
     estimateInLabel: 'Stima in:',
     convertCurrencyAria: 'Converti valuta del totale per {title}',
     approxPrefix: 'Circa',
-    currencyDisclaimer:
-      'Il pagamento viene elaborato nella valuta del partner. Gli importi convertiti sono indicativi e il prezzo finale sulla pagina del partner può variare lievemente per cambio o imposte locali.',
+    currencyDisclaimer: 'Stima indicativa; addebito nella valuta del partner',
     directPartnerCheckout: 'Checkout Diretto Partner:',
     paymentMethods: {
       card: 'Carta',
@@ -365,9 +366,9 @@ export const IT_UI: LocaleUi = {
     continueToPayment: 'Continua al Checkout Ufficiale del Partner →',
     officialBookingPartnerLabel: 'Partner Ufficiale di Prenotazione:',
     partnerCheckoutHeading: 'Checkout Sicuro tramite Partner Ufficiale',
-    sslEncryptedBadge: 'Crittografia SSL a 256 bit',
     partnerCheckoutReassurance:
       'Completerai il pagamento in totale sicurezza tramite il nostro Partner Ufficiale (GetYourGuide / Tiqets). Stesso prezzo ufficiale, zero costi extra e biglietto mobile immediato.',
+    acceptedPaymentMethodsAria: 'Metodi di pagamento accettati',
     redirectTitle: 'Reindirizzamento al Pagamento Sicuro del Partner',
     redirectResponsibilityMessage:
       'Verrai reindirizzato alla pagina di pagamento sicura del nostro partner ufficiale. L’elaborazione del pagamento e la responsabilità della transazione spettano esclusivamente al fornitore partner.',
@@ -459,8 +460,8 @@ export const IT_UI: LocaleUi = {
     ariaLabel: 'Preferenze cookie',
     message:
       'Utilizziamo cookie essenziali e di riferimento per assicurare il funzionamento del sito e mostrare le attuali tariffe ufficiali dei partner.',
-    cookiePolicy: 'Cookie Policy',
-    privacyPolicy: 'Privacy Policy',
+    cookiePolicy: 'Informativa sui Cookie',
+    privacyPolicy: 'Informativa sulla Privacy',
     cookieSettingsBtn: 'Impostazioni Cookie',
     essentialOnly: 'Solo Essenziali',
     acceptContinue: 'Accetta Tutti',
@@ -490,8 +491,8 @@ export const IT_UI: LocaleUi = {
     effectiveDate: 'In vigore: Dicembre 2026 · buysmarttickets.com',
     tabs: {
       disclaimer: 'Note Legali & Affiliazione',
-      privacy: 'Privacy Policy (GDPR)',
-      cookies: 'Cookie Policy',
+      privacy: 'Informativa sulla Privacy (GDPR)',
+      cookies: 'Informativa sui Cookie',
       terms: 'Termini d’Uso',
     },
     disclaimer: {
@@ -566,19 +567,15 @@ export const IT_UI: LocaleUi = {
     ],
     flexibleOpen: [
       'Mostra il biglietto QR mobile in qualsiasi momento durante l’apertura fino alle {openUntil} (ultimo ingresso {lastEntry}) considerando circa {range} di visita.',
-      'L’ingresso flessibile a orario libero ti consente di arrivare quando preferisci entro le {lastEntry}, dedicando in media {range} all’esperienza.',
-      'Nessuna fascia oraria vincolante: scansiona il biglietto su smartphone all’ingresso fino alle {lastEntry} e prenditi {range} con calma.',
+      'L’ingresso flessibile ti consente di arrivare prima delle {lastEntry}, dedicando in media {range} all’esperienza.',
     ],
     eventsAndTours: [
-      'Seleziona l’orario di partenza preferito per il check-in mobile confermato e metti in conto circa {range} per l’intera esperienza.',
-      'Prenota in anticipo l’orario esatto con conferma e-ticket immediata; la durata tipica è di {range}.',
+      'Seleziona l’orario di partenza preferito per il check-in mobile confermato e metti in conto circa {range}.',
       'Il voucher digitale conferma orario di partenza e punto d’incontro per una durata complessiva di circa {range}.',
     ],
     timedEntry: [
-      'La scelta di una fascia oraria dedicata velocizza l’ingresso evitando le file in biglietteria; la maggior parte dei visitatori trascorre {range} all’interno.',
+      'Conferma online la tua fascia oraria per un accesso fluido; la maggior parte dei visitatori trascorre {range} all’interno.',
       'Metti in conto circa {range} per la visita e mostra il biglietto QR mobile direttamente al varco orario.',
-      'L’ingresso orario prenotato assicura un accesso ordinato: calcola circa {range} per ammirare tutte le sezioni principali.',
-      'La consegna immediata su smartphone ti permette di raggiungere direttamente la coda dell’orario scelto e goderti {range} senza fretta.',
     ],
     rangePhrases: {
       '30 mins': '30 minuti',

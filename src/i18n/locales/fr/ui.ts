@@ -57,11 +57,11 @@ export const FR_UI: LocaleUi = {
       athens: 'Acropole',
       istanbul: 'Sainte-Sophie',
       london: 'Big Ben & Tour',
-      paris: 'Eiffel & Louvre',
+      paris: 'Tour Eiffel & Louvre',
       rome: 'Colisée & Vatican',
       barcelona: 'Sagrada Família',
       'new-york': 'Empire State & Liberté',
-      tokyo: 'Shibuya & TeamLab',
+      tokyo: 'Shibuya & teamLab',
     },
   },
   citiesGrid: {
@@ -131,6 +131,8 @@ export const FR_UI: LocaleUi = {
     officialPartnersHeading: 'Partenaires Billetterie Officiels',
     officialPartnersHighlights:
       'Revendeur Agréé • Billets Mobiles Instantanés • Support 24/7',
+    condensedDisclaimer:
+      'Plateforme indépendante de comparaison et d’affiliation sans frais supplémentaires pour vous. Les réservations, billets et remboursements sont gérés directement par le partenaire officiel.',
     copyright:
       '© 2026 BuySmartTickets.com · Tous droits réservés · 36 Destinations Mondiales',
   },
@@ -351,7 +353,7 @@ export const FR_UI: LocaleUi = {
     convertCurrencyAria: 'Convertir le total pour {title}',
     approxPrefix: 'Env.',
     currencyDisclaimer:
-      'Le paiement s’effectue dans la devise de notre partenaire. Les montants convertis sont indicatifs et le prix final peut légèrement varier selon le taux de change ou les taxes locales.',
+      'Estimation indicative ; facturation dans la devise du partenaire',
     directPartnerCheckout: 'Paiement Partenaire Direct :',
     paymentMethods: {
       card: 'Carte',
@@ -365,9 +367,9 @@ export const FR_UI: LocaleUi = {
     continueToPayment: 'Continuer vers le Paiement Partenaire Officiel →',
     officialBookingPartnerLabel: 'Partenaire de Réservation Officiel :',
     partnerCheckoutHeading: 'Paiement Sécurisé via Partenaire Officiel',
-    sslEncryptedBadge: 'Chiffrement SSL 256 bits',
     partnerCheckoutReassurance:
       'Vous finalisez votre paiement en toute sécurité via notre Partenaire Officiel (GetYourGuide / Tiqets). Même tarif officiel, zéro frais caché et billet mobile immédiat.',
+    acceptedPaymentMethodsAria: 'Moyens de paiement acceptés',
     redirectTitle: 'Redirection vers le Paiement Partenaire Sécurisé',
     redirectResponsibilityMessage:
       'Vous êtes redirigé vers la page de paiement sécurisée de notre partenaire officiel. Le traitement du paiement et la responsabilité de la transaction incombent exclusivement au fournisseur partenaire.',
@@ -566,19 +568,15 @@ export const FR_UI: LocaleUi = {
     ],
     flexibleOpen: [
       'Présentez votre billet QR mobile à tout moment pendant l’ouverture jusqu’à {openUntil} (dernière entrée {lastEntry}) et prévoyez environ {range} sur place.',
-      'L’entrée libre en journée vous permet d’arriver selon votre planning avant {lastEntry} ; comptez généralement {range} de visite.',
-      'Aucun créneau fixe requis — scannez votre billet smartphone jusqu’à {lastEntry} et prenez {range} à votre propre rythme.',
+      'L’entrée libre vous permet d’arriver avant {lastEntry} ; comptez généralement {range} de visite.',
     ],
     eventsAndTours: [
-      'Sélectionnez votre créneau de départ préféré pour un enregistrement mobile confirmé et prévoyez environ {range} au total.',
-      'Réservez votre horaire exact à l’avance avec confirmation e-billet immédiate ; l’expérience dure généralement {range}.',
-      'Votre bon numérique confirme une heure de départ et les modalités de rendez-vous, pour environ {range} du début à la fin.',
+      'Sélectionnez votre créneau de départ préféré pour un enregistrement mobile confirmé et prévoyez environ {range}.',
+      'Votre bon numérique confirme une heure de départ précise pour environ {range} du début à la fin.',
     ],
     timedEntry: [
-      'Un créneau dédié accélère votre arrivée devant les files de billetterie ; la plupart des visiteurs consacrent {range} à la visite.',
+      'Confirmez votre créneau horaire en ligne pour une entrée fluide ; la plupart des visiteurs consacrent {range} à la visite.',
       'Prévoyez environ {range} sur place et présentez votre billet QR mobile directement à l’accès horodaté.',
-      'L’admission horodatée assure une entrée fluide — comptez {range} pour parcourir l’ensemble des espaces principaux.',
-      'L’envoi mobile instantané vous permet de rejoindre directement la file de votre créneau et de profiter de {range} sans précipitation.',
     ],
     rangePhrases: {
       '30 mins': '30 minutes',

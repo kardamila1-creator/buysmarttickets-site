@@ -131,6 +131,8 @@ export const ES_UI: LocaleUi = {
     officialPartnersHeading: 'Socios Oficiales de Entradas',
     officialPartnersHighlights:
       'Distribuidor Autorizado • Entradas Móviles al Instante • Soporte 24/7',
+    condensedDisclaimer:
+      'Plataforma independiente de comparación y afiliación sin coste adicional para ti. Las reservas, entradas y reembolsos los gestiona directamente el socio oficial en el pago.',
     copyright:
       '© 2026 BuySmartTickets.com · Todos los derechos reservados · 36 Destinos Mundiales',
   },
@@ -351,8 +353,7 @@ export const ES_UI: LocaleUi = {
     estimateInLabel: 'Estimación en:',
     convertCurrencyAria: 'Cambiar moneda estimada para {title}',
     approxPrefix: 'Aprox.',
-    currencyDisclaimer:
-      'El pago se procesa en la moneda de la pasarela de nuestro socio. Los importes convertidos son orientativos y el precio final puede variar ligeramente según el tipo de cambio o impuestos locales.',
+    currencyDisclaimer: 'Importe aproximado; cobro en la moneda del socio',
     directPartnerCheckout: 'Pago Directo en Socio Oficial:',
     paymentMethods: {
       card: 'Tarjeta',
@@ -366,9 +367,9 @@ export const ES_UI: LocaleUi = {
     continueToPayment: 'Continuar al Pago Oficial del Socio →',
     officialBookingPartnerLabel: 'Socio Oficial de Reservas:',
     partnerCheckoutHeading: 'Pago Seguro con Socio Oficial',
-    sslEncryptedBadge: 'Cifrado SSL de 256 bits',
     partnerCheckoutReassurance:
       'Completarás tu pago de forma segura a través de nuestro Socio Oficial (GetYourGuide / Tiqets). Mismo precio oficial, cero cargos extra y entrada móvil al instante.',
+    acceptedPaymentMethodsAria: 'Métodos de pago aceptados',
     redirectTitle: 'Redirección al Pago Seguro del Socio',
     redirectResponsibilityMessage:
       'Estás siendo redirigido a la página de pago segura de nuestro socio oficial. El procesamiento del pago y la responsabilidad de la transacción corresponden exclusivamente al proveedor asociado.',
@@ -436,24 +437,24 @@ export const ES_UI: LocaleUi = {
     heading: 'Preguntas Frecuentes',
     items: [
       {
-        question: '¿Cómo funciona BuySmartTickets.com para los viajeros?',
-        answer: 'Primero eliges tu ciudad de destino entre 36 ciudades clave y luego tu atracción. Tras nuestra investigación, mostramos siempre la Entrada Estándar de Adulto verificada de socios autorizados con tarifas oficiales. Al hacer clic en "Continuar al Pago", pasas directamente al checkout oficial del socio para recibir tu entrada QR al instante.',
+        question: '¿Estas entradas son tarifa Estándar Adulto? ¿Hay tarifas reducidas?',
+        answer: 'Todos los precios mostrados online cubren Entradas Estándar de Adulto verificadas con confirmación inmediata. Cuando un monumento ofrece tarifas reducidas para estudiantes o personas con discapacidad, es obligatorio presentar identificación o carné oficial vigente en el acceso.',
       },
       {
-        question: '¿Compro las entradas directamente en BuySmartTickets.com?',
-        answer: 'No. BuySmartTickets.com actúa exclusivamente como web independiente de comparación y afiliación. No procesamos pagos ni emitimos billetes directamente: la compra se realiza siempre en la web segura del socio oficial con Tarjeta, Apple Pay, Google Pay o PayPal.',
+        question: '¿Recibiré mis entradas inmediatamente en mi teléfono?',
+        answer: 'Sí. Justo tras completar tu compra en el checkout oficial del socio, recibirás tu entrada QR digital por correo electrónico y en tu móvil para escanearla directamente en la entrada sin imprimir.',
       },
       {
-        question: '¿Cómo seleccionan las opciones de entrada para cada atracción?',
-        answer: 'Revisamos socios autorizados para cada museo, monumento, evento y pase, mostrando tarifas oficiales verificadas de adultos con acceso móvil instantáneo.',
+        question: '¿Por qué BuySmartTickets muestra una tarifa seleccionada por atracción?',
+        answer: 'Evaluamos con antelación a socios oficiales autorizados para ofrecerte tarifas verificadas de socios con entrada móvil instantánea, evitando que pierdas tiempo comparando anuncios duplicados.',
       },
       {
-        question: '¿Hay comisiones ocultas por usar BuySmartTickets?',
-        answer: 'No. Usar BuySmartTickets.com es 100% gratuito. Podemos percibir una comisión de afiliado cuando completas una compra desde nuestros enlaces sin ningún recargo sobre el precio de tu entrada.',
+        question: '¿Cómo elijo entre Sin Colas, Audioguía o Tour Guiado?',
+        answer: 'Abre cualquier atracción, elige tu fecha y franja horaria en el Paso 1 y selecciona Acceso Rápido, Audioguía Digital o Tour Guiado en Vivo en el Paso 2 antes de pagar.',
       },
       {
-        question: '¿Qué pasa con entradas de estudiante, accesibilidad y cancelaciones?',
-        answer: 'Las tarifas online mostradas corresponden a Entradas Estándar de Adulto. Las reducciones para estudiantes o personas con discapacidad requieren documento acreditativo válido en taquilla. Las condiciones de cancelación y cambios se muestran antes de pagar en la página del socio.',
+        question: '¿Quién gestiona los pagos, cancelaciones y reembolsos?',
+        answer: 'BuySmartTickets.com es una guía independiente de comparación y afiliación. El pago seguro, la emisión de entradas y cualquier cambio o reembolso los gestiona directamente el socio oficial indicado antes del pago.',
       },
     ],
   },
@@ -567,19 +568,15 @@ export const ES_UI: LocaleUi = {
     ],
     flexibleOpen: [
       'Presenta tu ticket QR en cualquier momento dentro del horario hasta las {openUntil} (última entrada {lastEntry}) y calcula unos {range} en el recinto.',
-      'La entrada abierta flexible te permite llegar cuando prefieras antes de las {lastEntry}, con una duración media de {range}.',
-      'Sin horario fijo: escanea tu entrada en el acceso hasta las {lastEntry} y dedica {range} a tu propio ritmo.',
+      'La entrada abierta flexible te permite llegar antes de las {lastEntry}, con una duración media de {range}.',
     ],
     eventsAndTours: [
       'Selecciona tu hora de salida preferida para el registro móvil y reserva alrededor de {range} para la experiencia completa.',
-      'Asegura tu franja horaria por adelantado con confirmación instantánea; la actividad suele durar {range}.',
       'Tu bono digital confirma la hora de salida y punto de encuentro, con una duración aproximada de {range}.',
     ],
     timedEntry: [
-      'Elegir una hora reservada agiliza la llegada evitando colas en taquilla; la mayoría dedica {range} en el interior.',
+      'Confirma tu franja horaria online para una llegada fluida; la mayoría dedica {range} en el interior.',
       'Calcula aproximadamente {range} para tu visita y presenta tu código QR directamente en el acceso con hora.',
-      'La entrada con hora reservada mantiene un acceso fluido; dedica unos {range} para recorrer las secciones principales.',
-      'La entrega inmediata en el móvil te permite ir directo a la fila de tu turno y disfrutar {range} sin prisas.',
     ],
     rangePhrases: {
       '30 mins': '30 minutos',

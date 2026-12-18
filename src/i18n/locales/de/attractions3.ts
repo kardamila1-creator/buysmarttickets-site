@@ -52,7 +52,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'new-york-ny-citypass': [
     'New York CityPASS (5 Top-Attraktionen)',
-    'Empire State, AMNH, Top of the Rock, Liberty & 9/11',
+    'Empire State, Naturkundemuseum, Top of the Rock & Freiheitsstatue',
     'Sparen Sie 40 % bei fünf Pflichtzielen in New York mit 9 aufeinanderfolgenden Tagen Gültigkeit',
   ],
   'new-york-met-museum-pass': [
@@ -138,7 +138,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Reisen Sie 3 Tage lang mühelos zwischen Shinjuku, Shibuya, Asakusa und Ginza',
   ],
   'tokyo-mori-art-museum-deck': [
-    'Mori Art Museum & Tokyo City View (Roppongi Hills)',
+    'Mori Art Museum & Aussichtsplattform Tokyo City View',
     'Glaspanorama im 52. Stock gegenüber dem Tokyo Tower',
     'Kombinieren Sie zeitgenössische asiatische Kunst mit weiten Skyline-Blicken von Roppongi Hills',
   ],
@@ -227,7 +227,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // Singapore
   'singapore-gardens-by-bay': [
-    'Gardens by the Bay: Cloud Forest + Flower Dome',
+    'Gardens by the Bay: Cloud Forest & Flower Dome Kuppeln',
     'Sofort-QR zu Indoor-Wasserfall & Supertrees',
     'Spazieren Sie über nebelumhüllte Skywalks rund um den 35-m-Wolkenberg und seltene Mittelmeerblüten',
   ],
@@ -262,7 +262,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Staunen Sie vor dem 36 Meter breiten Panoramaglas vor Mantarochen und Leopardenhaien',
   ],
   'singapore-jewel-changi-canopy': [
-    'Jewel Changi Canopy Park + HSBC Rain Vortex Walk',
+    'Jewel Changi Canopy Park & Rain Vortex Wasserfallweg',
     'Himmelnetze, Heckenlabyrinth & Indoor-Regenwald',
     'Erkunden Sie Attraktionen auf Ebene 5 rund um den höchsten Indoor-Wasserfall der Welt',
   ],
@@ -278,7 +278,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'singapore-singapore-go-city': [
     'Singapore Go City All-Inclusive 2-Tage-Pass',
-    'Universal Studios, Gardens, SkyPark & Night Safari',
+    'Universal Studios, Botanische Kuppeln, SkyPark & Night Safari',
     'Schalten Sie über 40 Top-Attraktionen an Marina Bay, Mandai und Sentosa per QR-Scan frei',
   ],
   'singapore-asian-civilisations-museum': [
@@ -354,7 +354,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Besichtigen Sie eine ruhige Gartenoase voller Südostasien-Antiquitäten und handgewebter Thaiseide',
   ],
   'bangkok-ancient-city-erawan': [
-    'Ancient City (Muang Boran) + Erawan Museum',
+    'Freilichtpark Ancient City (Muang Boran) + Erawan-Museum',
     'Dreiköpfiger Riesenelefant & Königreich-Nachbauten',
     'Radeln oder fahren Sie per Golfcart vorbei an 120 maßstabsgetreuen Bauwerken Thailands',
   ],
@@ -493,7 +493,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Spazieren Sie durch Meerestunnel umgeben von Sandtigerhaien, Stachelrochen und bunten Korallenfischen',
   ],
   'sydney-harbour-bridge-climb': [
-    'Sydney Harbour Bridge Pylon Lookout & Museum',
+    'Sydney Harbour Bridge Pylon-Aussicht & Brückenmuseum',
     '200 Steinstufen hinauf im Südostpylon',
     'Genießen Sie freie 87-Meter-Aussicht direkt neben dem Stahlbogen ganz ohne komplettes Klettergeschirr',
   ],
@@ -503,7 +503,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Abfahrt ab Circular Quay oder Darling Harbour für ungestörte Hafen- und Skylinefotografie',
   ],
   'sydney-blue-mountains-day': [
-    'Blue Mountains, Three Sisters & Scenic World Tour',
+    'Blue Mountains, Three Sisters & Scenic World Tagestour',
     'All-Inclusive-Busausflug ab Sydney CBD',
     'Fahren Sie mit der steilsten Eisenbahn der Welt und Schwebebahnen über endlose Eukalyptustäler',
   ],
@@ -518,13 +518,13 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Treffen Sie Tasmanische Teufel, Salzwasserkrokodile und Kängurus nur Schritte vom Hafen entfernt',
   ],
   'sydney-sydney-hop-on-bus': [
-    'Sydney & Bondi Beach 24h Hop-On Hop-Off Bus',
+    'Sydney & Bondi Beach 24h Hop-On-Hop-Off Sightseeing-Bus',
     'Stadtroute + Küstenschleife bis Bondi Surf Pavilion',
     'Verbinden Sie Opernhaus, Darling Harbour und Bondi Beach mühelos im offenen Doppeldeckerbus',
   ],
   'sydney-sydney-go-city': [
     'Sydney Go City 3-Attraktionen-Explorer-Pass',
-    'Opera House, Taronga Zoo, Tower Eye & Big Bus',
+    'Opernhaus, Taronga Zoo, Tower Eye & Sightseeing-Bus',
     'Wählen Sie Ihre drei Lieblingsziele in Sydney und sparen Sie bis zu 40 % mit direktem QR-Scan',
   ],
   'sydney-australian-maritime-museum': [
@@ -637,7 +637,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // Marrakech
   'marrakech-majorelle-ysl': [
-    'Jardin Majorelle + Yves Saint Laurent Museum',
+    'Jardin Majorelle & Yves-Saint-Laurent-Museum',
     'Kobaltblauer Botanischer Garten & Couture-Galerien',
     'Zeitfenster-Eintritt in Marrakeschs ruhige Bambus- und Kakteen-Oase samt Berbermuseum und YSL-Schau',
   ],
@@ -806,7 +806,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Scannen Sie Ihren Handy-Barcode direkt am Drehkreuz für ganztägigen Film- und Backlot-Spaß',
   ],
   'los-angeles-warner-bros-studio': [
-    'Warner Bros. Studio Tour Hollywood',
+    'Warner Bros. Studio-Tour Hollywood',
     'Außenkulissen, Friends Central Perk & DC Universe',
     'Fahren Sie per Studiotram durch aktive Drehstudios in Burbank und Requisitenlager',
   ],
@@ -846,8 +846,8 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Unbegrenzte Tagesfahrten auf dem legendären Pier über dem Pazifik zwischen Malibu und Venice',
   ],
   'los-angeles-la-hop-on-bus': [
-    'Los Angeles 24h Hop-On Hop-Off Big Bus',
-    'Hollywood Blvd, Beverly Hills, Rodeo Drive & Santa Monica',
+    'Los Angeles 24h Hop-On-Hop-Off Sightseeing-Bus',
+    'Hollywood Boulevard, Beverly Hills, Rodeo Drive & Santa Monica',
     'Verbinden Sie L.A.s weitläufige Strände und Filmviertel stressfrei ganz ohne Mietwagen oder Parkplatzsuche',
   ],
   'los-angeles-la-go-city-pass': [
@@ -929,12 +929,12 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'toronto-toronto-hop-on-bus': [
     'Toronto 24h Hop-On Hop-Off Sightseeing-Bus',
-    'CN Tower, Distillery District, Kensington & Harbourfront',
+    'CN Tower, Distillery District, Kensington & Hafenpromenade',
     'Offene Doppeldeckerbus-Route durch Torontos beliebteste Viertel und Museen',
   ],
   'toronto-toronto-citypass': [
     'Toronto CityPASS (CN Tower + 4 Top-Attraktionen)',
-    'CN Tower, Ripley’s Aquarium, Casa Loma, ROM & Zoo',
+    'CN Tower, Ripley’s Aquarium, Casa Loma, ROM & Zoo Toronto',
     'Sparen Sie 38 % auf fünf Top-Familien- und Kulturziele Torontos volle 9 Tage lang',
   ],
   'toronto-bata-shoe-museum': [
@@ -958,7 +958,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Entdecken Sie Nordamerikas besterhaltenes Ensemble viktorianischer Brennereigebäude mit Guide',
   ],
   'toronto-st-lawrence-market-food': [
-    'St. Lawrence Market & Old Toronto Food Tasting Walk',
+    'St. Lawrence Market & Old Toronto Kulinarischer Rundgang',
     'Peameal-Bacon-Sandwiches, Butter Tarts & Käseproben',
     'Probieren Sie sechs beliebte kanadische Klassiker in Torontos 200 Jahre alter roter Markthalle',
   ],

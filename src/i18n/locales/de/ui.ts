@@ -60,8 +60,8 @@ export const DE_UI: LocaleUi = {
       paris: 'Eiffelturm & Louvre',
       rome: 'Kolosseum & Vatikan',
       barcelona: 'Sagrada Família',
-      'new-york': 'Empire State & Liberty',
-      tokyo: 'Shibuya & TeamLab',
+      'new-york': 'Empire State & Freiheitsstatue',
+      tokyo: 'Shibuya & teamLab',
     },
   },
   citiesGrid: {
@@ -131,6 +131,8 @@ export const DE_UI: LocaleUi = {
     officialPartnersHeading: 'Offizielle Ticket-Partner',
     officialPartnersHighlights:
       'Autorisierter Anbieter • Sofortige Mobile-Tickets • 24/7 Support',
+    condensedDisclaimer:
+      'Unabhängige Vergleichs- und Vermittlungsplattform ohne Mehrkosten für Sie. Buchungen, Tickets und Erstattungen werden direkt über den offiziellen Partner im Checkout abgewickelt.',
     copyright:
       '© 2026 BuySmartTickets.com · Alle Rechte vorbehalten · 36 Reiseziele weltweit',
   },
@@ -350,8 +352,7 @@ export const DE_UI: LocaleUi = {
     estimateInLabel: 'Schätzung in:',
     convertCurrencyAria: 'Gesamtpreis für {title} umrechnen',
     approxPrefix: 'Ca.',
-    currencyDisclaimer:
-      'Die Zahlung erfolgt in der Währung unseres Partners. Umgerechnete Beträge dienen der Orientierung; der Endpreis beim Partner kann durch aktuelle Wechselkurse oder lokale Steuern leicht abweichen.',
+    currencyDisclaimer: 'Unverbindliche Schätzung; Abrechnung in Partnerwährung',
     directPartnerCheckout: 'Direkter Partner-Checkout:',
     paymentMethods: {
       card: 'Karte',
@@ -365,9 +366,9 @@ export const DE_UI: LocaleUi = {
     continueToPayment: 'Weiter zum Offiziellen Partner-Checkout →',
     officialBookingPartnerLabel: 'Offizieller Buchungspartner:',
     partnerCheckoutHeading: 'Sicherer Checkout über Offiziellen Partner',
-    sslEncryptedBadge: '256-Bit-SSL-Verschlüsselung',
     partnerCheckoutReassurance:
       'Sie schließen Ihre Zahlung sicher über unseren offiziellen Partner (GetYourGuide / Tiqets) ab. Gleicher offizieller Preis, null Zusatzgebühren & sofortiges Handyticket.',
+    acceptedPaymentMethodsAria: 'Akzeptierte Zahlungsmethoden',
     redirectTitle: 'Weiterleitung zum Sicheren Partner-Checkout',
     redirectResponsibilityMessage:
       'Sie werden auf die sichere Zahlungsseite unseres offiziellen Partners weitergeleitet. Die Zahlungsabwicklung und die Verantwortung für die Transaktion liegen ausschließlich beim Partneranbieter.',
@@ -566,19 +567,15 @@ export const DE_UI: LocaleUi = {
     ],
     flexibleOpen: [
       'Zeigen Sie Ihr mobiles QR-Ticket jederzeit während der Öffnungszeiten bis {openUntil} vor (letzter Einlass {lastEntry}) und planen Sie ca. {range} vor Ort ein.',
-      'Flexibler Tagesteil-Einlass lässt Sie passend zu Ihrem Tagesplan vor {lastEntry} ankommen; die meisten Gäste verbringen {range} vor Ort.',
-      'Kein festes Zeitfenster nötig — scannen Sie Ihr Smartphone-Ticket bis {lastEntry} am Eingang und nehmen Sie sich {range} Zeit.',
+      'Flexibler Einlass ermöglicht die Ankunft vor {lastEntry}; die meisten Gäste verbringen {range} vor Ort.',
     ],
     eventsAndTours: [
-      'Wählen Sie Ihr bevorzugtes Zeitfenster für den bestätigten mobilen Check-in und planen Sie ca. {range} für das gesamte Erlebnis ein.',
-      'Reservieren Sie Ihre genaue Uhrzeit vorab mit sofortiger E-Ticket-Bestätigung; die Dauer beträgt üblicherweise {range}.',
-      'Ihr digitaler Voucher sichert eine reservierte Startzeit und Treffpunktdaten für eine Gesamtdauer von rund {range}.',
+      'Wählen Sie Ihr bevorzugtes Zeitfenster für den bestätigten mobilen Check-in und planen Sie ca. {range} ein.',
+      'Ihr digitaler Voucher sichert eine feste Startzeit für eine Gesamtdauer von rund {range}.',
     ],
     timedEntry: [
-      'Ein gewähltes Zeitfenster beschleunigt den Einlass vorbei an den Kassenwarteschlangen; die meisten Besucher verbringen {range} innen.',
+      'Bestätigen Sie Ihr Zeitfenster online für einen reibungslosen Einlass; die meisten Besucher verbringen {range} innen.',
       'Planen Sie rund {range} für Ihren Besuch ein und zeigen Sie Ihr mobiles QR-Ticket direkt am Zeitfenster-Eingang.',
-      'Der reservierte Zeiteinlass sorgt für einen reibungslosen Ablauf — planen Sie ca. {range} für alle Hauptbereiche ein.',
-      'Dank Sofortzustellung aufs Handy gehen Sie direkt zu Ihrem gewählten Zeitfenster und genießen {range} ohne Hektik.',
     ],
     rangePhrases: {
       '30 mins': '30 Minuten',

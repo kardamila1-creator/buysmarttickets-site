@@ -133,7 +133,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Profitez d’un dîner, de musiques folkloriques et des ponts illuminés entre rives européenne et asiatique',
   ],
   'istanbul-istanbul-tourist-pass': [
-    'Istanbul 3-Day All-Inclusive City Pass',
+    'Pass Ville Istanbul Tout Inclus 3 Jours',
     '100+ sites dont Sainte-Sophie, Topkapi & croisières',
     'Débloquez l’entrée coupe-file aux grands palais, musées et croisières d’Istanbul avec un seul pass QR',
   ],
@@ -148,7 +148,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'À côté des jardins de Topkapi, exposant plus d’un million d’artefacts de Troie, Babylone et Éphèse',
   ],
   'istanbul-sapphire-observation-deck': [
-    'Istanbul Sapphire 360° Sky Deck + Skyride 4D',
+    'Observatoire Istanbul Sapphire 360° + Skyride 4D',
     'Terrasse vitrée à 236 m & simulateur d’hélicoptère',
     'Contemplez deux continents à la fois depuis la terrasse panoramique du gratte-ciel de Levent',
   ],
@@ -416,7 +416,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Admission horodatée à heure choisie dans le parc coloré de Gaudí face à la mer Méditerranée',
   ],
   'barcelona-casa-batllo': [
-    'Casa Batlló 10D Gaudí Dome Experience',
+    'Casa Batlló – Expérience Dôme Gaudí 10D',
     'Entrée Blue Priority avec tablette intelligente AR',
     'Explorez la maison moderniste aux écailles de dragon du Passeig de Gràcia enrichie de salles immersives',
   ],
@@ -533,7 +533,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Entrez dans l’hôtel de ville du XVIIe siècle toujours utilisé pour les réceptions royales néerlandaises',
   ],
   'amsterdam-i-amsterdam-pass': [
-    'Amsterdam All-Inclusive 2-Day Pass',
+    'Pass Amsterdam Tout Inclus 2 Jours',
     'Rijksmuseum, Croisière, Heineken & A’DAM Lookout',
     'Économisez sur plus de 35 musées et croisières avec activation QR instantanée sur votre smartphone',
   ],

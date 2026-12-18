@@ -69,9 +69,11 @@ export const TiqetsBadge: React.FC<{ size?: 'sm' | 'md' }> = ({
   );
 };
 
-export const PaymentMethodBadges: React.FC = () => (
+export const PaymentMethodBadges: React.FC<{ ariaLabel?: string }> = ({
+  ariaLabel = 'Accepted payment methods',
+}) => (
   <ul
-    aria-label="Accepted payment methods"
+    aria-label={ariaLabel}
     className="flex flex-wrap items-center gap-1.5"
   >
     {/* Visa */}
@@ -200,26 +202,20 @@ export const OfficialPartnerHeroPill: React.FC<OfficialPartnerHeroPillProps> = (
 
 interface OrderSummaryTrustCardProps {
   heading: string;
-  sslLabel: string;
   reassuranceText: string;
+  paymentMethodsAriaLabel?: string;
 }
 
 export const OrderSummaryTrustCard: React.FC<OrderSummaryTrustCardProps> = ({
   heading,
-  sslLabel,
   reassuranceText,
+  paymentMethodsAriaLabel,
 }) => (
   <div className="rounded-xl border border-emerald-200/90 bg-emerald-50/55 p-3.5 text-left">
-    <div className="flex flex-wrap items-center justify-between gap-2">
-      <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B132B]">
-        <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-        <span>
-          <SafeParenText text={heading} />
-        </span>
-      </div>
-      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-300/80 bg-white px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 whitespace-nowrap shrink-0">
-        <Lock className="h-3 w-3 shrink-0 text-emerald-600" aria-hidden="true" />
-        <SafeParenText text={sslLabel} />
+    <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#0B132B]">
+      <Lock className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+      <span>
+        <SafeParenText text={heading} />
       </span>
     </div>
 
@@ -233,7 +229,7 @@ export const OrderSummaryTrustCard: React.FC<OrderSummaryTrustCardProps> = ({
     </p>
 
     <div className="mt-2.5 border-t border-emerald-200/70 pt-2.5">
-      <PaymentMethodBadges />
+      <PaymentMethodBadges ariaLabel={paymentMethodsAriaLabel} />
     </div>
   </div>
 );

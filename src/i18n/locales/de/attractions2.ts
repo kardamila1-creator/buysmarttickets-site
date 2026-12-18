@@ -175,7 +175,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Entdecken Sie Deutschlands größtes Innenstadtschloss mit 130 prunkvollen Renaissance- und Rokokosälen',
   ],
   'munich-allianz-arena-tour': [
-    'FC Bayern Museum & Allianz Arena Tour',
+    'FC Bayern Museum & Allianz-Arena-Führung',
     'Mannschaftskabinen, Spielertunnel & Pokalsammlung',
     'Treten Sie an den Spielfeldrand in Münchens leuchtendem Stadion und besuchen Sie das größte Vereinsmuseum',
   ],
@@ -379,7 +379,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Bequeme Cabrio-Busrundfahrt zwischen allen großen georgianischen und mittelalterlichen Stadtvierteln',
   ],
   'edinburgh-royal-edinburgh-ticket': [
-    'Royal Edinburgh 48h Ticket (Castle + Palace + Britannia)',
+    'Royal Edinburgh 48h-Ticket (Burg + Palast + Britannia)',
     'Inklusive 3 Royal-Attraktionen + 48h Sightseeing-Bus',
     'Das Komplettpaket für Edinburgh aus Burg, Holyroodhouse, Royal Yacht Britannia und Stadtbussen',
   ],
@@ -456,7 +456,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Spazieren Sie an den 214 m hohen Atlantikklippen entlang und verbringen Sie zwei Stunden in Galway',
   ],
   'dublin-dublin-hop-on': [
-    'Dublin 24h Hop-On Hop-Off Big Bus',
+    'Dublin 24h Hop-On-Hop-Off Sightseeing-Bus',
     '25 Haltestellen: Guinness, Trinity, Zoo & Temple Bar',
     'Live-Kommentar irischer Guides in offenen Doppeldeckerbussen entlang aller wichtigen Stadtviertel',
   ],

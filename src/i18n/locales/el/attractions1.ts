@@ -149,7 +149,7 @@ export const EL_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Δίπλα στους κήπους του Τοπκαπί, με πάνω από ένα εκατομμύριο ευρήματα από Τροία, Βαβυλώνα και Έφεσο',
   ],
   'istanbul-sapphire-observation-deck': [
-    'Istanbul Sapphire 360° Sky Deck + Skyride 4D',
+    'Παρατηρητήριο Istanbul Sapphire 360° + Skyride 4D',
     'Γυάλινη βεράντα 236 μέτρων & εξομοιωτής ελικοπτέρου',
     'Αγναντέψτε δύο ηπείρους ταυτόχρονα από τον ουρανοξύστη του Λεβέντ',
   ],
@@ -284,7 +284,7 @@ export const EL_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-disneyland-paris': [
     'Disneyland Paris – Εισιτήριο 1 Ημέρας / 2 Πάρκων',
-    'Disneyland Park & Walt Disney Studios Park',
+    'Πάρκο Disneyland & Walt Disney Studios Park',
     'Σκανάρετε το mobile εισιτήριό σας στις πύλες για πρόσβαση στο Κάστρο και το Marvel Avengers Campus',
   ],
   'paris-moulin-rouge-show': [

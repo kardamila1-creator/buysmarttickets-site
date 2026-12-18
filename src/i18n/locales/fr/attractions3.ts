@@ -113,7 +113,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Billet mobile journée complète pour le parc maritime acclamé de Tokyo et son Port Méditerranéen',
   ],
   'tokyo-warner-harry-potter-tokyo': [
-    'Warner Bros. Studio Tour Tokyo (Harry Potter)',
+    'Visite des Studios Warner Bros. Tokyo (Harry Potter)',
     'Grande Salle, Forêt Interdite & Poudlard Express',
     'Plus grand site Harry Potter couvert au monde à Toshimaen avec entrée QR horodatée',
   ],
@@ -138,7 +138,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Circulez sans effort entre Shinjuku, Shibuya, Asakusa et Ginza durant 3 jours consécutifs',
   ],
   'tokyo-mori-art-museum-deck': [
-    'Mori Art Museum & Tokyo City View (Roppongi Hills)',
+    'Musée d’Art Mori & Observatoire Tokyo City View',
     'Panorama vitré au 52e étage face à la Tour de Tokyo',
     'Associez expositions d’art contemporain asiatique et vastes vues urbaines depuis Roppongi Hills',
   ],
@@ -278,7 +278,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'singapore-singapore-go-city': [
     'Singapore Go City Pass Tout Inclus 2 Jours',
-    'Universal Studios, Gardens, SkyPark & Night Safari',
+    'Universal Studios, Jardins Gardens, SkyPark & Night Safari',
     'Débloquez plus de 40 attractions entre Marina Bay, Mandai et Sentosa par simple scan QR',
   ],
   'singapore-asian-civilisations-museum': [
@@ -802,11 +802,11 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   // Los Angeles
   'los-angeles-universal-express': [
     'Universal Studios Hollywood – Billet 1 Journée',
-    'Super Nintendo World, Wizarding World & Studio Tram',
+    'Super Nintendo World, Monde des Sorciers & Studio Tram',
     'Scannez votre code-barres directement aux tourniquets pour une journée complète d’attractions et plateaux',
   ],
   'los-angeles-warner-bros-studio': [
-    'Warner Bros. Studio Tour Hollywood',
+    'Visite des Studios Warner Bros. Hollywood',
     'Décors extérieurs, Central Perk de Friends & DC Universe',
     'Parcourez en tram les studios actifs de Burbank et les réserves d’accessoires mythiques',
   ],
@@ -847,7 +847,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'los-angeles-la-hop-on-bus': [
     'Big Bus Hop-On Hop-Off Los Angeles 24h',
-    'Hollywood Blvd, Beverly Hills, Rodeo Drive & Santa Monica',
+    'Hollywood Boulevard, Beverly Hills, Rodeo Drive & Santa Monica',
     'Reliez plages étendues et studios mythiques de L.A. sans conduire ni chercher de stationnement',
   ],
   'los-angeles-la-go-city-pass': [

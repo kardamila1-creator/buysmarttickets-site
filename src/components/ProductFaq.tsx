@@ -8,29 +8,29 @@ export interface FaqItem {
 
 export const faqData: FaqItem[] = [
   {
-    question: 'How will I receive my tickets?',
+    question: 'Are these standard adult tickets? Are reduced concessions offered?',
     answer:
-      'Your tickets will be sent directly to your email address immediately after booking. Please check your spam or junk folder if you do not see them in your inbox.',
+      'All online prices cover verified Standard Adult Tickets with instant confirmation. Where a museum or monument offers reduced student or disability concessions, valid photo ID or an official concession card is required at the venue entrance.',
   },
   {
-    question: 'Do I need to print my tickets?',
+    question: 'Will I receive my tickets immediately on my smartphone?',
     answer:
-      'No printing is required. Simply show the digital ticket (PDF or QR code) on your smartphone screen at the entrance or meeting point.',
+      'Yes. Immediately after completing your booking on the official partner checkout, your digital QR ticket is sent to your email and phone so you can scan directly at the entrance without printing.',
   },
   {
-    question: 'What does "Skip-the-Line" access mean?',
+    question: 'Why does BuySmartTickets show one curated rate per experience?',
     answer:
-      'Skip-the-line access allows you to bypass the main ticket-buying queues. Please note that all visitors must still go through standard security screening.',
+      'We vet authorized ticketing partners in advance to display verified official partner rates with instant mobile entry, saving you from sifting through duplicate third-party listings.',
   },
   {
-    question: 'Can I cancel or reschedule my booking?',
+    question: 'How do I choose between Skip-the-Line, Audio Guide, or Guided Tour?',
     answer:
-      'Cancellation rules depend on the specific attraction and ticket option you select. Please review the cancellation terms listed on this page before booking.',
+      'Open any attraction, pick your visit date and entry time in Step 1, and choose between Fast-Track Entry, Digital Audio Guide, or Live Guided Tour in Step 2 before checkout.',
   },
   {
-    question: 'Are there free or discounted tickets for children?',
+    question: 'Who handles payment, cancellations, and refunds?',
     answer:
-      'Many attractions offer free or reduced admission for children, though a zero-cost entry ticket may still be needed. Please select the correct age categories during checkout.',
+      'BuySmartTickets.com is an independent comparison and referral guide. Secure payment, ticket delivery, and any cancellations or refunds are handled directly by the official booking partner clearly shown before checkout.',
   },
 ];
 

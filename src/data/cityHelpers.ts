@@ -153,22 +153,6 @@ function makeOffers(
   ];
 }
 
-const CITY_DISPLAY_OVERRIDES: Record<string, string> = {
-  'new-york': 'New York',
-  'los-angeles': 'Los Angeles',
-  'rio-de-janeiro': 'Rio de Janeiro',
-};
-
-function formatCityDisplayName(citySlug: string): string {
-  if (CITY_DISPLAY_OVERRIDES[citySlug]) {
-    return CITY_DISPLAY_OVERRIDES[citySlug];
-  }
-  return citySlug
-    .split('-')
-    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
-    .join(' ');
-}
-
 interface DurationDetails {
   durationBadge: string;
   suggestedDuration: string;
@@ -419,55 +403,8 @@ function ensurePeriod(text: string): string {
   return /[.!?]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
-function buildEnrichedDescription(
-  citySlug: string,
-  item: AttractionSeed,
-  idx: number,
-  entryMode: EntryMode,
-  openingHours: FlexibleOpeningHours | undefined,
-  durationInfo: DurationDetails
-): string {
-  const cityName = formatCityDisplayName(citySlug);
-  const baseDesc = ensurePeriod(item.description);
-  const hash =
-    idx +
-    item.slug.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
-
-  const logisticsSentence = (() => {
-    const openUntil = openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
-    const lastEntry = openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
-
-    if (entryMode === 'flexible') {
-      if (durationInfo.isPassValidity) {
-        const passTemplates = [
-          `Activate digitally on your phone for ${durationInfo.rangePhrase}, visiting ${cityName} stops on your own schedule before ${lastEntry}.`,
-          `Enjoy flexible open entry valid for ${durationInfo.rangePhrase} (open until ${openUntil}) with no fixed departure slot.`,
-        ];
-        return passTemplates[hash % passTemplates.length];
-      }
-      const flexTemplates = [
-        `Scan your mobile QR ticket anytime until ${openUntil} (last entry ${lastEntry}) and plan roughly ${durationInfo.rangePhrase} inside.`,
-        `Flexible open admission lets you arrive before ${lastEntry}, with most guests spending ${durationInfo.rangePhrase} exploring.`,
-      ];
-      return flexTemplates[hash % flexTemplates.length];
-    }
-
-    if (item.category === 'Events & Tours') {
-      const tourTemplates = [
-        `Select your preferred departure slot for confirmed mobile check-in and allow around ${durationInfo.rangePhrase}.`,
-        `Your digital voucher locks in a confirmed departure time, spanning roughly ${durationInfo.rangePhrase} from start to finish.`,
-      ];
-      return tourTemplates[hash % tourTemplates.length];
-    }
-
-    const timedTemplates = [
-      `Reserved timed entry speeds up arrival past ticket queues, with most visitors spending ${durationInfo.rangePhrase} inside.`,
-      `Allow around ${durationInfo.rangePhrase} for your visit and scan your mobile QR ticket at the timed-entry gate.`,
-    ];
-    return timedTemplates[hash % timedTemplates.length];
-  })();
-
-  return `${baseDesc} ${logisticsSentence}`;
+function buildEnrichedDescription(item: AttractionSeed): string {
+  return ensurePeriod(item.description);
 }
 
 export function createCityAttractions(
@@ -521,14 +458,7 @@ export function createCityAttractions(
         );
 
     const durationInfo = getDurationDetails(item.duration);
-    const enrichedDescription = buildEnrichedDescription(
-      citySlug,
-      item,
-      idx,
-      entryMode,
-      openingHours,
-      durationInfo
-    );
+    const enrichedDescription = buildEnrichedDescription(item);
 
     return {
       id,

@@ -228,7 +228,7 @@ export const EL_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // Singapore
   'singapore-gardens-by-bay': [
-    'Gardens by the Bay: Cloud Forest + Flower Dome',
+    'Gardens by the Bay: Θόλοι Cloud Forest + Flower Dome',
     'Άμεση είσοδος QR στον εσωτερικό καταρράκτη & τα Supertrees',
     'Περπατήστε στους υπερυψωμένους διαδρόμους γύρω από το Cloud Mountain 35μ. και σπάνια άνθη',
   ],
@@ -279,7 +279,7 @@ export const EL_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'singapore-singapore-go-city': [
     'Singapore Go City All-Inclusive Πάσο 2 Ημερών',
-    'Universal Studios, Gardens, SkyPark & Night Safari',
+    'Universal Studios, Κήποι Gardens, SkyPark & Night Safari',
     'Ξεκλειδώστε 40+ κορυφαία αξιοθέατα σε Marina Bay, Mandai και Sentosa με άμεσο QR',
   ],
   'singapore-asian-civilisations-museum': [
@@ -807,7 +807,7 @@ export const EL_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Σκανάρετε το mobile barcode στην είσοδο για ολοήμερες βόλτες σε κινηματογραφικά πλατό και παιχνίδια',
   ],
   'los-angeles-warner-bros-studio': [
-    'Warner Bros. Studio Tour Hollywood',
+    'Ξενάγηση Στούντιο Warner Bros. Χόλιγουντ',
     'Εξωτερικά σκηνικά, Friends Central Perk & DC Universe',
     'Επιβιβαστείτε στα τραμ παρασκηνίων σε ενεργά στούντιο στο Burbank και αποθήκες αυθεντικών σκηνικών',
   ],
@@ -848,7 +848,7 @@ export const EL_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'los-angeles-la-hop-on-bus': [
     'Λος Άντζελες 24h Hop-On Hop-Off Big Bus',
-    'Hollywood Blvd, Beverly Hills, Rodeo Drive & Santa Monica',
+    'Χόλιγουντ, Μπέβερλι Χιλς, Rodeo Drive & Σάντα Μόνικα',
     'Συνδέστε τις απλωμένες παραλίες και τα κινηματογραφικά μνημεία του LA χωρίς άγχος οδήγησης ή πάρκινγκ',
   ],
   'los-angeles-la-go-city-pass': [
@@ -930,7 +930,7 @@ export const EL_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   ],
   'toronto-toronto-hop-on-bus': [
     'Τορόντο 24h Hop-On Hop-Off Τουριστικό Λεωφορείο',
-    'CN Tower, Distillery District, Kensington & Harbourfront',
+    'Πύργος CN, Distillery District, Κένσινγκτον & Λιμάνι',
     'Ανοιχτή διώροφη διαδρομή που συνδέει τις γειτονιές και τα μουσεία του Τορόντο',
   ],
   'toronto-toronto-citypass': [

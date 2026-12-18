@@ -113,7 +113,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Biglietto mobile giornaliero per il celebre parco sul mare con Porto Mediterraneo e attrazioni esclusive.',
   ],
   'tokyo-warner-harry-potter-tokyo': [
-    'Warner Bros. Studio Tour Tokyo (Harry Potter)',
+    'Tour degli Studios Warner Bros. Tokyo (Harry Potter)',
     'Sala Grande, Foresta Proibita ed Espresso per Hogwarts',
     'La più grande attrazione coperta di Harry Potter al mondo a Toshimaen con ingresso QR a orario.',
   ],
@@ -138,7 +138,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Spostati facilmente tra Shinjuku, Shibuya, Asakusa e Ginza per 3 giorni consecutivi.',
   ],
   'tokyo-mori-art-museum-deck': [
-    'Mori Art Museum & Tokyo City View (Roppongi Hills)',
+    'Mori Art Museum e Osservatorio Tokyo City View',
     'Vetrata panoramica al 52° piano davanti alla Tokyo Tower',
     'Unisci ardite mostre d’arte contemporanea asiatica e viste sullo skyline dalle Roppongi Hills.',
   ],
@@ -227,7 +227,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // singapore
   'singapore-gardens-by-bay': [
-    'Gardens by the Bay: Cloud Forest + Flower Dome',
+    'Gardens by the Bay: Cupole Cloud Forest e Flower Dome',
     'Ingresso QR alla cascata indoor e ai Supertrees',
     'Passeggia sulle passerelle sospese attorno alla montagna nebbiosa di 35 metri e tra fiori rari.',
   ],
@@ -302,7 +302,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Sali in seggiovia panoramica sopra Siloso Beach e scendi lungo quattro piste tortuose anche illuminate.',
   ],
   'singapore-singapore-cable-car': [
-    'Singapore Cable Car Sky Pass (Mount Faber + Sentosa)',
+    'Funivia di Singapore Sky Pass (Mount Faber + Sentosa)',
     'Funivia panoramica A/R sopra Keppel Harbour',
     'Sorvola navi, chiome della foresta pluviale e spiagge di Sentosa su entrambe le linee panoramiche.',
   ],
@@ -806,7 +806,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Scansiona il codice mobile direttamente ai tornelli per l’intera giornata tra attrazioni cinematografiche.',
   ],
   'los-angeles-warner-bros-studio': [
-    'Warner Bros. Studio Tour Hollywood',
+    'Tour degli Studios Warner Bros. Hollywood',
     'Set originali, Central Perk di Friends e Universo DC',
     'Sali sui tram dietro le quinte attraverso i veri teatri di posa di Burbank e i depositi di oggetti di scena.',
   ],

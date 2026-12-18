@@ -578,7 +578,6 @@ export function App() {
         shortName: displayName,
         startingPrice,
         partnerCurrency,
-        promoHint: resolvedOption?.partner.promoHint,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
   }, [routingConfigLoaded, localizedCities, locale]);
@@ -628,7 +627,6 @@ export function App() {
           onBack={navigateHome}
           onSelectCity={(cityId) => openCity(cityId)}
           onAttractionChange={handleAttractionRouteChange}
-          onOpenLegal={setLegalModalTab}
         />
       ) : (
         <main>
@@ -637,7 +635,8 @@ export function App() {
             <div className="absolute inset-0">
               <img
                 src="/src/assets/images/hero_europe_travel_1796381221040.jpg"
-                alt="Sunlit European landmark plaza with travelers"
+                alt=""
+                aria-hidden="true"
                 referrerPolicy="no-referrer"
                 decoding="async"
                 fetchPriority="high"
@@ -835,27 +834,6 @@ export function App() {
             id="cities-section"
             className="mx-auto max-w-7xl scroll-mt-24 px-4 py-14 sm:px-6 lg:px-8 lg:py-16"
           >
-            {/* Affiliate Disclosure Banner */}
-            <aside
-              aria-label={ui.citiesGrid.affiliateDisclosureLabel}
-              className="mb-8 flex flex-col gap-2 rounded-xl border border-blue-200 bg-blue-50/75 px-4 py-3 text-xs leading-relaxed text-slate-700 sm:flex-row sm:items-center sm:justify-between"
-            >
-              <p>
-                <strong className="text-[#0F2B6B]">
-                  {ui.citiesGrid.affiliateDisclosureStrong}
-                </strong>{' '}
-                {ui.citiesGrid.affiliateDisclosureBodyPre}{' '}
-                <strong>{ui.citiesGrid.affiliateDisclosureBodyStrong}</strong>.
-              </p>
-              <button
-                type="button"
-                onClick={() => setLegalModalTab('disclaimer')}
-                className="inline-flex min-h-[44px] cursor-pointer items-center self-start text-left text-xs font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] whitespace-normal sm:self-center sm:text-right"
-              >
-                {ui.citiesGrid.readFullDisclosure}
-              </button>
-            </aside>
-
             <div className="flex flex-col gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-end md:justify-between">
               <div className="min-w-0">
                 <p className="text-xs font-semibold uppercase tracking-wider text-[#FF5A1F]">
@@ -946,7 +924,7 @@ export function App() {
                       }}
                       className="flex h-full flex-col focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0066FF]"
                     >
-                      <div className="relative h-48 w-full overflow-hidden sm:h-52">
+                      <div className="relative aspect-video w-full overflow-hidden">
                         <LandmarkVisual
                           city={city}
                           className="h-full w-full"
@@ -970,7 +948,7 @@ export function App() {
                       </div>
 
                       <div className="flex flex-1 flex-col justify-between p-4 min-w-0">
-                        <p className="text-xs leading-relaxed text-slate-600 wrap-break-word">
+                        <p className="line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
                           <SafeParenText text={city.tagline} />
                         </p>
 
@@ -1072,12 +1050,12 @@ export function App() {
             </div>
 
             <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
-              {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency, promoHint }) => (
+              {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency }) => (
                 <article
                   key={attraction.id}
                   className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <div className="relative h-44 w-full overflow-hidden">
+                  <div className="relative aspect-video w-full overflow-hidden">
                     <LandmarkVisual city={city} className="h-full w-full" />
                     <div
                       className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent"
@@ -1103,20 +1081,13 @@ export function App() {
                           </span>
                         </span>
                       </div>
-                      <h3 className="font-display mt-1.5 text-base font-extrabold leading-snug text-[#0B132B] wrap-break-word">
+                      <h3 className="font-display mt-1.5 line-clamp-2 text-base font-extrabold leading-snug text-[#0B132B] wrap-break-word">
                         <SafeParenText text={shortName} />
                       </h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-600 wrap-break-word">
+                      <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
                         <SafeParenText text={attraction.description} />
                       </p>
                     </div>
-
-                    {promoHint && (
-                      <div className="mt-3 flex items-center gap-1.5 rounded-lg border border-amber-200 bg-amber-50/85 px-2.5 py-1.5 text-[11px] font-semibold text-amber-950">
-                        <Ticket className="h-3 w-3 shrink-0 text-amber-600" aria-hidden="true" />
-                        <span>{promoHint}</span>
-                      </div>
-                    )}
 
                     <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
@@ -1223,34 +1194,18 @@ export function App() {
               </div>
               <p className="mt-2 text-xs leading-relaxed text-slate-600">
                 <strong>{ui.footer.affiliateDisclosureStrong}</strong>{' '}
-                {ui.footer.affiliateDisclosureBody}
+                {ui.footer.condensedDisclaimer}
               </p>
-              <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
-                <strong>{ui.footer.legalDisclaimerStrong}</strong>{' '}
-                {ui.footer.legalDisclaimerBody}
+              <p className="mt-1.5 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-slate-600">
+                <Mail className="h-3.5 w-3.5 text-[#0066FF] shrink-0" aria-hidden="true" />
+                <a
+                  href="mailto:support@buysmarttickets.com"
+                  className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] wrap-break-word"
+                >
+                  support@buysmarttickets.com
+                </a>
+                <span className="text-slate-500">{ui.footer.respondWithin}</span>
               </p>
-
-              {/* Official Support Contact & Ticket Modification Clarification */}
-              <div className="mt-3 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs leading-relaxed text-slate-700">
-                <div className="flex items-start gap-2">
-                  <Mail className="mt-0.5 h-4 w-4 text-[#0066FF] shrink-0" aria-hidden="true" />
-                  <div className="min-w-0 flex-1">
-                    <p className="break-words">
-                      {ui.footer.contactPrompt}{' '}
-                      <a
-                        href="mailto:support@buysmarttickets.com"
-                        className="font-bold text-[#0F2B6B] underline underline-offset-4 hover:text-[#FF5A1F] wrap-break-word"
-                      >
-                        support@buysmarttickets.com
-                      </a>{' '}
-                      {ui.footer.respondWithin}
-                    </p>
-                    <p className="mt-1 text-[11px] text-slate-500 break-words">
-                      {ui.footer.voucherNote}
-                    </p>
-                  </div>
-                </div>
-              </div>
             </div>
 
             <div className="flex flex-col gap-3 md:items-end">

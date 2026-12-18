@@ -806,7 +806,7 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Escanea tu código móvil directo en el torno para disfrutar todo el día de atracciones y platós reales',
   ],
   'los-angeles-warner-bros-studio': [
-    'Warner Bros. Studio Tour Hollywood',
+    'Tour por los Estudios Warner Bros. Hollywood',
     'Platós exteriores, Central Perk de Friends y Universo DC',
     'Recorre en tranvía entre bastidores estudios activos en Burbank y archivos originales de cine',
   ],

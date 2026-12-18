@@ -1,6 +1,5 @@
-import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
-import type { AttractionItem, CityData } from '../types';
-import type { LocaleBundle, LocaleCode, LocaleUi } from './types';
+import type { CityData } from '../types';
+import type { LocaleBundle, LocaleCode } from './types';
 
 export function formatTemplate(
   template: string,
@@ -19,114 +18,6 @@ function ensureSentenceEnd(text: string): string {
   return /[.!?…]$/.test(trimmed) ? trimmed : `${trimmed}.`;
 }
 
-function isMultiDayPassValidity(rawDuration: string): boolean {
-  const lower = rawDuration.toLowerCase();
-  return (
-    lower.includes('valid') ||
-    lower.includes('24 hours') ||
-    lower.includes('48 hours') ||
-    lower.includes('72 hours')
-  );
-}
-
-const GREEK_CITY_IN_MAP: Record<string, string> = {
-  Αθήνα: 'στην Αθήνα',
-  Κωνσταντινούπολη: 'στην Κωνσταντινούπολη',
-  Λονδίνο: 'στο Λονδίνο',
-  Παρίσι: 'στο Παρίσι',
-  Ρώμη: 'στη Ρώμη',
-  Βαρκελώνη: 'στη Βαρκελώνη',
-  Άμστερνταμ: 'στο Άμστερνταμ',
-  Βενετία: 'στη Βενετία',
-  Φλωρεντία: 'στη Φλωρεντία',
-  Μαδρίτη: 'στη Μαδρίτη',
-  Βιέννη: 'στη Βιέννη',
-  Πράγα: 'στην Πράγα',
-  Λισαβόνα: 'στη Λισαβόνα',
-  Βερολίνο: 'στο Βερολίνο',
-  Μόναχο: 'στο Μόναχο',
-  Μιλάνο: 'στο Μιλάνο',
-  Εδιμβούργο: 'στο Εδιμβούργο',
-  Δουβλίνο: 'στο Δουβλίνο',
-  Βουδαπέστη: 'στη Βουδαπέστη',
-  Κρακοβία: 'στην Κρακοβία',
-  Σαντορίνη: 'στη Σαντορίνη',
-  Ντουμπρόβνικ: 'στο Ντουμπρόβνικ',
-  Κοπεγχάγη: 'στην Κοπεγχάγη',
-  Σεβίλλη: 'στη Σεβίλλη',
-  'Νέα Υόρκη': 'στη Νέα Υόρκη',
-  Τόκιο: 'στο Τόκιο',
-  Ντουμπάι: 'στο Ντουμπάι',
-  Σιγκαπούρη: 'στη Σιγκαπούρη',
-  Μπανγκόκ: 'στην Μπανγκόκ',
-  Κάιρο: 'στο Κάιρο',
-  Σίδνεϊ: 'στο Σίδνεϊ',
-  'Ρίο ντε Τζανέιρο': 'στο Ρίο ντε Τζανέιρο',
-  Μαρακές: 'στο Μαρακές',
-  Κιότο: 'στο Κιότο',
-  'Λος Άντζελες': 'στο Λος Άντζελες',
-  Τορόντο: 'στο Τορόντο',
-};
-
-function buildLocalizedDescription(
-  ui: LocaleUi,
-  cityName: string,
-  lang: LocaleCode,
-  attraction: AttractionItem,
-  idx: number,
-  translatedBaseDescription: string
-): string {
-  const tmpl = ui.descriptionTemplates;
-  const baseDesc = ensureSentenceEnd(translatedBaseDescription);
-  const hash =
-    idx +
-    attraction.id.split('').reduce((sum, ch) => sum + ch.charCodeAt(0), 0);
-
-  const cityDisplay =
-    lang === 'el' ? GREEK_CITY_IN_MAP[cityName] || `σε ${cityName}` : cityName;
-
-  const rangePhrase =
-    tmpl.rangePhrases[attraction.duration] ||
-    ui.cityDetail.durations[attraction.duration] ||
-    attraction.duration;
-  const openUntil =
-    attraction.openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
-  const lastEntry =
-    attraction.openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
-
-  let logisticsSentence: string;
-  if (attraction.entryMode === 'flexible') {
-    if (isMultiDayPassValidity(attraction.duration)) {
-      const arr = tmpl.passValidity;
-      logisticsSentence = formatTemplate(arr[hash % arr.length], {
-        range: rangePhrase,
-        city: cityDisplay,
-        lastEntry,
-        openUntil,
-      });
-    } else {
-      const arr = tmpl.flexibleOpen;
-      logisticsSentence = formatTemplate(arr[hash % arr.length], {
-        range: rangePhrase,
-        lastEntry,
-        openUntil,
-      });
-    }
-  } else if (attraction.category === 'Events & Tours') {
-    const arr = tmpl.eventsAndTours;
-    logisticsSentence = formatTemplate(arr[hash % arr.length], {
-      range: rangePhrase,
-    });
-  } else {
-    const arr = tmpl.timedEntry;
-    logisticsSentence = formatTemplate(arr[hash % arr.length], {
-      range: rangePhrase,
-    });
-  }
-
-  return `${baseDesc} ${logisticsSentence}`;
-}
-
 export function localizeCityData(
   city: CityData,
   lang: LocaleCode,
@@ -139,7 +30,7 @@ export function localizeCityData(
   const cityTrans = bundle.cities[city.id];
   const localizedCityName = cityTrans?.name || city.name;
 
-  const localizedAttractions = city.attractions.map((attraction, idx) => {
+  const localizedAttractions = city.attractions.map((attraction) => {
     const attrTrans = bundle.attractions[attraction.id];
     const translatedDuration =
       bundle.ui.cityDetail.durations[attraction.duration] ||
@@ -153,17 +44,8 @@ export function localizeCityData(
 
     const title = attrTrans?.title || attraction.title;
     const subtitle = attrTrans?.subtitle || attraction.subtitle;
-    const baseDescription = attrTrans?.description || attraction.description;
-
-    const description = attrTrans
-      ? buildLocalizedDescription(
-          bundle.ui,
-          localizedCityName,
-          lang,
-          attraction,
-          idx,
-          baseDescription
-        )
+    const description = attrTrans?.description
+      ? ensureSentenceEnd(attrTrans.description)
       : attraction.description;
 
     return {

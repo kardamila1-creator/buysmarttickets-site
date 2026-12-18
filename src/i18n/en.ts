@@ -132,6 +132,8 @@ export const EN_UI: LocaleUi = {
     officialPartnersHeading: 'Official Ticketing Partners',
     officialPartnersHighlights:
       'Authorized Reseller • Instant Mobile Tickets • 24/7 Support',
+    condensedDisclaimer:
+      'Independent comparison & affiliate referral platform (no extra cost to you). All bookings, entry, and refunds are processed directly by the official partner at checkout.',
     copyright:
       '© 2026 BuySmartTickets.com · All rights reserved · 36 Destinations Worldwide',
   },
@@ -275,8 +277,7 @@ export const EN_UI: LocaleUi = {
     estimateInLabel: 'Estimate in:',
     convertCurrencyAria: 'Convert total price currency for {title}',
     approxPrefix: 'Approx.',
-    currencyDisclaimer:
-      "Payment is processed in our partner's checkout currency. Converted amounts are indicative and the final price on our partner's page may vary slightly due to live exchange rates or local taxes.",
+    currencyDisclaimer: 'Approx. estimate; billed in partner currency',
     directPartnerCheckout: 'Direct Partner Checkout:',
     paymentMethods: {
       card: 'Card',
@@ -290,9 +291,9 @@ export const EN_UI: LocaleUi = {
     continueToPayment: 'Continue to Official Partner Checkout →',
     officialBookingPartnerLabel: 'Official Booking Partner:',
     partnerCheckoutHeading: 'Official Booking Partner Checkout',
-    sslEncryptedBadge: '256-bit SSL Encrypted',
     partnerCheckoutReassurance:
       'You will complete your payment securely via our Official Partner (GetYourGuide / Tiqets). Same official price, zero extra fees & instant mobile ticket.',
+    acceptedPaymentMethodsAria: 'Accepted payment methods',
     trustInstantTicket: 'Instant Digital Ticket',
     trustOfficialCheckout: 'Official Partner Checkout',
     trustFreeCancellation: 'Free Cancellation (24h)',
@@ -476,7 +477,7 @@ export const EN_UI: LocaleUi = {
       'Your digital voucher locks in a confirmed departure time, spanning roughly {range} from start to finish.',
     ],
     timedEntry: [
-      'Reserved timed entry speeds up arrival past ticket queues, with most visitors spending {range} inside.',
+      'Confirm your entry window online for smooth arrival, with most visitors spending {range} inside.',
       'Allow around {range} for your visit and scan your mobile QR ticket at the timed-entry gate.',
     ],
     rangePhrases: {},

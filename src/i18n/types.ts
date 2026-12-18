@@ -185,6 +185,7 @@ export interface LocaleUi {
     cookieSettingsLink: string;
     officialPartnersHeading: string;
     officialPartnersHighlights: string;
+    condensedDisclaimer: string;
     copyright: string;
   };
   cityDetail: {
@@ -301,8 +302,8 @@ export interface LocaleUi {
     continueToPayment: string; // uses {price}
     officialBookingPartnerLabel: string;
     partnerCheckoutHeading: string;
-    sslEncryptedBadge: string;
     partnerCheckoutReassurance: string;
+    acceptedPaymentMethodsAria: string;
     trustInstantTicket: string;
     trustOfficialCheckout: string;
     trustFreeCancellation: string;
