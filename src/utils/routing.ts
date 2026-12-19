@@ -1,11 +1,8 @@
 import {
-  appendTrackingParams,
-  buildTrackedSearchUrl,
   compareCustomerFirstProfitSecond,
   getAffiliatePartnerConfig,
   getRankedActivePartners,
   isAffiliatePartnerActive,
-  resolveBookingUrl,
 } from '../config/affiliatePartners';
 import {
   CUSTOM_ATTRACTION_AFFILIATE_LINKS,
@@ -13,10 +10,9 @@ import {
 } from '../config/affiliateLinks';
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
 import {
-  GETYOURGUIDE_TRACKING_CONFIG,
-  KLOOK_TRACKING_CONFIG,
-  VIATOR_TRACKING_CONFIG,
-} from '../data/cityHelpers';
+  buildPartnerCheckoutUrl,
+  isGenericCityOrHomepageUrl,
+} from './partnerRouting';
 import type {
   AttractionItem,
   CityData,
@@ -210,37 +206,20 @@ const PARTNER_DOMAIN_HINTS: Array<{ partnerId: string; hostPattern: RegExp }> = 
   { partnerId: 'headout', hostPattern: /(^|\.)headout\.com$/i },
   { partnerId: 'klook', hostPattern: /(^|\.)klook\.com$/i },
   { partnerId: 'civitatis', hostPattern: /(^|\.)civitatis\.com$/i },
+  { partnerId: 'raynatours', hostPattern: /(^|\.)raynatours\.com$/i },
+  { partnerId: 'fever', hostPattern: /(^|\.)feverup\.com$/i },
 ];
 
-function isViatorUrl(rawUrl: string): boolean {
-  try {
-    return /(^|\.)viator\.com$/i.test(new URL(rawUrl).hostname);
-  } catch {
-    return /viator\.com/i.test(rawUrl);
-  }
-}
-
-function isGetYourGuideUrl(rawUrl: string): boolean {
-  try {
-    return /(^|\.)getyourguide\.com$/i.test(new URL(rawUrl).hostname);
-  } catch {
-    return /getyourguide\.com/i.test(rawUrl);
-  }
-}
-
-function isKlookUrl(rawUrl: string): boolean {
-  try {
-    return /(^|\.)klook\.com$/i.test(new URL(rawUrl).hostname);
-  } catch {
-    return /klook\.com/i.test(rawUrl);
-  }
-}
-
-function isSearchFallbackUrl(rawUrl: string): boolean {
+export function isSearchFallbackUrl(rawUrl: string): boolean {
   return (
     /viator\.com\/searchResults/i.test(rawUrl) ||
     /getyourguide\.com\/s(?:\/|\?|$)/i.test(rawUrl) ||
-    /klook\.com\/search\/result/i.test(rawUrl)
+    /klook\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result/i.test(rawUrl) ||
+    /tiqets\.com\/(?:[a-z]{2}\/)?search(?:\/|\?|$)/i.test(rawUrl) ||
+    /musement\.com\/(?:[a-z]{2}\/)?search(?:\/|\?|$)/i.test(rawUrl) ||
+    /civitatis\.com\/(?:[a-z]{2}\/)?search(?:\/|\?|$)/i.test(rawUrl) ||
+    /headout\.com\/search(?:\/|\?|$)/i.test(rawUrl) ||
+    /raynatours\.com\/search(?:\/|\?|$)/i.test(rawUrl)
   );
 }
 
@@ -260,85 +239,32 @@ function isBstFallbackCode(code: string | undefined): boolean {
   return !code || /^bst_/i.test(code.trim());
 }
 
-function applySearchQueryToUrl(
-  rawUrl: string,
-  partnerId: string,
-  searchQuery?: string
-): string {
-  if (!searchQuery) return rawUrl;
-
-  try {
-    const url = new URL(rawUrl);
-    if (
-      (partnerId === 'viator' || isViatorUrl(rawUrl)) &&
-      url.pathname.includes('/searchResults')
-    ) {
-      if (!url.searchParams.has('text')) {
-        url.searchParams.set('text', searchQuery);
-      }
-      url.searchParams.delete('q');
-      return url.toString();
-    }
-
-    if (
-      (partnerId === 'getyourguide' || isGetYourGuideUrl(rawUrl)) &&
-      /^\/s\/?$/i.test(url.pathname)
-    ) {
-      if (!url.searchParams.has('q')) {
-        url.searchParams.set('q', searchQuery);
-      }
-      return url.toString();
-    }
-
-    if (
-      (partnerId === 'klook' || isKlookUrl(rawUrl)) &&
-      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result\/?$/i.test(url.pathname)
-    ) {
-      if (!url.searchParams.has('query')) {
-        url.searchParams.set('query', searchQuery);
-      }
-      url.searchParams.delete('q');
-      return url.toString();
-    }
-
-    return url.toString();
-  } catch {
-    return rawUrl;
-  }
-}
-
 function buildPartnerDeepLink(
   baseUrl: string,
   params: {
     partnerId: string;
-    query?: string;
-    cityId: string;
-    attractionId: string;
-    tierSlug: string;
+    itemTitle?: string;
+    cityName?: string;
+    optionTierLabel?: string;
     visitDate?: string;
-    timeSlot?: string;
     guests?: number;
-    paymentMethod?: PaymentMethodId;
+    selectedCurrency?: string;
     partnerCurrency: PartnerCurrency;
     locale: string;
-    customParam: string;
     trackingCode: string;
     isCustomAttractionUrl: boolean;
   }
 ): string | null {
   const {
     partnerId,
-    query,
-    cityId,
-    attractionId,
-    tierSlug,
+    itemTitle,
+    cityName,
+    optionTierLabel,
     visitDate,
-    timeSlot,
     guests,
-    paymentMethod,
+    selectedCurrency,
     partnerCurrency,
     locale,
-    customParam,
     trackingCode,
     isCustomAttractionUrl,
   } = params;
@@ -348,114 +274,29 @@ function buildPartnerDeepLink(
     return null;
   }
 
-  if (partnerId === 'raynatours') {
-    const raynaUrl = isCustomAttractionUrl ? baseUrl : undefined;
-    return resolveBookingUrl([{ partnerId, url: raynaUrl }], query) || partnerConfig.baseSearchUrl;
-  }
+  const trimmedBase = baseUrl.trim();
+  const directProductUrl =
+    isCustomAttractionUrl &&
+    trimmedBase &&
+    !isSearchFallbackUrl(trimmedBase) &&
+    !isGenericCityOrHomepageUrl(trimmedBase)
+      ? trimmedBase
+      : undefined;
 
-  if (partnerId === 'fever') {
-    const feverUrl = isCustomAttractionUrl ? baseUrl : undefined;
-    return (
-      resolveBookingUrl([{ partnerId, url: feverUrl }], query) ||
-      partnerConfig.baseSearchUrl
-    );
-  }
-
-  const targetIsViator = partnerId === 'viator' || isViatorUrl(baseUrl);
-  const targetIsGetYourGuide =
-    partnerId === 'getyourguide' || isGetYourGuideUrl(baseUrl);
-  const targetIsKlook = partnerId === 'klook' || isKlookUrl(baseUrl);
-
-  const preparedBaseUrl = applySearchQueryToUrl(baseUrl, partnerId, query);
-
-  // Use centralized resolveBookingUrl() for approved tracking parameters
-  const resolvedBaseUrl =
-    resolveBookingUrl([{ partnerId, url: preparedBaseUrl }]) || preparedBaseUrl;
-
-  try {
-    const url = new URL(resolvedBaseUrl);
-
-    if (targetIsViator) {
-      const pid = !isBstFallbackCode(trackingCode)
-        ? trackingCode
-        : partnerConfig.trackingParams.pid || VIATOR_TRACKING_CONFIG.pid;
-      url.searchParams.set('pid', pid);
-      url.searchParams.set(
-        'mcid',
-        partnerConfig.trackingParams.mcid || VIATOR_TRACKING_CONFIG.mcid
-      );
-      url.searchParams.set(
-        'medium',
-        partnerConfig.trackingParams.medium || VIATOR_TRACKING_CONFIG.medium
-      );
-      return url.toString();
-    }
-
-    if (targetIsGetYourGuide) {
-      const partnerCode = !isBstFallbackCode(trackingCode)
-        ? trackingCode
-        : partnerConfig.trackingParams.partner_id ||
-          GETYOURGUIDE_TRACKING_CONFIG.partner_id;
-      url.searchParams.set('partner_id', partnerCode);
-      return url.toString();
-    }
-
-    if (targetIsKlook) {
-      const aid = !isBstFallbackCode(trackingCode)
-        ? trackingCode
-        : partnerConfig.trackingParams.aid || KLOOK_TRACKING_CONFIG.aid;
-      url.searchParams.set('aid', aid);
-      return url.toString();
-    }
-
-    if (partnerId === 'raynatours') {
-      return resolvedBaseUrl;
-    }
-
-    // Future newly-activated partners (once isActive is flipped to true)
-    if (!isCustomAttractionUrl && query && !url.searchParams.has('q')) {
-      url.searchParams.set('q', query);
-    }
-    if (visitDate) {
-      url.searchParams.set('date', visitDate);
-    }
-    if (timeSlot) {
-      url.searchParams.set('time', timeSlot);
-    }
-    if (guests && guests > 0) {
-      const g = String(guests);
-      url.searchParams.set('quantity', g);
-      url.searchParams.set('pax', g);
-      url.searchParams.set('guests', g);
-      url.searchParams.set('persons', g);
-    }
-    url.searchParams.set('lang', locale);
-    url.searchParams.set('locale', locale);
-    if (paymentMethod) {
-      url.searchParams.set('payment_method', paymentMethod);
-    }
-    url.searchParams.set('currency', partnerCurrency);
-    if (!isCustomAttractionUrl && !url.searchParams.has('utm_source')) {
-      url.searchParams.set('utm_source', 'buysmarttickets.com');
-    }
-    if (
-      !isBstFallbackCode(trackingCode) &&
-      !url.searchParams.has(customParam) &&
-      !url.searchParams.has('partner_id') &&
-      !url.searchParams.has('partner')
-    ) {
-      url.searchParams.set(customParam, trackingCode);
-    }
-    if (!url.searchParams.has('sub_id')) {
-      url.searchParams.set('sub_id', `${cityId}_${attractionId}${tierSlug}`);
-    }
-    return (
-      appendTrackingParams(url.toString(), partnerConfig.trackingParams) ||
-      url.toString()
-    );
-  } catch {
-    return null;
-  }
+  return buildPartnerCheckoutUrl({
+    partnerId,
+    directProductUrl,
+    canonicalEnglishTitle: itemTitle || '',
+    cityName,
+    optionTierLabel,
+    selectedDate: visitDate,
+    guests,
+    selectedCurrency: selectedCurrency || partnerCurrency,
+    language: locale,
+    trackingIdOverride: !isBstFallbackCode(trackingCode)
+      ? trackingCode
+      : undefined,
+  });
 }
 
 function toSafeNumber(value: unknown, fallback = 0): number {
@@ -527,9 +368,13 @@ export function evaluateOffers(
   partnerCurrency: PartnerCurrency = 'EUR',
   locale = 'en',
   itemTitle?: string,
-  cityName?: string
+  cityName?: string,
+  selectedCurrency?: string,
+  optionTierLabel?: string
 ): EvaluatedOffer[] {
   const safeOffers = Array.isArray(offers) ? offers : [];
+  void paymentMethod;
+  void timeSlot;
 
   const delta = toSafeNumber(optionTier?.priceDeltaEur, 0);
   const adjustedOffers: TicketOffer[] = safeOffers.map((o) => {
@@ -558,7 +403,6 @@ export function evaluateOffers(
       ? attractionId.slice(cityId.length + 1).replace(/-/g, ' ')
       : attractionId.replace(/-/g, ' '));
   const derivedCity = cityName?.trim() || cityId.replace(/-/g, ' ');
-  const query = [derivedItem, derivedCity].filter(Boolean).join(' ').trim();
 
   // Filter strictly for active registered providers (`isActive === true`)
   const activeOffers = adjustedOffers.filter((o) => {
@@ -584,11 +428,16 @@ export function evaluateOffers(
 
     candidateOffers = rankedActive
       .map((fallbackPartner): TicketOffer | null => {
-        const fallbackUrl = buildTrackedSearchUrl(
-          fallbackPartner,
-          derivedItem,
-          derivedCity
-        );
+        const fallbackUrl = buildPartnerCheckoutUrl({
+          partnerId: fallbackPartner.id,
+          canonicalEnglishTitle: derivedItem,
+          cityName: derivedCity,
+          optionTierLabel,
+          selectedDate: visitDate,
+          guests,
+          selectedCurrency: selectedCurrency || partnerCurrency,
+          language: locale,
+        });
         if (!fallbackUrl) return null;
         return {
           partnerId: fallbackPartner.id,
@@ -607,8 +456,6 @@ export function evaluateOffers(
       })
       .filter((item): item is TicketOffer => item !== null);
   }
-
-  const tierSlug = optionTier ? `_${optionTier.id}` : '';
 
   const scored = candidateOffers
     .map((offer) => {
@@ -633,6 +480,7 @@ export function evaluateOffers(
 
       const customParam =
         activeRoutingConfig.trackingParams[partner.id] ||
+        partnerConfig.trackingParam ||
         Object.keys(partnerConfig.trackingParams)[0] ||
         'aff_id';
       const configuredTrackingCode =
@@ -659,7 +507,11 @@ export function evaluateOffers(
           : '';
 
       const pastedAttractionUrl =
-        (offerUrl && !isSearchFallbackUrl(offerUrl) ? offerUrl : '') ||
+        (offerUrl &&
+        !isSearchFallbackUrl(offerUrl) &&
+        !isGenericCityOrHomepageUrl(offerUrl)
+          ? offerUrl
+          : '') ||
         matchingDashboardUrl ||
         matchingStaticUrl ||
         offerUrl;
@@ -672,17 +524,14 @@ export function evaluateOffers(
         pastedAttractionUrl || basePartnerUrl,
         {
           partnerId: partner.id,
-          query,
-          cityId,
-          attractionId,
-          tierSlug,
+          itemTitle: derivedItem,
+          cityName: derivedCity,
+          optionTierLabel,
           visitDate,
-          timeSlot,
           guests,
-          paymentMethod,
+          selectedCurrency,
           partnerCurrency,
           locale,
-          customParam,
           trackingCode,
           isCustomAttractionUrl: Boolean(pastedAttractionUrl),
         }

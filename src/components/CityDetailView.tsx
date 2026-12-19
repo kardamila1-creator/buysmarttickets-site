@@ -51,10 +51,15 @@ import {
   writeSavedDisplayCurrency,
 } from '../utils/currency';
 import {
+  buildPartnerCheckoutUrl,
+  isGenericCityOrHomepageUrl,
+} from '../utils/partnerRouting';
+import {
   evaluateOffers,
   getAttractionLowestOffer,
   getAttractionOptions,
   getCityLowestStartingPrice,
+  isSearchFallbackUrl,
 } from '../utils/routing';
 import {
   buildAttractionFaqItems,
@@ -651,6 +656,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         ? storedSlot
         : dateAvailability.availableSlots[0];
 
+    const canonicalCityName =
+      CITIES.find((c) => c.id === city.id)?.name || city.name;
+    const canonicalEnglishTitle =
+      rawAttractionsById?.[attraction.id]?.title || attraction.title;
+    const canonicalOptionTiers = getAttractionOptions(
+      { ...attraction, options: undefined },
+      EN_UI.modal.options
+    );
+    const getCanonicalOptionLabel = (tier: TicketOptionTier): string | undefined => {
+      const matchedEnglish = canonicalOptionTiers.find((opt) => opt.id === tier.id);
+      if (matchedEnglish) return matchedEnglish.label;
+      return locale === 'en' ? tier.label : undefined;
+    };
+    const canonicalOptionLabel = getCanonicalOptionLabel(activeOption);
+
     const evaluated = evaluateOffers(
       attraction.offers,
       city.id,
@@ -662,8 +682,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       activeSlot,
       partnerCurrency,
       locale,
-      attraction.title,
-      city.name
+      canonicalEnglishTitle,
+      canonicalCityName,
+      displayCurrency,
+      canonicalOptionLabel
     );
     const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (!winner) return null;
@@ -674,8 +696,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         price: item.offer.priceEur,
         url: item.affiliateDeepLink,
       })),
-      attraction.title,
-      city.name
+      canonicalEnglishTitle,
+      canonicalCityName
     );
 
     const lowestAdultEval = getAttractionLowestOffer(
@@ -1207,8 +1229,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       activeSlot,
                       partnerCurrency,
                       locale,
-                      attraction.title,
-                      city.name
+                      canonicalEnglishTitle,
+                      canonicalCityName,
+                      displayCurrency,
+                      getCanonicalOptionLabel(tier)
                     );
                     const tierEval =
                       tierOffers.find((item) => item.isSmartPick) ?? tierOffers[0];
@@ -1579,16 +1603,45 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       onClick={() => {
                         if (!resolvedModalBooking?.url) return;
 
+                        const winningOffer =
+                          evaluated.find(
+                            (item) =>
+                              item.partner.id === resolvedModalBooking.partner.id
+                          ) ?? winner;
+                        const candidateDirectUrl =
+                          winningOffer?.affiliateDeepLink &&
+                          !isGenericCityOrHomepageUrl(
+                            winningOffer.affiliateDeepLink
+                          ) &&
+                          !isSearchFallbackUrl(winningOffer.affiliateDeepLink)
+                            ? winningOffer.affiliateDeepLink
+                            : undefined;
+                        const finalCheckoutUrl =
+                          buildPartnerCheckoutUrl({
+                            partnerId: resolvedModalBooking.partner.id,
+                            directProductUrl: candidateDirectUrl,
+                            canonicalEnglishTitle,
+                            cityName: canonicalCityName,
+                            optionTierLabel: canonicalOptionLabel,
+                            selectedDate: activeDate,
+                            guests: cardGuestCount,
+                            selectedCurrency: displayCurrency,
+                            language: locale,
+                            promoCode: hasDubaiRaynaPromo
+                              ? 'LEONIDAS10'
+                              : undefined,
+                          }) || resolvedModalBooking.url;
+
                         handleAffiliateClick(
                           attraction,
-                          winner,
+                          winningOffer,
                           activeOption,
                           cardGuestCount,
                           activeDate
                         );
                         setRedirectPending({
                           partnerName: resolvedModalBooking.partner.name,
-                          url: resolvedModalBooking.url,
+                          url: finalCheckoutUrl,
                           price: formattedTotalPrice,
                           secondsLeft: 2,
                           ready: false,

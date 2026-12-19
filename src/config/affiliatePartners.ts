@@ -18,6 +18,16 @@
 
 export const PRICE_TOLERANCE_EUR = 0.5;
 
+export interface PartnerParamMapping {
+  query?: string;
+  date?: string;
+  dateTo?: string;
+  adults?: string;
+  currency?: string;
+  language?: string;
+  promoCode?: string;
+}
+
 export interface AffiliatePartnerEntry {
   id: string;
   name: string;
@@ -27,6 +37,12 @@ export interface AffiliatePartnerEntry {
   trackingParams: Record<string, string>;
   baseSearchUrl: string;
   searchQueryParam: string;
+  exactSearchTemplate?: string;
+  trackingParam?: string;
+  trackingId?: string;
+  envTrackingKey?: string;
+  defaultPromoCode?: string;
+  paramMapping?: PartnerParamMapping;
   promoHint?: string;
   isGlobalFallback?: boolean;
 }
@@ -58,11 +74,23 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 8.0,
     cookieDays: 31,
+    trackingParam: 'partner_id',
+    trackingId: 'JZDJSIG',
+    envTrackingKey: 'VITE_GETYOURGUIDE_PARTNER_ID',
     trackingParams: {
       partner_id: 'JZDJSIG',
     },
     baseSearchUrl: 'https://www.getyourguide.com/s/',
     searchQueryParam: 'q',
+    exactSearchTemplate: 'https://www.getyourguide.com/s/?q={query}',
+    paramMapping: {
+      query: 'q',
+      date: 'date_from',
+      dateTo: 'date_to',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lc',
+    },
   },
   viator: {
     id: 'viator',
@@ -70,6 +98,9 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 8.0,
     cookieDays: 30,
+    trackingParam: 'pid',
+    trackingId: 'P00337266',
+    envTrackingKey: 'VITE_VIATOR_PID',
     trackingParams: {
       pid: 'P00337266',
       mcid: '42383',
@@ -77,6 +108,15 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     },
     baseSearchUrl: 'https://www.viator.com/searchResults/all',
     searchQueryParam: 'text',
+    exactSearchTemplate: 'https://www.viator.com/searchResults/all?text={query}',
+    paramMapping: {
+      query: 'text',
+      date: 'startDate',
+      dateTo: 'endDate',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'locale',
+    },
   },
   klook: {
     id: 'klook',
@@ -84,11 +124,23 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 5.0,
     cookieDays: 30,
+    trackingParam: 'aid',
+    trackingId: '148136',
+    envTrackingKey: 'VITE_KLOOK_AFFILIATE_ID',
     trackingParams: {
       aid: '148136',
     },
     baseSearchUrl: 'https://www.klook.com/search/result/',
     searchQueryParam: 'query',
+    exactSearchTemplate: 'https://www.klook.com/search/result/?query={query}',
+    paramMapping: {
+      query: 'query',
+      date: 'date',
+      dateTo: 'date_to',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+    },
   },
 
   // ===========================================================================
@@ -100,9 +152,21 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: false,
     commissionRate: 10.0,
     cookieDays: 30,
+    trackingParam: 'partner',
+    trackingId: '',
+    envTrackingKey: 'VITE_TIQETS_PARTNER_ID',
     trackingParams: {},
     baseSearchUrl: 'https://www.tiqets.com/en/search/',
     searchQueryParam: 'q',
+    exactSearchTemplate: 'https://www.tiqets.com/en/search/?q={query}',
+    paramMapping: {
+      query: 'q',
+      date: 'date',
+      dateTo: 'date_to',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+    },
   },
   musement: {
     id: 'musement',
@@ -110,9 +174,20 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: false,
     commissionRate: 10.5,
     cookieDays: 30,
+    trackingParam: 'aid',
+    envTrackingKey: 'VITE_MUSEMENT_AFFILIATE_ID',
     trackingParams: {},
     baseSearchUrl: 'https://www.musement.com/us/search/',
     searchQueryParam: 'q',
+    exactSearchTemplate: 'https://www.musement.com/us/search/?q={query}',
+    paramMapping: {
+      query: 'q',
+      date: 'date',
+      dateTo: 'date_to',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+    },
   },
   civitatis: {
     id: 'civitatis',
@@ -120,9 +195,20 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: false,
     commissionRate: 9.5,
     cookieDays: 30,
+    trackingParam: 'aid',
+    envTrackingKey: 'VITE_CIVITATIS_AFFILIATE_ID',
     trackingParams: {},
     baseSearchUrl: 'https://www.civitatis.com/en/search/',
     searchQueryParam: 'q',
+    exactSearchTemplate: 'https://www.civitatis.com/en/search/?q={query}',
+    paramMapping: {
+      query: 'q',
+      date: 'date',
+      dateTo: 'date_to',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+    },
   },
   headout: {
     id: 'headout',
@@ -130,9 +216,20 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: false,
     commissionRate: 12.0,
     cookieDays: 30,
+    trackingParam: 'affiliate',
+    envTrackingKey: 'VITE_HEADOUT_AFFILIATE_ID',
     trackingParams: {},
     baseSearchUrl: 'https://www.headout.com/search/',
     searchQueryParam: 'q',
+    exactSearchTemplate: 'https://www.headout.com/search/?q={query}',
+    paramMapping: {
+      query: 'q',
+      date: 'date',
+      dateTo: 'date_to',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+    },
   },
   pelago: {
     id: 'pelago',
@@ -341,9 +438,22 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 10.0,
     cookieDays: 30,
+    trackingParam: 'ref',
+    trackingId: '',
+    envTrackingKey: 'VITE_RAYNA_AFFILIATE_ID',
     trackingParams: {},
-    baseSearchUrl: 'https://raynatours.com',
+    baseSearchUrl: 'https://www.raynatours.com/search',
     searchQueryParam: 'q',
+    exactSearchTemplate: 'https://www.raynatours.com/search?q={query}',
+    defaultPromoCode: 'LEONIDAS10',
+    paramMapping: {
+      query: 'q',
+      date: 'date',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+      promoCode: 'promo',
+    },
     promoHint: 'Use code LEONIDAS10 for 10% OFF',
     isGlobalFallback: false,
   },
@@ -501,6 +611,10 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
 
 export const AFFILIATE_PARTNERS_CONFIG = AFFILIATE_PARTNERS;
 
+export const PARTNER_ALIASES: Record<string, string> = {
+  rayna: 'raynatours',
+};
+
 export const AFFILIATE_PARTNERS_LIST: AffiliatePartnerEntry[] =
   Object.values(AFFILIATE_PARTNERS);
 
@@ -510,9 +624,45 @@ export const ACTIVE_AFFILIATE_PARTNERS: AffiliatePartnerEntry[] =
 export function getAffiliatePartnerConfig(
   partnerId: string
 ): AffiliatePartnerEntry | undefined {
-  return Object.prototype.hasOwnProperty.call(AFFILIATE_PARTNERS, partnerId)
-    ? AFFILIATE_PARTNERS[partnerId]
+  const normalized = partnerId.trim().toLowerCase();
+  const canonicalId = Object.prototype.hasOwnProperty.call(PARTNER_ALIASES, normalized)
+    ? PARTNER_ALIASES[normalized]
+    : partnerId;
+  return Object.prototype.hasOwnProperty.call(AFFILIATE_PARTNERS, canonicalId)
+    ? AFFILIATE_PARTNERS[canonicalId]
     : undefined;
+}
+
+/**
+ * Resolves a partner's public tracking ID from Vite env overrides first,
+ * falling back cleanly to the registry entry's static trackingId / trackingParams.
+ */
+export function getPartnerTrackingId(
+  partner: AffiliatePartnerEntry,
+  overrideId?: string
+): string {
+  const cleanOverride = overrideId?.trim();
+  if (cleanOverride) return cleanOverride;
+
+  if (partner.envTrackingKey) {
+    const envObj = (
+      typeof import.meta !== 'undefined'
+        ? (import.meta as { env?: Record<string, string | undefined> }).env
+        : undefined
+    );
+    const envVal = envObj?.[partner.envTrackingKey]?.trim();
+    if (envVal) return envVal;
+  }
+
+  if (partner.trackingId?.trim()) {
+    return partner.trackingId.trim();
+  }
+
+  if (partner.trackingParam && partner.trackingParams[partner.trackingParam]) {
+    return partner.trackingParams[partner.trackingParam].trim();
+  }
+
+  return '';
 }
 
 /**
@@ -608,27 +758,47 @@ export function buildTrackedSearchUrl(
     return resolveFeverImpactUrl();
   }
 
-  if (partner.id === 'raynatours') {
-    return Object.keys(partner.trackingParams).length > 0
-      ? appendTrackingParams(partner.baseSearchUrl, partner.trackingParams)
-      : partner.baseSearchUrl;
-  }
-
   const searchQuery = [itemTitle.trim(), cityName.trim()]
     .filter(Boolean)
     .join(' ')
     .trim();
 
+  const template = partner.exactSearchTemplate?.trim();
+  const baseHref =
+    template && searchQuery
+      ? template.replace('{query}', encodeURIComponent(searchQuery))
+      : partner.baseSearchUrl;
+
   try {
-    const url = new URL(partner.baseSearchUrl);
-    if (searchQuery) {
-      url.searchParams.set(partner.searchQueryParam || 'q', searchQuery);
+    const url = new URL(baseHref);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') {
+      return null;
     }
+
+    const queryKey =
+      partner.paramMapping?.query || partner.searchQueryParam || 'q';
+    if (searchQuery && (!template || !template.includes('{query}'))) {
+      url.searchParams.set(queryKey, searchQuery);
+    }
+
     for (const [key, value] of Object.entries(partner.trackingParams)) {
       if (key && value !== undefined && value !== '') {
         url.searchParams.set(key, value);
       }
     }
+
+    const resolvedTrackingId = getPartnerTrackingId(partner);
+    if (partner.trackingParam && resolvedTrackingId) {
+      url.searchParams.set(partner.trackingParam, resolvedTrackingId);
+    }
+
+    if (partner.defaultPromoCode && partner.paramMapping?.promoCode) {
+      url.searchParams.set(
+        partner.paramMapping.promoCode,
+        partner.defaultPromoCode
+      );
+    }
+
     return url.toString();
   } catch {
     return null;
