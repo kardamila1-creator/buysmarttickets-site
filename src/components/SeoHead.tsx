@@ -21,6 +21,7 @@ import {
   buildHighCtrTitle,
   formatAttractionHeadlineName,
   getCurrentSeoYear,
+  stripTrailingAttractionModifiers,
 } from '../utils/seo';
 
 interface SeoHeadProps {
@@ -144,6 +145,74 @@ function resolveOfferPriceEur(
   return Number(Math.min(...finitePrices).toFixed(2));
 }
 
+function buildAttractionCtrTitle(
+  locale: LocaleCode,
+  rawAttractionTitle: string,
+  cityName: string,
+  year: string
+): string {
+  const cleanName = stripTrailingAttractionModifiers(rawAttractionTitle);
+  const nameWithCity =
+    cityName && !cleanName.toLowerCase().includes(cityName.toLowerCase())
+      ? `${cleanName} ${cityName}`
+      : cleanName;
+
+  switch (locale) {
+    case 'el':
+      return `${nameWithCity} Εισιτήρια (${year}) – Τιμές & Άμεση Είσοδος | BuySmartTickets`;
+    case 'es':
+      return `Entradas ${nameWithCity} (${year}) – Precios Oficiales y Acceso | BuySmartTickets`;
+    case 'de':
+      return `${nameWithCity} Tickets (${year}) – Offizielle Preise & Einlass | BuySmartTickets`;
+    case 'fr':
+      return `Billets ${nameWithCity} (${year}) – Tarifs Officiels & Accès | BuySmartTickets`;
+    case 'it':
+      return `Biglietti ${nameWithCity} (${year}) – Prezzi Ufficiali e Ingresso | BuySmartTickets`;
+    case 'en':
+    default:
+      return `${nameWithCity} Tickets (${year}) – Official Prices & Instant Entry | BuySmartTickets`;
+  }
+}
+
+function buildAttractionCtrDescription(
+  locale: LocaleCode,
+  rawAttractionTitle: string,
+  cityName: string,
+  formattedPrice: string | null,
+  year: string
+): string {
+  const cleanName = stripTrailingAttractionModifiers(rawAttractionTitle);
+  const hasPrice = Boolean(formattedPrice);
+
+  switch (locale) {
+    case 'el':
+      return hasPrice
+        ? `Κλείστε εισιτήρια για ${cleanName} (${cityName}, ${year}). Από ${formattedPrice} με άμεσο εισιτήριο στο κινητό, είσοδο χωρίς ουρά & ευέλικτη ακύρωση.`
+        : `Κλείστε εισιτήρια για ${cleanName} (${cityName}, ${year}) με άμεσο εισιτήριο στο κινητό, είσοδο χωρίς ουρά & ευέλικτη ακύρωση.`;
+    case 'es':
+      return hasPrice
+        ? `Reserva entradas para ${cleanName} en ${cityName} (${year}). Desde ${formattedPrice} con entrada móvil instantánea, acceso sin colas y cancelación flexible.`
+        : `Reserva entradas para ${cleanName} en ${cityName} (${year}) con entrada móvil instantánea, acceso sin colas y cancelación flexible.`;
+    case 'de':
+      return hasPrice
+        ? `Buchen Sie ${cleanName} Tickets in ${cityName} (${year}). Ab ${formattedPrice} mit sofortigem Mobile Ticket, Einlass ohne Anstehen & flexibler Stornierung.`
+        : `Buchen Sie ${cleanName} Tickets in ${cityName} (${year}) mit sofortigem Mobile Ticket, Einlass ohne Anstehen & flexibler Stornierung.`;
+    case 'fr':
+      return hasPrice
+        ? `Réservez vos billets ${cleanName} à ${cityName} (${year}). Dès ${formattedPrice} avec billet mobile instantané, accès coupe-file et annulation flexible.`
+        : `Réservez vos billets ${cleanName} à ${cityName} (${year}) avec billet mobile instantané, accès coupe-file et annulation flexible.`;
+    case 'it':
+      return hasPrice
+        ? `Prenota biglietti per ${cleanName} a ${cityName} (${year}). Da ${formattedPrice} con biglietto mobile istantaneo, ingresso salta la fila e cancellazione flessibile.`
+        : `Prenota biglietti per ${cleanName} a ${cityName} (${year}) con biglietto mobile istantaneo, ingresso salta la fila e cancellazione flessibile.`;
+    case 'en':
+    default:
+      return hasPrice
+        ? `Book ${cleanName} tickets in ${cityName} (${year}). From ${formattedPrice} with Instant Mobile Ticket, skip-the-line entry & flexible cancellation.`
+        : `Book ${cleanName} tickets in ${cityName} (${year}) with Instant Mobile Ticket, skip-the-line entry & flexible cancellation.`;
+  }
+}
+
 function upsertMetaTag(
   attr: 'name' | 'property',
   key: string,
@@ -182,19 +251,72 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
   );
   const pageImage = resolveImageUrl(activeCity?.image);
 
-  const pageTitle = buildHighCtrTitle({
+  const schemaPageTitle = buildHighCtrTitle({
     locale,
     ui,
     activeCity,
     activeAttraction,
   });
 
-  const pageDescription = buildHighCtrDescription({
+  const schemaPageDescription = buildHighCtrDescription({
     locale,
     ui,
     activeCity,
     activeAttraction,
   });
+
+  const { pageTitle, pageDescription } = useMemo(() => {
+    if (!activeCity || !activeAttraction) {
+      return {
+        pageTitle: schemaPageTitle,
+        pageDescription: schemaPageDescription,
+      };
+    }
+
+    const year = String(getCurrentSeoYear());
+    const partnerCurrency = getPartnerCurrency(activeCity.region);
+    const bestOffer = getAttractionLowestOffer(
+      activeCity,
+      activeAttraction,
+      partnerCurrency,
+      locale
+    );
+    const resolvedPrice =
+      bestOffer?.offer.priceEur ??
+      resolveOfferPriceEur(activeCity, activeAttraction, partnerCurrency, locale);
+    const formattedPrice =
+      typeof resolvedPrice === 'number' &&
+      Number.isFinite(resolvedPrice) &&
+      resolvedPrice > 0
+        ? formatPartnerAmount(
+            resolvedPrice,
+            partnerCurrency,
+            Number.isInteger(resolvedPrice) ? 0 : 2
+          )
+        : null;
+
+    return {
+      pageTitle: buildAttractionCtrTitle(
+        locale,
+        activeAttraction.title,
+        activeCity.name,
+        year
+      ),
+      pageDescription: buildAttractionCtrDescription(
+        locale,
+        activeAttraction.title,
+        activeCity.name,
+        formattedPrice,
+        year
+      ),
+    };
+  }, [
+    activeCity,
+    activeAttraction,
+    locale,
+    schemaPageTitle,
+    schemaPageDescription,
+  ]);
 
   const hreflangEntries = useMemo(
     () => [
@@ -658,8 +780,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         },
         {
           '@type': 'WebPage',
-          name: pageTitle,
-          description: pageDescription,
+          name: schemaPageTitle,
+          description: schemaPageDescription,
           inLanguage: locale,
           url: pageUrl,
           primaryImageOfPage: pageImage,
@@ -680,8 +802,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     cities,
     baseUrl,
     pageUrl,
-    pageTitle,
-    pageDescription,
+    schemaPageTitle,
+    schemaPageDescription,
     pageImage,
     isAttractionRoute,
   ]);
