@@ -277,7 +277,7 @@ export const EN_UI: LocaleUi = {
     estimateInLabel: 'Estimate in:',
     convertCurrencyAria: 'Convert total price currency for {title}',
     approxPrefix: 'Approx.',
-    currencyDisclaimer: 'Approx. estimate; billed in partner currency',
+    currencyDisclaimer: 'Indicative ECB rates · Charged in EUR/USD at partner checkout',
     directPartnerCheckout: 'Direct Partner Checkout:',
     paymentMethods: {
       card: 'Card',
@@ -292,7 +292,7 @@ export const EN_UI: LocaleUi = {
     officialBookingPartnerLabel: 'Official Booking Partner:',
     partnerCheckoutHeading: 'Official Booking Partner Checkout',
     partnerCheckoutReassurance:
-      'You will complete your payment securely via our Official Partner (GetYourGuide / Tiqets). Same official price, zero extra fees & instant mobile ticket.',
+      'You will complete your payment securely via our Official Partner (GetYourGuide / Tiqets / Klook). Same official price, zero extra fees & instant mobile ticket.',
     acceptedPaymentMethodsAria: 'Accepted payment methods',
     trustInstantTicket: 'Instant Digital Ticket',
     trustOfficialCheckout: 'Official Partner Checkout',

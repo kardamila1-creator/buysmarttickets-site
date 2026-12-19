@@ -69,6 +69,38 @@ export const TiqetsBadge: React.FC<{ size?: 'sm' | 'md' }> = ({
   );
 };
 
+export const KlookBadge: React.FC<{ size?: 'sm' | 'md' }> = ({
+  size = 'sm',
+}) => {
+  const sizeClasses =
+    size === 'md'
+      ? 'px-3 py-1 text-xs gap-1.5'
+      : 'px-2.5 py-0.5 text-[11px] gap-1.5';
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-full bg-[#FF5B00] font-extrabold tracking-tight text-white shadow-xs whitespace-nowrap shrink-0 ${sizeClasses}`}
+    >
+      <svg
+        viewBox="0 0 20 20"
+        className="h-3.5 w-3.5 shrink-0"
+        fill="none"
+        aria-hidden="true"
+      >
+        <circle cx="10" cy="10" r="7.5" stroke="currentColor" strokeWidth="1.9" />
+        <path
+          d="M8.5 6.3v7.4M12.7 6.8 8.8 10l4 3.4"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      <span>Klook</span>
+    </span>
+  );
+};
+
 export const PaymentMethodBadges: React.FC<{ ariaLabel?: string }> = ({
   ariaLabel = 'Accepted payment methods',
 }) => (
@@ -196,6 +228,7 @@ export const OfficialPartnerHeroPill: React.FC<OfficialPartnerHeroPillProps> = (
     <span className="flex flex-wrap items-center gap-1.5">
       <GetYourGuideBadge size="sm" />
       <TiqetsBadge size="sm" />
+      <KlookBadge size="sm" />
     </span>
   </div>
 );
@@ -222,6 +255,7 @@ export const OrderSummaryTrustCard: React.FC<OrderSummaryTrustCardProps> = ({
     <div className="mt-2 flex flex-wrap items-center gap-1.5">
       <GetYourGuideBadge size="sm" />
       <TiqetsBadge size="sm" />
+      <KlookBadge size="sm" />
     </div>
 
     <p className="mt-2 text-[11px] leading-relaxed text-slate-700 wrap-break-word">

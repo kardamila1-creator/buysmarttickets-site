@@ -353,7 +353,7 @@ export const FR_UI: LocaleUi = {
     convertCurrencyAria: 'Convertir le total pour {title}',
     approxPrefix: 'Env.',
     currencyDisclaimer:
-      'Estimation indicative ; facturation dans la devise du partenaire',
+      'Taux indicatifs BCE · Facturation en EUR/USD chez le partenaire',
     directPartnerCheckout: 'Paiement Partenaire Direct :',
     paymentMethods: {
       card: 'Carte',
@@ -368,7 +368,7 @@ export const FR_UI: LocaleUi = {
     officialBookingPartnerLabel: 'Partenaire de Réservation Officiel :',
     partnerCheckoutHeading: 'Paiement Sécurisé via Partenaire Officiel',
     partnerCheckoutReassurance:
-      'Vous finalisez votre paiement en toute sécurité via notre Partenaire Officiel (GetYourGuide / Tiqets). Même tarif officiel, zéro frais caché et billet mobile immédiat.',
+      'Vous finalisez votre paiement en toute sécurité via notre Partenaire Officiel (GetYourGuide / Tiqets / Klook). Même tarif officiel, zéro frais caché et billet mobile immédiat.',
     acceptedPaymentMethodsAria: 'Moyens de paiement acceptés',
     redirectTitle: 'Redirection vers le Paiement Partenaire Sécurisé',
     redirectResponsibilityMessage:

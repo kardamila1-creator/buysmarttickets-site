@@ -353,7 +353,7 @@ export const ES_UI: LocaleUi = {
     estimateInLabel: 'Estimación en:',
     convertCurrencyAria: 'Cambiar moneda estimada para {title}',
     approxPrefix: 'Aprox.',
-    currencyDisclaimer: 'Importe aproximado; cobro en la moneda del socio',
+    currencyDisclaimer: 'Tipos indicativos BCE · Cobro en EUR/USD en el pago del socio',
     directPartnerCheckout: 'Pago Directo en Socio Oficial:',
     paymentMethods: {
       card: 'Tarjeta',
@@ -368,7 +368,7 @@ export const ES_UI: LocaleUi = {
     officialBookingPartnerLabel: 'Socio Oficial de Reservas:',
     partnerCheckoutHeading: 'Pago Seguro con Socio Oficial',
     partnerCheckoutReassurance:
-      'Completarás tu pago de forma segura a través de nuestro Socio Oficial (GetYourGuide / Tiqets). Mismo precio oficial, cero cargos extra y entrada móvil al instante.',
+      'Completarás tu pago de forma segura a través de nuestro Socio Oficial (GetYourGuide / Tiqets / Klook). Mismo precio oficial, cero cargos extra y entrada móvil al instante.',
     acceptedPaymentMethodsAria: 'Métodos de pago aceptados',
     redirectTitle: 'Redirección al Pago Seguro del Socio',
     redirectResponsibilityMessage:

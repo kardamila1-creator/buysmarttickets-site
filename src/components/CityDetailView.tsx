@@ -39,8 +39,11 @@ import { trackGa4AffiliateCheckoutClick } from '../utils/ga4';
 import {
   CURRENCY_OPTIONS,
   type DisplayCurrency,
+  type ExchangeRates,
+  fetchDailyExchangeRates,
   formatApproxConverted,
   formatPartnerAmount,
+  getCachedOrDefaultExchangeRates,
   getPartnerCurrency,
   toEurForAnalytics,
 } from '../utils/currency';
@@ -91,6 +94,33 @@ const CATEGORIES: Array<'All' | AttractionCategory> = [
   'Events & Tours',
   'City Passes',
 ];
+
+const DISPLAY_CURRENCY_STORAGE_KEY = 'bst_display_currency_v1';
+const VALID_DISPLAY_CURRENCIES = new Set<DisplayCurrency>(
+  CURRENCY_OPTIONS.map((c) => c.code)
+);
+
+function readSavedDisplayCurrency(fallback: DisplayCurrency): DisplayCurrency {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const saved = window.localStorage.getItem(DISPLAY_CURRENCY_STORAGE_KEY);
+    if (saved && VALID_DISPLAY_CURRENCIES.has(saved as DisplayCurrency)) {
+      return saved as DisplayCurrency;
+    }
+  } catch {
+    // Ignore storage errors gracefully.
+  }
+  return fallback;
+}
+
+function writeSavedDisplayCurrency(currency: DisplayCurrency): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(DISPLAY_CURRENCY_STORAGE_KEY, currency);
+  } catch {
+    // Ignore storage errors gracefully.
+  }
+}
 
 function toMinutesOfDay(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
@@ -354,13 +384,35 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   const [now, setNow] = useState<Date>(() => new Date());
 
   const partnerCurrency = getPartnerCurrency(city.region);
+  const defaultDisplayCurrency: DisplayCurrency =
+    city.region === 'Europe' ? 'USD' : 'EUR';
   const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>(() =>
-    city.region === 'Europe' ? 'USD' : 'EUR'
+    readSavedDisplayCurrency(defaultDisplayCurrency)
+  );
+  const [exchangeRates, setExchangeRates] = useState<ExchangeRates>(() =>
+    getCachedOrDefaultExchangeRates()
   );
 
+  const handleDisplayCurrencyChange = (nextCurrency: DisplayCurrency) => {
+    setDisplayCurrency(nextCurrency);
+    writeSavedDisplayCurrency(nextCurrency);
+  };
+
   useEffect(() => {
-    setDisplayCurrency(city.region === 'Europe' ? 'USD' : 'EUR');
-  }, [city.region]);
+    setDisplayCurrency(readSavedDisplayCurrency(defaultDisplayCurrency));
+  }, [defaultDisplayCurrency]);
+
+  useEffect(() => {
+    let active = true;
+    fetchDailyExchangeRates().then((nextRates) => {
+      if (active) {
+        setExchangeRates(nextRates);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -1391,7 +1443,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       id={`modal-currency-select-${attraction.id}`}
                       value={displayCurrency}
                       onChange={(e) =>
-                        setDisplayCurrency(e.target.value as DisplayCurrency)
+                        handleDisplayCurrencyChange(
+                          e.target.value as DisplayCurrency
+                        )
                       }
                       title={ui.modal.currencyDisclaimer}
                       aria-label={formatTemplate(ui.modal.convertCurrencyAria, {
@@ -1427,7 +1481,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       partnerCurrency,
                       displayCurrency,
                       ui.modal.approxPrefix,
-                      intlLocale
+                      intlLocale,
+                      exchangeRates
                     )}
                   </span>
                 </div>
@@ -1511,7 +1566,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <button
                       type="button"
                       onClick={() => {
-                        if (!resolvedModalBooking) return;
+                        if (!resolvedModalBooking?.url) return;
 
                         handleAffiliateClick(
                           attraction,
@@ -1871,6 +1926,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <SafeParenText text={ui.cityDetail.perAdultUnit} />
                 </span>
               </div>
+              {displayCurrency !== partnerCurrency && (
+                <div className="font-mono text-[11px] font-semibold leading-tight text-[#0F2B6B] tabular-nums">
+                  {formatApproxConverted(
+                    startingPerAdult,
+                    partnerCurrency,
+                    displayCurrency,
+                    ui.modal.approxPrefix,
+                    intlLocale,
+                    exchangeRates
+                  )}
+                </div>
+              )}
             </div>
             <button
               type="button"
@@ -2206,6 +2273,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           <SafeParenText text={ui.cityDetail.perAdultUnit} />
                         </span>
                       </div>
+                      {displayCurrency !== partnerCurrency && (
+                        <div className="mt-0.5 font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
+                          {formatApproxConverted(
+                            adultPrice,
+                            partnerCurrency,
+                            displayCurrency,
+                            ui.modal.approxPrefix,
+                            intlLocale,
+                            exchangeRates
+                          )}
+                        </div>
+                      )}
                     </div>
 
                     <a

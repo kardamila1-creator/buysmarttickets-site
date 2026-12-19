@@ -36,6 +36,9 @@ export type LandmarkArtworkType =
 export type PaymentMethodId = 'card' | 'apple_pay' | 'google_pay' | 'paypal';
 export type CardNetwork = 'Visa' | 'Mastercard' | 'Amex';
 
+export type OfficialPartnerId = 'getyourguide' | 'tiqets' | 'klook';
+export type PartnerId = OfficialPartnerId | (string & {});
+
 export interface AffiliatePartner {
   id: string;
   name: string;

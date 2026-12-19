@@ -352,7 +352,7 @@ export const IT_UI: LocaleUi = {
     estimateInLabel: 'Stima in:',
     convertCurrencyAria: 'Converti valuta del totale per {title}',
     approxPrefix: 'Circa',
-    currencyDisclaimer: 'Stima indicativa; addebito nella valuta del partner',
+    currencyDisclaimer: 'Tassi indicativi BCE · Addebito in EUR/USD dal partner',
     directPartnerCheckout: 'Checkout Diretto Partner:',
     paymentMethods: {
       card: 'Carta',
@@ -367,7 +367,7 @@ export const IT_UI: LocaleUi = {
     officialBookingPartnerLabel: 'Partner Ufficiale di Prenotazione:',
     partnerCheckoutHeading: 'Checkout Sicuro tramite Partner Ufficiale',
     partnerCheckoutReassurance:
-      'Completerai il pagamento in totale sicurezza tramite il nostro Partner Ufficiale (GetYourGuide / Tiqets). Stesso prezzo ufficiale, zero costi extra e biglietto mobile immediato.',
+      'Completerai il pagamento in totale sicurezza tramite il nostro Partner Ufficiale (GetYourGuide / Tiqets / Klook). Stesso prezzo ufficiale, zero costi extra e biglietto mobile immediato.',
     acceptedPaymentMethodsAria: 'Metodi di pagamento accettati',
     redirectTitle: 'Reindirizzamento al Pagamento Sicuro del Partner',
     redirectResponsibilityMessage:

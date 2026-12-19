@@ -353,7 +353,7 @@ export const EL_UI: LocaleUi = {
     estimateInLabel: 'Εκτίμηση σε:',
     convertCurrencyAria: 'Μετατροπή νομίσματος συνολικής τιμής για {title}',
     approxPrefix: 'Περίπου',
-    currencyDisclaimer: 'Ενδεικτική εκτίμηση· χρέωση στο νόμισμα συνεργάτη',
+    currencyDisclaimer: 'Ενδεικτικές ισοτιμίες ΕΚΤ · Χρέωση σε EUR/USD στο ταμείο συνεργάτη',
     directPartnerCheckout: 'Απευθείας Πληρωμή στον Συνεργάτη:',
     paymentMethods: {
       card: 'Κάρτα',
@@ -368,7 +368,7 @@ export const EL_UI: LocaleUi = {
     officialBookingPartnerLabel: 'Επίσημος Συνεργάτης Κρατήσεων:',
     partnerCheckoutHeading: 'Ασφαλής Κράτηση μέσω Επίσημου Συνεργάτη',
     partnerCheckoutReassurance:
-      'Η πληρωμή σας ολοκληρώνεται με απόλυτη ασφάλεια μέσω του Επίσημου Συνεργάτη μας (GetYourGuide / Tiqets). Επίσημη τιμή, μηδενικές έξτρα χρεώσεις & άμεσο εισιτήριο στο κινητό.',
+      'Η πληρωμή σας ολοκληρώνεται με απόλυτη ασφάλεια μέσω του Επίσημου Συνεργάτη μας (GetYourGuide / Tiqets / Klook). Επίσημη τιμή, μηδενικές έξτρα χρεώσεις & άμεσο εισιτήριο στο κινητό.',
     acceptedPaymentMethodsAria: 'Αποδεκτοί τρόποι πληρωμής',
     redirectTitle: 'Μετάβαση στο Ασφαλές Ταμείο Συνεργάτη',
     redirectResponsibilityMessage:

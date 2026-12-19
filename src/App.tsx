@@ -6,7 +6,11 @@ import { Header } from './components/Header';
 import { LandmarkVisual } from './components/LandmarkArtwork';
 import { LegalModal, type LegalTab } from './components/LegalModal';
 import { OwnerDashboard } from './components/OwnerDashboard';
-import { GetYourGuideBadge, TiqetsBadge } from './components/PartnerTrustBadges';
+import {
+  GetYourGuideBadge,
+  KlookBadge,
+  TiqetsBadge,
+} from './components/PartnerTrustBadges';
 import { SafeParenText } from './components/SafeParenText';
 import { SeoHead } from './components/SeoHead';
 import { getTomorrowDateKey } from './components/VisitCalendar';
@@ -33,6 +37,7 @@ import {
 } from './utils/analytics';
 import { initGa4, trackGa4PageView } from './utils/ga4';
 import {
+  fetchDailyExchangeRates,
   formatPartnerAmount,
   getPartnerCurrency,
 } from './utils/currency';
@@ -198,6 +203,7 @@ export function App() {
   useEffect(() => {
     initGa4(cookiePrefs.analytics);
     void loadPublicRoutingConfig().then(() => setRoutingConfigLoaded(true));
+    void fetchDailyExchangeRates();
   }, []);
 
   useEffect(() => {
@@ -1272,6 +1278,7 @@ export function App() {
               <div className="flex flex-wrap items-center gap-1.5">
                 <GetYourGuideBadge size="md" />
                 <TiqetsBadge size="md" />
+                <KlookBadge size="md" />
               </div>
             </div>
             <p className="text-xs font-semibold text-slate-600">

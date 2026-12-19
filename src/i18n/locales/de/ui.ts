@@ -352,7 +352,7 @@ export const DE_UI: LocaleUi = {
     estimateInLabel: 'Schätzung in:',
     convertCurrencyAria: 'Gesamtpreis für {title} umrechnen',
     approxPrefix: 'Ca.',
-    currencyDisclaimer: 'Unverbindliche Schätzung; Abrechnung in Partnerwährung',
+    currencyDisclaimer: 'Unverbindliche EZB-Kurse · Abrechnung in EUR/USD beim Partner',
     directPartnerCheckout: 'Direkter Partner-Checkout:',
     paymentMethods: {
       card: 'Karte',
@@ -367,7 +367,7 @@ export const DE_UI: LocaleUi = {
     officialBookingPartnerLabel: 'Offizieller Buchungspartner:',
     partnerCheckoutHeading: 'Sicherer Checkout über Offiziellen Partner',
     partnerCheckoutReassurance:
-      'Sie schließen Ihre Zahlung sicher über unseren offiziellen Partner (GetYourGuide / Tiqets) ab. Gleicher offizieller Preis, null Zusatzgebühren & sofortiges Handyticket.',
+      'Sie schließen Ihre Zahlung sicher über unseren offiziellen Partner (GetYourGuide / Tiqets / Klook) ab. Gleicher offizieller Preis, null Zusatzgebühren & sofortiges Handyticket.',
     acceptedPaymentMethodsAria: 'Akzeptierte Zahlungsmethoden',
     redirectTitle: 'Weiterleitung zum Sicheren Partner-Checkout',
     redirectResponsibilityMessage:
