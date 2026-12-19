@@ -27,13 +27,25 @@ export const KLOOK_TRACKING_PARAMS = `aid=${KLOOK_PARTNER_ID}`;
 export const AWIN_PUBLISHER_ID = 3191311;
 
 export const CUSTOM_ATTRACTION_AFFILIATE_LINKS: Record<string, string> = {
-  // Example:
-  // 'athens-acropolis-parthenon': `https://www.getyourguide.com/athens-l91/acropolis-skip-the-line-t12345/?${GETYOURGUIDE_TRACKING_PARAMS}`,
-  // 'paris-louvre-museum': 'https://www.tiqets.com/en/paris-attractions-c66746/louvre-museum-p974234/?partner=YOUR_ID',
-  // 'rome-colosseum-arena': `https://www.viator.com/tours/Rome/Colosseum-Skip-the-Line/d511-12345?${VIATOR_TRACKING_PARAMS}`,
-  // 'tokyo-tokyo-tower-main': `https://www.klook.com/activity/12345-tokyo-tower-admission/?${KLOOK_TRACKING_PARAMS}`,
-  // 'barcelona-sagrada-familia': 'https://www.headout.com/sagrada-familia-tickets/?affiliate_id=YOUR_ID',
-  // 'london-tower-of-london': `https://www.getyourguide.com/london-l57/tower-of-london-t12345/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  // Batch 1 — Top Europe Landmarks
+  'rome-colosseum-arena': `https://www.getyourguide.com/rome-l33/rome-skip-the-line-group-tour-colosseum-forum-palatine-hill-t405524/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'rome-vatican-sistine': `https://www.getyourguide.com/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'barcelona-sagrada-familia': `https://www.getyourguide.com/barcelona-l45/sagrada-familia-skip-the-line-ticket-t50027/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'paris-eiffel-tower-summit': `https://www.getyourguide.com/paris-l16/paris-eiffel-tower-2nd-floor-or-summit-access-t403886/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'venice-doges-palace-skip': `https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-admission-ticket-t451265/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'lisbon-oceanario-lisboa': `https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t38079/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-london-eye-fast': `https://www.getyourguide.com/london-l57/coca-cola-london-eye-standard-or-fast-track-admission-t170451/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  // Batch 2 — Athens Landmarks & Excursions
+  'athens-acropolis-parthenon': `https://www.getyourguide.com/athens-l91/athens-acropolis-and-6-archaeological-sites-combo-ticket-t161802/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-ancient-agora': `https://www.getyourguide.com/athens-l91/acropolis-ancient-agora-the-attalos-museum-tour-t65156/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-temple-of-zeus': `https://www.getyourguide.com/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-delphi-day-trip': `https://www.getyourguide.com/athens-l91/day-tour-to-delphi-from-athens-t85056/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-national-archaeological-museum': `https://www.getyourguide.com/athens-l91/athens-national-archaeological-museum-ticket-w-opt-audio-t411122/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-acropolis-museum': `https://www.getyourguide.com/athens-l91/athens-acropolis-museum-ticket-with-audio-guide-t414468/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-panathenaic-stadium': `https://www.getyourguide.com/athens-l91/panathenaic-stadium-athens-highlights-guided-walking-tour-t1420973/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-saronic-three-islands': `https://www.getyourguide.com/athens-l91/full-day-tour-of-the-saronic-islands-from-athens-t5991/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-cape-sounion-sunset': `https://www.getyourguide.com/athens-l91/athens-cape-sounion-poseidon-temple-sunset-half-day-trip-t212919/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'athens-athens-food-walk': `https://www.getyourguide.com/athens-l91/athens-street-food-tasting-tour-t399343/?${GETYOURGUIDE_TRACKING_PARAMS}`,
 };
 
 /**

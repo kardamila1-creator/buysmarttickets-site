@@ -72,11 +72,12 @@
           "partnerId": "getyourguide",
           "priceEur": 31.5,
           "originalPriceEur": 34,
-          "url": "https://www.getyourguide.com/s/?q=Acropolis+%26+Parthenon+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/athens-acropolis-and-6-archaeological-sites-combo-ticket-t161802/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-acropolis-and-6-archaeological-sites-combo-ticket-t161802/"
         },
         {
           "partnerId": "viator",
@@ -129,11 +130,12 @@
           "partnerId": "getyourguide",
           "priceEur": 21.5,
           "originalPriceEur": 22,
-          "url": "https://www.getyourguide.com/s/?q=Acropolis+Museum+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/athens-acropolis-museum-ticket-with-audio-guide-t414468/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-acropolis-museum-ticket-with-audio-guide-t414468/"
         },
         {
           "partnerId": "klook",
@@ -199,6 +201,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 14,
+          "originalPriceEur": 18,
+          "url": "https://www.getyourguide.com/athens-l91/acropolis-ancient-agora-the-attalos-museum-tour-t65156/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/acropolis-ancient-agora-the-attalos-museum-tour-t65156/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -239,11 +252,12 @@
           "partnerId": "getyourguide",
           "priceEur": 18.5,
           "originalPriceEur": 19,
-          "url": "https://www.getyourguide.com/s/?q=National+Archaeological+Museum+of+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/athens-national-archaeological-museum-ticket-w-opt-audio-t411122/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-national-archaeological-museum-ticket-w-opt-audio-t411122/"
         },
         {
           "partnerId": "klook",
@@ -309,6 +323,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 11,
+          "originalPriceEur": 14,
+          "url": "https://www.getyourguide.com/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -366,6 +391,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 39,
+          "originalPriceEur": 48,
+          "url": "https://www.getyourguide.com/athens-l91/athens-cape-sounion-poseidon-temple-sunset-half-day-trip-t212919/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-cape-sounion-poseidon-temple-sunset-half-day-trip-t212919/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -406,11 +442,12 @@
           "partnerId": "getyourguide",
           "priceEur": 15.5,
           "originalPriceEur": 15,
-          "url": "https://www.getyourguide.com/s/?q=Panathenaic+Stadium+%28Kallimarmaro%29+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/panathenaic-stadium-athens-highlights-guided-walking-tour-t1420973/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/panathenaic-stadium-athens-highlights-guided-walking-tour-t1420973/"
         },
         {
           "partnerId": "musement",
@@ -501,11 +538,12 @@
           "partnerId": "getyourguide",
           "priceEur": 44,
           "originalPriceEur": 54,
-          "url": "https://www.getyourguide.com/s/?q=Athens+Street+Food+%26+Market+Tasting+Walk&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/athens-street-food-tasting-tour-t399343/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-street-food-tasting-tour-t399343/"
         },
         {
           "partnerId": "keytours",
@@ -588,11 +626,12 @@
           "partnerId": "getyourguide",
           "priceEur": 74,
           "originalPriceEur": 82,
-          "url": "https://www.getyourguide.com/s/?q=Delphi+Archaeological+Site+%26+Museum+Day+Trip+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/day-tour-to-delphi-from-athens-t85056/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/day-tour-to-delphi-from-athens-t85056/"
         }
       ]
     },
@@ -855,11 +894,12 @@
           "partnerId": "getyourguide",
           "priceEur": 101.5,
           "originalPriceEur": 125,
-          "url": "https://www.getyourguide.com/s/?q=Hydra%2C+Poros+%26+Aegina+Day+Cruise+%2B+Lunch+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/athens-l91/full-day-tour-of-the-saronic-islands-from-athens-t5991/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/full-day-tour-of-the-saronic-islands-from-athens-t5991/"
         },
         {
           "partnerId": "civitatis",
@@ -1885,11 +1925,12 @@
           "partnerId": "getyourguide",
           "priceEur": 50,
           "originalPriceEur": 54,
-          "url": "https://www.getyourguide.com/s/?q=London+Eye+Fast-Track+Boarding+Pass&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/london-l57/coca-cola-london-eye-standard-or-fast-track-admission-t170451/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/coca-cola-london-eye-standard-or-fast-track-admission-t170451/"
         }
       ]
     },
@@ -2763,11 +2804,12 @@
           "partnerId": "getyourguide",
           "priceEur": 54,
           "originalPriceEur": 66,
-          "url": "https://www.getyourguide.com/s/?q=Eiffel+Tower+Lift+Access+to+2nd+Floor+%26+Summit+Paris&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/paris-l16/paris-eiffel-tower-2nd-floor-or-summit-access-t403886/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/paris-l16/paris-eiffel-tower-2nd-floor-or-summit-access-t403886/"
         },
         {
           "partnerId": "pariscityvision",
@@ -3644,11 +3686,12 @@
           "partnerId": "getyourguide",
           "priceEur": 35,
           "originalPriceEur": 38,
-          "url": "https://www.getyourguide.com/s/?q=Colosseum%2C+Roman+Forum+%26+Palatine+Hill+Skip-the-Line+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/rome-l33/rome-skip-the-line-group-tour-colosseum-forum-palatine-hill-t405524/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-skip-the-line-group-tour-colosseum-forum-palatine-hill-t405524/"
         }
       ]
     },
@@ -3705,6 +3748,17 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 36,
+          "originalPriceEur": 45,
+          "url": "https://www.getyourguide.com/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ]
@@ -4550,11 +4604,12 @@
           "partnerId": "getyourguide",
           "priceEur": 39,
           "originalPriceEur": 40,
-          "url": "https://www.getyourguide.com/s/?q=Sagrada+Fam%C3%ADlia+Fast-Track+Ticket+%2B+Audio+Guide+Barcelona&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/barcelona-l45/sagrada-familia-skip-the-line-ticket-t50027/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/barcelona-l45/sagrada-familia-skip-the-line-ticket-t50027/"
         }
       ]
     },
@@ -6287,11 +6342,12 @@
           "partnerId": "getyourguide",
           "priceEur": 34.5,
           "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/s/?q=Doge%27s+Palace+%26+Bridge+of+Sighs+Skip-the-Line+Venice&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-admission-ticket-t451265/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-admission-ticket-t451265/"
         },
         {
           "partnerId": "viator",
@@ -10950,11 +11006,12 @@
           "partnerId": "getyourguide",
           "priceEur": 28.5,
           "originalPriceEur": 30,
-          "url": "https://www.getyourguide.com/s/?q=Ocean%C3%A1rio+de+Lisboa+Lisbon&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t38079/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t38079/"
         },
         {
           "partnerId": "musement",
