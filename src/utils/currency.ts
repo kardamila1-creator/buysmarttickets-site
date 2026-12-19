@@ -229,3 +229,60 @@ export function toEurForAnalytics(
   const eur = safeAmount / usdRate;
   return Number.isFinite(eur) ? Number(eur.toFixed(2)) : 0;
 }
+
+export const DISPLAY_CURRENCY_STORAGE_KEY = 'bst_display_currency_v1';
+const VALID_DISPLAY_CURRENCIES = new Set<DisplayCurrency>(
+  CURRENCY_OPTIONS.map((c) => c.code)
+);
+
+export function readSavedDisplayCurrency(
+  fallback: DisplayCurrency = 'EUR'
+): DisplayCurrency {
+  if (typeof window === 'undefined') return fallback;
+  try {
+    const saved = window.localStorage.getItem(DISPLAY_CURRENCY_STORAGE_KEY);
+    if (saved && VALID_DISPLAY_CURRENCIES.has(saved as DisplayCurrency)) {
+      return saved as DisplayCurrency;
+    }
+  } catch {
+    // Ignore storage errors gracefully.
+  }
+  return fallback;
+}
+
+export function writeSavedDisplayCurrency(currency: DisplayCurrency): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(DISPLAY_CURRENCY_STORAGE_KEY, currency);
+  } catch {
+    // Ignore storage errors gracefully.
+  }
+}
+
+/**
+ * Converts a partner-currency amount (EUR or USD) into the visitor's selected
+ * display currency using live cached Frankfurter ECB rates (with static fallback)
+ * and formats it cleanly without NaN or undefined.
+ */
+export function formatDisplayPrice(
+  amount: number,
+  from: PartnerCurrency,
+  to: DisplayCurrency,
+  rates: ExchangeRates = DEFAULT_EXCHANGE_RATES,
+  intlLocale = 'en-US',
+  decimalsOverride?: number
+): string {
+  const target = CURRENCY_MAP[to] ?? CURRENCY_MAP.EUR;
+  const converted = convertCurrencyAmount(amount, from, target.code, rates);
+  const decimals =
+    decimalsOverride !== undefined
+      ? target.decimals === 0
+        ? 0
+        : decimalsOverride
+      : target.decimals;
+  const formatted =
+    decimals === 0
+      ? Math.round(converted).toLocaleString(intlLocale)
+      : converted.toFixed(decimals);
+  return `${target.symbol}${formatted}`;
+}

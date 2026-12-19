@@ -42,10 +42,13 @@ import {
   type ExchangeRates,
   fetchDailyExchangeRates,
   formatApproxConverted,
+  formatDisplayPrice,
   formatPartnerAmount,
   getCachedOrDefaultExchangeRates,
   getPartnerCurrency,
+  readSavedDisplayCurrency,
   toEurForAnalytics,
+  writeSavedDisplayCurrency,
 } from '../utils/currency';
 import {
   evaluateOffers,
@@ -68,6 +71,10 @@ import ProductFaq from './ProductFaq';
 import { SafeParenText } from './SafeParenText';
 import { SeoHead } from './SeoHead';
 import {
+  hasRaynaDubaiPromo,
+  RaynaPromoPill,
+} from './RaynaPromoPill';
+import {
   formatReadableDate,
   formatShortDate,
   MonthCalendarGrid,
@@ -82,6 +89,9 @@ interface CityDetailViewProps {
   rawAttractionsById?: Record<string, { title: string; subtitle: string }>;
   selectedDate: string;
   focusAttractionId?: string | null;
+  displayCurrency?: DisplayCurrency;
+  exchangeRates?: ExchangeRates;
+  onChangeDisplayCurrency?: (currency: DisplayCurrency) => void;
   onBack: () => void;
   onSelectCity?: (cityId: string) => void;
   onAttractionChange?: (attractionId: string | null) => void;
@@ -94,33 +104,6 @@ const CATEGORIES: Array<'All' | AttractionCategory> = [
   'Events & Tours',
   'City Passes',
 ];
-
-const DISPLAY_CURRENCY_STORAGE_KEY = 'bst_display_currency_v1';
-const VALID_DISPLAY_CURRENCIES = new Set<DisplayCurrency>(
-  CURRENCY_OPTIONS.map((c) => c.code)
-);
-
-function readSavedDisplayCurrency(fallback: DisplayCurrency): DisplayCurrency {
-  if (typeof window === 'undefined') return fallback;
-  try {
-    const saved = window.localStorage.getItem(DISPLAY_CURRENCY_STORAGE_KEY);
-    if (saved && VALID_DISPLAY_CURRENCIES.has(saved as DisplayCurrency)) {
-      return saved as DisplayCurrency;
-    }
-  } catch {
-    // Ignore storage errors gracefully.
-  }
-  return fallback;
-}
-
-function writeSavedDisplayCurrency(currency: DisplayCurrency): void {
-  if (typeof window === 'undefined') return;
-  try {
-    window.localStorage.setItem(DISPLAY_CURRENCY_STORAGE_KEY, currency);
-  } catch {
-    // Ignore storage errors gracefully.
-  }
-}
 
 function toMinutesOfDay(hhmm: string): number {
   const [h, m] = hhmm.split(':').map(Number);
@@ -351,6 +334,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   rawAttractionsById,
   selectedDate,
   focusAttractionId,
+  displayCurrency: controlledDisplayCurrency,
+  exchangeRates: controlledExchangeRates,
+  onChangeDisplayCurrency,
   onBack,
   onSelectCity,
   onAttractionChange,
@@ -384,35 +370,33 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   const [now, setNow] = useState<Date>(() => new Date());
 
   const partnerCurrency = getPartnerCurrency(city.region);
-  const defaultDisplayCurrency: DisplayCurrency =
-    city.region === 'Europe' ? 'USD' : 'EUR';
-  const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>(() =>
-    readSavedDisplayCurrency(defaultDisplayCurrency)
-  );
-  const [exchangeRates, setExchangeRates] = useState<ExchangeRates>(() =>
-    getCachedOrDefaultExchangeRates()
+  const [localDisplayCurrency, setLocalDisplayCurrency] =
+    useState<DisplayCurrency>(() => readSavedDisplayCurrency('EUR'));
+  const [localExchangeRates, setLocalExchangeRates] = useState<ExchangeRates>(
+    () => getCachedOrDefaultExchangeRates()
   );
 
+  const displayCurrency = controlledDisplayCurrency ?? localDisplayCurrency;
+  const exchangeRates = controlledExchangeRates ?? localExchangeRates;
+
   const handleDisplayCurrencyChange = (nextCurrency: DisplayCurrency) => {
-    setDisplayCurrency(nextCurrency);
+    setLocalDisplayCurrency(nextCurrency);
     writeSavedDisplayCurrency(nextCurrency);
+    onChangeDisplayCurrency?.(nextCurrency);
   };
 
   useEffect(() => {
-    setDisplayCurrency(readSavedDisplayCurrency(defaultDisplayCurrency));
-  }, [defaultDisplayCurrency]);
-
-  useEffect(() => {
+    if (controlledExchangeRates) return;
     let active = true;
     fetchDailyExchangeRates().then((nextRates) => {
       if (active) {
-        setExchangeRates(nextRates);
+        setLocalExchangeRates(nextRates);
       }
     });
     return () => {
       active = false;
     };
-  }, []);
+  }, [controlledExchangeRates]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -701,11 +685,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       locale
     );
     const startingPerAdult = lowestAdultEval?.offer.priceEur ?? winner.offer.priceEur;
-    const formattedStartingPrice = formatPartnerAmount(
+    const formattedStartingPrice = formatDisplayPrice(
       startingPerAdult,
       partnerCurrency,
-      Number.isInteger(startingPerAdult) ? 0 : 2
+      displayCurrency,
+      exchangeRates,
+      intlLocale,
+      displayCurrency === partnerCurrency && Number.isInteger(startingPerAdult)
+        ? 0
+        : undefined
     );
+    const hasDubaiRaynaPromo = hasRaynaDubaiPromo(city.id, attraction);
 
     const totalNumeric = Number(
       (winner.offer.priceEur * cardGuestCount).toFixed(2)
@@ -872,8 +862,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-semibold text-white/95 sm:mt-5 sm:text-sm">
-                  <span className="inline-flex items-center gap-2 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 font-mono font-extrabold text-white">
-                    {ui.citiesGrid.fromPricePrefix} {formattedStartingPrice} {ui.cityDetail.perAdultUnit}
+                  <span
+                    title={
+                      displayCurrency !== partnerCurrency
+                        ? ui.modal.currencyDisclaimer
+                        : undefined
+                    }
+                    className="inline-flex flex-wrap items-baseline gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 font-mono font-extrabold text-white"
+                  >
+                    <span>{ui.citiesGrid.fromPricePrefix}</span>{' '}
+                    <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
+                    <span className="font-sans text-xs font-semibold text-white/90">
+                      {ui.cityDetail.perAdultUnit}
+                    </span>
                   </span>
                   <span className="flex items-center gap-1.5">
                     <Smartphone className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
@@ -1243,7 +1244,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             }`}
                           >
                             <span className="inline-block whitespace-nowrap">
-                              {formatPartnerAmount(tierPrice, partnerCurrency, 0)}
+                              {formatDisplayPrice(
+                                tierPrice,
+                                partnerCurrency,
+                                displayCurrency,
+                                exchangeRates,
+                                intlLocale,
+                                displayCurrency === partnerCurrency ? 0 : undefined
+                              )}
                             </span>{' '}
                             <SafeParenText text={ui.modal.perAdultShort} />
                           </span>
@@ -1563,6 +1571,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </button>
                 ) : (
                   <>
+                    {hasDubaiRaynaPromo && (
+                      <RaynaPromoPill locale={locale} className="mb-3" />
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -1797,13 +1808,28 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </p>
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-                      <span className="font-mono text-sm font-extrabold text-[#0B132B]">
-                        {ui.citiesGrid.fromPricePrefix}{' '}
-                        {formatPartnerAmount(
-                          relPrice,
-                          partnerCurrency,
-                          Number.isInteger(relPrice) ? 0 : 2
-                        )}
+                      <span
+                        title={
+                          displayCurrency !== partnerCurrency
+                            ? ui.modal.currencyDisclaimer
+                            : undefined
+                        }
+                        className="inline-flex flex-wrap items-baseline gap-1 font-mono text-sm font-extrabold text-[#0B132B]"
+                      >
+                        <span>{ui.citiesGrid.fromPricePrefix}</span>{' '}
+                        <span className="whitespace-nowrap">
+                          {formatDisplayPrice(
+                            relPrice,
+                            partnerCurrency,
+                            displayCurrency,
+                            exchangeRates,
+                            intlLocale,
+                            displayCurrency === partnerCurrency &&
+                              Number.isInteger(relPrice)
+                              ? 0
+                              : undefined
+                          )}
+                        </span>
                       </span>
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B]">
                         <span>
@@ -1919,23 +1945,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             <div className="min-w-0">
               <div className="text-[11px] font-semibold leading-tight text-slate-500">
                 <SafeParenText text={ui.citiesGrid.fromPricePrefix} />
-              </div>
-              <div className="flex items-baseline gap-1 font-mono text-lg font-extrabold leading-tight text-[#0B132B] tabular-nums">
-                <span className="whitespace-nowrap">{formattedStartingPrice}</span>
+              </div>{' '}
+              <div className="flex flex-wrap items-baseline gap-1.5 font-mono text-lg font-extrabold leading-tight text-[#0B132B] tabular-nums">
+                <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
                 <span className="font-sans text-xs font-semibold text-slate-600">
                   <SafeParenText text={ui.cityDetail.perAdultUnit} />
                 </span>
               </div>
               {displayCurrency !== partnerCurrency && (
                 <div className="font-mono text-[11px] font-semibold leading-tight text-[#0F2B6B] tabular-nums">
-                  {formatApproxConverted(
+                  {formatPartnerAmount(
                     startingPerAdult,
                     partnerCurrency,
-                    displayCurrency,
-                    ui.modal.approxPrefix,
-                    intlLocale,
-                    exchangeRates
-                  )}
+                    Number.isInteger(startingPerAdult) ? 0 : 2
+                  )}{' '}
+                  {partnerCurrency}
                 </div>
               )}
             </div>
@@ -2257,6 +2281,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 wrap-break-word">
                       <SafeParenText text={attraction.description} />
                     </p>
+                    {hasRaynaDubaiPromo(city.id, attraction) && (
+                      <RaynaPromoPill
+                        locale={locale}
+                        compact
+                        className="mt-3"
+                      />
+                    )}
                   </div>
 
                   {/* Card Footer: Per-Adult Price & Action CTA */}
@@ -2264,25 +2295,33 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <div className="min-w-0">
                       <div className="text-[11px] font-semibold text-slate-600 wrap-break-word">
                         <SafeParenText text={ui.cityDetail.standardAdultTicket} />
-                      </div>
-                      <div className="mt-0.5 flex flex-wrap items-baseline gap-1 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
+                      </div>{' '}
+                      <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
                         <span className="inline-block whitespace-nowrap">
-                          {formatPartnerAmount(adultPrice, partnerCurrency, Number.isInteger(adultPrice) ? 0 : 2)}
-                        </span>
+                          {formatDisplayPrice(
+                            adultPrice,
+                            partnerCurrency,
+                            displayCurrency,
+                            exchangeRates,
+                            intlLocale,
+                            displayCurrency === partnerCurrency &&
+                              Number.isInteger(adultPrice)
+                              ? 0
+                              : undefined
+                          )}
+                        </span>{' '}
                         <span className="font-sans text-xs font-semibold text-slate-700">
                           <SafeParenText text={ui.cityDetail.perAdultUnit} />
                         </span>
                       </div>
                       {displayCurrency !== partnerCurrency && (
                         <div className="mt-0.5 font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
-                          {formatApproxConverted(
+                          {formatPartnerAmount(
                             adultPrice,
                             partnerCurrency,
-                            displayCurrency,
-                            ui.modal.approxPrefix,
-                            intlLocale,
-                            exchangeRates
-                          )}
+                            Number.isInteger(adultPrice) ? 0 : 2
+                          )}{' '}
+                          {partnerCurrency}
                         </div>
                       )}
                     </div>

@@ -12,6 +12,10 @@ import {
   KlookBadge,
   TiqetsBadge,
 } from './components/PartnerTrustBadges';
+import {
+  hasRaynaDubaiPromo,
+  RaynaPromoPill,
+} from './components/RaynaPromoPill';
 import { SafeParenText } from './components/SafeParenText';
 import { SeoHead } from './components/SeoHead';
 import { getTomorrowDateKey } from './components/VisitCalendar';
@@ -38,9 +42,14 @@ import {
 } from './utils/analytics';
 import { initGa4, trackGa4PageView } from './utils/ga4';
 import {
+  type DisplayCurrency,
+  type ExchangeRates,
   fetchDailyExchangeRates,
-  formatPartnerAmount,
+  formatDisplayPrice,
+  getCachedOrDefaultExchangeRates,
   getPartnerCurrency,
+  readSavedDisplayCurrency,
+  writeSavedDisplayCurrency,
 } from './utils/currency';
 import { resolveBestBookingOption } from './config/affiliatePartners';
 import {
@@ -195,6 +204,17 @@ export function App() {
     () => initialRouteRef.current!.isOwner
   );
   const [routingConfigLoaded, setRoutingConfigLoaded] = useState(false);
+  const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>(() =>
+    readSavedDisplayCurrency('EUR')
+  );
+  const [exchangeRates, setExchangeRates] = useState<ExchangeRates>(() =>
+    getCachedOrDefaultExchangeRates()
+  );
+
+  const handleDisplayCurrencyChange = (nextCurrency: DisplayCurrency) => {
+    setDisplayCurrency(nextCurrency);
+    writeSavedDisplayCurrency(nextCurrency);
+  };
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const entryLoggedRef = useRef(false);
@@ -202,9 +222,17 @@ export function App() {
   const lastGaPageViewKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
+    let active = true;
     initGa4(cookiePrefs.analytics);
     void loadPublicRoutingConfig().then(() => setRoutingConfigLoaded(true));
-    void fetchDailyExchangeRates();
+    void fetchDailyExchangeRates().then((nextRates) => {
+      if (active) {
+        setExchangeRates(nextRates);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
@@ -618,6 +646,9 @@ export function App() {
         labels={ui.header}
         selectedCityId={selectedCityId}
         focusAttractionId={focusAttractionId}
+        displayCurrency={displayCurrency}
+        currencyAriaLabel={ui.modal.estimateInLabel}
+        onChangeDisplayCurrency={handleDisplayCurrencyChange}
         onChangeLocale={handleChangeLocale}
         onNavigateHome={navigateHome}
         onScrollToSection={scrollToSection}
@@ -631,6 +662,9 @@ export function App() {
           rawAttractionsById={rawAttractionsById}
           selectedDate={selectedDate}
           focusAttractionId={focusAttractionId}
+          displayCurrency={displayCurrency}
+          exchangeRates={exchangeRates}
+          onChangeDisplayCurrency={handleDisplayCurrencyChange}
           onBack={navigateHome}
           onSelectCity={(cityId) => openCity(cityId)}
           onAttractionChange={handleAttractionRouteChange}
@@ -960,13 +994,26 @@ export function App() {
                         </p>
 
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                          <span className="rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums">
+                          <span
+                            title={
+                              displayCurrency !== partnerCurrency
+                                ? ui.modal.currencyDisclaimer
+                                : undefined
+                            }
+                            className="inline-flex flex-wrap items-baseline gap-1 rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums"
+                          >
                             <SafeParenText text={ui.citiesGrid.fromPricePrefix} />{' '}
                             <span className="inline-block whitespace-nowrap">
-                              {formatPartnerAmount(
+                              {formatDisplayPrice(
                                 lowestStartingPrice,
                                 partnerCurrency,
-                                Number.isInteger(lowestStartingPrice) ? 0 : 2
+                                displayCurrency,
+                                exchangeRates,
+                                locale,
+                                displayCurrency === partnerCurrency &&
+                                  Number.isInteger(lowestStartingPrice)
+                                  ? 0
+                                  : undefined
                               )}
                             </span>
                           </span>
@@ -1094,15 +1141,39 @@ export function App() {
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
                         <SafeParenText text={attraction.description} />
                       </p>
+                      {hasRaynaDubaiPromo(city.id, attraction) && (
+                        <RaynaPromoPill
+                          locale={locale}
+                          compact
+                          className="mt-2.5"
+                        />
+                      )}
                     </div>
 
                     <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
                         <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
                           <SafeParenText text={ui.popular.fromPerAdult} />
-                        </span>
-                        <span className="inline-block whitespace-nowrap font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums">
-                          {formatPartnerAmount(startingPrice, partnerCurrency, Number.isInteger(startingPrice) ? 0 : 2)}
+                        </span>{' '}
+                        <span
+                          title={
+                            displayCurrency !== partnerCurrency
+                              ? ui.modal.currencyDisclaimer
+                              : undefined
+                          }
+                          className="mt-0.5 inline-block whitespace-nowrap font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums"
+                        >
+                          {formatDisplayPrice(
+                            startingPrice,
+                            partnerCurrency,
+                            displayCurrency,
+                            exchangeRates,
+                            locale,
+                            displayCurrency === partnerCurrency &&
+                              Number.isInteger(startingPrice)
+                              ? 0
+                              : undefined
+                          )}
                         </span>
                       </div>
                       <a
