@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Clock, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
 import { CityDetailView } from './components/CityDetailView';
+import { ClarityTracker } from './components/ClarityTracker';
 import { CookieConsentGate } from './components/CookieConsentGate';
 import { Header } from './components/Header';
 import { LandmarkVisual } from './components/LandmarkArtwork';
@@ -1301,6 +1302,11 @@ export function App() {
         onCloseSettings={() => setCookieSettingsOpen(false)}
         onSavePreferences={handleSaveCookiePreferences}
         onOpenLegal={setLegalModalTab}
+      />
+
+      <ClarityTracker
+        enabled={consentChoice === 'all' && cookiePrefs.analytics}
+        projectId="zvffocp3jq"
       />
 
       <LegalModal
