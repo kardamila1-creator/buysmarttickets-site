@@ -3,11 +3,13 @@ import { CalendarCheck2 } from 'lucide-react';
 import { LOCALE_META, type LocaleCode } from '../i18n/types';
 import { SafeParenText } from './SafeParenText';
 
-const GYG_SCRIPT_ID = 'gyg-pa-widget-script';
-const GYG_SCRIPT_SRC =
-  'https://widget.getyourguide.com/dist/pa.umd.production.min.js';
+const GYG_SCRIPT_ID = 'gyg-widget-v2-script';
+const GYG_SCRIPT_SRC = 'https://widget.getyourguide.com/v2/widget.js';
+const GYG_ACTIVITIES_FRAME_HREF =
+  'https://widget.getyourguide.com/default/activities.frame';
 const DEFAULT_GYG_PARTNER_ID = 'JZDJSIG';
-const MIN_LOADED_HEIGHT_PX = 50;
+const DEFAULT_NUMBER_OF_ITEMS = '3';
+const MIN_LOADED_HEIGHT_PX = 120;
 
 const WIDGET_COPY: Record<
   LocaleCode,
@@ -55,43 +57,119 @@ export interface GetYourGuideWidgetProps {
   locale?: LocaleCode | (string & {});
   currency?: string;
   partnerId?: string;
+  numberOfItems?: number;
   className?: string;
 }
 
-function buildCanonicalQuery(
+const NOISE_PHRASE_PATTERNS: readonly RegExp[] = [
+  /\bskip[-\s]?the[-\s]?line\b/gi,
+  /\bfast[-\s]?track\b/gi,
+  /\bguided\s+tours?\b/gi,
+  /\baudio\s+guides?\b/gi,
+  /\bself[-\s]?guided\b/gi,
+  /\bsmall[-\s]?group\b/gi,
+  /\bpriority\s+(?:entry|access|boarding)?\b/gi,
+  /\btimed\s+(?:entry|access|mobile)?\b/gi,
+  /\bopen\s+entry\b/gi,
+  /\bdirect\s+(?:entry|access)\b/gi,
+  /\binstant\s+(?:confirmation|mobile|qr)?\b/gi,
+  /\bmobile\s+(?:tickets?|entry|pass)\b/gi,
+  /\bofficial\b/gi,
+  /\bflexible\b/gi,
+  /\bcity\s+pass\b/gi,
+  /\be[-\s]?tickets?\b/gi,
+  /\btickets?\b/gi,
+  /\bentry\b/gi,
+  /\badmission\b/gi,
+  /\bpass\b/gi,
+  /\btours?\b/gi,
+  /\bplus\b/gi,
+];
+
+/**
+ * Strips commercial/modifier words (Skip-the-Line, Fast-Track, Tickets, Entry,
+ * Pass, Guided Tour, etc.) so `data-gyg-q` stays short and matches the exact
+ * landmark + English city name instead of triggering GetYourGuide's fallback widget.
+ */
+function buildCleanLandmarkQuery(
   canonicalEnglishTitle?: string,
   canonicalEnglishCity?: string
 ): string {
-  const title = canonicalEnglishTitle?.trim() || '';
-  const city = canonicalEnglishCity?.trim() || '';
-  if (title && city) {
-    return title.toLowerCase().includes(city.toLowerCase())
-      ? title
-      : `${title} ${city}`;
+  const rawTitle = (canonicalEnglishTitle || '').trim();
+  const city = (canonicalEnglishCity || '').trim();
+
+  let cleaned = rawTitle.replace(/\([^)]*\)/g, ' ');
+  for (const pattern of NOISE_PHRASE_PATTERNS) {
+    cleaned = cleaned.replace(pattern, ' ');
   }
-  return title || city;
+
+  // Clean stray connectors and punctuation left behind by stripped phrases.
+  cleaned = cleaned
+    .replace(/\s*(?:\+|&|\band\b|\/|\||:|—|–|-)\s*$/gi, ' ')
+    .replace(/^\s*(?:\+|&|\band\b|\/|\||:|—|–|-)\s*/gi, ' ')
+    .replace(/\s*(?:\+|&|\/|\|)\s*(?=(?:\+|&|\/|\||$))/g, ' ')
+    .replace(/\s+,/g, ',')
+    .replace(/,\s*,+/g, ',')
+    .replace(/^[,\s]+|[,\s]+$/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  // Safety fallback if title consisted purely of stripped modifiers.
+  const baseTitle = cleaned || rawTitle;
+
+  if (baseTitle && city) {
+    return baseTitle.toLowerCase().includes(city.toLowerCase())
+      ? baseTitle
+      : `${baseTitle} ${city}`;
+  }
+  return baseTitle || city;
 }
 
-function buildCanonicalContext(
-  canonicalEnglishTitle?: string,
-  canonicalEnglishCity?: string
-): string {
-  const title = canonicalEnglishTitle?.trim() || '';
-  const city = canonicalEnglishCity?.trim() || '';
-  if (title && city) {
-    return title.toLowerCase().includes(city.toLowerCase())
-      ? title
-      : `${title}, ${city}`;
-  }
-  return title || city;
+function ensureGygV2ScriptLoaded(partnerId: string): void {
+  if (typeof document === 'undefined') return;
+  const existing = document.querySelector<HTMLScriptElement>(
+    `script#${GYG_SCRIPT_ID}, script[src*="widget.getyourguide.com/v2/widget.js"]`
+  );
+  if (existing) return;
+
+  const script = document.createElement('script');
+  script.id = GYG_SCRIPT_ID;
+  script.src = GYG_SCRIPT_SRC;
+  script.async = true;
+  script.defer = true;
+  script.setAttribute('data-gyg-partner-id', partnerId);
+  document.head.appendChild(script);
+}
+
+function measureWidgetHeight(root: HTMLElement): number {
+  const rootRect = root.getBoundingClientRect().height;
+  const rootStyle = Number.parseFloat(root.style.height || '');
+  let maxHeight = Math.max(
+    Number.isFinite(rootRect) ? rootRect : 0,
+    Number.isFinite(rootStyle) ? rootStyle : 0
+  );
+
+  const iframes = root.querySelectorAll('iframe');
+  iframes.forEach((iframe) => {
+    const rectH = iframe.getBoundingClientRect().height;
+    const styleH = Number.parseFloat(iframe.style.height || '');
+    const attrH = Number.parseFloat(iframe.getAttribute('height') || '');
+    maxHeight = Math.max(
+      maxHeight,
+      Number.isFinite(rectH) ? rectH : 0,
+      Number.isFinite(styleH) ? styleH : 0,
+      Number.isFinite(attrH) ? attrH : 0
+    );
+  });
+
+  return maxHeight;
 }
 
 /**
- * Official GetYourGuide Automatic Activity Widget.
- * Dynamically clears and injects `[data-gyg-widget="auto"]` plus a fresh
- * `<script>` tag on every attraction/locale/currency change so SPA navigation
- * always scans the newly mounted element and loads live tickets.
- * Stays compact (no empty white box) until rendered height >= 50px.
+ * Official GetYourGuide Activities Widget (`widget.js` singleton in `<head>`).
+ * Keeps the container visible in layout (`min-h-[1px] w-full overflow-hidden`)
+ * with zero empty margins/padding until GetYourGuide expands it (via `GYG`
+ * postMessage / iframe height > 120px), then reveals the card chrome and heading.
  */
 export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
   attractionId,
@@ -100,10 +178,11 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
   locale = 'en',
   currency = 'EUR',
   partnerId = DEFAULT_GYG_PARTNER_ID,
+  numberOfItems = Number(DEFAULT_NUMBER_OF_ITEMS),
   className = '',
 }) => {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const [hasContent, setHasContent] = useState(false);
+  const widgetRef = useRef<HTMLDivElement | null>(null);
+  const [isLoaded, setIsLoaded] = useState(false);
 
   const safePartnerId = partnerId.trim() || DEFAULT_GYG_PARTNER_ID;
   const normalizedLocale = locale?.trim() || 'en';
@@ -115,124 +194,111 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
   const safeCurrency = /^[A-Z]{3}$/.test(currency.trim().toUpperCase())
     ? currency.trim().toUpperCase()
     : 'EUR';
+  const safeItemCount =
+    Number.isFinite(numberOfItems) && numberOfItems >= 1
+      ? String(Math.min(Math.round(numberOfItems), 12))
+      : DEFAULT_NUMBER_OF_ITEMS;
   const copy = WIDGET_COPY[normalizedLocale as LocaleCode] ?? WIDGET_COPY.en;
-  const canonicalQuery = buildCanonicalQuery(
-    canonicalEnglishTitle,
-    canonicalEnglishCity
-  );
-  const canonicalContext = buildCanonicalContext(
+  const cleanQuery = buildCleanLandmarkQuery(
     canonicalEnglishTitle,
     canonicalEnglishCity
   );
 
+  // Load singleton `widget.js` once in `<head>`.
+  useEffect(() => {
+    if (typeof window === 'undefined' || typeof document === 'undefined') {
+      return;
+    }
+    ensureGygV2ScriptLoaded(safePartnerId);
+  }, [safePartnerId]);
+
+  // Watch widget height expansion via GYG postMessage, ResizeObserver & MutationObserver.
   useEffect(() => {
     if (typeof window === 'undefined' || typeof document === 'undefined') {
       return;
     }
 
-    const container = containerRef.current;
-    if (!container) return;
+    const node = widgetRef.current;
+    if (!node) return;
 
-    let cancelled = false;
-    setHasContent(false);
+    const updateLoadedState = () => {
+      if (!widgetRef.current) return;
+      const height = measureWidgetHeight(widgetRef.current);
+      setIsLoaded(height > MIN_LOADED_HEIGHT_PX);
+    };
 
-    // 1. Clear any previous widget markup inside the container.
-    container.innerHTML = '';
+    updateLoadedState();
 
-    // 2. Dynamically create the fresh GetYourGuide auto-widget element in the DOM.
-    const widgetDiv = document.createElement('div');
-    widgetDiv.setAttribute('data-gyg-widget', 'auto');
-    widgetDiv.setAttribute('data-gyg-partner-id', safePartnerId);
-    widgetDiv.setAttribute('data-gyg-locale-code', gygLocaleCode);
-    widgetDiv.setAttribute('data-gyg-currency', safeCurrency);
-    if (canonicalQuery) {
-      widgetDiv.setAttribute('data-gyg-q', canonicalQuery);
-    }
-    container.appendChild(widgetDiv);
+    const handleMessage = (event: MessageEvent) => {
+      try {
+        const originHost = new URL(event.origin).hostname;
+        if (!/(^|\.)getyourguide\.com$/i.test(originHost)) return;
+      } catch {
+        return;
+      }
 
-    const measureHeight = () => {
-      if (cancelled || !containerRef.current) return;
-      const height = Math.max(
-        containerRef.current.getBoundingClientRect().height,
-        containerRef.current.scrollHeight
-      );
-      if (height >= MIN_LOADED_HEIGHT_PX) {
-        setHasContent(true);
+      const data = event.data;
+      if (
+        data &&
+        typeof data === 'object' &&
+        (data as { channel?: unknown }).channel === 'GYG'
+      ) {
+        window.setTimeout(updateLoadedState, 80);
       }
     };
 
-    // 3. Remove any previous widget script and inject a fresh one so it scans the new div.
-    const existingScripts = document.querySelectorAll(
-      'script[src*="widget.getyourguide.com"]'
-    );
-    existingScripts.forEach((node) => node.remove());
+    window.addEventListener('message', handleMessage);
 
-    const script = document.createElement('script');
-    script.id = GYG_SCRIPT_ID;
-    script.src = GYG_SCRIPT_SRC;
-    script.async = true;
-    script.defer = true;
-    script.setAttribute('data-gyg-partner-id', safePartnerId);
-    script.addEventListener('load', () => {
-      window.setTimeout(measureHeight, 250);
-    });
-    document.body.appendChild(script);
-
-    // Observe container height so the card stays compact while loading or if blocked.
-    let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(measureHeight);
-      resizeObserver.observe(container);
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined'
+        ? new ResizeObserver(updateLoadedState)
+        : null;
+    if (resizeObserver) {
+      resizeObserver.observe(node);
     }
 
     const mutationObserver =
       typeof MutationObserver !== 'undefined'
-        ? new MutationObserver(measureHeight)
+        ? new MutationObserver(() => {
+            node.querySelectorAll('iframe').forEach((iframe) => {
+              resizeObserver?.observe(iframe);
+            });
+            updateLoadedState();
+          })
         : null;
     if (mutationObserver) {
-      mutationObserver.observe(container, {
+      mutationObserver.observe(node, {
         childList: true,
         subtree: true,
         attributes: true,
+        attributeFilter: ['style', 'height', 'src'],
       });
     }
 
-    // Fallback periodic measurement in case an iframe resizes without firing ResizeObserver.
-    let checks = 0;
-    const intervalId = window.setInterval(() => {
-      checks += 1;
-      measureHeight();
-      if (checks >= 20) {
-        window.clearInterval(intervalId);
-      }
-    }, 300);
-
     return () => {
-      cancelled = true;
-      window.clearInterval(intervalId);
+      window.removeEventListener('message', handleMessage);
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
-      if (container) {
-        container.innerHTML = '';
-      }
     };
-  }, [attractionId, gygLocaleCode, safeCurrency, canonicalQuery, safePartnerId]);
+  }, [attractionId, cleanQuery, gygLocaleCode, safeCurrency]);
 
   return (
     <section
-      aria-labelledby={hasContent ? 'gyg-live-options-heading' : undefined}
-      className={`mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 ${
-        hasContent ? 'py-6' : 'py-0'
-      } ${className}`}
+      aria-labelledby={isLoaded ? 'gyg-live-options-heading' : undefined}
+      className={
+        isLoaded
+          ? `mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 ${className}`
+          : 'mx-auto max-w-7xl px-4 sm:px-6 lg:px-8'
+      }
     >
       <div
         className={
-          hasContent
-            ? 'rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all sm:p-8'
-            : 'p-0'
+          isLoaded
+            ? 'rounded-2xl border border-slate-200 bg-white p-5 shadow-xs transition-all duration-300 sm:p-8'
+            : ''
         }
       >
-        {hasContent && (
+        {isLoaded && (
           <div className="mb-5 flex flex-col gap-1 border-b border-slate-100 pb-4">
             <h2
               id="gyg-live-options-heading"
@@ -252,16 +318,18 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
           </div>
         )}
 
-        {canonicalContext && (
-          <span className="sr-only" aria-hidden="true">
-            {canonicalContext}
-          </span>
-        )}
-
-        <div
-          ref={containerRef}
-          className="min-h-0 w-full overflow-x-clip"
-        />
+        <div className="min-h-[1px] w-full overflow-hidden">
+          <div
+            ref={widgetRef}
+            data-gyg-href={GYG_ACTIVITIES_FRAME_HREF}
+            data-gyg-widget="activities"
+            data-gyg-partner-id={safePartnerId}
+            data-gyg-q={cleanQuery}
+            data-gyg-number-of-items={safeItemCount}
+            data-gyg-locale-code={gygLocaleCode}
+            data-gyg-currency={safeCurrency}
+          />
+        </div>
       </div>
     </section>
   );
