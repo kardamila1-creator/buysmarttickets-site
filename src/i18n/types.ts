@@ -300,6 +300,8 @@ export interface LocaleUi {
     selectTomorrowToBook: string; // uses {date}
     selectNextDayToBook: string;
     continueToPayment: string; // uses {price}
+    yourTicketHeading?: string;
+    yourTicketGuide?: string;
     officialBookingPartnerLabel: string;
     partnerCheckoutHeading: string;
     partnerCheckoutReassurance: string;

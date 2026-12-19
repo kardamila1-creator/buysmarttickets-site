@@ -365,6 +365,9 @@ export const ES_UI: LocaleUi = {
     selectTomorrowToBook: 'Elegir Mañana ({date}) para Reservar',
     selectNextDayToBook: 'Elegir Día Siguiente para Reservar',
     continueToPayment: 'Continuar al Pago Oficial del Socio →',
+    yourTicketHeading: 'TU ENTRADA',
+    yourTicketGuide:
+      'Tu entrada seleccionada aparece PRIMERA en la parte superior de la página del socio — con fecha y personas ya listas.',
     officialBookingPartnerLabel: 'Socio Oficial de Reservas:',
     partnerCheckoutHeading: 'Pago Seguro con Socio Oficial',
     partnerCheckoutReassurance:

@@ -289,6 +289,9 @@ export const EN_UI: LocaleUi = {
     selectTomorrowToBook: 'Select Tomorrow ({date}) to Book',
     selectNextDayToBook: 'Select Next Day to Book',
     continueToPayment: 'Continue to Official Partner Checkout →',
+    yourTicketHeading: 'YOUR TICKET',
+    yourTicketGuide:
+      'Your selected ticket appears FIRST at the top of the partner page — with your date & guests already filled in.',
     officialBookingPartnerLabel: 'Official Booking Partner:',
     partnerCheckoutHeading: 'Official Booking Partner Checkout',
     partnerCheckoutReassurance:

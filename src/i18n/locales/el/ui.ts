@@ -365,6 +365,9 @@ export const EL_UI: LocaleUi = {
     selectTomorrowToBook: 'Επιλέξτε Αύριο ({date}) για Κράτηση',
     selectNextDayToBook: 'Επιλέξτε Επόμενη Ημέρα για Κράτηση',
     continueToPayment: 'Συνέχεια στο Ασφαλές Ταμείο Συνεργάτη →',
+    yourTicketHeading: 'ΤΟ ΕΙΣΙΤΗΡΙΟ ΣΑΣ',
+    yourTicketGuide:
+      'Το εισιτήριό σας εμφανίζεται ΠΡΩΤΟ στην κορυφή της σελίδας του συνεργάτη — με έτοιμη την ημερομηνία & τα άτομα.',
     officialBookingPartnerLabel: 'Επίσημος Συνεργάτης Κρατήσεων:',
     partnerCheckoutHeading: 'Ασφαλής Κράτηση μέσω Επίσημου Συνεργάτη',
     partnerCheckoutReassurance:

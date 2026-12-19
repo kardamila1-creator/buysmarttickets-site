@@ -1601,6 +1601,42 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </button>
                 ) : (
                   <>
+                    {/* High-Contrast Ticket Confirmation Box */}
+                    <div className="my-4 rounded-xl border-2 border-amber-500 border-l-8 border-l-amber-600 bg-amber-50 p-4 shadow-sm sm:p-5">
+                      <div className="flex items-center gap-2 text-xl font-black uppercase tracking-wider text-amber-700 sm:text-2xl">
+                        <Ticket
+                          className="h-6 w-6 shrink-0 text-amber-700"
+                          aria-hidden="true"
+                        />
+                        <span>
+                          <SafeParenText
+                            text={
+                              ui.modal.yourTicketHeading ||
+                              EN_UI.modal.yourTicketHeading ||
+                              'YOUR TICKET'
+                            }
+                          />
+                        </span>
+                      </div>
+                      <p className="mt-2 text-base font-extrabold leading-snug text-slate-900 wrap-break-word sm:text-lg">
+                        <SafeParenText
+                          text={
+                            activeOption.label
+                              ? `${coreAttractionName} — ${activeOption.label}`
+                              : coreAttractionName
+                          }
+                        />
+                      </p>
+                      <p className="mt-1.5 text-sm font-semibold leading-snug text-amber-950 wrap-break-word">
+                        <SafeParenText
+                          text={
+                            ui.modal.yourTicketGuide ||
+                            EN_UI.modal.yourTicketGuide ||
+                            'Your selected ticket appears FIRST at the top of the partner page — with your date & guests already filled in.'
+                          }
+                        />
+                      </p>
+                    </div>
                     {hasDubaiRaynaPromo && (
                       <RaynaPromoPill locale={locale} className="mb-3" />
                     )}

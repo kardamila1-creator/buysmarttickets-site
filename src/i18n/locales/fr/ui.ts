@@ -365,6 +365,9 @@ export const FR_UI: LocaleUi = {
     selectTomorrowToBook: 'Choisir demain ({date}) pour réserver',
     selectNextDayToBook: 'Choisir le jour suivant pour réserver',
     continueToPayment: 'Continuer vers le Paiement Partenaire Officiel →',
+    yourTicketHeading: 'VOTRE BILLET',
+    yourTicketGuide:
+      'Votre billet sélectionné apparaît EN PREMIER en haut de la page partenaire — avec date et participants déjà remplis.',
     officialBookingPartnerLabel: 'Partenaire de Réservation Officiel :',
     partnerCheckoutHeading: 'Paiement Sécurisé via Partenaire Officiel',
     partnerCheckoutReassurance:
