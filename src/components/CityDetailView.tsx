@@ -719,15 +719,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         : undefined
     );
     const hasDubaiRaynaPromo = hasRaynaDubaiPromo(city.id, attraction);
-    const hasGetYourGuideOffer = attraction.offers.some(
-      (offer) => offer.partnerId === 'getyourguide'
-    );
     const isExclusiveRaynaDubai =
       city.id === 'dubai' &&
       attraction.offers.length > 0 &&
       attraction.offers.every((offer) => offer.partnerId === 'raynatours');
-    const showGetYourGuideWidget =
-      !isExclusiveRaynaDubai && (hasGetYourGuideOffer || !hasDubaiRaynaPromo);
+    const showGetYourGuideWidget = !isExclusiveRaynaDubai;
 
     const totalNumeric = Number(
       (winner.offer.priceEur * cardGuestCount).toFixed(2)
@@ -1722,6 +1718,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           <GetYourGuideWidget
             key={attraction.id}
             attractionId={attraction.id}
+            canonicalEnglishTitle={canonicalEnglishTitle}
+            canonicalEnglishCity={canonicalCityName}
             locale={locale}
             currency={displayCurrency}
           />

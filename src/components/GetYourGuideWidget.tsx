@@ -110,19 +110,38 @@ function ensureGygScriptLoaded(partnerId: string): void {
 
 export interface GetYourGuideWidgetProps {
   attractionId: string;
-  locale?: LocaleCode;
+  canonicalEnglishTitle?: string;
+  canonicalEnglishCity?: string;
+  locale?: LocaleCode | (string & {});
   currency?: string;
   partnerId?: string;
   className?: string;
 }
 
+function buildCanonicalContext(
+  canonicalEnglishTitle?: string,
+  canonicalEnglishCity?: string
+): string {
+  const title = canonicalEnglishTitle?.trim() || '';
+  const city = canonicalEnglishCity?.trim() || '';
+  if (title && city) {
+    return title.toLowerCase().includes(city.toLowerCase())
+      ? title
+      : `${title}, ${city}`;
+  }
+  return title || city;
+}
+
 /**
  * Official GetYourGuide Automatic Activity Widget (singleton async/defer loader).
- * Uses `key` on the widget container so SPA navigation between attractions cleanly
- * remounts the `[data-gyg-widget="auto"]` node and triggers a fresh scan.
+ * Uses `key` on the widget container so SPA navigation between attractions,
+ * locales, or currencies cleanly remounts the `[data-gyg-widget="auto"]` node
+ * and triggers a fresh scan with canonical English context for accurate matching.
  */
 export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
   attractionId,
+  canonicalEnglishTitle,
+  canonicalEnglishCity,
   locale = 'en',
   currency = 'EUR',
   partnerId = DEFAULT_GYG_PARTNER_ID,
@@ -130,11 +149,20 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
 }) => {
   const widgetRef = useRef<HTMLDivElement | null>(null);
   const safePartnerId = partnerId.trim() || DEFAULT_GYG_PARTNER_ID;
-  const gygLocaleCode = LOCALE_META[locale]?.intlLocale || 'en-US';
+  const normalizedLocale = locale?.trim() || 'en';
+  const gygLocaleCode =
+    LOCALE_META[normalizedLocale as LocaleCode]?.intlLocale ||
+    (/^[a-z]{2}(?:-[a-zA-Z]{2,4})?$/.test(normalizedLocale)
+      ? normalizedLocale
+      : 'en-US');
   const safeCurrency = /^[A-Z]{3}$/.test(currency.trim().toUpperCase())
     ? currency.trim().toUpperCase()
     : 'EUR';
-  const copy = WIDGET_COPY[locale] ?? WIDGET_COPY.en;
+  const copy = WIDGET_COPY[normalizedLocale as LocaleCode] ?? WIDGET_COPY.en;
+  const canonicalContext = buildCanonicalContext(
+    canonicalEnglishTitle,
+    canonicalEnglishCity
+  );
   const widgetKey = `${attractionId}-${gygLocaleCode}-${safeCurrency}`;
 
   useEffect(() => {
@@ -181,6 +209,11 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
         </div>
 
         <div className="min-h-[1px] w-full overflow-x-clip">
+          {canonicalContext && (
+            <span className="sr-only" aria-hidden="true">
+              {canonicalContext}
+            </span>
+          )}
           <div
             key={widgetKey}
             ref={widgetRef}
