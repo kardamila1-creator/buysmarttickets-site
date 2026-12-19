@@ -506,7 +506,15 @@ export function evaluateOffers(
           ? staticAttractionUrl
           : '';
 
+      const directProductUrl = offer.directProductUrl?.trim() || '';
+      const validDirectProductUrl =
+        directProductUrl &&
+        !isSearchFallbackUrl(directProductUrl) &&
+        !isGenericCityOrHomepageUrl(directProductUrl)
+          ? directProductUrl
+          : '';
       const pastedAttractionUrl =
+        validDirectProductUrl ||
         (offerUrl &&
         !isSearchFallbackUrl(offerUrl) &&
         !isGenericCityOrHomepageUrl(offerUrl)
