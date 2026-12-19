@@ -80,6 +80,7 @@ export interface TicketOptionTier {
   summary: string;
   priceDeltaEur: number;
   freeCancellation: boolean;
+  directProductUrl?: string;
 }
 
 export type EntryMode = 'timed' | 'flexible';

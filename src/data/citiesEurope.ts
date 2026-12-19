@@ -76,10 +76,10 @@ export const EUROPE_CITIES: CityData[] = [
       {
         slug: 'benaki-museum',
         title: 'Benaki Museum of Greek Culture',
-        subtitle: 'From prehistoric Cycladic art to modern Greece',
-        description: 'Trace 5,000 years of Greek craftsmanship, jewelry, and art inside a grand neoclassical Athens mansion.',
+        subtitle: 'Small Group Walking Tour (max 20) & Hop-On Hop-Off Museum Pass',
+        description: 'Explore 5,000 years of Greek culture at Koumpari 1 in Kolonaki. Book a budget-friendly Small Group Walking Tour (max 20 guests) covering Kolonaki & the Benaki area, or a 24-hour Athens Hop-On Hop-Off Pass stopping directly outside Benaki Museum.',
         category: 'Museums',
-        duration: '1.5 hours',
+        duration: '2 hours',
       },
       {
         slug: 'athens-food-walk',

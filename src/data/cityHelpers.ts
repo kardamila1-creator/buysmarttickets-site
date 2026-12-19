@@ -4,6 +4,7 @@ import type {
   EntryMode,
   FlexibleOpeningHours,
   TicketOffer,
+  TicketOptionTier,
 } from '../types';
 import ticketsCatalog from './tickets.json';
 
@@ -22,6 +23,7 @@ export interface TicketJsonEntry {
   partnerUrl?: string;
   partnerLinks?: Record<string, string>;
   offers: TicketOffer[];
+  options?: TicketOptionTier[];
 }
 
 export interface ViatorTrackingConfig {
@@ -487,6 +489,7 @@ export function createCityAttractions(
       unavailableDates,
       timeSlots,
       offers,
+      ...(ticketEntry?.options?.length ? { options: ticketEntry.options } : {}),
     };
   });
 }

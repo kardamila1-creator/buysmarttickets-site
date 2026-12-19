@@ -506,6 +506,14 @@ export function evaluateOffers(
           ? staticAttractionUrl
           : '';
 
+      const tierDirectUrl = optionTier?.directProductUrl?.trim() || '';
+      const validTierDirectUrl =
+        tierDirectUrl &&
+        matchesPartnerDomain(tierDirectUrl, partner.id) &&
+        !isSearchFallbackUrl(tierDirectUrl) &&
+        !isGenericCityOrHomepageUrl(tierDirectUrl)
+          ? tierDirectUrl
+          : '';
       const directProductUrl = offer.directProductUrl?.trim() || '';
       const validDirectProductUrl =
         directProductUrl &&
@@ -514,6 +522,7 @@ export function evaluateOffers(
           ? directProductUrl
           : '';
       const pastedAttractionUrl =
+        validTierDirectUrl ||
         validDirectProductUrl ||
         (offerUrl &&
         !isSearchFallbackUrl(offerUrl) &&

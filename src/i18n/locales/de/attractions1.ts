@@ -37,8 +37,8 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'athens-benaki-museum': [
     'Benaki-Museum für Griechische Kultur',
-    'Von prähistorischer Kykladenkunst bis zum modernen Griechenland',
-    'In einer neoklassizistischen Villa am Nationalgarten über 5.000 Jahre griechischer Handwerks- und Malkunst',
+    'Kleingruppen-Rundgang (max. 20) & Hop-On Hop-Off Pass',
+    'Erleben Sie 5.000 Jahre griechische Kultur in der Koumpari 1 (Kolonaki). Buchen Sie einen günstigen Kleingruppen-Stadtrundgang (max. 20 Gäste) rund um Kolonaki & das Benaki-Museum oder den 24-Std.-Hop-On-Hop-Off-Pass mit Halt direkt vor dem Benaki-Museum',
   ],
   'athens-athens-food-walk': [
     'Athen Street-Food- & Marktrundgang mit Verkostung',

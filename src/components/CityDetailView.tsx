@@ -1222,7 +1222,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+                <div
+                  className={`grid grid-cols-1 gap-2.5 ${
+                    optionTiers.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3'
+                  }`}
+                >
                   {optionTiers.map((tier) => {
                     const tierOffers = evaluateOffers(
                       attraction.offers,
@@ -1650,14 +1654,22 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             (item) =>
                               item.partner.id === resolvedModalBooking.partner.id
                           ) ?? winner;
+                        const tierDirectUrl =
+                          activeOption.directProductUrl?.trim() || '';
                         const candidateDirectUrl =
-                          winningOffer?.affiliateDeepLink &&
-                          !isGenericCityOrHomepageUrl(
-                            winningOffer.affiliateDeepLink
-                          ) &&
-                          !isSearchFallbackUrl(winningOffer.affiliateDeepLink)
-                            ? winningOffer.affiliateDeepLink
-                            : undefined;
+                          tierDirectUrl &&
+                          !isGenericCityOrHomepageUrl(tierDirectUrl) &&
+                          !isSearchFallbackUrl(tierDirectUrl)
+                            ? tierDirectUrl
+                            : winningOffer?.affiliateDeepLink &&
+                                !isGenericCityOrHomepageUrl(
+                                  winningOffer.affiliateDeepLink
+                                ) &&
+                                !isSearchFallbackUrl(
+                                  winningOffer.affiliateDeepLink
+                                )
+                              ? winningOffer.affiliateDeepLink
+                              : undefined;
                         const finalCheckoutUrl =
                           buildPartnerCheckoutUrl({
                             partnerId: resolvedModalBooking.partner.id,

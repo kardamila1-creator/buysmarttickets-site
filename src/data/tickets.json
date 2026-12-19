@@ -465,8 +465,8 @@
       "cityId": "athens",
       "slug": "benaki-museum",
       "currency": "EUR",
-      "lowestPrice": 14,
-      "originalPrice": 17,
+      "lowestPrice": 19,
+      "originalPrice": 24,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -476,11 +476,40 @@
       "closedWeekdays": [
         2
       ],
+      "options": [
+        {
+          "id": "benaki-small-group-tour",
+          "label": "Small Group City & Museum Walking Tour (Max 20 Guests)",
+          "summary": "Budget-friendly guided Kolonaki & Benaki area walking tour with hidden gems & surprise stops (max 20 guests)",
+          "priceDeltaEur": 16,
+          "freeCancellation": true,
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-top-10-hidden-gems-walking-tour-with-surprise-stops-t1315403/"
+        },
+        {
+          "id": "benaki-hop-on-hop-off",
+          "label": "Athens Hop-On Hop-Off Pass (Direct Benaki Museum Stop)",
+          "summary": "24-hour bus pass with direct stop right outside Benaki Museum (Koumpari 1) & multilingual audio commentary",
+          "priceDeltaEur": 0,
+          "freeCancellation": true,
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-hop-on-hop-off-tour-24h-ticket-t4211/"
+        }
+      ],
       "offers": [
         {
+          "partnerId": "getyourguide",
+          "priceEur": 19,
+          "originalPriceEur": 24,
+          "url": "https://www.getyourguide.com/athens-l91/athens-top-10-hidden-gems-walking-tour-with-surprise-stops-t1315403/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-top-10-hidden-gems-walking-tour-with-surprise-stops-t1315403/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "musement",
-          "priceEur": 14,
-          "originalPriceEur": 17,
+          "priceEur": 19,
+          "originalPriceEur": 24,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -489,8 +518,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 14,
-          "originalPriceEur": 17,
+          "priceEur": 19,
+          "originalPriceEur": 24,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -499,8 +528,8 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 17.5,
-          "originalPriceEur": 17,
+          "priceEur": 21,
+          "originalPriceEur": 24,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -509,8 +538,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 20,
-          "originalPriceEur": 17,
+          "priceEur": 24,
+          "originalPriceEur": 24,
           "url": "https://www.klook.com/search/result/?query=Benaki+Museum+of+Greek+Culture+Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2777,11 +2806,12 @@
           "partnerId": "getyourguide",
           "priceEur": 28,
           "originalPriceEur": 28,
-          "url": "https://www.getyourguide.com/s/?q=Louvre+Museum+Paris&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/louvre-museum-l3224/entry-tickets-tc123/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/louvre-museum-l3224/entry-tickets-tc123/"
         }
       ]
     },
@@ -2897,6 +2927,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 32,
+          "originalPriceEur": 39,
+          "url": "https://www.getyourguide.com/paris-l16/palace-of-versailles-full-access-passport-ticket-t59565/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/paris-l16/palace-of-versailles-full-access-passport-ticket-t59565/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -3011,6 +3052,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.getyourguide.com/paris-l16/paris-arc-de-triomphe-rooftop-tickets-t66157/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/paris-l16/paris-arc-de-triomphe-rooftop-tickets-t66157/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -3063,11 +3115,12 @@
           "partnerId": "getyourguide",
           "priceEur": 21,
           "originalPriceEur": 19,
-          "url": "https://www.getyourguide.com/s/?q=Sainte-Chapelle+Stained-Glass+Timed+Paris&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/sainte-chapelle-l3229/entry-tickets-tc123/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/sainte-chapelle-l3229/entry-tickets-tc123/"
         }
       ]
     },
@@ -3147,11 +3200,12 @@
           "partnerId": "getyourguide",
           "priceEur": 31,
           "originalPriceEur": 38,
-          "url": "https://www.getyourguide.com/s/?q=Paris+Catacombs+Skip-the-Line+%2B+Audio+Guide&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/paris-l16/paris-catacombs-entry-ticket-and-audio-guide-t66985/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/paris-l16/paris-catacombs-entry-ticket-and-audio-guide-t66985/"
         },
         {
           "partnerId": "pariscityvision",
@@ -3232,11 +3286,12 @@
           "partnerId": "getyourguide",
           "priceEur": 95,
           "originalPriceEur": 105,
-          "url": "https://www.getyourguide.com/s/?q=Disneyland+Paris+1-Day+%2F+2-Park+Dated&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/paris-l16/disneyland-paris-2-parks-ticket-1-2-3-4-5-day-t395320/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/paris-l16/disneyland-paris-2-parks-ticket-1-2-3-4-5-day-t395320/"
         }
       ]
     },
@@ -3686,12 +3741,12 @@
           "partnerId": "getyourguide",
           "priceEur": 35,
           "originalPriceEur": 38,
-          "url": "https://www.getyourguide.com/rome-l33/rome-skip-the-line-group-tour-colosseum-forum-palatine-hill-t405524/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/rome-l33/rome-colosseum-arena-floor-palatine-forum-guided-tour-t217332/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available",
-          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-skip-the-line-group-tour-colosseum-forum-palatine-hill-t405524/"
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-colosseum-arena-floor-palatine-forum-guided-tour-t217332/"
         }
       ]
     },
@@ -3812,11 +3867,12 @@
           "partnerId": "getyourguide",
           "priceEur": 31,
           "originalPriceEur": 31,
-          "url": "https://www.getyourguide.com/s/?q=Borghese+Gallery+Reserved+Timed+Admission+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/rome-l33/rome-borghese-gallery-entry-with-skip-the-line-tickets-t636087/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-borghese-gallery-entry-with-skip-the-line-tickets-t636087/"
         }
       ]
     },
@@ -3874,6 +3930,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 12,
+          "originalPriceEur": 16,
+          "url": "https://www.getyourguide.com/rome-l33/pantheon-rome-fast-track-ticket-and-only-official-audioguide-t122912/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/pantheon-rome-fast-track-ticket-and-only-official-audioguide-t122912/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -3916,11 +3983,12 @@
           "partnerId": "getyourguide",
           "priceEur": 24.5,
           "originalPriceEur": 26,
-          "url": "https://www.getyourguide.com/s/?q=Castel+Sant%E2%80%99Angelo+Skip-the-Line+%2B+Terrace+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/rome-l33/rome-castel-sant-angelo-entry-ticket-digital-audioguide-t476598/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-castel-sant-angelo-entry-ticket-digital-audioguide-t476598/"
         },
         {
           "partnerId": "viator",
@@ -3988,6 +4056,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 19,
+          "originalPriceEur": 24,
+          "url": "https://www.getyourguide.com/rome-l33/rome-capitoline-museums-priority-entry-digital-city-guide-t1449402/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-capitoline-museums-priority-entry-digital-city-guide-t1449402/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -4010,11 +4089,12 @@
           "partnerId": "getyourguide",
           "priceEur": 34,
           "originalPriceEur": 42,
-          "url": "https://www.getyourguide.com/s/?q=Appian+Way+%26+Christian+Catacombs+Guided+Tour+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/rome-l33/the-catacombs-of-saint-callixtus-guided-tour-t464126/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/the-catacombs-of-saint-callixtus-guided-tour-t464126/"
         },
         {
           "partnerId": "civitatis",
@@ -4157,6 +4237,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 24,
+          "originalPriceEur": 30,
+          "url": "https://www.getyourguide.com/rome-l33/rome-city-sightseeing-hop-on-hop-off-bus-with-audioguide-t50675/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/rome-city-sightseeing-hop-on-hop-off-bus-with-audioguide-t50675/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -4199,11 +4290,12 @@
           "partnerId": "getyourguide",
           "priceEur": 42.5,
           "originalPriceEur": 48,
-          "url": "https://www.getyourguide.com/s/?q=St.+Peter%E2%80%99s+Basilica+Dome+Climb+%26+Guided+Access+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/rome-l33/st-peter-s-basilica-tour-with-dome-and-crypts-t537240/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/rome-l33/st-peter-s-basilica-tour-with-dome-and-crypts-t537240/"
         },
         {
           "partnerId": "viator",

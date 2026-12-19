@@ -37,8 +37,8 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'athens-benaki-museum': [
     'Museo Benaki della Cultura Greca',
-    'Dall’arte cicladica preistorica alla Grecia moderna',
-    'Ospitato in una dimora neoclassica vicino ai Giardini Nazionali, ripercorre 5.000 anni di storia e artigianato greco.',
+    'Tour in piccolo gruppo (max 20) & Pass Hop-On Hop-Off',
+    'Scopri 5.000 anni di cultura greca in via Koumpari 1 a Kolonaki. Prenota un tour guidato conveniente in piccolo gruppo (max 20 ospiti) tra Kolonaki e l’area Benaki, oppure il pass Athens Hop-On Hop-Off 24 ore con fermata proprio davanti al Museo Benaki.',
   ],
   'athens-athens-food-walk': [
     'Tour Gastronomico e Mercato di Atene',
