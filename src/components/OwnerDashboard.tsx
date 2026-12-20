@@ -25,6 +25,7 @@ import {
   Users,
 } from 'lucide-react';
 import { AFFILIATE_PARTNERS_CONFIG } from '../config/affiliatePartners';
+import { CORE_PARTNER_IDS, PARTNER_SETTINGS } from '../config/partnerSettings';
 import { AFFILIATE_PARTNERS } from '../data/affiliates';
 import { CITIES } from '../data/cities';
 import { SafeParenText } from './SafeParenText';
@@ -1621,6 +1622,113 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
               </div>
             )}
 
+            {/* Central Quick-Settings for Core 4 Partners */}
+            <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50/50 p-4 sm:p-5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-[#0066FF]">
+                    Central Partner IDs
+                  </div>
+                  <h3 className="font-display text-sm font-extrabold text-[#0F2B6B] sm:text-base">
+                    GetYourGuide · Tiqets · Klook · Rayna Tours
+                  </h3>
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-slate-600">
+                  LEONIDAS10 active on Rayna Tours
+                </span>
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                {CORE_PARTNER_IDS.map((coreId) => {
+                  const meta = PARTNER_SETTINGS[coreId];
+                  const p = AFFILIATE_PARTNERS[coreId];
+                  if (!meta || !p) return null;
+                  const saved = partnerStatuses[coreId];
+                  const draft = partnerDrafts[coreId] || {
+                    signupStatus: saved?.signupStatus || (meta.trackingId ? 'active' : 'not_started'),
+                    trackingId: saved?.trackingId || meta.trackingId || '',
+                    customParam: saved?.customParam || meta.trackingParam,
+                    enabled: saved
+                      ? saved.enabled
+                      : Boolean(AFFILIATE_PARTNERS_CONFIG[coreId]?.isActive),
+                  };
+                  const updateCoreDraft = (patch: Partial<typeof draft>) => {
+                    setPartnerDrafts((prev) => ({
+                      ...prev,
+                      [coreId]: { ...draft, ...patch },
+                    }));
+                  };
+                  return (
+                    <div
+                      key={coreId}
+                      className="flex flex-col gap-2 rounded-xl border border-slate-200 bg-white p-3"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-extrabold text-[#0B132B]">
+                          {meta.label}
+                        </span>
+                        <span className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[10px] font-bold text-slate-600">
+                          {draft.customParam || meta.trackingParam}
+                        </span>
+                      </div>
+                      <input
+                        type="text"
+                        value={draft.trackingId}
+                        maxLength={80}
+                        placeholder={meta.trackingId || `Enter ${meta.label} ID`}
+                        onChange={(e) =>
+                          updateCoreDraft({
+                            trackingId: e.target.value,
+                            enabled: e.target.value.trim().length > 0 ? true : draft.enabled,
+                          })
+                        }
+                        aria-label={`${meta.label} central partner ID`}
+                        className="w-full rounded-lg border border-slate-200 px-2.5 py-1.5 font-mono text-xs text-[#0B132B] focus:border-[#0066FF] focus:outline-none"
+                      />
+                      <button
+                        type="button"
+                        disabled={savingPartnerId === coreId}
+                        onClick={async () => {
+                          setSavingPartnerId(coreId);
+                          setSavedPartnerToast(null);
+                          try {
+                            const hasId = Boolean(draft.trackingId.trim());
+                            const nextMap = await savePartnerAdminConfig(
+                              {
+                                partnerId: coreId,
+                                signupStatus: hasId ? 'active' : draft.signupStatus,
+                                trackingId: draft.trackingId,
+                                customParam: draft.customParam || meta.trackingParam,
+                                enabled: hasId ? true : draft.enabled,
+                              },
+                              partnerStatuses
+                            );
+                            setPartnerStatuses(nextMap);
+                            setSavedPartnerToast(
+                              `Saved ${meta.label} Partner ID across all 36 cities.`
+                            );
+                          } catch (err) {
+                            setDataError(
+                              err instanceof Error
+                                ? err.message
+                                : `Failed to save ${meta.label} ID.`
+                            );
+                          } finally {
+                            setSavingPartnerId(null);
+                          }
+                        }}
+                        className="inline-flex min-h-[36px] cursor-pointer items-center justify-center gap-1.5 rounded-lg bg-[#0F2B6B] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#0055E6] disabled:opacity-50"
+                      >
+                        <Save className="h-3 w-3" />
+                        <span>
+                          {savingPartnerId === coreId ? 'Saving...' : `Save ${meta.label}`}
+                        </span>
+                      </button>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="mt-5 overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
@@ -1654,29 +1762,22 @@ export const OwnerDashboard: React.FC<OwnerDashboardProps> = ({ onExit }) => {
                     })
                     .map((p) => {
                       const saved = partnerStatuses[p.id];
+                      const cfg = AFFILIATE_PARTNERS_CONFIG[p.id];
                       const draft = partnerDrafts[p.id] || {
                         signupStatus: saved?.signupStatus || 'not_started',
                         trackingId:
                           saved?.trackingId ||
-                          (p.id === 'viator'
-                            ? 'P00337266'
-                            : p.id === 'getyourguide'
-                              ? 'JZDJSIG'
-                              : p.id === 'klook'
-                                ? '148136'
-                                : ''),
+                          PARTNER_SETTINGS[p.id]?.trackingId ||
+                          cfg?.trackingId ||
+                          '',
                         customParam:
                           saved?.customParam ||
-                          (p.id === 'viator'
-                            ? 'pid'
-                            : p.id === 'getyourguide'
-                              ? 'partner_id'
-                              : p.id === 'klook'
-                                ? 'aid'
-                                : 'aff_id'),
+                          PARTNER_SETTINGS[p.id]?.trackingParam ||
+                          cfg?.trackingParam ||
+                          'aff_id',
                         enabled: saved
                           ? saved.enabled
-                          : Boolean(AFFILIATE_PARTNERS_CONFIG[p.id]?.isActive),
+                          : Boolean(cfg?.isActive),
                       };
 
                       const updateDraft = (patch: Partial<typeof draft>) => {

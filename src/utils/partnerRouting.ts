@@ -29,6 +29,8 @@ export interface PartnerCheckoutParams {
   promoCode?: string;
   /** Optional dynamic tracking ID override (e.g. from owner routing config). */
   trackingIdOverride?: string;
+  /** Optional dynamic tracking parameter name override (e.g. from owner routing config). */
+  trackingParamOverride?: string;
 }
 
 const DEFAULT_PARAM_MAPPING: Required<PartnerParamMapping> = {
@@ -109,15 +111,76 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
       return true;
     }
 
+    // Reject bare city/category landing pages with no specific product slug/ID
+    const host = parsed.hostname.toLowerCase();
+    if (host.includes('getyourguide.com') && /^\/[a-z0-9-]+-l\d+$/i.test(cleanPath)) {
+      return true;
+    }
+    if (
+      host.includes('viator.com') &&
+      /^\/[a-z0-9-]+\/d\d+(?:-ttd)?$/i.test(cleanPath)
+    ) {
+      return true;
+    }
+    if (
+      host.includes('klook.com') &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?city\/\d+(?:-[a-z0-9-]+)?$/i.test(
+        cleanPath
+      )
+    ) {
+      return true;
+    }
+    if (
+      host.includes('tiqets.com') &&
+      /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath)
+    ) {
+      return true;
+    }
+    if (
+      host.includes('raynatours.com') &&
+      /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities|dubai|abu-dhabi|ras-al-khaimah|sharjah|singapore|thailand|bali|malaysia)$/i.test(
+        cleanPath
+      )
+    ) {
+      return true;
+    }
+    if (
+      host.includes('feverup.com') &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z-]+$/i.test(cleanPath) &&
+      !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?m\/\d+/i.test(cleanPath)
+    ) {
+      return true;
+    }
+
     return false;
   } catch {
     return true;
   }
 }
 
+const GENERIC_INTERNAL_TIER_LABELS = new Set([
+  'standard access',
+  'timed mobile entry',
+  'flexible open entry',
+  'standard digital pass',
+  'skip-the-line entry',
+  'flexible reschedule',
+  'priority / best view',
+  'extended validity (+1 day)',
+]);
+
+function slugifyCity(cityName?: string): string {
+  return (cityName || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 /**
- * Constructs a precise, canonical English query combining attraction title,
- * optional ticket option tier, and city name (without duplicating city name).
+ * Constructs a precise, canonical English query combining attraction title
+ * and city name (without duplicating city name or adding generic internal UI tier labels).
  */
 export function buildExactTicketQuery(
   canonicalEnglishTitle: string,
@@ -133,10 +196,16 @@ export function buildExactTicketQuery(
     parts.push(title);
   }
 
-  if (tier) {
+  // Only include non-generic tier hints when a direct option URL isn't configured
+  // and the tier is NOT one of our internal generic access labels.
+  if (
+    tier &&
+    !GENERIC_INTERNAL_TIER_LABELS.has(tier.toLowerCase()) &&
+    !/^(standard|flexible|timed|open)\b/i.test(tier)
+  ) {
     const lowerTitle = title.toLowerCase();
     const lowerTier = tier.toLowerCase();
-    if (!lowerTitle.includes(lowerTier)) {
+    if (!lowerTitle.includes(lowerTier) && lowerTier.length <= 28) {
       parts.push(tier);
     }
   }
@@ -181,13 +250,15 @@ function applyPartnerCheckoutParams(
     }
   }
 
-  // 2. Primary trackingId (env override / dynamic override / registry default)
+  // 2. Primary trackingId (owner dashboard override / Vite env override / registry default)
   const resolvedTrackingId = getPartnerTrackingId(
     partner,
     params.trackingIdOverride
   );
-  if (partner.trackingParam && resolvedTrackingId) {
-    url.searchParams.set(partner.trackingParam, resolvedTrackingId);
+  const trackingParamKey =
+    params.trackingParamOverride?.trim() || partner.trackingParam;
+  if (trackingParamKey && resolvedTrackingId) {
+    url.searchParams.set(trackingParamKey, resolvedTrackingId);
   }
 
   // 3. Visit date (YYYY-MM-DD)
@@ -247,29 +318,61 @@ export function buildPartnerCheckoutUrl(
     return null;
   }
 
+  const wrapIfNeeded = (destinationUrl: URL): string => {
+    if (partner.urlWrapperBase) {
+      return `${partner.urlWrapperBase}?u=${encodeURIComponent(destinationUrl.toString())}`;
+    }
+    return destinationUrl.toString();
+  };
+
   const trimmedDirect = params.directProductUrl?.trim() || '';
 
   // Priority 1: Valid, specific direct product URL (never a bare homepage/city root)
-  if (trimmedDirect && !isGenericCityOrHomepageUrl(trimmedDirect)) {
+  if (trimmedDirect) {
     try {
-      // If a partner uses a redirect wrapper (like Impact pxf.io links), preserve wrapper safely
-      const candidateHref = /(^|\.)feverup\.com$/i.test(
-        new URL(trimmedDirect).hostname
-      )
-        ? resolveFeverImpactUrl(trimmedDirect)
-        : trimmedDirect;
+      const initialParsed = new URL(trimmedDirect);
+      // Unwrap an existing pxf.io wrapper so customer parameters enrich the real destination URL.
+      if (/(^|\.)pxf\.io$/i.test(initialParsed.hostname)) {
+        const innerU = initialParsed.searchParams.get('u')?.trim() || '';
+        if (innerU) {
+          try {
+            const innerParsed = new URL(innerU);
+            if (
+              (innerParsed.protocol === 'https:' ||
+                innerParsed.protocol === 'http:') &&
+              !isGenericCityOrHomepageUrl(innerParsed.toString())
+            ) {
+              applyPartnerCheckoutParams(innerParsed, partner, params);
+              initialParsed.searchParams.set('u', innerParsed.toString());
+              return initialParsed.toString();
+            }
+          } catch {
+            // Fall through cleanly to Priority 2 if inner `u` was invalid plain text.
+          }
+        }
+      } else if (
+        (initialParsed.protocol === 'https:' ||
+          initialParsed.protocol === 'http:') &&
+        !isGenericCityOrHomepageUrl(trimmedDirect)
+      ) {
+        if (/(^|\.)feverup\.com$/i.test(initialParsed.hostname)) {
+          applyPartnerCheckoutParams(initialParsed, partner, params);
+          return resolveFeverImpactUrl(
+            initialParsed.toString(),
+            params.canonicalEnglishTitle,
+            params.cityName
+          );
+        }
 
-      const parsed = new URL(candidateHref);
-      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
-        applyPartnerCheckoutParams(parsed, partner, params);
-        return parsed.toString();
+        applyPartnerCheckoutParams(initialParsed, partner, params);
+        return wrapIfNeeded(initialParsed);
       }
     } catch {
       // Fall through cleanly to Priority 2 exact-ticket template.
     }
   }
 
-  // Priority 2: Exact-ticket template URL using canonical English title
+  // Priority 2: Exact-ticket template URL using canonical English title + city name
   const exactQuery = buildExactTicketQuery(
     params.canonicalEnglishTitle,
     params.cityName,
@@ -280,7 +383,12 @@ export function buildPartnerCheckoutUrl(
   const template = partner.exactSearchTemplate?.trim();
 
   let targetHref = partner.baseSearchUrl;
-  if (template) {
+  if (partner.urlWrapperBase && partner.id === 'fever') {
+    const citySlug = slugifyCity(params.cityName);
+    targetHref = citySlug
+      ? `https://feverup.com/en/${citySlug}`
+      : partner.baseSearchUrl;
+  } else if (template) {
     targetHref = template.replace(
       '{query}',
       encodeURIComponent(exactQuery)
@@ -295,7 +403,7 @@ export function buildPartnerCheckoutUrl(
 
     const queryKey = mapping.query || partner.searchQueryParam || 'q';
     if (exactQuery) {
-      if (!template || !template.includes('{query}')) {
+      if (!template || !template.includes('{query}') || partner.urlWrapperBase) {
         url.searchParams.set(queryKey, exactQuery);
       } else if (!url.searchParams.get(queryKey)?.trim()) {
         url.searchParams.set(queryKey, exactQuery);
@@ -303,7 +411,7 @@ export function buildPartnerCheckoutUrl(
     }
 
     applyPartnerCheckoutParams(url, partner, params);
-    return url.toString();
+    return wrapIfNeeded(url);
   } catch {
     return null;
   }

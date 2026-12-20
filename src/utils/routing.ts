@@ -219,7 +219,8 @@ export function isSearchFallbackUrl(rawUrl: string): boolean {
     /musement\.com\/(?:[a-z]{2}\/)?search(?:\/|\?|$)/i.test(rawUrl) ||
     /civitatis\.com\/(?:[a-z]{2}\/)?search(?:\/|\?|$)/i.test(rawUrl) ||
     /headout\.com\/search(?:\/|\?|$)/i.test(rawUrl) ||
-    /raynatours\.com\/search(?:\/|\?|$)/i.test(rawUrl)
+    /raynatours\.com\/search(?:\/|\?|$)/i.test(rawUrl) ||
+    /feverup\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search(?:\/|\?|$)/i.test(rawUrl)
   );
 }
 
@@ -252,6 +253,7 @@ function buildPartnerDeepLink(
     partnerCurrency: PartnerCurrency;
     locale: string;
     trackingCode: string;
+    trackingParam?: string;
     isCustomAttractionUrl: boolean;
   }
 ): string | null {
@@ -266,11 +268,18 @@ function buildPartnerDeepLink(
     partnerCurrency,
     locale,
     trackingCode,
+    trackingParam,
     isCustomAttractionUrl,
   } = params;
 
   const partnerConfig = getAffiliatePartnerConfig(partnerId);
-  if (!partnerConfig || partnerConfig.isActive !== true) {
+  const liveOwnerCode = activeRoutingConfig.trackingCodes[partnerId];
+  const isPartnerLive = Boolean(
+    partnerConfig &&
+      (isAffiliatePartnerActive(partnerId) ||
+        !isBstFallbackCode(liveOwnerCode))
+  );
+  if (!partnerConfig || !isPartnerLive) {
     return null;
   }
 
@@ -296,6 +305,8 @@ function buildPartnerDeepLink(
     trackingIdOverride: !isBstFallbackCode(trackingCode)
       ? trackingCode
       : undefined,
+    trackingParamOverride:
+      trackingParam && trackingParam !== 'aff_id' ? trackingParam : undefined,
   });
 }
 
@@ -404,13 +415,16 @@ export function evaluateOffers(
       : attractionId.replace(/-/g, ' '));
   const derivedCity = cityName?.trim() || cityId.replace(/-/g, ' ');
 
-  // Filter strictly for active registered providers (`isActive === true`)
+  // Filter strictly for active registered providers (registry active, central/env ID, or live owner dashboard ID)
   const activeOffers = adjustedOffers.filter((o) => {
     const partner = AFFILIATE_PARTNERS[o.partnerId];
+    const hasLiveOwnerId = !isBstFallbackCode(
+      activeRoutingConfig.trackingCodes[o.partnerId]
+    );
     return Boolean(
       partner &&
         partner.deepLinkReady !== false &&
-        isAffiliatePartnerActive(o.partnerId) &&
+        (isAffiliatePartnerActive(o.partnerId) || hasLiveOwnerId) &&
         !disabledSet.has(o.partnerId)
     );
   });
@@ -437,6 +451,13 @@ export function evaluateOffers(
           guests,
           selectedCurrency: selectedCurrency || partnerCurrency,
           language: locale,
+          trackingIdOverride: !isBstFallbackCode(
+            activeRoutingConfig.trackingCodes[fallbackPartner.id]
+          )
+            ? activeRoutingConfig.trackingCodes[fallbackPartner.id]
+            : undefined,
+          trackingParamOverride:
+            activeRoutingConfig.trackingParams[fallbackPartner.id] || undefined,
         });
         if (!fallbackUrl) return null;
         return {
@@ -461,7 +482,14 @@ export function evaluateOffers(
     .map((offer) => {
       const partner = AFFILIATE_PARTNERS[offer.partnerId];
       const partnerConfig = getAffiliatePartnerConfig(offer.partnerId);
-      if (!partner || !partnerConfig || partnerConfig.isActive !== true) {
+      const hasLiveOwnerId = !isBstFallbackCode(
+        activeRoutingConfig.trackingCodes[offer.partnerId]
+      );
+      if (
+        !partner ||
+        !partnerConfig ||
+        (!isAffiliatePartnerActive(offer.partnerId) && !hasLiveOwnerId)
+      ) {
         return null;
       }
 
@@ -521,17 +549,30 @@ export function evaluateOffers(
         !isGenericCityOrHomepageUrl(directProductUrl)
           ? directProductUrl
           : '';
-      const pastedAttractionUrl =
-        validTierDirectUrl ||
-        validDirectProductUrl ||
-        (offerUrl &&
+      const validMatchingDashboardUrl =
+        matchingDashboardUrl &&
+        !isSearchFallbackUrl(matchingDashboardUrl) &&
+        !isGenericCityOrHomepageUrl(matchingDashboardUrl)
+          ? matchingDashboardUrl
+          : '';
+      const validMatchingStaticUrl =
+        matchingStaticUrl &&
+        !isSearchFallbackUrl(matchingStaticUrl) &&
+        !isGenericCityOrHomepageUrl(matchingStaticUrl)
+          ? matchingStaticUrl
+          : '';
+      const validOfferUrl =
+        offerUrl &&
         !isSearchFallbackUrl(offerUrl) &&
         !isGenericCityOrHomepageUrl(offerUrl)
           ? offerUrl
-          : '') ||
-        matchingDashboardUrl ||
-        matchingStaticUrl ||
-        offerUrl;
+          : '';
+      const pastedAttractionUrl =
+        validTierDirectUrl ||
+        validMatchingDashboardUrl ||
+        validDirectProductUrl ||
+        validMatchingStaticUrl ||
+        validOfferUrl;
       const basePartnerUrl =
         CUSTOM_PARTNER_BASE_URLS[partner.id]?.trim() ||
         partnerConfig.baseSearchUrl ||
@@ -550,6 +591,7 @@ export function evaluateOffers(
           partnerCurrency,
           locale,
           trackingCode,
+          trackingParam: activeRoutingConfig.trackingParams[partner.id],
           isCustomAttractionUrl: Boolean(pastedAttractionUrl),
         }
       );

@@ -2017,6 +2017,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 38,
+          "originalPriceEur": 45,
+          "url": "https://www.getyourguide.com/london-l57/london-tower-of-london-and-crown-jewels-exhibition-ticket-t21253/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/london-tower-of-london-and-crown-jewels-exhibition-ticket-t21253/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -2059,11 +2070,12 @@
           "partnerId": "getyourguide",
           "priceEur": 37.5,
           "originalPriceEur": 42,
-          "url": "https://www.getyourguide.com/s/?q=Westminster+Abbey+%26+Big+Ben+Guided+Walk+London&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/london-l57/london-westminster-abbey-entrance-ticket-t399163/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/london-westminster-abbey-entrance-ticket-t399163/"
         },
         {
           "partnerId": "bigbus",
@@ -2130,6 +2142,17 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 36,
+          "originalPriceEur": 44,
+          "url": "https://www.getyourguide.com/london-l57/the-view-from-the-shard-experience-t24625/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/the-view-from-the-shard-experience-t24625/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ]
@@ -2230,11 +2253,12 @@
           "partnerId": "getyourguide",
           "priceEur": 31.5,
           "originalPriceEur": 33,
-          "url": "https://www.getyourguide.com/s/?q=St.+Paul%E2%80%99s+Cathedral+%26+Dome+Galleries+London&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/london-l57/skip-the-line-st-paul-s-cathedral-with-discounted-admission-t19600/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/skip-the-line-st-paul-s-cathedral-with-discounted-admission-t19600/"
         },
         {
           "partnerId": "viator",
@@ -2399,11 +2423,12 @@
           "partnerId": "getyourguide",
           "priceEur": 115.5,
           "originalPriceEur": 129,
-          "url": "https://www.getyourguide.com/s/?q=Harry+Potter+Warner+Bros.+Studio+Tour+%2B+Coach+London&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/london-l57/warner-bros-studio-tour-london-the-making-of-harry-potter-t31392/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/warner-bros-studio-tour-london-the-making-of-harry-potter-t31392/"
         },
         {
           "partnerId": "headout",
@@ -2696,6 +2721,17 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 41,
+          "originalPriceEur": 49,
+          "url": "https://www.getyourguide.com/london-l57/london-madame-tussauds-london-t174429/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/london-l57/london-madame-tussauds-london-t174429/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ]
@@ -17228,11 +17264,12 @@
           "partnerId": "getyourguide",
           "priceEur": 39.5,
           "originalPriceEur": 44,
-          "url": "https://www.getyourguide.com/s/?q=Wieliczka+Salt+Mine+Skip-the-Line+Guided+Tour+Krak%C3%B3w&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/krakow-l40/wieliczka-salt-mine-tour-from-krakow-t11132/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.getyourguide.com/krakow-l40/wieliczka-salt-mine-tour-from-krakow-t11132/"
         },
         {
           "partnerId": "viator",
@@ -17300,6 +17337,17 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 17,
+          "originalPriceEur": 22,
+          "url": "https://www.getyourguide.com/krakow-l40/krakow-schindler-s-factory-tour-with-entrance-ticket-t108520/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/krakow-l40/krakow-schindler-s-factory-tour-with-entrance-ticket-t108520/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ]
     },
@@ -17352,11 +17400,12 @@
           "partnerId": "getyourguide",
           "priceEur": 28,
           "originalPriceEur": 27,
-          "url": "https://www.getyourguide.com/s/?q=Wawel+Royal+Castle+State+Rooms+%26+Cathedral+Krak%C3%B3w&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/krakow-l40/krakow-wawel-castle-skip-the-line-guided-tour-t414337/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/krakow-l40/krakow-wawel-castle-skip-the-line-guided-tour-t414337/"
         }
       ]
     },
@@ -17409,11 +17458,12 @@
           "partnerId": "getyourguide",
           "priceEur": 50,
           "originalPriceEur": 54,
-          "url": "https://www.getyourguide.com/s/?q=Auschwitz-Birkenau+Memorial+%26+Museum+Tour+Krak%C3%B3w&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/krakow-l40/auschwitz-birkenau-museum-t34594/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.getyourguide.com/krakow-l40/auschwitz-birkenau-museum-t34594/"
         }
       ]
     },

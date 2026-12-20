@@ -48,6 +48,17 @@ export const CUSTOM_ATTRACTION_AFFILIATE_LINKS: Record<string, string> = {
   'venice-doges-palace-skip': `https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-admission-ticket-t451265/?${GETYOURGUIDE_TRACKING_PARAMS}`,
   'lisbon-oceanario-lisboa': `https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t38079/?${GETYOURGUIDE_TRACKING_PARAMS}`,
   'london-london-eye-fast': `https://www.getyourguide.com/london-l57/coca-cola-london-eye-standard-or-fast-track-admission-t170451/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-tower-of-london': `https://www.getyourguide.com/london-l57/london-tower-of-london-and-crown-jewels-exhibition-ticket-t21253/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-the-shard-view': `https://www.getyourguide.com/london-l57/the-view-from-the-shard-experience-t24625/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-madame-tussauds-london': `https://www.getyourguide.com/london-l57/london-madame-tussauds-london-t174429/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-westminster-abbey': `https://www.getyourguide.com/london-l57/london-westminster-abbey-entrance-ticket-t399163/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-st-pauls-cathedral': `https://www.getyourguide.com/london-l57/skip-the-line-st-paul-s-cathedral-with-discounted-admission-t19600/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'london-harry-potter-warner': `https://www.getyourguide.com/london-l57/warner-bros-studio-tour-london-the-making-of-harry-potter-t31392/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  // Batch 3 — Krakow Landmarks & Excursions
+  'krakow-auschwitz-birkenau': `https://www.getyourguide.com/krakow-l40/auschwitz-birkenau-museum-t34594/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'krakow-wieliczka-salt-mine': `https://www.getyourguide.com/krakow-l40/wieliczka-salt-mine-tour-from-krakow-t11132/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'krakow-schindler-factory': `https://www.getyourguide.com/krakow-l40/krakow-schindler-s-factory-tour-with-entrance-ticket-t108520/?${GETYOURGUIDE_TRACKING_PARAMS}`,
+  'krakow-wawel-royal-castle': `https://www.getyourguide.com/krakow-l40/krakow-wawel-castle-skip-the-line-guided-tour-t414337/?${GETYOURGUIDE_TRACKING_PARAMS}`,
   // Batch 2 — Athens Landmarks & Excursions
   'athens-acropolis-parthenon': `https://www.getyourguide.com/athens-l91/athens-acropolis-and-6-archaeological-sites-combo-ticket-t161802/?${GETYOURGUIDE_TRACKING_PARAMS}`,
   'athens-ancient-agora': `https://www.getyourguide.com/athens-l91/acropolis-ancient-agora-the-attalos-museum-tour-t65156/?${GETYOURGUIDE_TRACKING_PARAMS}`,

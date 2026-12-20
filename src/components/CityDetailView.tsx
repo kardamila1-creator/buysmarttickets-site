@@ -59,6 +59,7 @@ import {
   getAttractionLowestOffer,
   getAttractionOptions,
   getCityLowestStartingPrice,
+  getPublicRoutingConfig,
   isSearchFallbackUrl,
 } from '../utils/routing';
 import {
@@ -1654,6 +1655,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             (item) =>
                               item.partner.id === resolvedModalBooking.partner.id
                           ) ?? winner;
+                        const routingCfg = getPublicRoutingConfig();
+                        const winningPartnerId = resolvedModalBooking.partner.id;
                         const tierDirectUrl =
                           activeOption.directProductUrl?.trim() || '';
                         const candidateDirectUrl =
@@ -1670,9 +1673,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 )
                               ? winningOffer.affiliateDeepLink
                               : undefined;
+                        const liveTrackingCode =
+                          routingCfg.trackingCodes[winningPartnerId]?.trim();
+                        const liveTrackingParam =
+                          routingCfg.trackingParams[winningPartnerId]?.trim();
                         const finalCheckoutUrl =
                           buildPartnerCheckoutUrl({
-                            partnerId: resolvedModalBooking.partner.id,
+                            partnerId: winningPartnerId,
                             directProductUrl: candidateDirectUrl,
                             canonicalEnglishTitle,
                             cityName: canonicalCityName,
@@ -1681,9 +1688,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                             guests: cardGuestCount,
                             selectedCurrency: displayCurrency,
                             language: locale,
-                            promoCode: hasDubaiRaynaPromo
-                              ? 'LEONIDAS10'
-                              : undefined,
+                            trackingIdOverride:
+                              liveTrackingCode && !/^bst_/i.test(liveTrackingCode)
+                                ? liveTrackingCode
+                                : undefined,
+                            trackingParamOverride:
+                              liveTrackingParam && liveTrackingParam !== 'aff_id'
+                                ? liveTrackingParam
+                                : undefined,
+                            promoCode:
+                              winningPartnerId === 'raynatours'
+                                ? 'LEONIDAS10'
+                                : undefined,
                           }) || resolvedModalBooking.url;
 
                         handleAffiliateClick(

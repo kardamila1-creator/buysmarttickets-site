@@ -16,6 +16,8 @@
  * ============================================================================
  */
 
+import { getCentralPartnerSetting, PARTNER_SETTINGS } from './partnerSettings';
+
 export const PRICE_TOLERANCE_EUR = 0.5;
 
 export interface PartnerParamMapping {
@@ -38,6 +40,8 @@ export interface AffiliatePartnerEntry {
   baseSearchUrl: string;
   searchQueryParam: string;
   exactSearchTemplate?: string;
+  /** Optional affiliate redirect wrapper (e.g. Impact pxf.io link) accepting `?u=<encoded_destination_url>`. */
+  urlWrapperBase?: string;
   trackingParam?: string;
   trackingId?: string;
   envTrackingKey?: string;
@@ -74,12 +78,15 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 8.0,
     cookieDays: 31,
-    trackingParam: 'partner_id',
-    trackingId: 'JZDJSIG',
-    envTrackingKey: 'VITE_GETYOURGUIDE_PARTNER_ID',
-    trackingParams: {
-      partner_id: 'JZDJSIG',
-    },
+    trackingParam: PARTNER_SETTINGS.getyourguide.trackingParam,
+    trackingId: PARTNER_SETTINGS.getyourguide.trackingId,
+    envTrackingKey: PARTNER_SETTINGS.getyourguide.envKey,
+    trackingParams: PARTNER_SETTINGS.getyourguide.trackingId
+      ? {
+          [PARTNER_SETTINGS.getyourguide.trackingParam]:
+            PARTNER_SETTINGS.getyourguide.trackingId,
+        }
+      : {},
     baseSearchUrl: 'https://www.getyourguide.com/s/',
     searchQueryParam: 'q',
     exactSearchTemplate: 'https://www.getyourguide.com/s/?q={query}',
@@ -98,13 +105,17 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 8.0,
     cookieDays: 30,
-    trackingParam: 'pid',
-    trackingId: 'P00337266',
-    envTrackingKey: 'VITE_VIATOR_PID',
+    trackingParam: PARTNER_SETTINGS.viator.trackingParam,
+    trackingId: PARTNER_SETTINGS.viator.trackingId,
+    envTrackingKey: PARTNER_SETTINGS.viator.envKey,
     trackingParams: {
-      pid: 'P00337266',
-      mcid: '42383',
-      medium: 'link',
+      ...(PARTNER_SETTINGS.viator.trackingId
+        ? {
+            [PARTNER_SETTINGS.viator.trackingParam]:
+              PARTNER_SETTINGS.viator.trackingId,
+          }
+        : {}),
+      ...(PARTNER_SETTINGS.viator.extraTrackingParams || {}),
     },
     baseSearchUrl: 'https://www.viator.com/searchResults/all',
     searchQueryParam: 'text',
@@ -124,12 +135,15 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 5.0,
     cookieDays: 30,
-    trackingParam: 'aid',
-    trackingId: '148136',
-    envTrackingKey: 'VITE_KLOOK_AFFILIATE_ID',
-    trackingParams: {
-      aid: '148136',
-    },
+    trackingParam: PARTNER_SETTINGS.klook.trackingParam,
+    trackingId: PARTNER_SETTINGS.klook.trackingId,
+    envTrackingKey: PARTNER_SETTINGS.klook.envKey,
+    trackingParams: PARTNER_SETTINGS.klook.trackingId
+      ? {
+          [PARTNER_SETTINGS.klook.trackingParam]:
+            PARTNER_SETTINGS.klook.trackingId,
+        }
+      : {},
     baseSearchUrl: 'https://www.klook.com/search/result/',
     searchQueryParam: 'query',
     exactSearchTemplate: 'https://www.klook.com/search/result/?query={query}',
@@ -152,10 +166,15 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: false,
     commissionRate: 10.0,
     cookieDays: 30,
-    trackingParam: 'partner',
-    trackingId: '',
-    envTrackingKey: 'VITE_TIQETS_PARTNER_ID',
-    trackingParams: {},
+    trackingParam: PARTNER_SETTINGS.tiqets.trackingParam,
+    trackingId: PARTNER_SETTINGS.tiqets.trackingId,
+    envTrackingKey: PARTNER_SETTINGS.tiqets.envKey,
+    trackingParams: PARTNER_SETTINGS.tiqets.trackingId
+      ? {
+          [PARTNER_SETTINGS.tiqets.trackingParam]:
+            PARTNER_SETTINGS.tiqets.trackingId,
+        }
+      : {},
     baseSearchUrl: 'https://www.tiqets.com/en/search/',
     searchQueryParam: 'q',
     exactSearchTemplate: 'https://www.tiqets.com/en/search/?q={query}',
@@ -248,8 +267,17 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     commissionRate: 7.0,
     cookieDays: 30,
     trackingParams: {},
-    baseSearchUrl: `https://${'fever.pxf.io/L0QrPY'}`,
-    searchQueryParam: 'u',
+    baseSearchUrl: 'https://feverup.com/en/search',
+    searchQueryParam: 'q',
+    exactSearchTemplate: 'https://feverup.com/en/search?q={query}',
+    urlWrapperBase: `https://${'fever.pxf.io/L0QrPY'}`,
+    paramMapping: {
+      query: 'q',
+      date: 'date',
+      adults: 'adults',
+      currency: 'currency',
+      language: 'lang',
+    },
     isGlobalFallback: false,
   },
   bigbus: {
@@ -438,10 +466,15 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     isActive: true,
     commissionRate: 10.0,
     cookieDays: 30,
-    trackingParam: 'ref',
-    trackingId: '',
-    envTrackingKey: 'VITE_RAYNA_AFFILIATE_ID',
-    trackingParams: {},
+    trackingParam: PARTNER_SETTINGS.raynatours.trackingParam,
+    trackingId: PARTNER_SETTINGS.raynatours.trackingId,
+    envTrackingKey: PARTNER_SETTINGS.raynatours.envKey,
+    trackingParams: PARTNER_SETTINGS.raynatours.trackingId
+      ? {
+          [PARTNER_SETTINGS.raynatours.trackingParam]:
+            PARTNER_SETTINGS.raynatours.trackingId,
+        }
+      : {},
     baseSearchUrl: 'https://www.raynatours.com/search',
     searchQueryParam: 'q',
     exactSearchTemplate: 'https://www.raynatours.com/search?q={query}',
@@ -644,14 +677,19 @@ export function getPartnerTrackingId(
   const cleanOverride = overrideId?.trim();
   if (cleanOverride) return cleanOverride;
 
-  if (partner.envTrackingKey) {
-    const envObj = (
+  const central = getCentralPartnerSetting(partner.id);
+  const envKey = central?.envKey || partner.envTrackingKey;
+  if (envKey) {
+    const envObj =
       typeof import.meta !== 'undefined'
         ? (import.meta as { env?: Record<string, string | undefined> }).env
-        : undefined
-    );
-    const envVal = envObj?.[partner.envTrackingKey]?.trim();
+        : undefined;
+    const envVal = envObj?.[envKey]?.trim();
     if (envVal) return envVal;
+  }
+
+  if (central?.trackingId?.trim()) {
+    return central.trackingId.trim();
   }
 
   if (partner.trackingId?.trim()) {
@@ -667,11 +705,16 @@ export function getPartnerTrackingId(
 
 /**
  * Auto-handles unknown future partners safely by returning `false`.
+ * Automatically treats any registered partner as active when configured via
+ * `isActive: true` OR when a real central/env tracking ID is provided.
  */
 export function isAffiliatePartnerActive(partnerId: string): boolean {
   if (!partnerId || typeof partnerId !== 'string') return false;
   const partner = getAffiliatePartnerConfig(partnerId);
-  return partner?.isActive === true;
+  if (!partner) return false;
+  if (partner.isActive === true) return true;
+  const resolvedId = getPartnerTrackingId(partner);
+  return Boolean(resolvedId && !/^bst_/i.test(resolvedId));
 }
 
 /**
@@ -703,46 +746,114 @@ export function appendTrackingParams(
   }
 }
 
+function slugifyCityForUrl(cityName: string): string {
+  return cityName
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+function isBarePartnerHomepageUrl(rawUrl: string): boolean {
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return true;
+    }
+    const hasSearchQuery = ['q', 'query', 'text', 's', 'search', 'keyword'].some(
+      (k) => Boolean(parsed.searchParams.get(k)?.trim())
+    );
+    if (hasSearchQuery) return false;
+    const cleanPath = parsed.pathname.replace(/\/+$/, '');
+    if (!cleanPath || /^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(cleanPath)) {
+      return true;
+    }
+    return /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+      cleanPath
+    );
+  } catch {
+    return true;
+  }
+}
+
 /**
- * Wraps a specific Fever event URL with Impact's `https://fever.pxf.io/L0QrPY` tracking link,
- * or returns `https://fever.pxf.io/L0QrPY` directly when no specific event URL is present.
+ * Wraps a specific Fever event or city/search URL with Impact's `https://fever.pxf.io/L0QrPY`
+ * tracking link. Never puts raw non-URL text into `?u=`.
  */
-export function resolveFeverImpactUrl(rawUrl?: string): string {
+export function resolveFeverImpactUrl(
+  rawUrl?: string,
+  itemTitle = '',
+  cityName = ''
+): string {
   const impactBase = `https://${'fever.pxf.io/L0QrPY'}`;
+  const buildFeverDestinationFallback = (): string => {
+    const citySlug = slugifyCityForUrl(cityName);
+    const query = [itemTitle.trim(), cityName.trim()]
+      .filter(Boolean)
+      .join(' ')
+      .trim();
+    const dest = new URL(
+      citySlug
+        ? `https://feverup.com/en/${citySlug}`
+        : 'https://feverup.com/en/search'
+    );
+    if (query) {
+      dest.searchParams.set('q', query);
+    }
+    return `${impactBase}?u=${encodeURIComponent(dest.toString())}`;
+  };
+
   const trimmed = rawUrl?.trim() || '';
   if (!trimmed) {
-    return impactBase;
+    return itemTitle.trim() || cityName.trim()
+      ? buildFeverDestinationFallback()
+      : impactBase;
   }
 
   try {
     const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
-      return impactBase;
+      return itemTitle.trim() || cityName.trim()
+        ? buildFeverDestinationFallback()
+        : impactBase;
     }
 
     if (/(^|\.)pxf\.io$/i.test(parsed.hostname)) {
-      if (
-        parsed.pathname === '/L0QrPY' ||
-        parsed.pathname === '/' ||
-        parsed.pathname === ''
-      ) {
-        return parsed.search ? `${impactBase}${parsed.search}` : impactBase;
+      const innerU = parsed.searchParams.get('u')?.trim() || '';
+      if (innerU) {
+        try {
+          const innerUrl = new URL(innerU);
+          if (innerUrl.protocol === 'https:' || innerUrl.protocol === 'http:') {
+            return parsed.toString();
+          }
+        } catch {
+          // Inner `u` was plain text (invalid redirect target); rebuild proper destination URL.
+          return buildFeverDestinationFallback();
+        }
       }
-      return parsed.toString();
+      return itemTitle.trim() || cityName.trim()
+        ? buildFeverDestinationFallback()
+        : parsed.search
+          ? `${impactBase}${parsed.search}`
+          : impactBase;
     }
 
     const isGenericFeverHome =
       /(^|\.)feverup\.com$/i.test(parsed.hostname) &&
-      (parsed.pathname === '/' || parsed.pathname === '') &&
-      !parsed.search;
+      isBarePartnerHomepageUrl(trimmed);
     if (isGenericFeverHome) {
-      return impactBase;
+      return itemTitle.trim() || cityName.trim()
+        ? buildFeverDestinationFallback()
+        : impactBase;
     }
 
     const cleanEventUrl = parsed.toString();
     return `${impactBase}?u=${encodeURIComponent(cleanEventUrl)}`;
   } catch {
-    return impactBase;
+    return itemTitle.trim() || cityName.trim()
+      ? buildFeverDestinationFallback()
+      : impactBase;
   }
 }
 
@@ -755,13 +866,20 @@ export function buildTrackedSearchUrl(
   cityName = ''
 ): string | null {
   if (partner.id === 'fever') {
-    return resolveFeverImpactUrl();
+    return resolveFeverImpactUrl(undefined, itemTitle, cityName);
   }
 
-  const searchQuery = [itemTitle.trim(), cityName.trim()]
-    .filter(Boolean)
-    .join(' ')
-    .trim();
+  const trimmedTitle = itemTitle.trim();
+  const trimmedCity = cityName.trim();
+  const parts: string[] = [];
+  if (trimmedTitle) parts.push(trimmedTitle);
+  if (
+    trimmedCity &&
+    !trimmedTitle.toLowerCase().includes(trimmedCity.toLowerCase())
+  ) {
+    parts.push(trimmedCity);
+  }
+  const searchQuery = parts.join(' ').replace(/\s+/g, ' ').trim();
 
   const template = partner.exactSearchTemplate?.trim();
   const baseHref =
@@ -792,11 +910,13 @@ export function buildTrackedSearchUrl(
       url.searchParams.set(partner.trackingParam, resolvedTrackingId);
     }
 
-    if (partner.defaultPromoCode && partner.paramMapping?.promoCode) {
-      url.searchParams.set(
-        partner.paramMapping.promoCode,
-        partner.defaultPromoCode
-      );
+    if (partner.defaultPromoCode) {
+      const promoKey = partner.paramMapping?.promoCode || 'promo';
+      url.searchParams.set(promoKey, partner.defaultPromoCode);
+    }
+
+    if (partner.urlWrapperBase) {
+      return `${partner.urlWrapperBase}?u=${encodeURIComponent(url.toString())}`;
     }
 
     return url.toString();
@@ -914,11 +1034,12 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
     const partner = getAffiliatePartnerConfig(option.partnerId);
     if (!partner || partner.isActive !== true) continue;
 
-    const rawUrl = option.url?.trim();
+    const rawUrl = option.url?.trim() || '';
+    const hasSpecificUrl = Boolean(rawUrl && !isBarePartnerHomepageUrl(rawUrl));
     const trackedUrl =
       partner.id === 'fever'
-        ? resolveFeverImpactUrl(rawUrl)
-        : rawUrl
+        ? resolveFeverImpactUrl(hasSpecificUrl ? rawUrl : undefined, itemTitle, cityName)
+        : hasSpecificUrl
           ? appendTrackingParams(rawUrl, partner.trackingParams)
           : buildTrackedSearchUrl(partner, itemTitle, cityName);
 
