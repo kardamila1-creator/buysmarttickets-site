@@ -593,6 +593,12 @@ export function App() {
       );
       if (!attraction) return null;
       const partnerCurrency = getPartnerCurrency(city.region);
+      const rawCity = CITIES.find((c) => c.id === ref.cityId);
+      const rawAttraction = rawCity?.attractions.find(
+        (a) => a.id === attraction.id
+      );
+      const canonicalCityName = rawCity?.name || city.name;
+      const canonicalEnglishTitle = rawAttraction?.title || attraction.title;
       const best = getAttractionLowestOffer(
         city,
         attraction,
@@ -601,8 +607,8 @@ export function App() {
       );
       const resolvedOption = resolveBestBookingOption(
         attraction.offers,
-        attraction.title,
-        city.name
+        canonicalEnglishTitle,
+        canonicalCityName
       );
       const startingPrice = best?.offer.priceEur ?? resolvedOption?.price ?? 0;
       const displayName =

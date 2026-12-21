@@ -51,6 +51,7 @@ import {
   writeSavedDisplayCurrency,
 } from '../utils/currency';
 import {
+  buildGetYourGuideFallbackUrl,
   buildPartnerCheckoutUrl,
   isGenericCityOrHomepageUrl,
 } from '../utils/partnerRouting';
@@ -658,10 +659,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         ? storedSlot
         : dateAvailability.availableSlots[0];
 
-    const canonicalCityName =
-      CITIES.find((c) => c.id === city.id)?.name || city.name;
+    const canonicalCity = CITIES.find((c) => c.id === city.id);
+    const canonicalAttraction = canonicalCity?.attractions.find(
+      (a) => a.id === attraction.id
+    );
+    const canonicalCityName = canonicalCity?.name || city.name;
     const canonicalEnglishTitle =
-      rawAttractionsById?.[attraction.id]?.title || attraction.title;
+      rawAttractionsById?.[attraction.id]?.title ||
+      canonicalAttraction?.title ||
+      attraction.title;
     const canonicalOptionTiers = getAttractionOptions(
       { ...attraction, options: undefined },
       EN_UI.modal.options
@@ -1661,6 +1667,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           activeOption.directProductUrl?.trim() || '';
                         const offerDirectUrl =
                           winningOffer?.offer.directProductUrl?.trim() || '';
+                        const ticketDirectUrl = (
+                          canonicalAttraction?.directProductUrl ||
+                          attraction.directProductUrl ||
+                          ''
+                        ).trim();
                         const candidateDirectUrl =
                           tierDirectUrl &&
                           !isGenericCityOrHomepageUrl(tierDirectUrl) &&
@@ -1670,24 +1681,40 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 !isGenericCityOrHomepageUrl(offerDirectUrl) &&
                                 !isSearchFallbackUrl(offerDirectUrl)
                               ? offerDirectUrl
-                              : winningOffer?.affiliateDeepLink &&
-                                  !isGenericCityOrHomepageUrl(
-                                    winningOffer.affiliateDeepLink
-                                  ) &&
-                                  !isSearchFallbackUrl(
-                                    winningOffer.affiliateDeepLink
-                                  )
-                                ? winningOffer.affiliateDeepLink
-                                : undefined;
+                              : ticketDirectUrl &&
+                                  !isGenericCityOrHomepageUrl(ticketDirectUrl) &&
+                                  !isSearchFallbackUrl(ticketDirectUrl)
+                                ? ticketDirectUrl
+                                : winningOffer?.affiliateDeepLink &&
+                                    !isGenericCityOrHomepageUrl(
+                                      winningOffer.affiliateDeepLink
+                                    ) &&
+                                    !isSearchFallbackUrl(
+                                      winningOffer.affiliateDeepLink
+                                    )
+                                  ? winningOffer.affiliateDeepLink
+                                  : undefined;
+                        const isRelativeGygDirect = Boolean(
+                          candidateDirectUrl &&
+                            candidateDirectUrl.startsWith('/') &&
+                            !candidateDirectUrl.startsWith('//')
+                        );
+                        const effectivePartnerId = isRelativeGygDirect
+                          ? 'getyourguide'
+                          : winningPartnerId;
+                        const effectivePartnerName = isRelativeGygDirect
+                          ? 'GetYourGuide'
+                          : resolvedModalBooking.partner.name;
                         const liveTrackingCode =
-                          routingCfg.trackingCodes[winningPartnerId]?.trim();
+                          routingCfg.trackingCodes[effectivePartnerId]?.trim();
                         const liveTrackingParam =
-                          routingCfg.trackingParams[winningPartnerId]?.trim();
+                          routingCfg.trackingParams[effectivePartnerId]?.trim();
                         const finalCheckoutUrl =
                           buildPartnerCheckoutUrl({
-                            partnerId: winningPartnerId,
+                            partnerId: effectivePartnerId,
                             directProductUrl: candidateDirectUrl,
                             canonicalEnglishTitle,
+                            canonicalEnglishCity: canonicalCityName,
                             cityName: canonicalCityName,
                             optionTierLabel: canonicalOptionLabel,
                             selectedDate: activeDate,
@@ -1703,10 +1730,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                 ? liveTrackingParam
                                 : undefined,
                             promoCode:
-                              winningPartnerId === 'raynatours'
+                              effectivePartnerId === 'raynatours'
                                 ? 'LEONIDAS10'
                                 : undefined,
-                          }) || resolvedModalBooking.url;
+                          }) ||
+                          buildGetYourGuideFallbackUrl({
+                            canonicalEnglishTitle,
+                            canonicalEnglishCity: canonicalCityName,
+                            selectedDate: activeDate,
+                            guests: cardGuestCount,
+                            selectedCurrency: displayCurrency,
+                            language: locale,
+                          });
 
                         handleAffiliateClick(
                           attraction,
@@ -1716,7 +1751,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           activeDate
                         );
                         setRedirectPending({
-                          partnerName: resolvedModalBooking.partner.name,
+                          partnerName: effectivePartnerName,
                           url: finalCheckoutUrl,
                           price: formattedTotalPrice,
                           secondsLeft: 2,
@@ -2349,10 +2384,14 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 partnerCurrency,
                 locale
               );
+              const canonicalCardCityName =
+                CITIES.find((c) => c.id === city.id)?.name || city.name;
+              const canonicalCardTitle =
+                rawAttractionsById?.[attraction.id]?.title || attraction.title;
               const resolvedCardOption = resolveBestBookingOption(
                 attraction.offers,
-                attraction.title,
-                city.name
+                canonicalCardTitle,
+                canonicalCardCityName
               );
               const adultPrice =
                 lowestEval?.offer.priceEur ?? resolvedCardOption?.price ?? 0;

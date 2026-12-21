@@ -13,6 +13,8 @@ export interface PartnerCheckoutParams {
   directProductUrl?: string | null;
   /** Canonical English title of the exact attraction/ticket (never localized). */
   canonicalEnglishTitle: string;
+  /** Optional canonical English city name (preferred alias). */
+  canonicalEnglishCity?: string;
   /** Optional canonical English city name appended when missing from the title. */
   cityName?: string;
   /** Optional canonical English ticket option tier (e.g. 'Skip-the-Line + Audio Guide'). */
@@ -43,9 +45,22 @@ const DEFAULT_PARAM_MAPPING: Required<PartnerParamMapping> = {
   promoCode: 'promo',
 };
 
+const SUPPORTED_LANGUAGE_MAP: Record<string, string> = {
+  en: 'en',
+  el: 'el',
+  es: 'es',
+  de: 'de',
+  fr: 'fr',
+  it: 'it',
+};
+
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
 const CURRENCY_CODE_PATTERN = /^[A-Z]{3}$/;
 const LOCALE_CODE_PATTERN = /^[a-z]{2}(?:-[a-zA-Z]{2,4})?$/;
+const GYG_CITY_ONLY_PATH_PATTERN = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z0-9-]+-l\d+$/i;
+const GYG_CATEGORY_PATH_PATTERN = /(?:^|\/)[a-z0-9-]+-tc\d+$/i;
+const GYG_ORIGIN = 'https://getyourguide.com';
+const GYG_SEARCH_BASE = 'https://www.getyourguide.com/s/';
 
 function sanitizeDate(value?: string): string {
   const trimmed = value?.trim() || '';
@@ -67,9 +82,16 @@ function sanitizeCurrency(value?: string): string {
 function sanitizeLanguage(value?: string): string {
   const trimmed = value?.trim() || '';
   if (!trimmed) return '';
-  if (LOCALE_CODE_PATTERN.test(trimmed)) return trimmed;
   const base = trimmed.split(/[-_]/)[0]?.toLowerCase() || '';
+  if (base && Object.prototype.hasOwnProperty.call(SUPPORTED_LANGUAGE_MAP, base)) {
+    return SUPPORTED_LANGUAGE_MAP[base];
+  }
+  if (LOCALE_CODE_PATTERN.test(trimmed)) return base || trimmed.toLowerCase();
   return /^[a-z]{2}$/.test(base) ? base : '';
+}
+
+function resolveGetYourGuideLanguage(value?: string): string {
+  return sanitizeLanguage(value) || 'en';
 }
 
 const KNOWN_AFFILIATE_HOST_PATTERN =
@@ -80,10 +102,10 @@ function isKnownAffiliateHost(hostname: string): boolean {
 }
 
 /**
- * Detects bare homepages or generic city landing pages on affiliate partner
- * domains so we never dump travelers onto a generic partner page.
- * Relative direct product paths (starting with `/`) and external official venue
- * URLs (e.g. `https://benaki.org`) are NOT considered generic partner pages.
+ * Detects bare homepages, generic city landing pages, or category listing pages
+ * (such as location-only `-l<id>` or category `-tc<id>` paths) on affiliate
+ * partner domains so visitors never land on a wrong city or broken category page.
+ * External official venue URLs (non-affiliate hosts) always pass through directly.
  */
 export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
   const trimmed = rawUrl.trim();
@@ -91,10 +113,29 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
     return true;
   }
 
-  // Relative direct product path (e.g. /athens-l91/acropolis-parthenon-ticket-t414468/)
+  // Relative direct product path starting with `/` (must not be bare root, search, location-only, or category)
   if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
     const cleanRelPath = trimmed.split(/[?#]/)[0]?.replace(/\/+$/, '') || '';
-    return !cleanRelPath || /^\/(?:s|search|search\/result|searchResults\/all)$/i.test(cleanRelPath);
+    if (!cleanRelPath) {
+      return true;
+    }
+    if (/^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(cleanRelPath)) {
+      return true;
+    }
+    if (
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+        cleanRelPath
+      )
+    ) {
+      return true;
+    }
+    if (
+      GYG_CITY_ONLY_PATH_PATTERN.test(cleanRelPath) ||
+      GYG_CATEGORY_PATH_PATTERN.test(cleanRelPath)
+    ) {
+      return true;
+    }
+    return false;
   }
 
   try {
@@ -103,8 +144,7 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
       return true;
     }
 
-    // External non-affiliate URLs (e.g. official museum sites like https://benaki.org)
-    // should open directly as configured.
+    // External non-affiliate URLs (e.g. official museum sites) open directly as configured.
     if (!isKnownAffiliateHost(parsed.hostname)) {
       return false;
     }
@@ -117,18 +157,18 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
       return false;
     }
 
-    // Reject bare root paths like https://raynatours.com/ or https://www.pelago.com/
+    // Reject bare root paths
     const cleanPath = parsed.pathname.replace(/\/+$/, '');
     if (!cleanPath) {
       return true;
     }
 
-    // Reject bare locale roots like /en or /en-us
+    // Reject bare locale roots
     if (/^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(cleanPath)) {
       return true;
     }
 
-    // Reject bare search endpoints with no query string (e.g. /s, /search, /en/search)
+    // Reject bare search endpoints with no query string
     if (
       /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
         cleanPath
@@ -139,7 +179,11 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
 
     // Reject bare city/category landing pages with no specific product slug/ID
     const host = parsed.hostname.toLowerCase();
-    if (host.includes('getyourguide.com') && /^\/[a-z0-9-]+-l\d+$/i.test(cleanPath)) {
+    if (
+      host.includes('getyourguide.com') &&
+      (GYG_CITY_ONLY_PATH_PATTERN.test(cleanPath) ||
+        GYG_CATEGORY_PATH_PATTERN.test(cleanPath))
+    ) {
       return true;
     }
     if (
@@ -164,9 +208,7 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
     }
     if (
       host.includes('raynatours.com') &&
-      /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities|dubai|abu-dhabi|ras-al-khaimah|sharjah|singapore|thailand|bali|malaysia)$/i.test(
-        cleanPath
-      )
+      /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath)
     ) {
       return true;
     }
@@ -222,8 +264,6 @@ export function buildExactTicketQuery(
     parts.push(title);
   }
 
-  // Only include non-generic tier hints when a direct option URL isn't configured
-  // and the tier is NOT one of our internal generic access labels.
   if (
     tier &&
     !GENERIC_INTERNAL_TIER_LABELS.has(tier.toLowerCase()) &&
@@ -244,6 +284,147 @@ export function buildExactTicketQuery(
   }
 
   return parts.join(' ').replace(/\s+/g, ' ').trim();
+}
+
+function buildCanonicalAttractionCityQuery(
+  canonicalEnglishTitle: string,
+  canonicalEnglishCity?: string
+): string {
+  const title = canonicalEnglishTitle.trim();
+  const city = canonicalEnglishCity?.trim() || '';
+  if (!title) return city;
+  if (!city) return title;
+  if (title.toLowerCase().includes(city.toLowerCase())) return title;
+  return `${title} ${city}`.replace(/\s+/g, ' ').trim();
+}
+
+function resolveCanonicalCity(params: PartnerCheckoutParams): string {
+  return (params.canonicalEnglishCity || params.cityName || '').trim();
+}
+
+function appendOrReplaceQueryParams(
+  baseUrl: string,
+  entries: Array<[string, string]>
+): string {
+  const hashIndex = baseUrl.indexOf('#');
+  const hashPart = hashIndex >= 0 ? baseUrl.slice(hashIndex) : '';
+  const withoutHash = hashIndex >= 0 ? baseUrl.slice(0, hashIndex) : baseUrl;
+
+  const queryIndex = withoutHash.indexOf('?');
+  const pathPart = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
+  const rawQuery = queryIndex >= 0 ? withoutHash.slice(queryIndex + 1) : '';
+
+  const overrideKeys = new Set(entries.map(([key]) => key));
+  const mergedPairs: Array<[string, string]> = [];
+
+  if (rawQuery) {
+    for (const segment of rawQuery.split('&')) {
+      if (!segment) continue;
+      const eqIndex = segment.indexOf('=');
+      const rawKey = eqIndex >= 0 ? segment.slice(0, eqIndex) : segment;
+      let decodedKey = rawKey;
+      try {
+        decodedKey = decodeURIComponent(rawKey);
+      } catch {
+        // Keep raw key if malformed percent-encoding exists
+      }
+      if (!overrideKeys.has(decodedKey)) {
+        const rawVal = eqIndex >= 0 ? segment.slice(eqIndex + 1) : '';
+        mergedPairs.push([rawKey, rawVal]);
+      }
+    }
+  }
+
+  for (const [key, value] of entries) {
+    if (key && value !== '') {
+      mergedPairs.push([encodeURIComponent(key), encodeURIComponent(value)]);
+    }
+  }
+
+  if (mergedPairs.length === 0) {
+    return `${pathPart}${hashPart}`;
+  }
+
+  const queryString = mergedPairs.map(([k, v]) => `${k}=${v}`).join('&');
+  return `${pathPart}?${queryString}${hashPart}`;
+}
+
+function resolveGetYourGuideTracking(
+  params: PartnerCheckoutParams
+): { trackingParamKey: string; trackingId: string } {
+  const gygPartner = getAffiliatePartnerConfig('getyourguide');
+  const trackingParamKey =
+    (params.partnerId === 'getyourguide'
+      ? params.trackingParamOverride?.trim()
+      : '') ||
+    gygPartner?.trackingParam ||
+    'partner_id';
+  const trackingId = gygPartner
+    ? getPartnerTrackingId(
+        gygPartner,
+        params.partnerId === 'getyourguide' ? params.trackingIdOverride : undefined
+      )
+    : '';
+  return { trackingParamKey, trackingId };
+}
+
+function buildGetYourGuideResilienceEntries(
+  params: PartnerCheckoutParams,
+  options: { includeQuery: boolean }
+): Array<[string, string]> {
+  const entries: Array<[string, string]> = [];
+  const { trackingParamKey, trackingId } = resolveGetYourGuideTracking(params);
+  const safeDate = sanitizeDate(params.selectedDate);
+  const safeGuests = sanitizeGuests(params.guests);
+  const safeCurrency = sanitizeCurrency(params.selectedCurrency);
+  const safeLang = resolveGetYourGuideLanguage(params.language);
+  const canonicalQuery = buildCanonicalAttractionCityQuery(
+    params.canonicalEnglishTitle,
+    resolveCanonicalCity(params)
+  );
+
+  if (options.includeQuery && canonicalQuery) {
+    entries.push(['q', canonicalQuery]);
+  }
+  if (trackingParamKey && trackingId) {
+    entries.push([trackingParamKey, trackingId]);
+  }
+  if (safeDate) {
+    entries.push(['date_from', safeDate]);
+    entries.push(['date_to', safeDate]);
+  }
+  if (safeGuests) {
+    entries.push(['adults', safeGuests]);
+  }
+  if (safeCurrency) {
+    entries.push(['currency', safeCurrency]);
+  }
+  if (safeLang) {
+    entries.push(['lc', safeLang]);
+  }
+  if (!options.includeQuery && canonicalQuery) {
+    entries.push(['q', canonicalQuery]);
+  }
+
+  return entries;
+}
+
+/**
+ * Targeted, self-healing GetYourGuide search fallback URL for any attraction
+ * without a valid `directProductUrl` (or whose `directProductUrl` was cleared
+ * or detected as a broken city/category page).
+ */
+export function buildGetYourGuideFallbackUrl(
+  params: Omit<PartnerCheckoutParams, 'partnerId'> & { partnerId?: string }
+): string {
+  const entries = buildGetYourGuideResilienceEntries(
+    {
+      ...params,
+      partnerId: params.partnerId || 'getyourguide',
+    },
+    { includeQuery: true }
+  );
+  return appendOrReplaceQueryParams(GYG_SEARCH_BASE, entries);
 }
 
 function resolveParamMapping(
@@ -269,14 +450,12 @@ function applyPartnerCheckoutParams(
 ): void {
   const mapping = resolveParamMapping(partner);
 
-  // 1. Static partner tracking params from registry (e.g. mcid, medium, aid, partner_id)
   for (const [key, value] of Object.entries(partner.trackingParams)) {
     if (key && value !== undefined && value !== '') {
       url.searchParams.set(key, value);
     }
   }
 
-  // 2. Primary trackingId (owner dashboard override / Vite env override / registry default)
   const resolvedTrackingId = getPartnerTrackingId(
     partner,
     params.trackingIdOverride
@@ -287,7 +466,6 @@ function applyPartnerCheckoutParams(
     url.searchParams.set(trackingParamKey, resolvedTrackingId);
   }
 
-  // 3. Visit date (YYYY-MM-DD)
   const safeDate = sanitizeDate(params.selectedDate);
   if (safeDate) {
     if (mapping.date) {
@@ -298,25 +476,24 @@ function applyPartnerCheckoutParams(
     }
   }
 
-  // 4. Guest / adult count
   const safeGuests = sanitizeGuests(params.guests);
   if (safeGuests && mapping.adults) {
     url.searchParams.set(mapping.adults, safeGuests);
   }
 
-  // 5. Active currency
   const safeCurrency = sanitizeCurrency(params.selectedCurrency);
   if (safeCurrency && mapping.currency) {
     url.searchParams.set(mapping.currency, safeCurrency);
   }
 
-  // 6. Active locale / language (supports all current & future i18n locales)
-  const safeLang = sanitizeLanguage(params.language);
+  const safeLang =
+    partner.id === 'getyourguide'
+      ? resolveGetYourGuideLanguage(params.language)
+      : sanitizeLanguage(params.language);
   if (safeLang && mapping.language) {
     url.searchParams.set(mapping.language, safeLang);
   }
 
-  // 7. Permanent promo code (explicit or partner default, e.g. LEONIDAS10 for Rayna Tours)
   const promo = params.promoCode?.trim() || partner.defaultPromoCode?.trim() || '';
   if (promo && mapping.promoCode) {
     url.searchParams.set(mapping.promoCode, promo);
@@ -324,24 +501,116 @@ function applyPartnerCheckoutParams(
 }
 
 /**
- * Universal Data-Driven Exact-Ticket Checkout URL Builder.
+ * Universal, Self-Healing Checkout URL Builder (zero hardcoding).
  *
- * Priority 1: If a valid, non-generic `directProductUrl` is defined on the ticket
- *             or option tier, enriches it via URL/URLSearchParams with tracking,
- *             date, adults, currency, language, and promoCode.
- * Priority 2: Otherwise constructs an exact-ticket search URL from the partner's
- *             `exactSearchTemplate` using `canonicalEnglishTitle` (+ option tier
- *             and city name) so every partner resolves the exact ticket in any language.
+ * Rule 1 (Direct external URL): If `directProductUrl` starts with `http://` or
+ * `https://`:
+ *   - Non-generic external URLs (official museum sites, Tiqets, Klook, Rayna Tours,
+ *     etc.) open directly as-is.
+ *   - Valid full GetYourGuide product URLs receive dynamic tracking, date, adults,
+ *     currency, `lc`, and canonical English `q` resilience parameters.
+ *   - Broken/generic city or category URLs (e.g. bare `-l<id>` or `-tc<id>`) are
+ *     rejected and self-heal into the targeted search fallback URL.
  *
- * Zero hardcoded partner if/else branches: adding any new partner, city, ticket,
- * or locale works automatically through the registry.
+ * Rule 2 (Direct relative GetYourGuide path): If `directProductUrl` starts with `/`
+ * (and is not generic/category):
+ *   - Builds `https://getyourguide.com${directProductUrl}` and attaches `partner_id`,
+ *     `date_from`, `date_to`, `adults`, `currency`, `lc`, and canonical English `q`.
+ *
+ * Rule 3 (Smart fallback): When `directProductUrl` is missing, cleared, or invalid,
+ * never redirects to a random city or homepage — builds a targeted search URL for
+ * that exact canonical English attraction + city (GetYourGuide search fallback
+ * or active partner's exact-ticket search template).
  */
 export function buildPartnerCheckoutUrl(
   params: PartnerCheckoutParams
 ): string | null {
   const partner = getAffiliatePartnerConfig(params.partnerId);
-  if (!partner) {
-    return null;
+  const canonicalCity = resolveCanonicalCity(params);
+  const trimmedDirect = params.directProductUrl?.trim() || '';
+
+  // Priority 1: Direct product URL (relative `/` path OR full `http://`/`https://` URL)
+  if (trimmedDirect) {
+    // Case 1A: Relative GetYourGuide product path starting with `/` (never `//`)
+    if (trimmedDirect.startsWith('/') && !trimmedDirect.startsWith('//')) {
+      if (!isGenericCityOrHomepageUrl(trimmedDirect)) {
+        const entries = buildGetYourGuideResilienceEntries(params, {
+          includeQuery: false,
+        });
+        return appendOrReplaceQueryParams(`${GYG_ORIGIN}${trimmedDirect}`, entries);
+      }
+      // Generic/category relative path (e.g. bare city `-l<id>` or `-tc<id>`) -> self-heal via Rule 3
+    } else {
+      // Case 1B: Full http:// or https:// URL
+      try {
+        const initialParsed = new URL(trimmedDirect);
+        if (
+          initialParsed.protocol === 'https:' ||
+          initialParsed.protocol === 'http:'
+        ) {
+          // Non-affiliate external URLs (official museum sites, etc.) open directly as-is
+          if (!isKnownAffiliateHost(initialParsed.hostname)) {
+            return trimmedDirect;
+          }
+
+          // Unwrap existing pxf.io wrapper to guard against generic inner destinations
+          if (/(^|\.)pxf\.io$/i.test(initialParsed.hostname)) {
+            const innerU = initialParsed.searchParams.get('u')?.trim() || '';
+            if (innerU) {
+              try {
+                const innerParsed = new URL(innerU);
+                if (
+                  (innerParsed.protocol === 'https:' ||
+                    innerParsed.protocol === 'http:') &&
+                  !isGenericCityOrHomepageUrl(innerParsed.toString())
+                ) {
+                  return trimmedDirect;
+                }
+              } catch {
+                // Invalid inner URL -> fall through to Rule 3 smart fallback
+              }
+            }
+          } else if (!isGenericCityOrHomepageUrl(trimmedDirect)) {
+            // Fever direct event URLs keep Impact affiliate wrapper
+            if (/(^|\.)feverup\.com$/i.test(initialParsed.hostname)) {
+              return resolveFeverImpactUrl(
+                initialParsed.toString(),
+                params.canonicalEnglishTitle,
+                canonicalCity
+              );
+            }
+
+            // Full GetYourGuide product URLs get dynamic resilience parameters
+            if (/(^|\.)getyourguide\.com$/i.test(initialParsed.hostname)) {
+              const entries = buildGetYourGuideResilienceEntries(params, {
+                includeQuery: false,
+              });
+              return appendOrReplaceQueryParams(trimmedDirect, entries);
+            }
+
+            // All other valid external direct URLs (Tiqets, Klook, Rayna Tours, etc.) open as-is
+            return trimmedDirect;
+          }
+        }
+      } catch {
+        // Malformed URL -> fall through cleanly to Rule 3 smart fallback
+      }
+    }
+  }
+
+  // Priority 2 / Rule 3: Smart Fallback — targeted exact-attraction search URL
+  if (!partner || partner.id === 'getyourguide') {
+    return buildGetYourGuideFallbackUrl(params);
+  }
+
+  // If a ticket had a broken/generic relative or GetYourGuide category URL, self-heal on GetYourGuide
+  if (
+    trimmedDirect &&
+    ((trimmedDirect.startsWith('/') && !trimmedDirect.startsWith('//')) ||
+      /getyourguide\.com/i.test(trimmedDirect)) &&
+    isGenericCityOrHomepageUrl(trimmedDirect)
+  ) {
+    return buildGetYourGuideFallbackUrl(params);
   }
 
   const wrapIfNeeded = (destinationUrl: URL): string => {
@@ -351,148 +620,9 @@ export function buildPartnerCheckoutUrl(
     return destinationUrl.toString();
   };
 
-  const trimmedDirect = params.directProductUrl?.trim() || '';
-
-  const buildDirectGygQuery = (): string => {
-    const resolvedTrackingId = getPartnerTrackingId(
-      partner,
-      params.trackingIdOverride
-    );
-    const trackingParamKey =
-      params.trackingParamOverride?.trim() || partner.trackingParam || 'partner_id';
-    const safeDate = sanitizeDate(params.selectedDate);
-    const safeGuests = sanitizeGuests(params.guests);
-    const safeCurrency = sanitizeCurrency(params.selectedCurrency);
-
-    const queryParts: string[] = [];
-    if (trackingParamKey && resolvedTrackingId) {
-      queryParts.push(
-        `${encodeURIComponent(trackingParamKey)}=${encodeURIComponent(resolvedTrackingId)}`
-      );
-    }
-    if (safeDate) {
-      queryParts.push(`date_from=${encodeURIComponent(safeDate)}`);
-      queryParts.push(`date_to=${encodeURIComponent(safeDate)}`);
-    }
-    if (safeGuests) {
-      queryParts.push(`adults=${encodeURIComponent(safeGuests)}`);
-    }
-    if (safeCurrency) {
-      queryParts.push(`currency=${encodeURIComponent(safeCurrency)}`);
-    }
-    return queryParts.join('&');
-  };
-
-  // Priority 1: Direct product URL (relative `/` path OR full `http://`/`https://` URL)
-  if (trimmedDirect) {
-    // Case 1A: Relative partner product path starting with `/` (e.g. /athens-l91/ticket-t414468/)
-    if (trimmedDirect.startsWith('/') && !trimmedDirect.startsWith('//')) {
-      if (partner.id === 'getyourguide') {
-        const directQuery = buildDirectGygQuery();
-        if (!directQuery) {
-          return `https://getyourguide.com${trimmedDirect}`;
-        }
-        const sep = trimmedDirect.includes('?') ? '&' : '?';
-        return `https://getyourguide.com${trimmedDirect}${sep}${directQuery}`;
-      }
-      try {
-        const origin = new URL(partner.baseSearchUrl).origin;
-        const relParsed = new URL(`${origin}${trimmedDirect}`);
-        applyPartnerCheckoutParams(relParsed, partner, params);
-        return wrapIfNeeded(relParsed);
-      } catch {
-        // Fall through cleanly to Priority 2 if relative path is malformed.
-      }
-    }
-
-    // Case 1B: Full http:// or https:// URL
-    try {
-      const initialParsed = new URL(trimmedDirect);
-      if (
-        initialParsed.protocol === 'https:' ||
-        initialParsed.protocol === 'http:'
-      ) {
-        // External non-affiliate URL (e.g. https://benaki.org): open directly without wrapping in partner params.
-        if (!isKnownAffiliateHost(initialParsed.hostname)) {
-          return trimmedDirect;
-        }
-
-        // Unwrap an existing pxf.io wrapper so customer parameters enrich the real destination URL.
-        if (/(^|\.)pxf\.io$/i.test(initialParsed.hostname)) {
-          const innerU = initialParsed.searchParams.get('u')?.trim() || '';
-          if (innerU) {
-            try {
-              const innerParsed = new URL(innerU);
-              if (
-                (innerParsed.protocol === 'https:' ||
-                  innerParsed.protocol === 'http:') &&
-                !isGenericCityOrHomepageUrl(innerParsed.toString())
-              ) {
-                applyPartnerCheckoutParams(innerParsed, partner, params);
-                initialParsed.searchParams.set('u', innerParsed.toString());
-                return initialParsed.toString();
-              }
-            } catch {
-              // Fall through cleanly to Priority 2 if inner `u` was invalid plain text.
-            }
-          }
-        } else if (!isGenericCityOrHomepageUrl(trimmedDirect)) {
-          if (/(^|\.)feverup\.com$/i.test(initialParsed.hostname)) {
-            applyPartnerCheckoutParams(initialParsed, partner, params);
-            return resolveFeverImpactUrl(
-              initialParsed.toString(),
-              params.canonicalEnglishTitle,
-              params.cityName
-            );
-          }
-
-          // For direct GetYourGuide product URLs, avoid appending `lc=` / `et=` search params.
-          if (
-            partner.id === 'getyourguide' &&
-            /(^|\.)getyourguide\.com$/i.test(initialParsed.hostname)
-          ) {
-            const resolvedTrackingId = getPartnerTrackingId(
-              partner,
-              params.trackingIdOverride
-            );
-            const trackingParamKey =
-              params.trackingParamOverride?.trim() ||
-              partner.trackingParam ||
-              'partner_id';
-            if (trackingParamKey && resolvedTrackingId) {
-              initialParsed.searchParams.set(trackingParamKey, resolvedTrackingId);
-            }
-            const safeDate = sanitizeDate(params.selectedDate);
-            if (safeDate) {
-              initialParsed.searchParams.set('date_from', safeDate);
-              initialParsed.searchParams.set('date_to', safeDate);
-            }
-            const safeGuests = sanitizeGuests(params.guests);
-            if (safeGuests) {
-              initialParsed.searchParams.set('adults', safeGuests);
-            }
-            const safeCurrency = sanitizeCurrency(params.selectedCurrency);
-            if (safeCurrency) {
-              initialParsed.searchParams.set('currency', safeCurrency);
-            }
-            initialParsed.searchParams.delete('lc');
-            initialParsed.searchParams.delete('et');
-            return initialParsed.toString();
-          }
-
-          applyPartnerCheckoutParams(initialParsed, partner, params);
-          return wrapIfNeeded(initialParsed);
-        }
-      }
-    } catch {
-      // Fall through cleanly to Priority 2 exact-ticket template.
-    }
-  }
-
-  // Priority 2: Exact-ticket template URL using canonical English title + city name
   const exactQuery = buildExactTicketQuery(
     params.canonicalEnglishTitle,
-    params.cityName,
+    canonicalCity,
     params.optionTierLabel
   );
 
@@ -501,7 +631,7 @@ export function buildPartnerCheckoutUrl(
 
   let targetHref = partner.baseSearchUrl;
   if (partner.urlWrapperBase && partner.id === 'fever') {
-    const citySlug = slugifyCity(params.cityName);
+    const citySlug = slugifyCity(canonicalCity);
     targetHref = citySlug
       ? `https://feverup.com/en/${citySlug}`
       : partner.baseSearchUrl;
@@ -515,7 +645,7 @@ export function buildPartnerCheckoutUrl(
   try {
     const url = new URL(targetHref);
     if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-      return null;
+      return buildGetYourGuideFallbackUrl(params);
     }
 
     const queryKey = mapping.query || partner.searchQueryParam || 'q';
@@ -530,6 +660,6 @@ export function buildPartnerCheckoutUrl(
     applyPartnerCheckoutParams(url, partner, params);
     return wrapIfNeeded(url);
   } catch {
-    return null;
+    return buildGetYourGuideFallbackUrl(params);
   }
 }

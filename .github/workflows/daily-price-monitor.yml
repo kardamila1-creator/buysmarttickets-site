@@ -1,0 +1,43 @@
+name: Daily Partner Price & Link Monitor
+
+on:
+  schedule:
+    # 02:00 UTC = 04:00 AM Cyprus EET
+    - cron: '0 2 * * *'
+  workflow_dispatch:
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+
+      - name: Run daily partner price & link monitor
+        run: node scripts/daily-partner-monitor.mjs
+
+      - name: Send email alert when changes or broken links are detected
+        if: env.HAS_CHANGES == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: 'BuySmartTickets: Αλλαγές Τιμών / Links Συνεργατών'
+          to: ${{ secrets.ALERT_EMAIL_TO }}
+          from: ${{ secrets.SMTP_USERNAME }}
+          body: file://price-report.txt
+          content_type: text/plain; charset=UTF-8

@@ -109,6 +109,7 @@ export interface AttractionItem {
   unavailableDates?: string[];
   offers: TicketOffer[];
   options?: TicketOptionTier[];
+  directProductUrl?: string;
 }
 
 export interface CityPalette {

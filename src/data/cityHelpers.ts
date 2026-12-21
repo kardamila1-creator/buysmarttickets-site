@@ -501,6 +501,7 @@ export function createCityAttractions(
       timeSlots,
       offers,
       ...(ticketEntry?.options?.length ? { options: ticketEntry.options } : {}),
+      ...(topDirectProductUrl ? { directProductUrl: topDirectProductUrl } : {}),
     };
   });
 }
