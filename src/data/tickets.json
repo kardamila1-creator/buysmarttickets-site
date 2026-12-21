@@ -1065,13 +1065,15 @@
           "partnerId": "getyourguide",
           "priceEur": 33,
           "originalPriceEur": 35,
-          "url": "https://www.getyourguide.com/s/?q=Hagia+Sophia+Upper+Gallery+Istanbul&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/istanbul-l56/istanbul-hagia-sophia-skip-the-line-entry-ticket-with-audio-guide-t450200/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "/istanbul-l56/istanbul-hagia-sophia-skip-the-line-entry-ticket-with-audio-guide-t450200/"
         }
-      ]
+      ],
+      "directProductUrl": "/istanbul-l56/istanbul-hagia-sophia-skip-the-line-entry-ticket-with-audio-guide-t450200/"
     },
     "istanbul-basilica-cistern": {
       "cityId": "istanbul",
@@ -1128,7 +1130,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/istanbul-l56/istanbul-basilica-cistern-skip-the-line-entry-ticket-t450202/"
     },
     "istanbul-topkapi-harem": {
       "cityId": "istanbul",
@@ -1169,11 +1172,12 @@
           "partnerId": "getyourguide",
           "priceEur": 52.5,
           "originalPriceEur": 59,
-          "url": "https://www.getyourguide.com/s/?q=Topkapi+Palace+%26+Imperial+Harem+Hosted+Istanbul&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/istanbul-l56/istanbul-topkapi-palace-and-harem-skip-the-line-ticket-t450201/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/istanbul-l56/istanbul-topkapi-palace-and-harem-skip-the-line-ticket-t450201/"
         },
         {
           "partnerId": "civitatis",
@@ -1185,7 +1189,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/istanbul-l56/istanbul-topkapi-palace-and-harem-skip-the-line-ticket-t450201/"
     },
     "istanbul-bosphorus-sunset-yacht": {
       "cityId": "istanbul",
@@ -1242,7 +1247,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/istanbul-l56/istanbul-bosphorus-sunset-cruise-on-luxury-yacht-t67734/"
     },
     "istanbul-dolmabahce-palace": {
       "cityId": "istanbul",
@@ -1283,11 +1289,12 @@
           "partnerId": "getyourguide",
           "priceEur": 41.5,
           "originalPriceEur": 46,
-          "url": "https://www.getyourguide.com/s/?q=Dolmabah%C3%A7e+Palace+%26+Harem+Skip-the-Line+Istanbul&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/istanbul-l56/istanbul-dolmabahce-palace-skip-the-line-ticket-with-audio-guide-t450203/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/istanbul-l56/istanbul-dolmabahce-palace-skip-the-line-ticket-with-audio-guide-t450203/"
         },
         {
           "partnerId": "musement",
@@ -1299,7 +1306,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/istanbul-l56/istanbul-dolmabahce-palace-skip-the-line-ticket-with-audio-guide-t450203/"
     },
     "istanbul-galata-tower": {
       "cityId": "istanbul",
@@ -1356,7 +1364,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-whirling-dervishes": {
       "cityId": "istanbul",
@@ -1401,7 +1410,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "civitatis",
@@ -1413,7 +1423,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-blue-mosque-guided": {
       "cityId": "istanbul",
@@ -1470,7 +1481,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-turkish-hammam": {
       "cityId": "istanbul",
@@ -1495,7 +1507,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         },
         {
           "partnerId": "headout",
@@ -1527,7 +1540,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-bosphorus-dinner-show": {
       "cityId": "istanbul",
@@ -1584,7 +1598,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-istanbul-tourist-pass": {
       "cityId": "istanbul",
@@ -1639,7 +1654,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-chora-kariye-museum": {
       "cityId": "istanbul",
@@ -1684,7 +1700,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -1696,7 +1713,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-archaeology-museum-istanbul": {
       "cityId": "istanbul",
@@ -1751,7 +1769,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-sapphire-observation-deck": {
       "cityId": "istanbul",
@@ -1808,7 +1827,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-pera-museum": {
       "cityId": "istanbul",
@@ -1861,9 +1881,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "istanbul-princes-islands-cruise": {
       "cityId": "istanbul",
@@ -1918,9 +1940,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "london-london-eye-fast": {
       "cityId": "london",
@@ -6592,12 +6616,12 @@
           "partnerId": "getyourguide",
           "priceEur": 34.5,
           "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-admission-ticket-t451265/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-ticket-t65664/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "https://www.getyourguide.com/venice-l35/venice-doge-s-palace-reserved-entry-admission-ticket-t451265/"
+          "directProductUrl": "/venice-l35/venice-doge-s-palace-reserved-entry-ticket-t65664/"
         },
         {
           "partnerId": "viator",
@@ -6609,7 +6633,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/venice-l35/venice-doge-s-palace-reserved-entry-ticket-t65664/"
     },
     "venice-st-marks-basilica": {
       "cityId": "venice",
@@ -6666,7 +6691,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/venice-l35/venice-st-mark-s-basilica-skip-the-line-entry-ticket-t65665/"
     },
     "venice-st-marks-campanile": {
       "cityId": "venice",
@@ -6723,7 +6749,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-grand-canal-gondola": {
       "cityId": "venice",
@@ -6764,11 +6791,12 @@
           "partnerId": "getyourguide",
           "priceEur": 35.5,
           "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/s/?q=Grand+Canal+%26+Hidden+Canals+Gondola+Ride+Venice&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/venice-l35/venice-shared-gondola-ride-across-the-grand-canal-t67730/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/venice-l35/venice-shared-gondola-ride-across-the-grand-canal-t67730/"
         },
         {
           "partnerId": "viator",
@@ -6780,7 +6808,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/venice-l35/venice-shared-gondola-ride-across-the-grand-canal-t67730/"
     },
     "venice-murano-burano-boat": {
       "cityId": "venice",
@@ -6821,11 +6850,12 @@
           "partnerId": "getyourguide",
           "priceEur": 28.5,
           "originalPriceEur": 32,
-          "url": "https://www.getyourguide.com/s/?q=Murano%2C+Burano+%26+Torcello+Lagoon+Boat+Tour+Venice&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/venice-l35/venice-murano-burano-and-torcello-islands-boat-tour-t14970/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/venice-l35/venice-murano-burano-and-torcello-islands-boat-tour-t14970/"
         },
         {
           "partnerId": "bigbus",
@@ -6837,7 +6867,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/venice-l35/venice-murano-burano-and-torcello-islands-boat-tour-t14970/"
     },
     "venice-peggey-guggenheim": {
       "cityId": "venice",
@@ -6894,7 +6925,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-gallerie-accademia": {
       "cityId": "venice",
@@ -6949,9 +6981,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-teatro-la-fenice": {
       "cityId": "venice",
@@ -7006,7 +7040,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-vivaldi-concert": {
       "cityId": "venice",
@@ -7063,7 +7098,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-venice-vaporetto-pass": {
       "cityId": "venice",
@@ -7086,7 +7122,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         },
         {
           "partnerId": "tiqets",
@@ -7118,7 +7155,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-venice-city-pass": {
       "cityId": "venice",
@@ -7173,7 +7211,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-palazzo-grassi-punta": {
       "cityId": "venice",
@@ -7226,9 +7265,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-scuola-grande-san-rocco": {
       "cityId": "venice",
@@ -7283,7 +7324,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-ca-rezzonico": {
       "cityId": "venice",
@@ -7338,7 +7380,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-venice-cicchetti-walk": {
       "cityId": "venice",
@@ -7383,7 +7426,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -7395,7 +7439,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "venice-dolomites-day-venice": {
       "cityId": "venice",
@@ -7420,7 +7465,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -7452,7 +7498,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-uffizi-priority": {
       "cityId": "florence",
@@ -7493,11 +7540,12 @@
           "partnerId": "getyourguide",
           "priceEur": 32.5,
           "originalPriceEur": 37,
-          "url": "https://www.getyourguide.com/s/?q=Uffizi+Gallery+Priority+Entrance+Florence&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/florence-l32/florence-uffizi-gallery-timed-entrance-ticket-t395826/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/florence-l32/florence-uffizi-gallery-timed-entrance-ticket-t395826/"
         },
         {
           "partnerId": "musement",
@@ -7509,7 +7557,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/florence-l32/florence-uffizi-gallery-timed-entrance-ticket-t395826/"
     },
     "florence-accademia-david": {
       "cityId": "florence",
@@ -7566,7 +7615,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/florence-l32/florence-accademia-gallery-timed-entrance-ticket-t395827/"
     },
     "florence-brunelleschi-dome": {
       "cityId": "florence",
@@ -7617,13 +7667,15 @@
           "partnerId": "getyourguide",
           "priceEur": 45,
           "originalPriceEur": 46,
-          "url": "https://www.getyourguide.com/s/?q=Florence+Duomo+%26+Brunelleschi+Dome+Climb+Pass&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/florence-l32/florence-duomo-complex-tickets-with-brunelleschi-s-dome-t402310/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "/florence-l32/florence-duomo-complex-tickets-with-brunelleschi-s-dome-t402310/"
         }
-      ]
+      ],
+      "directProductUrl": "/florence-l32/florence-duomo-complex-tickets-with-brunelleschi-s-dome-t402310/"
     },
     "florence-pitti-palace": {
       "cityId": "florence",
@@ -7680,7 +7732,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/florence-l32/florence-pitti-palace-and-boboli-gardens-priority-ticket-t68991/"
     },
     "florence-palazzo-vecchio": {
       "cityId": "florence",
@@ -7725,7 +7778,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "civitatis",
@@ -7737,7 +7791,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-santa-croce": {
       "cityId": "florence",
@@ -7792,7 +7847,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-medici-chapels": {
       "cityId": "florence",
@@ -7837,7 +7893,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -7849,7 +7906,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-chianti-wine-tour": {
       "cityId": "florence",
@@ -7894,7 +7952,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "civitatis",
@@ -7906,7 +7965,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-pisa-siena-day": {
       "cityId": "florence",
@@ -7957,13 +8017,15 @@
           "partnerId": "getyourguide",
           "priceEur": 80,
           "originalPriceEur": 89,
-          "url": "https://www.getyourguide.com/s/?q=Siena%2C+San+Gimignano+%26+Pisa+Full-Day+Tour+Florence&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/florence-l32/from-florence-siena-san-gimignano-and-pisa-day-trip-t14968/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "/florence-l32/from-florence-siena-san-gimignano-and-pisa-day-trip-t14968/"
         }
-      ]
+      ],
+      "directProductUrl": "/florence-l32/from-florence-siena-san-gimignano-and-pisa-day-trip-t14968/"
     },
     "florence-leonardo-interactive": {
       "cityId": "florence",
@@ -8018,7 +8080,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-florence-pass": {
       "cityId": "florence",
@@ -8073,7 +8136,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-galileo-museum-florence": {
       "cityId": "florence",
@@ -8128,7 +8192,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-palazzo-strozzi-exhibit": {
       "cityId": "florence",
@@ -8181,9 +8246,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-san-lorenzo-laurentian": {
       "cityId": "florence",
@@ -8238,7 +8305,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-opera-duomo-museum": {
       "cityId": "florence",
@@ -8293,9 +8361,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "florence-chianti-sunset-tasting": {
       "cityId": "florence",
@@ -8350,9 +8420,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "madrid-prado-skip": {
       "cityId": "madrid",
@@ -11161,11 +11233,12 @@
           "partnerId": "getyourguide",
           "priceEur": 17.5,
           "originalPriceEur": 18,
-          "url": "https://www.getyourguide.com/s/?q=Jer%C3%B3nimos+Monastery+Timed+Lisbon&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/lisbon-l42/lisbon-jeronimos-monastery-entrance-ticket-t402315/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/lisbon-l42/lisbon-jeronimos-monastery-entrance-ticket-t402315/"
         },
         {
           "partnerId": "civitatis",
@@ -11177,7 +11250,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/lisbon-l42/lisbon-jeronimos-monastery-entrance-ticket-t402315/"
     },
     "lisbon-pena-palace-sintra": {
       "cityId": "lisbon",
@@ -11234,7 +11308,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/lisbon-l42/from-lisbon-sintra-pena-palace-and-cascais-full-day-tour-t14973/"
     },
     "lisbon-belem-tower": {
       "cityId": "lisbon",
@@ -11291,7 +11366,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/lisbon-l42/lisbon-belem-tower-entrance-ticket-t402316/"
     },
     "lisbon-oceanario-lisboa": {
       "cityId": "lisbon",
@@ -11330,12 +11406,12 @@
           "partnerId": "getyourguide",
           "priceEur": 28.5,
           "originalPriceEur": 30,
-          "url": "https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t38079/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t65668/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "https://www.getyourguide.com/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t38079/"
+          "directProductUrl": "/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t65668/"
         },
         {
           "partnerId": "musement",
@@ -11347,7 +11423,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/lisbon-l42/lisbon-oceanario-de-lisboa-entrance-ticket-t65668/"
     },
     "lisbon-sao-jorge-castle": {
       "cityId": "lisbon",
@@ -11402,9 +11479,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-quinta-da-regaleira": {
       "cityId": "lisbon",
@@ -11461,7 +11540,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-tagus-sunset-sail": {
       "cityId": "lisbon",
@@ -11486,7 +11566,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         },
         {
           "partnerId": "fever",
@@ -11518,7 +11599,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-tile-museum": {
       "cityId": "lisbon",
@@ -11573,7 +11655,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-fado-show-alfama": {
       "cityId": "lisbon",
@@ -11618,7 +11701,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -11630,7 +11714,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-pilar7-bridge": {
       "cityId": "lisbon",
@@ -11685,7 +11770,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-lisboa-card-48h": {
       "cityId": "lisbon",
@@ -11740,7 +11826,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-gulbenkian-museum": {
       "cityId": "lisbon",
@@ -11795,7 +11882,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-maat-lisbon-museum": {
       "cityId": "lisbon",
@@ -11848,9 +11936,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-national-coach-museum": {
       "cityId": "lisbon",
@@ -11905,7 +11995,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-lisbon-tram-tuk-hills": {
       "cityId": "lisbon",
@@ -11930,7 +12021,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         },
         {
           "partnerId": "civitatis",
@@ -11962,7 +12054,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "lisbon-fatima-nazare-obidos": {
       "cityId": "lisbon",
@@ -12017,9 +12110,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "berlin-berlin-tv-tower": {
       "cityId": "berlin",
@@ -13920,13 +14015,15 @@
           "partnerId": "getyourguide",
           "priceEur": 32,
           "originalPriceEur": 32,
-          "url": "https://www.getyourguide.com/s/?q=Duomo+di+Milano+%2B+Lift+Rooftop+Terraces&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/"
         }
-      ]
+      ],
+      "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",
@@ -13977,13 +14074,15 @@
           "partnerId": "getyourguide",
           "priceEur": 54,
           "originalPriceEur": 59,
-          "url": "https://www.getyourguide.com/s/?q=Da+Vinci%E2%80%99s+Last+Supper+Reserved+Timed+Milan&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/milan-l139/milan-da-vinci-s-last-supper-guided-tour-t68992/?partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "/milan-l139/milan-da-vinci-s-last-supper-guided-tour-t68992/"
         }
-      ]
+      ],
+      "directProductUrl": "/milan-l139/milan-da-vinci-s-last-supper-guided-tour-t68992/"
     },
     "milan-san-siro-museum": {
       "cityId": "milan",
@@ -14040,7 +14139,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-la-scala-museum": {
       "cityId": "milan",
@@ -14095,7 +14195,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/milan-l139/milan-la-scala-museum-and-theater-guided-tour-t68993/"
     },
     "milan-pinacoteca-ambrosiana": {
       "cityId": "milan",
@@ -14138,7 +14239,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "musement",
@@ -14150,7 +14252,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-pinacoteca-brera": {
       "cityId": "milan",
@@ -14207,7 +14310,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-leonardo-science-museum": {
       "cityId": "milan",
@@ -14265,7 +14369,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-sforza-castle": {
       "cityId": "milan",
@@ -14321,9 +14426,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-lake-como-bellagio": {
       "cityId": "milan",
@@ -14364,11 +14471,12 @@
           "partnerId": "getyourguide",
           "priceEur": 85.5,
           "originalPriceEur": 99,
-          "url": "https://www.getyourguide.com/s/?q=Lake+Como%2C+Bellagio+%26+Varenna+Boat+Day+Trip+Milan&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/milan-l139/from-milan-lake-como-and-bellagio-full-day-tour-t14971/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/milan-l139/from-milan-lake-como-and-bellagio-full-day-tour-t14971/"
         },
         {
           "partnerId": "civitatis",
@@ -14380,7 +14488,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/milan-l139/from-milan-lake-como-and-bellagio-full-day-tour-t14971/"
     },
     "milan-navigli-aperitivo": {
       "cityId": "milan",
@@ -14425,7 +14534,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -14437,7 +14547,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-milan-turbopass": {
       "cityId": "milan",
@@ -14492,7 +14603,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-poldi-pezzoli-museum": {
       "cityId": "milan",
@@ -14545,9 +14657,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-museo-del-novecento": {
       "cityId": "milan",
@@ -14602,7 +14716,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-villa-necchi-campiglio": {
       "cityId": "milan",
@@ -14657,7 +14772,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-leonardo3-world-museum": {
       "cityId": "milan",
@@ -14710,9 +14826,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "milan-bernina-express-alps": {
       "cityId": "milan",
@@ -14757,7 +14875,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "civitatis",
@@ -14769,7 +14888,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "edinburgh-edinburgh-castle": {
       "cityId": "edinburgh",
@@ -15710,12 +15830,12 @@
           "partnerId": "getyourguide",
           "priceEur": 32.5,
           "originalPriceEur": 35,
-          "url": "https://www.getyourguide.com/s/?q=Guinness+Storehouse+Timed+Ticket+%2B+Gravity+Bar+Pint+Dublin&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t53490/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t726176/"
+          "directProductUrl": "/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t53490/"
         },
         {
           "partnerId": "viator",
@@ -15728,7 +15848,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t726176/"
+      "directProductUrl": "/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t53490/"
     },
     "dublin-book-of-kells": {
       "cityId": "dublin",
@@ -15786,7 +15906,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-book-of-kells-trinity-college-dublin-castle-tour-t427029/"
+      "directProductUrl": "/dublin-l31/dublin-book-of-kells-and-dublin-castle-tour-t68994/"
     },
     "dublin-jameson-bow-st": {
       "cityId": "dublin",
@@ -15827,12 +15947,12 @@
           "partnerId": "getyourguide",
           "priceEur": 31.5,
           "originalPriceEur": 34,
-          "url": "https://www.getyourguide.com/s/?q=Jameson+Distillery+Bow+St.+Guided+Tasting+Dublin&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/dublin-l31/dublin-jameson-distillery-bow-st-guided-tour-t67732/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "/dublin-l31/dublin-jameson-whiskey-distillery-tour-with-tasting-t392495/"
+          "directProductUrl": "/dublin-l31/dublin-jameson-distillery-bow-st-guided-tour-t67732/"
         },
         {
           "partnerId": "viator",
@@ -15845,7 +15965,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-jameson-whiskey-distillery-tour-with-tasting-t392495/"
+      "directProductUrl": "/dublin-l31/dublin-jameson-distillery-bow-st-guided-tour-t67732/"
     },
     "dublin-epic-emigration": {
       "cityId": "dublin",
@@ -15889,7 +16009,7 @@
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "/dublin-l31/dublin-epic-the-irish-emigration-museum-ticket-t213102/"
+          "directProductUrl": ""
         },
         {
           "partnerId": "klook",
@@ -15902,7 +16022,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-epic-the-irish-emigration-museum-ticket-t213102/"
+      "directProductUrl": ""
     },
     "dublin-st-patricks-cathedral": {
       "cityId": "dublin",
@@ -15958,7 +16078,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-st-patrick-s-cathedral-entry-ticket-with-audio-guide-t410381/"
+      "directProductUrl": ""
     },
     "dublin-dublin-castle": {
       "cityId": "dublin",
@@ -16014,7 +16134,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-dublin-castle-book-of-kells-guided-walking-tour-t195050/"
+      "directProductUrl": ""
     },
     "dublin-irish-whiskey-museum": {
       "cityId": "dublin",
@@ -16060,7 +16180,7 @@
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "/dublin-l31/dublin-irish-whiskey-museum-guided-tour-tasting-t124659/"
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -16073,7 +16193,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-irish-whiskey-museum-guided-tour-tasting-t124659/"
+      "directProductUrl": ""
     },
     "dublin-christ-church": {
       "cityId": "dublin",
@@ -16128,7 +16248,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "dublin-cliffs-of-moher": {
       "cityId": "dublin",
@@ -16169,12 +16290,12 @@
           "partnerId": "getyourguide",
           "priceEur": 71.5,
           "originalPriceEur": 84,
-          "url": "https://www.getyourguide.com/s/?q=Cliffs+of+Moher%2C+Burren+%26+Galway+Day+Trip+Dublin&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/dublin-l31/from-dublin-cliffs-of-moher-and-galway-day-trip-t14975/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "/dublin-l31/from-dublin-cliffs-of-moher-and-galway-guided-day-tour-t133728/"
+          "directProductUrl": "/dublin-l31/from-dublin-cliffs-of-moher-and-galway-day-trip-t14975/"
         },
         {
           "partnerId": "goldentours",
@@ -16187,7 +16308,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/from-dublin-cliffs-of-moher-and-galway-guided-day-tour-t133728/"
+      "directProductUrl": "/dublin-l31/from-dublin-cliffs-of-moher-and-galway-day-trip-t14975/"
     },
     "dublin-dublin-hop-on": {
       "cityId": "dublin",
@@ -16243,7 +16364,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-big-bus-hop-on-hop-off-sightseeing-tour-t75966/"
+      "directProductUrl": ""
     },
     "dublin-dublin-go-city": {
       "cityId": "dublin",
@@ -16299,7 +16420,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/go-city-dublin-all-inclusive-pass-with-35-attractions-t409901/"
+      "directProductUrl": ""
     },
     "dublin-gpo-witness-history": {
       "cityId": "dublin",
@@ -16354,9 +16475,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "dublin-jeanie-johnston-ship": {
       "cityId": "dublin",
@@ -16402,7 +16525,7 @@
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast",
-          "directProductUrl": "/dublin-l31/dublin-jeanie-johnston-tall-ship-and-famine-museum-tour-t213108/"
+          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
@@ -16415,7 +16538,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/dublin-l31/dublin-jeanie-johnston-tall-ship-and-famine-museum-tour-t213108/"
+      "directProductUrl": ""
     },
     "dublin-little-museum-dublin": {
       "cityId": "dublin",
@@ -16472,7 +16595,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "dublin-malahide-castle-howth": {
       "cityId": "dublin",
@@ -16527,9 +16651,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": ""
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "dublin-glendalough-wicklow": {
       "cityId": "dublin",
@@ -16574,7 +16700,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": ""
         },
         {
           "partnerId": "goldentours",
@@ -16586,7 +16713,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": ""
     },
     "budapest-szechenyi-spa-fast": {
       "cityId": "budapest",
