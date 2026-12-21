@@ -21,6 +21,7 @@ export interface TicketJsonEntry {
   unavailableSlots?: string[];
   unavailableDates?: string[];
   partnerUrl?: string;
+  directProductUrl?: string;
   partnerLinks?: Record<string, string>;
   offers: TicketOffer[];
   options?: TicketOptionTier[];
@@ -438,6 +439,7 @@ export function createCityAttractions(
 
     const partnerLinks = ticketEntry?.partnerLinks || {};
     const topPartnerUrl = ticketEntry?.partnerUrl?.trim() || '';
+    const topDirectProductUrl = ticketEntry?.directProductUrl?.trim() || '';
 
     const offers: TicketOffer[] = ticketEntry?.offers?.length
       ? ticketEntry.offers.map((offer, offerIdx) => {
@@ -445,9 +447,18 @@ export function createCityAttractions(
             offer.url?.trim() ||
             partnerLinks[offer.partnerId]?.trim() ||
             (offerIdx === 0 ? topPartnerUrl : '');
+          const explicitDirectUrl =
+            offer.directProductUrl?.trim() ||
+            (topDirectProductUrl &&
+            (offer.partnerId === 'getyourguide' ||
+              /^https?:\/\//i.test(topDirectProductUrl) &&
+                !/getyourguide\.com/i.test(topDirectProductUrl))
+              ? topDirectProductUrl
+              : '');
           return {
             ...offer,
             ...(explicitUrl ? { url: explicitUrl } : {}),
+            ...(explicitDirectUrl ? { directProductUrl: explicitDirectUrl } : {}),
           };
         })
       : makeOffers(

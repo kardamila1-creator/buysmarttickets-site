@@ -755,11 +755,24 @@ function slugifyCityForUrl(cityName: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+const KNOWN_PARTNER_HOST_PATTERN =
+  /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|pelago\.com|bigbustours\.com|gocity\.com|citypass\.com|stubhub\.com)$/i;
+
 function isBarePartnerHomepageUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return true;
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    const cleanRel = trimmed.split(/[?#]/)[0]?.replace(/\/+$/, '') || '';
+    return !cleanRel || /^\/(?:s|search|search\/result|searchResults\/all)$/i.test(cleanRel);
+  }
   try {
-    const parsed = new URL(rawUrl.trim());
+    const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       return true;
+    }
+    // External non-partner URLs (e.g. https://benaki.org) are valid direct URLs.
+    if (!KNOWN_PARTNER_HOST_PATTERN.test(parsed.hostname.toLowerCase())) {
+      return false;
     }
     const hasSearchQuery = ['q', 'query', 'text', 's', 'search', 'keyword'].some(
       (k) => Boolean(parsed.searchParams.get(k)?.trim())
@@ -1035,13 +1048,50 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
     if (!partner || partner.isActive !== true) continue;
 
     const rawUrl = option.url?.trim() || '';
-    const hasSpecificUrl = Boolean(rawUrl && !isBarePartnerHomepageUrl(rawUrl));
-    const trackedUrl =
-      partner.id === 'fever'
-        ? resolveFeverImpactUrl(hasSpecificUrl ? rawUrl : undefined, itemTitle, cityName)
-        : hasSpecificUrl
-          ? appendTrackingParams(rawUrl, partner.trackingParams)
-          : buildTrackedSearchUrl(partner, itemTitle, cityName);
+    const isRelativeProductPath =
+      rawUrl.startsWith('/') &&
+      !rawUrl.startsWith('//') &&
+      !isBarePartnerHomepageUrl(rawUrl);
+    let isExternalNonPartnerUrl = false;
+    if (/^https?:\/\//i.test(rawUrl)) {
+      try {
+        const parsedHost = new URL(rawUrl).hostname.toLowerCase();
+        isExternalNonPartnerUrl = !KNOWN_PARTNER_HOST_PATTERN.test(parsedHost);
+      } catch {
+        isExternalNonPartnerUrl = false;
+      }
+    }
+
+    let trackedUrl: string | null;
+    if (isExternalNonPartnerUrl) {
+      // Never wrap external official venue URLs (e.g. https://benaki.org) in partner params or /s? search.
+      trackedUrl = rawUrl;
+    } else if (isRelativeProductPath && partner.id === 'getyourguide') {
+      const sep = rawUrl.includes('?') ? '&' : '?';
+      const resolvedId = getPartnerTrackingId(partner);
+      const paramKey = partner.trackingParam || 'partner_id';
+      trackedUrl = resolvedId
+        ? `https://getyourguide.com${rawUrl}${sep}${encodeURIComponent(paramKey)}=${encodeURIComponent(resolvedId)}`
+        : `https://getyourguide.com${rawUrl}`;
+    } else if (isRelativeProductPath) {
+      const origin = new URL(partner.baseSearchUrl).origin;
+      trackedUrl = appendTrackingParams(
+        `${origin}${rawUrl}`,
+        partner.trackingParams
+      );
+    } else {
+      const hasSpecificUrl = Boolean(rawUrl && !isBarePartnerHomepageUrl(rawUrl));
+      trackedUrl =
+        partner.id === 'fever'
+          ? resolveFeverImpactUrl(
+              hasSpecificUrl ? rawUrl : undefined,
+              itemTitle,
+              cityName
+            )
+          : hasSpecificUrl
+            ? appendTrackingParams(rawUrl, partner.trackingParams)
+            : buildTrackedSearchUrl(partner, itemTitle, cityName);
+    }
 
     if (!trackedUrl) continue;
 

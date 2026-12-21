@@ -1659,20 +1659,26 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         const winningPartnerId = resolvedModalBooking.partner.id;
                         const tierDirectUrl =
                           activeOption.directProductUrl?.trim() || '';
+                        const offerDirectUrl =
+                          winningOffer?.offer.directProductUrl?.trim() || '';
                         const candidateDirectUrl =
                           tierDirectUrl &&
                           !isGenericCityOrHomepageUrl(tierDirectUrl) &&
                           !isSearchFallbackUrl(tierDirectUrl)
                             ? tierDirectUrl
-                            : winningOffer?.affiliateDeepLink &&
-                                !isGenericCityOrHomepageUrl(
-                                  winningOffer.affiliateDeepLink
-                                ) &&
-                                !isSearchFallbackUrl(
-                                  winningOffer.affiliateDeepLink
-                                )
-                              ? winningOffer.affiliateDeepLink
-                              : undefined;
+                            : offerDirectUrl &&
+                                !isGenericCityOrHomepageUrl(offerDirectUrl) &&
+                                !isSearchFallbackUrl(offerDirectUrl)
+                              ? offerDirectUrl
+                              : winningOffer?.affiliateDeepLink &&
+                                  !isGenericCityOrHomepageUrl(
+                                    winningOffer.affiliateDeepLink
+                                  ) &&
+                                  !isSearchFallbackUrl(
+                                    winningOffer.affiliateDeepLink
+                                  )
+                                ? winningOffer.affiliateDeepLink
+                                : undefined;
                         const liveTrackingCode =
                           routingCfg.trackingCodes[winningPartnerId]?.trim();
                         const liveTrackingParam =

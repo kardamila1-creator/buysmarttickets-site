@@ -475,6 +475,8 @@ export function buildPartnerCheckoutUrl(
             if (safeCurrency) {
               initialParsed.searchParams.set('currency', safeCurrency);
             }
+            initialParsed.searchParams.delete('lc');
+            initialParsed.searchParams.delete('et');
             return initialParsed.toString();
           }
 

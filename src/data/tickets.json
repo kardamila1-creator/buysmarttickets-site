@@ -9175,7 +9175,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/vienna-l7/vienna-schonbrunn-palace-gardens-skip-the-line-tour-t181414/"
         },
         {
           "partnerId": "viator",
@@ -9187,7 +9188,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-schonbrunn-palace-gardens-skip-the-line-tour-t181414/"
     },
     "vienna-belvedere-klimt": {
       "cityId": "vienna",
@@ -9244,7 +9246,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-upper-belvedere-permanent-collection-entry-ticket-t403435/"
     },
     "vienna-sisi-museum-hofburg": {
       "cityId": "vienna",
@@ -9289,7 +9292,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/vienna-l7/vienna-sisi-museum-hofburg-and-gardens-guided-tour-t427027/"
         },
         {
           "partnerId": "civitatis",
@@ -9301,7 +9305,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-sisi-museum-hofburg-and-gardens-guided-tour-t427027/"
     },
     "vienna-albertina-museum": {
       "cityId": "vienna",
@@ -9358,7 +9363,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-albertina-museum-entrance-ticket-t403431/"
     },
     "vienna-kunsthistorisches": {
       "cityId": "vienna",
@@ -9401,7 +9407,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/vienna-l7/vienna-kunsthistorisches-museum-day-entrance-ticket-t403425/"
         },
         {
           "partnerId": "viator",
@@ -9413,7 +9420,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-kunsthistorisches-museum-day-entrance-ticket-t403425/"
     },
     "vienna-musikverein-mozart": {
       "cityId": "vienna",
@@ -9470,7 +9478,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-mozart-concert-at-the-golden-hall-t66524/"
     },
     "vienna-spanish-riding-school": {
       "cityId": "vienna",
@@ -9515,7 +9524,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/vienna-l7/vienna-spanish-riding-school-guided-tour-t149749/"
         },
         {
           "partnerId": "musement",
@@ -9527,7 +9537,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-spanish-riding-school-guided-tour-t149749/"
     },
     "vienna-giant-ferris-wheel": {
       "cityId": "vienna",
@@ -9582,7 +9593,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-giant-ferris-wheel-skip-the-line-ticket-t396805/"
     },
     "vienna-st-stephens-cathedral": {
       "cityId": "vienna",
@@ -9749,7 +9761,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-pass-1-2-3-or-6-day-sightseeing-card-t68943/"
     },
     "vienna-leopold-museum-mq": {
       "cityId": "vienna",
@@ -9802,9 +9815,11 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "/vienna-l7/vienna-leopold-museum-entrance-ticket-t403429/"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/vienna-leopold-museum-entrance-ticket-t403429/"
     },
     "vienna-haus-der-musik": {
       "cityId": "vienna",
@@ -10014,7 +10029,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/vienna-l7/from-vienna-wachau-valley-melk-abbey-danube-cruise-tour-t133730/"
         },
         {
           "partnerId": "civitatis",
@@ -10026,7 +10042,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/vienna-l7/from-vienna-wachau-valley-melk-abbey-danube-cruise-tour-t133730/"
     },
     "prague-prague-castle-circuit": {
       "cityId": "prague",
