@@ -1062,6 +1062,21 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
       }
     }
 
+    const stripGygSearchParams = (rawDirectUrl: string): string => {
+      try {
+        const parsed = new URL(rawDirectUrl);
+        for (const key of Array.from(parsed.searchParams.keys())) {
+          const lower = key.toLowerCase();
+          if (lower === 'et' || lower === 'q') {
+            parsed.searchParams.delete(key);
+          }
+        }
+        return parsed.toString();
+      } catch {
+        return rawDirectUrl;
+      }
+    };
+
     let trackedUrl: string | null;
     if (isExternalNonPartnerUrl) {
       // Never wrap external official venue URLs (e.g. https://benaki.org) in partner params or /s? search.
@@ -1070,9 +1085,10 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
       const sep = rawUrl.includes('?') ? '&' : '?';
       const resolvedId = getPartnerTrackingId(partner);
       const paramKey = partner.trackingParam || 'partner_id';
-      trackedUrl = resolvedId
+      const combined = resolvedId
         ? `https://getyourguide.com${rawUrl}${sep}${encodeURIComponent(paramKey)}=${encodeURIComponent(resolvedId)}`
         : `https://getyourguide.com${rawUrl}`;
+      trackedUrl = stripGygSearchParams(combined);
     } else if (isRelativeProductPath) {
       const origin = new URL(partner.baseSearchUrl).origin;
       trackedUrl = appendTrackingParams(
@@ -1081,7 +1097,7 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
       );
     } else {
       const hasSpecificUrl = Boolean(rawUrl && !isBarePartnerHomepageUrl(rawUrl));
-      trackedUrl =
+      const baseTrackedUrl =
         partner.id === 'fever'
           ? resolveFeverImpactUrl(
               hasSpecificUrl ? rawUrl : undefined,
@@ -1091,6 +1107,10 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
           : hasSpecificUrl
             ? appendTrackingParams(rawUrl, partner.trackingParams)
             : buildTrackedSearchUrl(partner, itemTitle, cityName);
+      trackedUrl =
+        baseTrackedUrl && hasSpecificUrl && partner.id === 'getyourguide'
+          ? stripGygSearchParams(baseTrackedUrl)
+          : baseTrackedUrl;
     }
 
     if (!trackedUrl) continue;

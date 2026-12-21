@@ -321,7 +321,11 @@ function appendOrReplaceQueryParams(
   const pathPart = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
   const rawQuery = queryIndex >= 0 ? withoutHash.slice(queryIndex + 1) : '';
 
-  const overrideKeys = new Set([...entries.map(([key]) => key), ...stripKeys]);
+  const overrideKeys = new Set(
+    [...entries.map(([key]) => key), ...stripKeys].map((key) =>
+      key.toLowerCase()
+    )
+  );
   const mergedPairs: Array<[string, string]> = [];
 
   if (rawQuery) {
@@ -335,7 +339,7 @@ function appendOrReplaceQueryParams(
       } catch {
         // Keep raw key if malformed percent-encoding exists
       }
-      if (!overrideKeys.has(decodedKey)) {
+      if (!overrideKeys.has(decodedKey.toLowerCase())) {
         const rawVal = eqIndex >= 0 ? segment.slice(eqIndex + 1) : '';
         mergedPairs.push([rawKey, rawVal]);
       }
@@ -512,14 +516,14 @@ function applyPartnerCheckoutParams(
  *   - Non-generic external URLs (official museum sites, Tiqets, Klook, Rayna Tours,
  *     etc.) open directly as-is.
  *   - Valid full GetYourGuide product URLs receive dynamic tracking, date, adults,
- *     currency, `lc`, and canonical English `q` resilience parameters.
+ *     currency, and `lc` parameters while stripping any `et` or `q` search params.
  *   - Broken/generic city or category URLs (e.g. bare `-l<id>` or `-tc<id>`) are
  *     rejected and self-heal into the targeted search fallback URL.
  *
  * Rule 2 (Direct relative GetYourGuide path): If `directProductUrl` starts with `/`
  * (and is not generic/category):
  *   - Builds `https://getyourguide.com${directProductUrl}` and attaches `partner_id`,
- *     `date_from`, `date_to`, `adults`, `currency`, `lc`, and canonical English `q`.
+ *     `date_from`, `date_to`, `adults`, `currency`, and `lc` while stripping `et`/`q`.
  *
  * Rule 3 (Smart fallback): When `directProductUrl` is missing, cleared, or invalid,
  * never redirects to a random city or homepage — builds a targeted search URL for

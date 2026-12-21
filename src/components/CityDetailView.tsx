@@ -1722,15 +1722,26 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                                     )
                                   ? winningOffer.affiliateDeepLink
                                   : undefined;
-                        const isRelativeGygDirect = Boolean(
-                          candidateDirectUrl &&
+                        const isDirectGygUrl = (() => {
+                          if (!candidateDirectUrl) return false;
+                          if (
                             candidateDirectUrl.startsWith('/') &&
                             !candidateDirectUrl.startsWith('//')
-                        );
-                        const effectivePartnerId = isRelativeGygDirect
+                          ) {
+                            return true;
+                          }
+                          try {
+                            return /(^|\.)getyourguide\.com$/i.test(
+                              new URL(candidateDirectUrl).hostname
+                            );
+                          } catch {
+                            return false;
+                          }
+                        })();
+                        const effectivePartnerId = isDirectGygUrl
                           ? 'getyourguide'
                           : winningPartnerId;
-                        const effectivePartnerName = isRelativeGygDirect
+                        const effectivePartnerName = isDirectGygUrl
                           ? 'GetYourGuide'
                           : resolvedModalBooking.partner.name;
                         const liveTrackingCode =
