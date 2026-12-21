@@ -15466,7 +15466,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t726176/"
         },
         {
           "partnerId": "viator",
@@ -15478,7 +15479,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-guinness-storehouse-entrance-ticket-t726176/"
     },
     "dublin-book-of-kells": {
       "cityId": "dublin",
@@ -15535,7 +15537,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-book-of-kells-trinity-college-dublin-castle-tour-t427029/"
     },
     "dublin-jameson-bow-st": {
       "cityId": "dublin",
@@ -15580,7 +15583,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/dublin-l31/dublin-jameson-whiskey-distillery-tour-with-tasting-t392495/"
         },
         {
           "partnerId": "viator",
@@ -15592,7 +15596,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-jameson-whiskey-distillery-tour-with-tasting-t392495/"
     },
     "dublin-epic-emigration": {
       "cityId": "dublin",
@@ -15635,7 +15640,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/dublin-l31/dublin-epic-the-irish-emigration-museum-ticket-t213102/"
         },
         {
           "partnerId": "klook",
@@ -15647,7 +15653,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-epic-the-irish-emigration-museum-ticket-t213102/"
     },
     "dublin-st-patricks-cathedral": {
       "cityId": "dublin",
@@ -15702,7 +15709,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-st-patrick-s-cathedral-entry-ticket-with-audio-guide-t410381/"
     },
     "dublin-dublin-castle": {
       "cityId": "dublin",
@@ -15757,7 +15765,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-dublin-castle-book-of-kells-guided-walking-tour-t195050/"
     },
     "dublin-irish-whiskey-museum": {
       "cityId": "dublin",
@@ -15802,7 +15811,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/dublin-l31/dublin-irish-whiskey-museum-guided-tour-tasting-t124659/"
         },
         {
           "partnerId": "viator",
@@ -15814,7 +15824,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-irish-whiskey-museum-guided-tour-tasting-t124659/"
     },
     "dublin-christ-church": {
       "cityId": "dublin",
@@ -15914,7 +15925,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/dublin-l31/from-dublin-cliffs-of-moher-and-galway-guided-day-tour-t133728/"
         },
         {
           "partnerId": "goldentours",
@@ -15926,7 +15938,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/from-dublin-cliffs-of-moher-and-galway-guided-day-tour-t133728/"
     },
     "dublin-dublin-hop-on": {
       "cityId": "dublin",
@@ -15981,7 +15994,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-big-bus-hop-on-hop-off-sightseeing-tour-t75966/"
     },
     "dublin-dublin-go-city": {
       "cityId": "dublin",
@@ -16036,7 +16050,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/go-city-dublin-all-inclusive-pass-with-35-attractions-t409901/"
     },
     "dublin-gpo-witness-history": {
       "cityId": "dublin",
@@ -16138,7 +16153,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "/dublin-l31/dublin-jeanie-johnston-tall-ship-and-famine-museum-tour-t213108/"
         },
         {
           "partnerId": "viator",
@@ -16150,7 +16166,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "/dublin-l31/dublin-jeanie-johnston-tall-ship-and-famine-museum-tour-t213108/"
     },
     "dublin-little-museum-dublin": {
       "cityId": "dublin",
