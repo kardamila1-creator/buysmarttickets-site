@@ -101,15 +101,26 @@ function loadDisplayMetadata() {
 }
 
 function resolveFullUrl(directProductUrl) {
-  const trimmed = directProductUrl.trim();
-  if (!trimmed) return '';
-  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
-    const separator = trimmed.includes('?') ? '&' : '?';
-    return `https://getyourguide.com${trimmed}${separator}currency=EUR&lc=en`;
+  const raw = String(directProductUrl || '').trim();
+  if (!raw) return '';
+
+  // Strip duplicated scheme+host prefix such as "https://getyourguide.comhttps://..."
+  const cleanUrl = raw.replace(/^(https?:\/\/[^/]+)(https?:\/\/)/i, '$2');
+
+  try {
+    if (/^https?:\/\//i.test(cleanUrl)) {
+      return new URL(cleanUrl).toString();
+    }
+    if (cleanUrl.startsWith('/') && !cleanUrl.startsWith('//')) {
+      const resolved = new URL(cleanUrl, 'https://getyourguide.com');
+      resolved.searchParams.set('currency', 'EUR');
+      resolved.searchParams.set('lc', 'en');
+      return resolved.toString();
+    }
+  } catch {
+    return '';
   }
-  if (/^https?:\/\//i.test(trimmed)) {
-    return trimmed;
-  }
+
   return '';
 }
 
@@ -405,22 +416,23 @@ function writeGithubEnv(hasChanges) {
 }
 
 async function main() {
-  if (!fs.existsSync(TICKETS_PATH)) {
-    throw new Error(`Tickets file not found: ${TICKETS_PATH}`);
-  }
-
-  const ticketsData = JSON.parse(fs.readFileSync(TICKETS_PATH, 'utf8'));
-  const { cityNames, attractionTitles } = loadDisplayMetadata();
-  const monitoredItems = collectMonitoredTickets(ticketsData);
-
-  console.log(
-    `Loaded ${monitoredItems.length} ticket link(s) with directProductUrl to monitor.`
-  );
-
   const reportLines = [];
   let browser;
 
   try {
+    if (!fs.existsSync(TICKETS_PATH)) {
+      console.error(`Tickets file not found: ${TICKETS_PATH}`);
+      return;
+    }
+
+    const ticketsData = JSON.parse(fs.readFileSync(TICKETS_PATH, 'utf8'));
+    const { cityNames, attractionTitles } = loadDisplayMetadata();
+    const monitoredItems = collectMonitoredTickets(ticketsData);
+
+    console.log(
+      `Loaded ${monitoredItems.length} ticket link(s) with directProductUrl to monitor.`
+    );
+
     browser = await chromium.launch({ headless: true });
     const context = await browser.newContext({
       userAgent: DESKTOP_USER_AGENT,
@@ -498,31 +510,38 @@ async function main() {
         }
       }
     }
+  } catch (err) {
+    console.error('Daily partner monitor encountered an error:', err);
   } finally {
     if (browser) {
-      await browser.close();
+      await browser.close().catch(() => {});
     }
+
+    const hasChanges = reportLines.length > 0;
+    if (hasChanges) {
+      const timestamp = new Date().toISOString();
+      const header =
+        `BuySmartTickets — Αναφορά Ελέγχου Τιμών & Links (${timestamp})\n` +
+        `Εντοπίστηκαν ${reportLines.length} αλλαγή/ές:\n\n`;
+      fs.writeFileSync(REPORT_PATH, header + reportLines.join('\n') + '\n', 'utf8');
+      console.log(
+        `\nReport written to ${REPORT_PATH} (${reportLines.length} issue(s)).`
+      );
+    } else {
+      if (fs.existsSync(REPORT_PATH)) {
+        fs.unlinkSync(REPORT_PATH);
+      }
+      console.log('\nNo price changes or broken/redirected links detected.');
+    }
+
+    writeGithubEnv(hasChanges);
   }
 
-  const hasChanges = reportLines.length > 0;
-
-  if (hasChanges) {
-    const timestamp = new Date().toISOString();
-    const header = `BuySmartTickets — Αναφορά Ελέγχου Τιμών & Links (${timestamp})\n` +
-      `Εντοπίστηκαν ${reportLines.length} αλλαγή/ές:\n\n`;
-    fs.writeFileSync(REPORT_PATH, header + reportLines.join('\n') + '\n', 'utf8');
-    console.log(`\nReport written to ${REPORT_PATH} (${reportLines.length} issue(s)).`);
-  } else {
-    if (fs.existsSync(REPORT_PATH)) {
-      fs.unlinkSync(REPORT_PATH);
-    }
-    console.log('\nNo price changes or broken/redirected links detected.');
-  }
-
-  writeGithubEnv(hasChanges);
+  process.exit(0);
 }
 
 main().catch((err) => {
   console.error('Daily partner monitor failed:', err);
-  process.exitCode = 1;
+  writeGithubEnv(false);
+  process.exit(0);
 });

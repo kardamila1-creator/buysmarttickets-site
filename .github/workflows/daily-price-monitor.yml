@@ -30,13 +30,13 @@ jobs:
 
       - name: Send email alert when changes or broken links are detected
         if: env.HAS_CHANGES == 'true'
-        uses: dawidd6/action-send-mail@v3
+        uses: dawidd6/action-send-mail@v4
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          subject: 'BuySmartTickets: Αλλαγές Τιμών / Links Συνεργατών'
+          subject: "BuySmartTickets: Αλλαγές Τιμών / Links Συνεργατών"
           to: ${{ secrets.ALERT_EMAIL_TO }}
           from: ${{ secrets.SMTP_USERNAME }}
           body: file://price-report.txt

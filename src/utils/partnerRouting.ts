@@ -302,9 +302,16 @@ function resolveCanonicalCity(params: PartnerCheckoutParams): string {
   return (params.canonicalEnglishCity || params.cityName || '').trim();
 }
 
+function normalizeDirectProductUrl(rawUrl?: string | null): string {
+  const trimmed = rawUrl?.trim() || '';
+  if (!trimmed) return '';
+  return trimmed.replace(/^(https?:\/\/[^/]+)(https?:\/\/)/i, '$2');
+}
+
 function appendOrReplaceQueryParams(
   baseUrl: string,
-  entries: Array<[string, string]>
+  entries: Array<[string, string]>,
+  stripKeys: readonly string[] = []
 ): string {
   const hashIndex = baseUrl.indexOf('#');
   const hashPart = hashIndex >= 0 ? baseUrl.slice(hashIndex) : '';
@@ -314,7 +321,7 @@ function appendOrReplaceQueryParams(
   const pathPart = queryIndex >= 0 ? withoutHash.slice(0, queryIndex) : withoutHash;
   const rawQuery = queryIndex >= 0 ? withoutHash.slice(queryIndex + 1) : '';
 
-  const overrideKeys = new Set(entries.map(([key]) => key));
+  const overrideKeys = new Set([...entries.map(([key]) => key), ...stripKeys]);
   const mergedPairs: Array<[string, string]> = [];
 
   if (rawQuery) {
@@ -401,9 +408,6 @@ function buildGetYourGuideResilienceEntries(
   }
   if (safeLang) {
     entries.push(['lc', safeLang]);
-  }
-  if (!options.includeQuery && canonicalQuery) {
-    entries.push(['q', canonicalQuery]);
   }
 
   return entries;
@@ -527,17 +531,22 @@ export function buildPartnerCheckoutUrl(
 ): string | null {
   const partner = getAffiliatePartnerConfig(params.partnerId);
   const canonicalCity = resolveCanonicalCity(params);
-  const trimmedDirect = params.directProductUrl?.trim() || '';
+  const trimmedDirect = normalizeDirectProductUrl(params.directProductUrl);
 
   // Priority 1: Direct product URL (relative `/` path OR full `http://`/`https://` URL)
   if (trimmedDirect) {
     // Case 1A: Relative GetYourGuide product path starting with `/` (never `//`)
     if (trimmedDirect.startsWith('/') && !trimmedDirect.startsWith('//')) {
       if (!isGenericCityOrHomepageUrl(trimmedDirect)) {
-        const entries = buildGetYourGuideResilienceEntries(params, {
-          includeQuery: false,
-        });
-        return appendOrReplaceQueryParams(`${GYG_ORIGIN}${trimmedDirect}`, entries);
+        try {
+          const resolvedDirect = new URL(trimmedDirect, GYG_ORIGIN).toString();
+          const entries = buildGetYourGuideResilienceEntries(params, {
+            includeQuery: false,
+          });
+          return appendOrReplaceQueryParams(resolvedDirect, entries, ['et', 'q']);
+        } catch {
+          // Malformed relative path -> fall through cleanly to Rule 3 smart fallback
+        }
       }
       // Generic/category relative path (e.g. bare city `-l<id>` or `-tc<id>`) -> self-heal via Rule 3
     } else {
@@ -580,12 +589,16 @@ export function buildPartnerCheckoutUrl(
               );
             }
 
-            // Full GetYourGuide product URLs get dynamic resilience parameters
+            // Full GetYourGuide product URLs open directly without `q`/`et` search redirect params
             if (/(^|\.)getyourguide\.com$/i.test(initialParsed.hostname)) {
               const entries = buildGetYourGuideResilienceEntries(params, {
                 includeQuery: false,
               });
-              return appendOrReplaceQueryParams(trimmedDirect, entries);
+              return appendOrReplaceQueryParams(
+                initialParsed.toString(),
+                entries,
+                ['et', 'q']
+              );
             }
 
             // All other valid external direct URLs (Tiqets, Klook, Rayna Tours, etc.) open as-is
