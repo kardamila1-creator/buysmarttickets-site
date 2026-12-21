@@ -72,15 +72,41 @@ function sanitizeLanguage(value?: string): string {
   return /^[a-z]{2}$/.test(base) ? base : '';
 }
 
+const KNOWN_AFFILIATE_HOST_PATTERN =
+  /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|pelago\.com|bigbustours\.com|gocity\.com|citypass\.com|weekendinitaly\.com|memphistours\.com|amigostours\.com|experiences\.travel\.rakuten\.com|italyxp\.com|voxcity\.com|visitbritainshop\.com|experienceoz\.com\.au|turbopass\.com|goldentours\.com|copenhagencard\.com|paineirascorcovado\.com\.br|cliomusetours\.com|keytours\.gr|krakowdirect\.com|hellotickets\.com|lisboacard\.org|toursandtickets\.com|viennapass\.com|budapestinfo\.hu|dubrovnikpass\.com|praguevisitorpass\.eu|stubhub\.com|berlinwelcomecard\.de|istanbultouristpass\.com|pariscityvision\.com|barcelonaturisme\.com|istanbulwelcomecard\.com|francebillet\.com|todaytix\.com)$/i;
+
+function isKnownAffiliateHost(hostname: string): boolean {
+  return KNOWN_AFFILIATE_HOST_PATTERN.test(hostname.trim().toLowerCase());
+}
+
 /**
- * Detects bare homepages or generic city landing pages without a specific
- * product path or search query so we never dump travelers onto a generic page.
+ * Detects bare homepages or generic city landing pages on affiliate partner
+ * domains so we never dump travelers onto a generic partner page.
+ * Relative direct product paths (starting with `/`) and external official venue
+ * URLs (e.g. `https://benaki.org`) are NOT considered generic partner pages.
  */
 export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) {
+    return true;
+  }
+
+  // Relative direct product path (e.g. /athens-l91/acropolis-parthenon-ticket-t414468/)
+  if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
+    const cleanRelPath = trimmed.split(/[?#]/)[0]?.replace(/\/+$/, '') || '';
+    return !cleanRelPath || /^\/(?:s|search|search\/result|searchResults\/all)$/i.test(cleanRelPath);
+  }
+
   try {
-    const parsed = new URL(rawUrl.trim());
+    const parsed = new URL(trimmed);
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       return true;
+    }
+
+    // External non-affiliate URLs (e.g. official museum sites like https://benaki.org)
+    // should open directly as configured.
+    if (!isKnownAffiliateHost(parsed.hostname)) {
+      return false;
     }
 
     // Search/listing URLs that already contain a query param are NOT bare homepages.
@@ -327,45 +353,134 @@ export function buildPartnerCheckoutUrl(
 
   const trimmedDirect = params.directProductUrl?.trim() || '';
 
-  // Priority 1: Valid, specific direct product URL (never a bare homepage/city root)
+  const buildDirectGygQuery = (): string => {
+    const resolvedTrackingId = getPartnerTrackingId(
+      partner,
+      params.trackingIdOverride
+    );
+    const trackingParamKey =
+      params.trackingParamOverride?.trim() || partner.trackingParam || 'partner_id';
+    const safeDate = sanitizeDate(params.selectedDate);
+    const safeGuests = sanitizeGuests(params.guests);
+    const safeCurrency = sanitizeCurrency(params.selectedCurrency);
+
+    const queryParts: string[] = [];
+    if (trackingParamKey && resolvedTrackingId) {
+      queryParts.push(
+        `${encodeURIComponent(trackingParamKey)}=${encodeURIComponent(resolvedTrackingId)}`
+      );
+    }
+    if (safeDate) {
+      queryParts.push(`date_from=${encodeURIComponent(safeDate)}`);
+      queryParts.push(`date_to=${encodeURIComponent(safeDate)}`);
+    }
+    if (safeGuests) {
+      queryParts.push(`adults=${encodeURIComponent(safeGuests)}`);
+    }
+    if (safeCurrency) {
+      queryParts.push(`currency=${encodeURIComponent(safeCurrency)}`);
+    }
+    return queryParts.join('&');
+  };
+
+  // Priority 1: Direct product URL (relative `/` path OR full `http://`/`https://` URL)
   if (trimmedDirect) {
+    // Case 1A: Relative partner product path starting with `/` (e.g. /athens-l91/ticket-t414468/)
+    if (trimmedDirect.startsWith('/') && !trimmedDirect.startsWith('//')) {
+      if (partner.id === 'getyourguide') {
+        const directQuery = buildDirectGygQuery();
+        if (!directQuery) {
+          return `https://getyourguide.com${trimmedDirect}`;
+        }
+        const sep = trimmedDirect.includes('?') ? '&' : '?';
+        return `https://getyourguide.com${trimmedDirect}${sep}${directQuery}`;
+      }
+      try {
+        const origin = new URL(partner.baseSearchUrl).origin;
+        const relParsed = new URL(`${origin}${trimmedDirect}`);
+        applyPartnerCheckoutParams(relParsed, partner, params);
+        return wrapIfNeeded(relParsed);
+      } catch {
+        // Fall through cleanly to Priority 2 if relative path is malformed.
+      }
+    }
+
+    // Case 1B: Full http:// or https:// URL
     try {
       const initialParsed = new URL(trimmedDirect);
-      // Unwrap an existing pxf.io wrapper so customer parameters enrich the real destination URL.
-      if (/(^|\.)pxf\.io$/i.test(initialParsed.hostname)) {
-        const innerU = initialParsed.searchParams.get('u')?.trim() || '';
-        if (innerU) {
-          try {
-            const innerParsed = new URL(innerU);
-            if (
-              (innerParsed.protocol === 'https:' ||
-                innerParsed.protocol === 'http:') &&
-              !isGenericCityOrHomepageUrl(innerParsed.toString())
-            ) {
-              applyPartnerCheckoutParams(innerParsed, partner, params);
-              initialParsed.searchParams.set('u', innerParsed.toString());
-              return initialParsed.toString();
-            }
-          } catch {
-            // Fall through cleanly to Priority 2 if inner `u` was invalid plain text.
-          }
-        }
-      } else if (
-        (initialParsed.protocol === 'https:' ||
-          initialParsed.protocol === 'http:') &&
-        !isGenericCityOrHomepageUrl(trimmedDirect)
+      if (
+        initialParsed.protocol === 'https:' ||
+        initialParsed.protocol === 'http:'
       ) {
-        if (/(^|\.)feverup\.com$/i.test(initialParsed.hostname)) {
-          applyPartnerCheckoutParams(initialParsed, partner, params);
-          return resolveFeverImpactUrl(
-            initialParsed.toString(),
-            params.canonicalEnglishTitle,
-            params.cityName
-          );
+        // External non-affiliate URL (e.g. https://benaki.org): open directly without wrapping in partner params.
+        if (!isKnownAffiliateHost(initialParsed.hostname)) {
+          return trimmedDirect;
         }
 
-        applyPartnerCheckoutParams(initialParsed, partner, params);
-        return wrapIfNeeded(initialParsed);
+        // Unwrap an existing pxf.io wrapper so customer parameters enrich the real destination URL.
+        if (/(^|\.)pxf\.io$/i.test(initialParsed.hostname)) {
+          const innerU = initialParsed.searchParams.get('u')?.trim() || '';
+          if (innerU) {
+            try {
+              const innerParsed = new URL(innerU);
+              if (
+                (innerParsed.protocol === 'https:' ||
+                  innerParsed.protocol === 'http:') &&
+                !isGenericCityOrHomepageUrl(innerParsed.toString())
+              ) {
+                applyPartnerCheckoutParams(innerParsed, partner, params);
+                initialParsed.searchParams.set('u', innerParsed.toString());
+                return initialParsed.toString();
+              }
+            } catch {
+              // Fall through cleanly to Priority 2 if inner `u` was invalid plain text.
+            }
+          }
+        } else if (!isGenericCityOrHomepageUrl(trimmedDirect)) {
+          if (/(^|\.)feverup\.com$/i.test(initialParsed.hostname)) {
+            applyPartnerCheckoutParams(initialParsed, partner, params);
+            return resolveFeverImpactUrl(
+              initialParsed.toString(),
+              params.canonicalEnglishTitle,
+              params.cityName
+            );
+          }
+
+          // For direct GetYourGuide product URLs, avoid appending `lc=` / `et=` search params.
+          if (
+            partner.id === 'getyourguide' &&
+            /(^|\.)getyourguide\.com$/i.test(initialParsed.hostname)
+          ) {
+            const resolvedTrackingId = getPartnerTrackingId(
+              partner,
+              params.trackingIdOverride
+            );
+            const trackingParamKey =
+              params.trackingParamOverride?.trim() ||
+              partner.trackingParam ||
+              'partner_id';
+            if (trackingParamKey && resolvedTrackingId) {
+              initialParsed.searchParams.set(trackingParamKey, resolvedTrackingId);
+            }
+            const safeDate = sanitizeDate(params.selectedDate);
+            if (safeDate) {
+              initialParsed.searchParams.set('date_from', safeDate);
+              initialParsed.searchParams.set('date_to', safeDate);
+            }
+            const safeGuests = sanitizeGuests(params.guests);
+            if (safeGuests) {
+              initialParsed.searchParams.set('adults', safeGuests);
+            }
+            const safeCurrency = sanitizeCurrency(params.selectedCurrency);
+            if (safeCurrency) {
+              initialParsed.searchParams.set('currency', safeCurrency);
+            }
+            return initialParsed.toString();
+          }
+
+          applyPartnerCheckoutParams(initialParsed, partner, params);
+          return wrapIfNeeded(initialParsed);
+        }
       }
     } catch {
       // Fall through cleanly to Priority 2 exact-ticket template.

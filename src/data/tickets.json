@@ -483,7 +483,7 @@
           "summary": "Budget-friendly guided Kolonaki & Benaki area walking tour with hidden gems & surprise stops (max 20 guests)",
           "priceDeltaEur": 16,
           "freeCancellation": true,
-          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-top-10-hidden-gems-walking-tour-with-surprise-stops-t1315403/"
+          "directProductUrl": "https://benaki.org"
         },
         {
           "id": "benaki-hop-on-hop-off",
@@ -491,7 +491,7 @@
           "summary": "24-hour bus pass with direct stop right outside Benaki Museum (Koumpari 1) & multilingual audio commentary",
           "priceDeltaEur": 0,
           "freeCancellation": true,
-          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-hop-on-hop-off-tour-24h-ticket-t4211/"
+          "directProductUrl": "https://benaki.org"
         }
       ],
       "offers": [
@@ -500,7 +500,7 @@
           "priceEur": 19,
           "originalPriceEur": 24,
           "url": "https://www.getyourguide.com/athens-l91/athens-top-10-hidden-gems-walking-tour-with-surprise-stops-t1315403/?partner_id=JZDJSIG",
-          "directProductUrl": "https://www.getyourguide.com/athens-l91/athens-top-10-hidden-gems-walking-tour-with-surprise-stops-t1315403/",
+          "directProductUrl": "https://benaki.org",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
