@@ -364,6 +364,9 @@ export const DE_UI: LocaleUi = {
     selectTomorrowToBook: 'Morgen ({date}) wählen zum Buchen',
     selectNextDayToBook: 'Nächsten Tag wählen zum Buchen',
     continueToPayment: 'Weiter zum Offiziellen Partner-Checkout →',
+    priceFromLabel: 'Ab',
+    finalPricePartnerNote:
+      'Der Endpreis wird beim offiziellen Partner-Checkout je nach Datum und Verfügbarkeit bestätigt.',
     yourTicketHeading: 'IHR TICKET',
     yourTicketGuide:
       'Ihr ausgewähltes Ticket erscheint auf der Partnerseite GANZ OBEN – Datum & Personen sind bereits vorausgefüllt.',

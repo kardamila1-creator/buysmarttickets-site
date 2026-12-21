@@ -739,6 +739,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       totalNumeric,
       partnerCurrency
     );
+    const priceFromLabel =
+      ui.modal.priceFromLabel || EN_UI.modal.priceFromLabel || 'From';
+    const finalPricePartnerNote =
+      ui.modal.finalPricePartnerNote ||
+      EN_UI.modal.finalPricePartnerNote ||
+      'Final price is confirmed on the official partner checkout based on your selected date & availability.';
     const hasDiscount = Boolean(
       winner.offer.originalPriceEur &&
         winner.offer.originalPriceEur > winner.offer.priceEur
@@ -1409,6 +1415,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {ui.modal.lowestVerifiedPrice}
                   </span>
                   <span className="font-mono">
+                    <span className="mr-1 font-sans text-xs font-semibold text-slate-600">
+                      {priceFromLabel}
+                    </span>
                     {formatPartnerAmount(winner.offer.priceEur, partnerCurrency)}
                   </span>
                   {hasDiscount && winner.offer.originalPriceEur && (
@@ -1517,6 +1526,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </div>
                     )}
                     <div className="font-mono text-2xl font-extrabold leading-none tracking-tight text-[#0B132B] tabular-nums sm:text-3xl">
+                      <span className="mr-1.5 font-sans text-sm font-bold text-[#0F2B6B] align-middle sm:text-base">
+                        {priceFromLabel}
+                      </span>
                       {formattedTotalPrice}
                     </div>
                   </div>
@@ -1535,6 +1547,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     )}
                   </span>
                 </div>
+                <p className="mt-2 border-t border-blue-200/70 pt-2 text-[11px] leading-snug text-slate-700 wrap-break-word">
+                  <SafeParenText text={finalPricePartnerNote} />
+                </p>
               </div>
 
               <div className="mt-3">
@@ -1647,6 +1662,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                           }
                         />
                       </p>
+                      <div className="mt-3 border-t border-amber-300/80 pt-2.5">
+                        <div className="flex flex-wrap items-baseline justify-between gap-2">
+                          <span className="text-xs font-extrabold uppercase tracking-wide text-amber-900">
+                            {priceFromLabel}
+                          </span>
+                          <span className="font-mono text-xl font-black text-[#0B132B] tabular-nums">
+                            {formattedTotalPrice}
+                          </span>
+                        </div>
+                        <p className="mt-1 text-[11px] font-medium leading-snug text-amber-950/90 wrap-break-word">
+                          <SafeParenText text={finalPricePartnerNote} />
+                        </p>
+                      </div>
                     </div>
                     {hasDubaiRaynaPromo && (
                       <RaynaPromoPill locale={locale} className="mb-3" />
@@ -1769,6 +1797,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         />
                       </span>
                     </button>
+                    <p className="mt-2 text-center text-[11px] leading-snug text-slate-600 wrap-break-word">
+                      <span className="font-mono font-bold text-[#0F2B6B] tabular-nums">
+                        {priceFromLabel} {formattedTotalPrice}
+                      </span>
+                      {' · '}
+                      <SafeParenText text={finalPricePartnerNote} />
+                    </p>
                   </>
                 )}
 
