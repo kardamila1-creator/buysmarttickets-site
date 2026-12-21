@@ -21,9 +21,7 @@ jobs:
           node-version: '20'
 
       - name: Install Playwright and Chromium
-        run: |
-          npm install --no-save playwright
-          npx playwright install --with-deps chromium
+        run: npm install --no-save --legacy-peer-deps playwright && npx playwright install chromium
 
       - name: Run daily partner price & link monitor
         run: node scripts/daily-partner-monitor.mjs
@@ -34,6 +32,8 @@ jobs:
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
+          secure: true
+          ignore_cert: true
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
           subject: "BuySmartTickets: Αλλαγές Τιμών / Links Συνεργατών"
