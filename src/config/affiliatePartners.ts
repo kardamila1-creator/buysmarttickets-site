@@ -755,15 +755,88 @@ function slugifyCityForUrl(cityName: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
-const KNOWN_PARTNER_HOST_PATTERN =
-  /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|pelago\.com|bigbustours\.com|gocity\.com|citypass\.com|stubhub\.com)$/i;
+const STATIC_KNOWN_PARTNER_HOST_PATTERN =
+  /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|pelago\.com|bigbustours\.com|gocity\.com|citypass\.com|weekendinitaly\.com|memphistours\.com|amigostours\.com|experiences\.travel\.rakuten\.com|italyxp\.com|voxcity\.com|visitbritainshop\.com|experienceoz\.com\.au|turbopass\.com|goldentours\.com|copenhagencard\.com|paineirascorcovado\.com\.br|cliomusetours\.com|keytours\.gr|krakowdirect\.com|hellotickets\.com|lisboacard\.org|toursandtickets\.com|viennapass\.com|budapestinfo\.hu|dubrovnikpass\.com|praguevisitorpass\.eu|stubhub\.com|berlinwelcomecard\.de|istanbultouristpass\.com|pariscityvision\.com|barcelonaturisme\.com|istanbulwelcomecard\.com|francebillet\.com|todaytix\.com)$/i;
+
+const KNOWN_PARTNER_HOST_PATTERN = STATIC_KNOWN_PARTNER_HOST_PATTERN;
+
+const REDUNDANT_DIRECT_QUERY_KEYS = new Set([
+  'et',
+  'q',
+  'fbclid',
+  'gclid',
+  'cmp',
+  'ranking_uuid',
+]);
+
+function isRedundantQueryKey(key: string): boolean {
+  const lower = key.toLowerCase();
+  return REDUNDANT_DIRECT_QUERY_KEYS.has(lower) || lower.startsWith('utm_');
+}
+
+function getRegisteredPartnerHostnames(): Set<string> {
+  const hosts = new Set<string>();
+  for (const entry of AFFILIATE_PARTNERS_LIST) {
+    for (const candidate of [entry.baseSearchUrl, entry.exactSearchTemplate]) {
+      if (!candidate) continue;
+      try {
+        const host = new URL(candidate).hostname
+          .toLowerCase()
+          .replace(/^www\./, '');
+        if (host) hosts.add(host);
+      } catch {
+        // Ignore malformed template URLs
+      }
+    }
+  }
+  return hosts;
+}
+
+/**
+ * Dynamically detects whether a hostname belongs to any known or newly
+ * registered affiliate partner (zero extra edits needed when adding future partners).
+ */
+export function isRegisteredAffiliateHost(hostname: string): boolean {
+  const normalized = hostname.trim().toLowerCase().replace(/^www\./, '');
+  if (!normalized) return false;
+  if (STATIC_KNOWN_PARTNER_HOST_PATTERN.test(normalized)) return true;
+  const dynamicHosts = getRegisteredPartnerHostnames();
+  for (const host of dynamicHosts) {
+    if (normalized === host || normalized.endsWith(`.${host}`)) return true;
+  }
+  return false;
+}
+
+export interface DirectProductUrlValidationResult {
+  isValid: boolean;
+  normalizedUrl: string;
+  isRelativeGyg: boolean;
+  isGetYourGuide: boolean;
+  isExternalNonPartner: boolean;
+  reason?: string;
+}
 
 function isBarePartnerHomepageUrl(rawUrl: string): boolean {
   const trimmed = rawUrl.trim();
   if (!trimmed) return true;
   if (trimmed.startsWith('/') && !trimmed.startsWith('//')) {
     const cleanRel = trimmed.split(/[?#]/)[0]?.replace(/\/+$/, '') || '';
-    return !cleanRel || /^\/(?:s|search|search\/result|searchResults\/all)$/i.test(cleanRel);
+    if (!cleanRel) return true;
+    if (/^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(cleanRel)) return true;
+    if (
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+        cleanRel
+      )
+    ) {
+      return true;
+    }
+    if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z0-9-]+-l\d+$/i.test(cleanRel)) {
+      return true;
+    }
+    if (/(?:^|\/)[a-z0-9-]+-tc\d+$/i.test(cleanRel)) {
+      return true;
+    }
+    return false;
   }
   try {
     const parsed = new URL(trimmed);
@@ -771,7 +844,7 @@ function isBarePartnerHomepageUrl(rawUrl: string): boolean {
       return true;
     }
     // External non-partner URLs (e.g. https://benaki.org) are valid direct URLs.
-    if (!KNOWN_PARTNER_HOST_PATTERN.test(parsed.hostname.toLowerCase())) {
+    if (!isRegisteredAffiliateHost(parsed.hostname)) {
       return false;
     }
     const hasSearchQuery = ['q', 'query', 'text', 's', 'search', 'keyword'].some(
@@ -782,11 +855,208 @@ function isBarePartnerHomepageUrl(rawUrl: string): boolean {
     if (!cleanPath || /^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(cleanPath)) {
       return true;
     }
-    return /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
-      cleanPath
-    );
+    if (
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+        cleanPath
+      )
+    ) {
+      return true;
+    }
+    const host = parsed.hostname.toLowerCase();
+    if (
+      host.includes('getyourguide.com') &&
+      (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z0-9-]+-l\d+$/i.test(cleanPath) ||
+        /(?:^|\/)[a-z0-9-]+-tc\d+$/i.test(cleanPath))
+    ) {
+      return true;
+    }
+    if (
+      host.includes('viator.com') &&
+      /^\/[a-z0-9-]+\/d\d+(?:-ttd)?$/i.test(cleanPath)
+    ) {
+      return true;
+    }
+    if (
+      host.includes('klook.com') &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?city\/\d+(?:-[a-z0-9-]+)?$/i.test(
+        cleanPath
+      )
+    ) {
+      return true;
+    }
+    if (
+      host.includes('tiqets.com') &&
+      /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath)
+    ) {
+      return true;
+    }
+    if (
+      host.includes('raynatours.com') &&
+      /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath)
+    ) {
+      return true;
+    }
+    if (
+      host.includes('feverup.com') &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z-]+$/i.test(cleanPath) &&
+      !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?m\/\d+/i.test(cleanPath)
+    ) {
+      return true;
+    }
+    return false;
   } catch {
     return true;
+  }
+}
+
+/**
+ * Universal validation & normalization rule for any current or future partner's
+ * `directProductUrl`. Ensures bare homepages, search pages, city-only (`-l<id>`),
+ * and category (`-tc<id>`) links are rejected, duplicate host prefixes are stripped,
+ * and redundant search/tracking query parameters (`et`, `q`, `utm_*`, `fbclid`, `gclid`)
+ * are cleaned before affiliate enrichment.
+ */
+export function validateAndNormalizeDirectProductUrl(
+  rawUrl?: string | null,
+  partnerId?: string
+): DirectProductUrlValidationResult {
+  const trimmed = String(rawUrl || '')
+    .trim()
+    .replace(/^(?:https?:\/\/[^/]+)+(https?:\/\/)/i, '$1');
+
+  if (!trimmed) {
+    return {
+      isValid: false,
+      normalizedUrl: '',
+      isRelativeGyg: false,
+      isGetYourGuide: false,
+      isExternalNonPartner: false,
+      reason: 'empty',
+    };
+  }
+
+  const isRelative = trimmed.startsWith('/') && !trimmed.startsWith('//');
+  const partner = partnerId ? getAffiliatePartnerConfig(partnerId) : undefined;
+
+  if (isRelative) {
+    if (isBarePartnerHomepageUrl(trimmed)) {
+      return {
+        isValid: false,
+        normalizedUrl: '',
+        isRelativeGyg: false,
+        isGetYourGuide: false,
+        isExternalNonPartner: false,
+        reason: 'generic_or_category_relative_path',
+      };
+    }
+
+    const isGyg = !partner || partner.id === 'getyourguide';
+    const baseOrigin = isGyg
+      ? 'https://getyourguide.com'
+      : (() => {
+          try {
+            return new URL(partner.baseSearchUrl).origin;
+          } catch {
+            return 'https://getyourguide.com';
+          }
+        })();
+
+    try {
+      const parsed = new URL(trimmed, baseOrigin);
+      const seenKeys = new Set<string>();
+      const cleaned = new URLSearchParams();
+      for (const [k, v] of parsed.searchParams.entries()) {
+        const lower = k.toLowerCase();
+        if (isRedundantQueryKey(lower) || seenKeys.has(lower)) continue;
+        seenKeys.add(lower);
+        cleaned.append(k, v);
+      }
+      parsed.search = cleaned.toString();
+      return {
+        isValid: true,
+        normalizedUrl: parsed.toString(),
+        isRelativeGyg: isGyg,
+        isGetYourGuide: isGyg,
+        isExternalNonPartner: false,
+      };
+    } catch {
+      return {
+        isValid: false,
+        normalizedUrl: '',
+        isRelativeGyg: false,
+        isGetYourGuide: false,
+        isExternalNonPartner: false,
+        reason: 'malformed_relative_path',
+      };
+    }
+  }
+
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return {
+        isValid: false,
+        normalizedUrl: '',
+        isRelativeGyg: false,
+        isGetYourGuide: false,
+        isExternalNonPartner: false,
+        reason: 'unsupported_protocol',
+      };
+    }
+
+    const isKnownHost = isRegisteredAffiliateHost(parsed.hostname);
+    if (!isKnownHost) {
+      return {
+        isValid: true,
+        normalizedUrl: trimmed,
+        isRelativeGyg: false,
+        isGetYourGuide: false,
+        isExternalNonPartner: true,
+      };
+    }
+
+    const isSearchListing =
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+        parsed.pathname.replace(/\/+$/, '')
+      );
+    if (isSearchListing || isBarePartnerHomepageUrl(trimmed)) {
+      return {
+        isValid: false,
+        normalizedUrl: '',
+        isRelativeGyg: false,
+        isGetYourGuide: false,
+        isExternalNonPartner: false,
+        reason: 'search_or_generic_listing_url',
+      };
+    }
+
+    const seenKeys = new Set<string>();
+    const cleaned = new URLSearchParams();
+    for (const [k, v] of parsed.searchParams.entries()) {
+      const lower = k.toLowerCase();
+      if (isRedundantQueryKey(lower) || seenKeys.has(lower)) continue;
+      seenKeys.add(lower);
+      cleaned.append(k, v);
+    }
+    parsed.search = cleaned.toString();
+
+    const isGyg = /(^|\.)getyourguide\.com$/i.test(parsed.hostname);
+    return {
+      isValid: true,
+      normalizedUrl: parsed.toString(),
+      isRelativeGyg: false,
+      isGetYourGuide: isGyg,
+      isExternalNonPartner: false,
+    };
+  } catch {
+    return {
+      isValid: false,
+      normalizedUrl: '',
+      isRelativeGyg: false,
+      isGetYourGuide: false,
+      isExternalNonPartner: false,
+      reason: 'malformed_url',
+    };
   }
 }
 
@@ -1023,15 +1293,27 @@ export function compareCustomerFirstProfitSecond(
  * - Step 2: Sorts ascending by `price` (with €0.50 rounding tolerance).
  * - Step 3: Breaks price ties descending by `commissionRate`.
  * - Step 4: Breaks commission ties descending by `cookieDays`.
- * - Step 5: Cleanly injects `trackingParams` onto the winning URL via `new URL()` & `searchParams.set()`.
+ * - Step 5: Always preserves valid `directProductUrl` as Priority 1, deduplicates/strips
+ *   redundant query params, and injects affiliate `trackingParams` (plus optional checkout
+ *   date/adults/currency/language context) via `new URL()` & `searchParams.set()`.
  * - Fallback: When `validOptions.length === 0`, dynamically picks the top active partner
  *   (highest `commissionRate`, then longest `cookieDays`) and builds a monetized search URL
  *   using `itemTitle` and `cityName`.
  */
+export interface BookingCheckoutContext {
+  selectedDate?: string;
+  guests?: number;
+  selectedCurrency?: string;
+  language?: string;
+  trackingIdOverride?: string;
+  trackingParamOverride?: string;
+}
+
 export function resolveBestBookingOption<T extends TicketOptionCandidate>(
   options: readonly T[] | null | undefined,
   itemTitle = '',
-  cityName = ''
+  cityName = '',
+  context?: BookingCheckoutContext
 ): ResolvedBestBookingOption<T> | null {
   const safeOptions = Array.isArray(options) ? options : [];
 
@@ -1042,75 +1324,95 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
     url: string;
   }> = [];
 
+  const buildPartnerEnrichmentParams = (
+    partner: AffiliatePartnerEntry
+  ): Record<string, string> => {
+    const merged: Record<string, string> = { ...partner.trackingParams };
+    const resolvedId = getPartnerTrackingId(
+      partner,
+      context?.trackingIdOverride
+    );
+    const paramKey =
+      context?.trackingParamOverride?.trim() || partner.trackingParam;
+    if (paramKey && resolvedId) {
+      merged[paramKey] = resolvedId;
+    }
+
+    if (context?.selectedDate && /^\d{4}-\d{2}-\d{2}$/.test(context.selectedDate.trim())) {
+      const dateKey = partner.paramMapping?.date || 'date';
+      merged[dateKey] = context.selectedDate.trim();
+      if (partner.paramMapping?.dateTo) {
+        merged[partner.paramMapping.dateTo] = context.selectedDate.trim();
+      }
+    }
+    if (typeof context?.guests === 'number' && Number.isFinite(context.guests) && context.guests >= 1) {
+      const adultsKey = partner.paramMapping?.adults || 'adults';
+      merged[adultsKey] = String(Math.min(Math.round(context.guests), 50));
+    }
+    if (context?.selectedCurrency && /^[A-Z]{3}$/i.test(context.selectedCurrency.trim())) {
+      const currencyKey = partner.paramMapping?.currency || 'currency';
+      merged[currencyKey] = context.selectedCurrency.trim().toUpperCase();
+    }
+    if (context?.language && context.language.trim()) {
+      const baseLang = context.language.trim().split(/[-_]/)[0]?.toLowerCase() || '';
+      if (/^[a-z]{2}$/.test(baseLang)) {
+        const langKey = partner.paramMapping?.language || 'lang';
+        merged[langKey] = baseLang;
+      }
+    }
+    if (partner.defaultPromoCode) {
+      const promoKey = partner.paramMapping?.promoCode || 'promo';
+      merged[promoKey] = partner.defaultPromoCode;
+    }
+
+    return merged;
+  };
+
   for (const option of safeOptions) {
     if (!option || typeof option.partnerId !== 'string') continue;
     const partner = getAffiliatePartnerConfig(option.partnerId);
     if (!partner || partner.isActive !== true) continue;
 
-    const rawUrl = option.url?.trim() || '';
-    const isRelativeProductPath =
-      rawUrl.startsWith('/') &&
-      !rawUrl.startsWith('//') &&
-      !isBarePartnerHomepageUrl(rawUrl);
-    let isExternalNonPartnerUrl = false;
-    if (/^https?:\/\//i.test(rawUrl)) {
-      try {
-        const parsedHost = new URL(rawUrl).hostname.toLowerCase();
-        isExternalNonPartnerUrl = !KNOWN_PARTNER_HOST_PATTERN.test(parsedHost);
-      } catch {
-        isExternalNonPartnerUrl = false;
-      }
-    }
-
-    const stripGygSearchParams = (rawDirectUrl: string): string => {
-      try {
-        const parsed = new URL(rawDirectUrl);
-        for (const key of Array.from(parsed.searchParams.keys())) {
-          const lower = key.toLowerCase();
-          if (lower === 'et' || lower === 'q') {
-            parsed.searchParams.delete(key);
-          }
-        }
-        return parsed.toString();
-      } catch {
-        return rawDirectUrl;
-      }
-    };
+    const candidateDirect =
+      (option as { directProductUrl?: string | null }).directProductUrl?.trim() ||
+      '';
+    const rawUrl = candidateDirect || option.url?.trim() || '';
+    const validation = validateAndNormalizeDirectProductUrl(rawUrl, partner.id);
 
     let trackedUrl: string | null;
-    if (isExternalNonPartnerUrl) {
+    if (validation.isValid && validation.isExternalNonPartner) {
       // Never wrap external official venue URLs (e.g. https://benaki.org) in partner params or /s? search.
-      trackedUrl = rawUrl;
-    } else if (isRelativeProductPath && partner.id === 'getyourguide') {
-      const sep = rawUrl.includes('?') ? '&' : '?';
-      const resolvedId = getPartnerTrackingId(partner);
-      const paramKey = partner.trackingParam || 'partner_id';
-      const combined = resolvedId
-        ? `https://getyourguide.com${rawUrl}${sep}${encodeURIComponent(paramKey)}=${encodeURIComponent(resolvedId)}`
-        : `https://getyourguide.com${rawUrl}`;
-      trackedUrl = stripGygSearchParams(combined);
-    } else if (isRelativeProductPath) {
-      const origin = new URL(partner.baseSearchUrl).origin;
-      trackedUrl = appendTrackingParams(
-        `${origin}${rawUrl}`,
-        partner.trackingParams
-      );
+      trackedUrl = validation.normalizedUrl;
+    } else if (validation.isValid) {
+      if (partner.id === 'fever') {
+        trackedUrl = resolveFeverImpactUrl(
+          validation.normalizedUrl,
+          itemTitle,
+          cityName
+        );
+      } else {
+        const enrichmentParams = buildPartnerEnrichmentParams(partner);
+        trackedUrl = appendTrackingParams(
+          validation.normalizedUrl,
+          enrichmentParams
+        );
+        if (trackedUrl && partner.urlWrapperBase) {
+          trackedUrl = `${partner.urlWrapperBase}?u=${encodeURIComponent(trackedUrl)}`;
+        }
+      }
     } else {
-      const hasSpecificUrl = Boolean(rawUrl && !isBarePartnerHomepageUrl(rawUrl));
-      const baseTrackedUrl =
+      const hasRawSearchUrl =
+        Boolean(rawUrl) && !isBarePartnerHomepageUrl(rawUrl);
+      trackedUrl =
         partner.id === 'fever'
           ? resolveFeverImpactUrl(
-              hasSpecificUrl ? rawUrl : undefined,
+              hasRawSearchUrl ? rawUrl : undefined,
               itemTitle,
               cityName
             )
-          : hasSpecificUrl
-            ? appendTrackingParams(rawUrl, partner.trackingParams)
+          : hasRawSearchUrl && rawUrl.startsWith('http')
+            ? appendTrackingParams(rawUrl, buildPartnerEnrichmentParams(partner))
             : buildTrackedSearchUrl(partner, itemTitle, cityName);
-      trackedUrl =
-        baseTrackedUrl && hasSpecificUrl && partner.id === 'getyourguide'
-          ? stripGygSearchParams(baseTrackedUrl)
-          : baseTrackedUrl;
     }
 
     if (!trackedUrl) continue;
@@ -1191,7 +1493,10 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
 export function resolveBookingUrl(
   options: readonly TicketOptionCandidate[] | null | undefined,
   itemTitle = '',
-  cityName = ''
+  cityName = '',
+  context?: BookingCheckoutContext
 ): string | null {
-  return resolveBestBookingOption(options, itemTitle, cityName)?.url ?? null;
+  return (
+    resolveBestBookingOption(options, itemTitle, cityName, context)?.url ?? null
+  );
 }

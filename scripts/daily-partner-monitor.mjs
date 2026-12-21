@@ -509,14 +509,298 @@ async function extractLiveEurPrice(page) {
   return null;
 }
 
+const MAX_DISCOVERY_LOOKUPS_PER_RUN = (() => {
+  const raw = Number.parseInt(process.env.MAX_DISCOVERY_LOOKUPS_PER_RUN || '60', 10);
+  return Number.isFinite(raw) && raw >= 0 ? raw : 60;
+})();
+const MAX_MISSING_ROWS_IN_ISSUE = 350;
+
+const TRACKING_PARAM_KEYS = new Set([
+  'partner_id',
+  'et',
+  'q',
+  'lc',
+  'date_from',
+  'date_to',
+  'adults',
+  'currency',
+  'cmp',
+  'ranking_uuid',
+  'fbclid',
+  'gclid',
+  'aid',
+  'pid',
+  'mcid',
+  'medium',
+  'ref',
+  'partner',
+]);
+
+const PARTNER_SEARCH_TEMPLATES = {
+  getyourguide: 'https://www.getyourguide.com/s/?q={query}',
+  viator: 'https://www.viator.com/searchResults/all?text={query}',
+  klook: 'https://www.klook.com/search/result/?query={query}',
+  tiqets: 'https://www.tiqets.com/en/search/?q={query}',
+  musement: 'https://www.musement.com/us/search/?q={query}',
+  civitatis: 'https://www.civitatis.com/en/search/?q={query}',
+  headout: 'https://www.headout.com/search/?q={query}',
+  raynatours: 'https://www.raynatours.com/search?q={query}',
+  fever: 'https://feverup.com/en/search?q={query}',
+};
+
+function isTrackingParam(key) {
+  const lower = String(key || '').toLowerCase();
+  return TRACKING_PARAM_KEYS.has(lower) || lower.startsWith('utm_');
+}
+
+function cleanCanonicalDirectProductUrl(rawUrl, preserveRelative = false) {
+  const raw = String(rawUrl || '').trim();
+  if (!raw) return '';
+  const strippedDup = raw.replace(/^(?:https?:\/\/[^/]+)+(https?:\/\/)/i, '$1');
+  const isRelative = strippedDup.startsWith('/') && !strippedDup.startsWith('//');
+  try {
+    const parsed = new URL(
+      strippedDup,
+      isRelative ? 'https://www.getyourguide.com' : undefined
+    );
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+    const seen = new Set();
+    const cleaned = new URLSearchParams();
+    for (const [k, v] of parsed.searchParams.entries()) {
+      const lower = k.toLowerCase();
+      if (isTrackingParam(lower) || seen.has(lower)) continue;
+      seen.add(lower);
+      cleaned.append(k, v);
+    }
+    parsed.search = cleaned.toString();
+    if (isRelative && preserveRelative) {
+      return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+    }
+    return parsed.toString();
+  } catch {
+    return '';
+  }
+}
+
+function buildPartnerSearchUrl(partnerId, title, city, existingOfferUrl) {
+  const offerUrl = String(existingOfferUrl || '').trim();
+  if (/^https?:\/\//i.test(offerUrl)) {
+    return offerUrl;
+  }
+  const normalizedPartner = String(partnerId || '').trim().toLowerCase();
+  const template = PARTNER_SEARCH_TEMPLATES[normalizedPartner];
+  if (!template) return '';
+  const query = [String(title || '').trim(), String(city || '').trim()]
+    .filter(Boolean)
+    .join(' ')
+    .trim();
+  if (!query) return '';
+  return template.replace('{query}', encodeURIComponent(query));
+}
+
+function isLikelyProductUrl(candidateUrl, partnerId) {
+  try {
+    const parsed = new URL(candidateUrl);
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+    const host = parsed.hostname.toLowerCase();
+    const cleanPath = parsed.pathname.replace(/\/+$/, '');
+    if (!cleanPath || /^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(cleanPath)) return false;
+    if (
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+        cleanPath
+      )
+    ) {
+      return false;
+    }
+    if (/(?:^|\/)[a-z0-9-]+-tc\d+$/i.test(cleanPath)) return false;
+
+    const pid = String(partnerId || '').toLowerCase();
+    if (host.includes('getyourguide.com') || pid === 'getyourguide') {
+      if (/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z0-9-]+-l\d+$/i.test(cleanPath)) {
+        return false;
+      }
+      return /-t\d+$/i.test(cleanPath);
+    }
+    if (host.includes('viator.com') || pid === 'viator') {
+      return /\/tours\/[^/]+\/[^/]+\/d\d+-\d+/i.test(cleanPath);
+    }
+    if (host.includes('klook.com') || pid === 'klook') {
+      return /\/activity\/\d+/i.test(cleanPath);
+    }
+    if (host.includes('tiqets.com') || pid === 'tiqets') {
+      return /-p\d+$/i.test(cleanPath);
+    }
+    if (host.includes('feverup.com') || pid === 'fever') {
+      return /\/m\/\d+/i.test(cleanPath);
+    }
+    // Generic fallback for any future partner: deep non-listing path with >= 2 segments or numeric ID
+    const segments = cleanPath.split('/').filter(Boolean);
+    return segments.length >= 2 && !/(?:tours|activities|attractions|category|city)$/i.test(cleanPath);
+  } catch {
+    return false;
+  }
+}
+
+async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
+  if (!searchUrl) {
+    return { status: 'missing', reason: 'no partner search URL template available', canonicalUrl: '' };
+  }
+
+  let response = null;
+  try {
+    response = await page.goto(searchUrl, {
+      waitUntil: 'domcontentloaded',
+      timeout: REQUEST_TIMEOUT_MS,
+    });
+    await page.waitForTimeout(1500);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { status: 'unchecked', reason: `discovery navigation error (${message})`, canonicalUrl: '' };
+  }
+
+  const finalSearchUrl = page.url();
+  const statusCode = response ? response.status() : null;
+  let titleText = '';
+  let bodySample = '';
+  try {
+    titleText = await page.title();
+    bodySample = await page.evaluate(() =>
+      (document.body?.innerText || '').slice(0, 1400)
+    );
+  } catch {
+    // Non-fatal
+  }
+
+  const antiBotReason = isAntiBotResponse(
+    statusCode,
+    finalSearchUrl,
+    titleText,
+    bodySample
+  );
+  if (antiBotReason) {
+    return { status: 'unchecked', reason: antiBotReason, canonicalUrl: '' };
+  }
+
+  if (typeof statusCode === 'number' && BROKEN_STATUS_CODES.has(statusCode)) {
+    return { status: 'missing', reason: `search returned HTTP ${statusCode}`, canonicalUrl: '' };
+  }
+
+  // Extract candidate product links on the same host
+  let candidateUrls = [];
+  try {
+    const searchHost = new URL(finalSearchUrl).hostname.replace(/^www\./i, '').toLowerCase();
+    candidateUrls = await page.evaluate((host) => {
+      const links = Array.from(document.querySelectorAll('a[href]'));
+      const seen = new Set();
+      const out = [];
+      for (const a of links) {
+        const href = a.href;
+        if (!href || seen.has(href)) continue;
+        try {
+          const u = new URL(href);
+          if (!u.hostname.toLowerCase().includes(host)) continue;
+          seen.add(href);
+          out.push(href);
+        } catch {
+          // Ignore malformed href
+        }
+        if (out.length >= 40) break;
+      }
+      return out;
+    }, searchHost);
+  } catch {
+    return { status: 'missing', reason: 'failed to scan search result links', canonicalUrl: '' };
+  }
+
+  const matchedCandidate = candidateUrls.find((href) =>
+    isLikelyProductUrl(href, partnerId)
+  );
+  if (!matchedCandidate) {
+    return {
+      status: 'missing',
+      reason: 'no canonical product page found in search results',
+      canonicalUrl: '',
+    };
+  }
+
+  // Verify the discovered product URL directly and prefer its <link rel="canonical">
+  let productResponse = null;
+  try {
+    productResponse = await page.goto(matchedCandidate, {
+      waitUntil: 'domcontentloaded',
+      timeout: REQUEST_TIMEOUT_MS,
+    });
+    await page.waitForTimeout(1000);
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    return { status: 'unchecked', reason: `candidate check error (${message})`, canonicalUrl: '' };
+  }
+
+  const productFinalUrl = page.url();
+  const productStatus = productResponse ? productResponse.status() : null;
+  let productTitle = '';
+  let productBody = '';
+  let canonicalHref = '';
+  try {
+    productTitle = await page.title();
+    productBody = await page.evaluate(() =>
+      (document.body?.innerText || '').slice(0, 1400)
+    );
+    canonicalHref = await page.evaluate(
+      () => document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
+    );
+  } catch {
+    // Non-fatal
+  }
+
+  const productAntiBot = isAntiBotResponse(
+    productStatus,
+    productFinalUrl,
+    productTitle,
+    productBody
+  );
+  if (productAntiBot) {
+    return { status: 'unchecked', reason: productAntiBot, canonicalUrl: '' };
+  }
+
+  const linkCheck = isBrokenOrRedirectedUrl(
+    matchedCandidate,
+    productFinalUrl,
+    productStatus
+  );
+  if (linkCheck.broken) {
+    return { status: 'missing', reason: linkCheck.reason, canonicalUrl: '' };
+  }
+
+  const preferredRaw =
+    canonicalHref && isLikelyProductUrl(canonicalHref, partnerId)
+      ? canonicalHref
+      : productFinalUrl;
+  const cleanedCanonical = cleanCanonicalDirectProductUrl(preferredRaw, false);
+  if (!cleanedCanonical || !isLikelyProductUrl(cleanedCanonical, partnerId)) {
+    return {
+      status: 'missing',
+      reason: 'discovered URL did not pass canonical validation',
+      canonicalUrl: '',
+    };
+  }
+
+  return {
+    status: 'discovered',
+    reason: '',
+    canonicalUrl: cleanedCanonical,
+  };
+}
+
 /**
- * Dynamically collects ALL directProductUrl entries across ALL cities, tickets,
- * and nested offers in src/data/tickets.json. Zero hardcoding required for new
- * cities, tickets, or partner domains.
+ * Dynamically collects ALL directProductUrl entries (and tracks offers with empty
+ * directProductUrl) across ALL cities, tickets, and nested offers in
+ * src/data/tickets.json. Zero hardcoding required for future cities, tickets, or partners.
  */
 function collectMonitoredTargets(ticketsData) {
   const entries = Object.entries(ticketsData?.tickets || {});
   const targets = [];
+  const missingOffers = [];
 
   for (const [ticketId, ticket] of entries) {
     if (!ticket || typeof ticket !== 'object') continue;
@@ -546,6 +830,7 @@ function collectMonitoredTargets(ticketsData) {
           scope: 'ticket',
           offerIndex: -1,
           partnerId: '',
+          offerUrl: '',
           rawDirectUrl,
           fullUrl,
         });
@@ -554,34 +839,49 @@ function collectMonitoredTargets(ticketsData) {
 
     if (Array.isArray(ticket.offers)) {
       ticket.offers.forEach((offer, offerIndex) => {
-        if (
-          !offer ||
-          typeof offer.directProductUrl !== 'string' ||
-          !offer.directProductUrl.trim()
-        ) {
-          return;
-        }
-        const rawDirectUrl = offer.directProductUrl.trim();
-        const fullUrl = resolveFullUrl(rawDirectUrl);
-        if (!fullUrl) return;
+        if (!offer || typeof offer !== 'object') return;
+        const partnerId = String(offer.partnerId || '').trim();
+        const offerUrl = String(offer.url || '').trim();
+        const rawDirectUrl =
+          typeof offer.directProductUrl === 'string'
+            ? offer.directProductUrl.trim()
+            : '';
 
-        targets.push({
-          ticketId,
-          cityId,
-          slug,
-          currency,
-          lowestPrice,
-          scope: 'offer',
-          offerIndex,
-          partnerId: String(offer.partnerId || ''),
-          rawDirectUrl,
-          fullUrl,
-        });
+        if (rawDirectUrl) {
+          const fullUrl = resolveFullUrl(rawDirectUrl);
+          if (!fullUrl) return;
+          targets.push({
+            ticketId,
+            cityId,
+            slug,
+            currency,
+            lowestPrice,
+            scope: 'offer',
+            offerIndex,
+            partnerId,
+            offerUrl,
+            rawDirectUrl,
+            fullUrl,
+          });
+        } else {
+          missingOffers.push({
+            ticketId,
+            cityId,
+            slug,
+            currency,
+            lowestPrice,
+            scope: 'offer',
+            offerIndex,
+            partnerId,
+            offerUrl,
+            reason: 'empty directProductUrl',
+          });
+        }
       });
     }
   }
 
-  return targets;
+  return { targets, missingOffers };
 }
 
 function clearBrokenDirectUrl(ticketsData, target) {
@@ -611,37 +911,105 @@ function clearBrokenDirectUrl(ticketsData, target) {
   return false;
 }
 
-function writeUncheckedMarkdown(uncheckedRows) {
+function setDiscoveredDirectUrl(ticketsData, target, canonicalUrl) {
+  const ticket = ticketsData?.tickets?.[target.ticketId];
+  if (!ticket || typeof ticket !== 'object' || !canonicalUrl) return false;
+
+  let changed = false;
+  if (target.scope === 'ticket') {
+    if (ticket.directProductUrl !== canonicalUrl) {
+      ticket.directProductUrl = canonicalUrl;
+      changed = true;
+    }
+    return changed;
+  }
+
+  if (
+    target.scope === 'offer' &&
+    Array.isArray(ticket.offers) &&
+    ticket.offers[target.offerIndex] &&
+    typeof ticket.offers[target.offerIndex] === 'object'
+  ) {
+    if (ticket.offers[target.offerIndex].directProductUrl !== canonicalUrl) {
+      ticket.offers[target.offerIndex].directProductUrl = canonicalUrl;
+      changed = true;
+    }
+    if (
+      target.partnerId === 'getyourguide' &&
+      (!ticket.directProductUrl || !String(ticket.directProductUrl).trim())
+    ) {
+      ticket.directProductUrl = canonicalUrl;
+      changed = true;
+    }
+  }
+
+  return changed;
+}
+
+function writeUncheckedMarkdown(uncheckedRows, missingRows) {
   const now = new Date();
   const header = [
-    '# Unchecked Tickets (Daily Partner Monitor)',
+    '# Daily Partner Monitor Report (Unchecked & Missing `directProductUrl`)',
     '',
     `_Last run: ${now.toISOString()} (${formatCyprusTimestamp(now)})_`,
     '',
   ];
 
-  if (uncheckedRows.length === 0) {
+  if (uncheckedRows.length === 0 && missingRows.length === 0) {
     const content = [
       ...header,
-      'All monitored partner URLs were checked successfully without anti-bot, captcha, or timeout errors.',
+      'All monitored partner URLs were checked successfully with valid directProductUrl entries and zero anti-bot, captcha, or timeout errors.',
       '',
     ].join('\n');
     fs.writeFileSync(UNCHECKED_PATH, content, 'utf8');
     return;
   }
 
-  const lines = [
-    ...header,
-    `The **${uncheckedRows.length}** URL(s) below could not be verified due to anti-bot protection, captcha, rate limiting, or timeout. Their prices and links were left **unchanged**.`,
-    '',
-    '| City | Ticket Title | ID | Partner | Current Price | URL |',
-    '| --- | --- | --- | --- | --- | --- |',
-    ...uncheckedRows.map(
-      (row) =>
-        `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.currentPrice)} | ${escapeMdCell(row.url)} |`
-    ),
-    '',
-  ];
+  const lines = [...header];
+
+  if (uncheckedRows.length > 0) {
+    lines.push(
+      `## Blocked / Unchecked (Anti-Bot, Captcha, Rate Limit or Timeout) — ${uncheckedRows.length}`,
+      '',
+      'The URLs below could not be verified automatically. Their existing links and prices were left **unchanged**.',
+      '',
+      '| City | Ticket Title | ID | Partner | Reason | URL |',
+      '| --- | --- | --- | --- | --- | --- |',
+      ...uncheckedRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
+        (row) =>
+          `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.reason || 'anti-bot / timeout')} | ${escapeMdCell(row.url)} |`
+      ),
+      ''
+    );
+    if (uncheckedRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
+      lines.push(
+        `_…and ${uncheckedRows.length - MAX_MISSING_ROWS_IN_ISSUE} more blocked entries omitted to fit GitHub Issue limits._`,
+        ''
+      );
+    }
+  }
+
+  if (missingRows.length > 0) {
+    lines.push(
+      `## Missing / Unresolved \`directProductUrl\` — ${missingRows.length}`,
+      '',
+      'The partner offers below currently have no verified `directProductUrl` (empty, expired, or unresolved by auto-discovery).',
+      '',
+      '| City | Ticket Title | ID | Partner | Reason |',
+      '| --- | --- | --- | --- | --- |',
+      ...missingRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
+        (row) =>
+          `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.reason)} |`
+      ),
+      ''
+    );
+    if (missingRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
+      lines.push(
+        `_…and ${missingRows.length - MAX_MISSING_ROWS_IN_ISSUE} more unresolved entries omitted to fit GitHub Issue limits._`,
+        ''
+      );
+    }
+  }
 
   fs.writeFileSync(UNCHECKED_PATH, lines.join('\n'), 'utf8');
 }
@@ -659,11 +1027,13 @@ function writeGithubEnv(hasChanges) {
 async function main() {
   const reportLines = [];
   const uncheckedRows = [];
+  const missingRows = [];
   const urlCheckCache = new Map();
   const livePricesByTicket = new Map();
   let ticketsData = null;
   let ticketsJsonModified = false;
   let browser;
+  let discoveryAttempts = 0;
 
   try {
     if (!fs.existsSync(TICKETS_PATH)) {
@@ -673,13 +1043,14 @@ async function main() {
 
     ticketsData = JSON.parse(fs.readFileSync(TICKETS_PATH, 'utf8'));
     const { cityNames, attractionTitles } = loadDisplayMetadata(ticketsData);
-    const monitoredTargets = collectMonitoredTargets(ticketsData);
+    const { targets: monitoredTargets, missingOffers } =
+      collectMonitoredTargets(ticketsData);
 
     console.log(
-      `Loaded ${monitoredTargets.length} directProductUrl target(s) across ${Object.keys(ticketsData.tickets || {}).length} ticket(s).`
+      `Loaded ${monitoredTargets.length} directProductUrl target(s) and ${missingOffers.length} offer(s) missing directProductUrl across ${Object.keys(ticketsData.tickets || {}).length} ticket(s).`
     );
 
-    if (monitoredTargets.length === 0) {
+    if (monitoredTargets.length === 0 && missingOffers.length === 0) {
       return;
     }
 
@@ -696,6 +1067,7 @@ async function main() {
 
     let fetchedCount = 0;
 
+    // Step 1: Verify ALL existing non-empty directProductUrl entries & clean redundant tracking params
     for (let i = 0; i < monitoredTargets.length; i++) {
       const target = monitoredTargets[i];
       const cityLabel =
@@ -703,10 +1075,19 @@ async function main() {
       const ticketLabel =
         attractionTitles.get(target.ticketId) || titleCaseFromSlug(target.slug);
       const partnerLabel = resolvePartnerLabel(target.fullUrl, target.partnerId);
-      const currentPriceLabel =
-        target.lowestPrice !== null
-          ? `${target.currency === 'EUR' ? '€' : `${target.currency} `}${target.lowestPrice.toFixed(2)}`
-          : 'N/A';
+
+      // Clean redundant tracking params from stored directProductUrl (preserve relative `/` format)
+      const isRelativeRaw =
+        target.rawDirectUrl.startsWith('/') &&
+        !target.rawDirectUrl.startsWith('//');
+      const cleanedStored = cleanCanonicalDirectProductUrl(
+        target.rawDirectUrl,
+        isRelativeRaw
+      );
+      if (cleanedStored && cleanedStored !== target.rawDirectUrl) {
+        setDiscoveredDirectUrl(ticketsData, target, cleanedStored);
+        ticketsJsonModified = true;
+      }
 
       let result = urlCheckCache.get(target.fullUrl);
 
@@ -810,7 +1191,7 @@ async function main() {
           title: ticketLabel,
           id: target.ticketId,
           partner: partnerLabel,
-          currentPrice: currentPriceLabel,
+          reason: result.reason,
           url: target.fullUrl,
         });
         reportLines.push(
@@ -827,6 +1208,19 @@ async function main() {
         reportLines.push(
           `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — Καθαρίστηκε σπασμένο directProductUrl (${target.scope}): ${result.reason}`
         );
+        // Queue broken entry for automatic canonical discovery
+        missingOffers.push({
+          ticketId: target.ticketId,
+          cityId: target.cityId,
+          slug: target.slug,
+          currency: target.currency,
+          lowestPrice: target.lowestPrice,
+          scope: target.scope,
+          offerIndex: target.offerIndex,
+          partnerId: target.partnerId || 'getyourguide',
+          offerUrl: target.offerUrl,
+          reason: `broken/redirected (${result.reason})`,
+        });
         continue;
       }
 
@@ -839,6 +1233,91 @@ async function main() {
           livePricesByTicket.set(target.ticketId, []);
         }
         livePricesByTicket.get(target.ticketId).push(result.livePrice);
+      }
+    }
+
+    // Step 2: Auto-discover canonical product URLs for empty/broken offers (within budget)
+    for (const missing of missingOffers) {
+      const cityLabel =
+        cityNames.get(missing.cityId) || titleCaseFromSlug(missing.cityId);
+      const ticketLabel =
+        attractionTitles.get(missing.ticketId) ||
+        titleCaseFromSlug(missing.slug);
+      const searchUrl = buildPartnerSearchUrl(
+        missing.partnerId,
+        ticketLabel,
+        cityLabel,
+        missing.offerUrl
+      );
+      const partnerLabel = resolvePartnerLabel(
+        searchUrl || '',
+        missing.partnerId
+      );
+
+      if (
+        !searchUrl ||
+        discoveryAttempts >= MAX_DISCOVERY_LOOKUPS_PER_RUN
+      ) {
+        missingRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: missing.ticketId,
+          partner: partnerLabel,
+          reason: !searchUrl
+            ? missing.reason
+            : `${missing.reason} (deferred — discovery budget ${MAX_DISCOVERY_LOOKUPS_PER_RUN}/run reached)`,
+        });
+        continue;
+      }
+
+      if (fetchedCount > 0) {
+        await sleep(randomDelayMs());
+      }
+      fetchedCount += 1;
+      discoveryAttempts += 1;
+
+      console.log(
+        `[Discover ${discoveryAttempts}/${MAX_DISCOVERY_LOOKUPS_PER_RUN}] ${missing.ticketId} (${partnerLabel}) -> ${searchUrl}`
+      );
+      const discovery = await discoverCanonicalProductUrl(
+        page,
+        searchUrl,
+        missing.partnerId
+      );
+
+      if (discovery.status === 'discovered' && discovery.canonicalUrl) {
+        if (
+          setDiscoveredDirectUrl(ticketsData, missing, discovery.canonicalUrl)
+        ) {
+          ticketsJsonModified = true;
+        }
+        reportLines.push(
+          `[${cityLabel}] ${ticketLabel} (ID: ${missing.ticketId}) — Εντοπίστηκε & αποθηκεύτηκε canonical directProductUrl (${partnerLabel}): ${discovery.canonicalUrl}`
+        );
+      } else if (discovery.status === 'unchecked') {
+        uncheckedRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: missing.ticketId,
+          partner: partnerLabel,
+          reason: discovery.reason,
+          url: searchUrl,
+        });
+        missingRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: missing.ticketId,
+          partner: partnerLabel,
+          reason: `${missing.reason}; discovery blocked (${discovery.reason})`,
+        });
+      } else {
+        missingRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: missing.ticketId,
+          partner: partnerLabel,
+          reason: `${missing.reason}; ${discovery.reason}`,
+        });
       }
     }
 
@@ -887,20 +1366,23 @@ async function main() {
     }
 
     try {
-      writeUncheckedMarkdown(uncheckedRows);
+      writeUncheckedMarkdown(uncheckedRows, missingRows);
       console.log(
-        `Wrote ${UNCHECKED_PATH} (${uncheckedRows.length} unchecked URL(s)).`
+        `Wrote ${UNCHECKED_PATH} (${uncheckedRows.length} blocked, ${missingRows.length} missing/unresolved).`
       );
     } catch (err) {
       console.error('Failed to write UNCHECKED_TICKETS.md:', err);
     }
 
-    const hasChanges = ticketsJsonModified || reportLines.length > 0;
+    const hasChanges =
+      ticketsJsonModified ||
+      reportLines.length > 0 ||
+      missingRows.length > 0;
     try {
       if (hasChanges) {
         const header =
           `BuySmartTickets — Αναφορά Αυτόματου Συγχρονισμού Τιμών & Links (${formatCyprusTimestamp()})\n` +
-          `Εντοπίστηκαν ${reportLines.length} καταχώρηση/εις (${uncheckedRows.length} ανεπιβεβαίωτες λόγω anti-bot/timeout):\n\n`;
+          `Εντοπίστηκαν ${reportLines.length} καταχώρηση/εις (${uncheckedRows.length} anti-bot/timeout, ${missingRows.length} χωρίς έγκυρο directProductUrl):\n\n`;
         fs.writeFileSync(
           REPORT_PATH,
           header + reportLines.join('\n') + '\n',
