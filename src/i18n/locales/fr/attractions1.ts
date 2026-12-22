@@ -75,10 +75,10 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Excursion maritime d’une journée dans le Golfe Saronique',
     'Naviguez sur des eaux turquoise pour explorer Hydra sans voitures, les pins de Poros et le temple d’Aphaïa',
   ],
-  'athens-lycabettus-cable-car': [
-    'Balade au Mont Lycabette en Soirée & Vue Acropole',
-    'Plus haut belvédère du centre d’Athènes à l’heure dorée',
-    'Grimpez au sommet calcaire pour contempler le Parthénon et la mer Égée rosir au crépuscule',
+  'athens-hop-on-hop-off': [
+    'Bus Touristique Hop-On Hop-Off d’Athènes (24h/48h)',
+    'Pass en bus à impériale reliant l’Acropole, Plaka, Le Pirée et la côte',
+    'Visitez Athènes à votre rythme à bord d’un bus rouge à toit ouvert avec arrêts pratiques près de l’Acropole, de Plaka, de la place Syntagma, du port du Pirée et de la Riviera, avec audioguide.',
   ],
 
   // Istanbul

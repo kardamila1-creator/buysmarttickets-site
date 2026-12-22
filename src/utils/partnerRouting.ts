@@ -337,12 +337,19 @@ export function doesDirectUrlMatchLandmark(
   const trimmed = rawUrl.trim();
   if (!trimmed) return false;
 
-  const keywords = Array.from(
-    new Set([
-      ...extractLandmarkKeywords(canonicalEnglishTitle),
-      ...extractLandmarkKeywords(cityName || ''),
-    ])
+  const cityKeywords = new Set(extractLandmarkKeywords(cityName || ''));
+  const titleKeywords = extractLandmarkKeywords(canonicalEnglishTitle).filter(
+    (kw) => !cityKeywords.has(kw)
   );
+  const keywords =
+    titleKeywords.length > 0
+      ? Array.from(new Set(titleKeywords))
+      : Array.from(
+          new Set([
+            ...extractLandmarkKeywords(canonicalEnglishTitle),
+            ...cityKeywords,
+          ])
+        );
 
   // If neither title nor city yields usable keywords, avoid blocking blindly.
   if (keywords.length === 0) return true;

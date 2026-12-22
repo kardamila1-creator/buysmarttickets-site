@@ -75,10 +75,10 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Ganztägige Schifffahrt durch den Saronischen Golf',
     'Gleiten Sie über türkisblaues Wasser zum autofreien Hydra, den Pinien von Poros und dem Aphaia-Tempel',
   ],
-  'athens-lycabettus-cable-car': [
-    'Abendspaziergang Lykabettus-Hügel & Akropolis-Blick',
-    'Höchster Aussichtspunkt im Zentrum Athens zur goldenen Stunde',
-    'Erklimmen Sie den Kalksteingipfel und sehen Sie Parthenon und Ägäis im rosa Abendlicht erstrahlen',
+  'athens-hop-on-hop-off': [
+    'Athen Hop-On Hop-Off Sightseeing-Bus (24h/48h)',
+    'Offener Doppeldeckerbus zwischen Akropolis, Plaka, Piräus & Küste',
+    'Entdecken Sie Athen ganz entspannt im roten Cabriobus mit praktischen Haltestellen an der Akropolis, in der Plaka, am Syntagma-Platz, am Hafen Piräus und an der Riviera inklusive Audiokommentar.',
   ],
 
   // Istanbul

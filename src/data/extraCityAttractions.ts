@@ -37,12 +37,12 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       duration: '11 hours',
     },
     {
-      slug: 'lycabettus-cable-car',
-      title: 'Mount Lycabettus Evening Walk & Acropolis View',
-      subtitle: 'Highest viewpoint in central Athens at golden hour',
-      description: 'Ascend Athens’ green limestone peak to watch the Parthenon and Aegean Sea glow pink at sunset.',
-      category: 'Events & Tours',
-      duration: '2 hours',
+      slug: 'hop-on-hop-off',
+      title: 'Athens Hop-On Hop-Off Sightseeing Bus (24h/48h)',
+      subtitle: 'Open-top bus pass linking the Acropolis, Plaka, Piraeus & Riviera',
+      description: 'See Athens at your own pace from an open-top red bus with easy stops near the Acropolis, Plaka, Syntagma Square, Piraeus port, and the coast, plus audio commentary along the way.',
+      category: 'City Passes',
+      duration: '24–48 hrs',
     },
   ],
 

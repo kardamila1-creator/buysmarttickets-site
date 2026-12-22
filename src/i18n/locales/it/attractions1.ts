@@ -75,10 +75,10 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Escursione di un’intera giornata nel Golfo Saronico',
     'Naviga tra acque turchesi per scoprire Idra senza auto, la verde Poros e il Tempio di Afaia a Egina.',
   ],
-  'athens-lycabettus-cable-car': [
-    'Passeggiata Serale sul Licabetto e Vista Acropoli',
-    'Il punto panoramico più alto di Atene all’ora d’oro',
-    'Sali sulla cima calcarea di Atene per ammirare il Partenone e il Mar Egeo tingersi di rosa al tramonto.',
+  'athens-hop-on-hop-off': [
+    'Bus Turistico Hop-On Hop-Off di Atene (24h/48h)',
+    'Pass su bus scoperto tra Acropoli, Plaka, Pireo e la Riviera ateniese',
+    'Esplora Atene al tuo ritmo a bordo di un bus rosso scoperto con fermate comode vicino ad Acropoli, Plaka, piazza Syntagma, porto del Pireo e lungo la costa, con audioguida inclusa.',
   ],
 
   // istanbul

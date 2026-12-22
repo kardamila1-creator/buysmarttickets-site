@@ -76,10 +76,10 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Excursión marítima de día completo por el Golfo Sarónico',
     'Navega por aguas turquesas para explorar Hidra sin coches, los pinos de Poros y el Templo de Afea en Egina',
   ],
-  'athens-lycabettus-cable-car': [
-    'Paseo Vespertino al Monte Licabeto y Vista Acrópolis',
-    'El mirador más alto del centro de Atenas en la hora dorada',
-    'Sube al pico calizo para ver el Partenón y el mar Egeo teñirse de rosa al atardecer',
+  'athens-hop-on-hop-off': [
+    'Autobús Turístico Hop-On Hop-Off de Atenas (24h/48h)',
+    'Pase en autobús descubierto entre la Acrópolis, Plaka, El Pireo y la costa',
+    'Recorre Atenas a tu ritmo en un autobús rojo descapotable con paradas cómodas junto a la Acrópolis, Plaka, la plaza Syntagma, el puerto de El Pireo y la Riviera, con audioguía incluida.',
   ],
 
   // Istanbul

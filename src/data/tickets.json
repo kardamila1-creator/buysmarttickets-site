@@ -499,7 +499,7 @@
           "summary": "Budget-friendly guided Kolonaki & Benaki area walking tour with hidden gems & surprise stops (max 20 guests)",
           "priceDeltaEur": 16,
           "freeCancellation": true,
-          "directProductUrl": "https://benaki.org"
+          "directProductUrl": ""
         },
         {
           "id": "benaki-hop-on-hop-off",
@@ -507,7 +507,7 @@
           "summary": "24-hour bus pass with direct stop right outside Benaki Museum (Koumpari 1) & multilingual audio commentary",
           "priceDeltaEur": 0,
           "freeCancellation": true,
-          "directProductUrl": "https://benaki.org"
+          "directProductUrl": ""
         }
       ],
       "offers": [
@@ -515,8 +515,7 @@
           "partnerId": "getyourguide",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "",
-          "directProductUrl": "https://benaki.org/",
+          "url": "https://www.getyourguide.com/s/?q=Benaki%20Museum%20of%20Greek%20Culture%20Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -563,7 +562,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "https://benaki.org/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_benaki_museum_1797941936881.webp"
     },
     "athens-athens-food-walk": {
@@ -848,7 +847,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_epidaurus_1797946274764.webp"
+      "image": "/src/assets/images/ticket_athens_epidaurus_1797948390337.webp"
     },
     "athens-meteora-monasteries-day-trip": {
       "cityId": "athens",
@@ -897,7 +896,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_meteora_1797946273445.webp"
+      "image": "/src/assets/images/ticket_athens_meteora_1797948391141.webp"
     },
     "athens-saronic-three-islands": {
       "cityId": "athens",
@@ -959,56 +958,46 @@
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_saronic_three_islands_1797939799442.webp"
     },
-    "athens-lycabettus-cable-car": {
+    "athens-hop-on-hop-off": {
       "cityId": "athens",
-      "slug": "lycabettus-cable-car",
+      "slug": "hop-on-hop-off",
       "currency": "EUR",
-      "lowestPrice": 15,
-      "originalPrice": 19,
-      "entryMode": "timed",
-      "timeSlots": [
-        "09:00",
-        "10:30",
-        "12:30",
-        "14:30",
-        "16:30"
-      ],
+      "lowestPrice": 18,
+      "originalPrice": 22,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "20:00",
+        "lastEntry": "18:30"
+      },
+      "timeSlots": [],
+      "selfGuidedDuration": "24–48 hrs",
+      "guidedDuration": "24–48 hrs",
       "offers": [
         {
-          "partnerId": "civitatis",
-          "priceEur": 15,
-          "originalPriceEur": 19,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 18,
+          "originalPriceEur": 22,
+          "url": "https://www.getyourguide.com/s/?q=Athens%20Hop-On%20Hop-Off%20Sightseeing%20Bus%20(24h%2F48h)%20Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "keytours",
-          "priceEur": 15,
-          "originalPriceEur": 19,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 18.5,
-          "originalPriceEur": 19,
-          "url": "",
+          "partnerId": "viator",
+          "priceEur": 20,
+          "originalPriceEur": 22,
+          "url": "https://www.viator.com/searchResults/all?text=Athens%20Hop-On%20Hop-Off%20Sightseeing%20Bus%20(24h%2F48h)%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "viator",
-          "priceEur": 21,
-          "originalPriceEur": 19,
-          "url": "https://www.viator.com/searchResults/all?text=Mount+Lycabettus+Evening+Walk+%26+Acropolis+View+Athens&pid=P00337266&mcid=42383&medium=link",
+          "partnerId": "klook",
+          "priceEur": 22,
+          "originalPriceEur": 22,
+          "url": "https://www.klook.com/search/result/?query=Athens%20Hop-On%20Hop-Off%20Sightseeing%20Bus%20(24h%2F48h)%20Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -1016,7 +1005,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_lycabettus_cable_car_1797942418674.webp"
+      "image": "/src/assets/images/ticket_athens_hop_on_hop_off_1797948391801.webp"
     },
     "istanbul-hagia-sophia-skip": {
       "cityId": "istanbul",
@@ -1061,8 +1050,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "https://www.headout.com/museums/istanbul-beylerbeyi-palace-skip-the-line-ticket-audio-guide-e-32582/"
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "getyourguide",
@@ -1159,8 +1147,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         },
         {
           "partnerId": "headout",
@@ -1192,8 +1179,7 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Available"
         }
       ],
       "directProductUrl": "/istanbul-l56/istanbul-topkapi-palace-and-harem-skip-the-line-ticket-t450201/"
@@ -1310,8 +1296,7 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         }
       ],
       "directProductUrl": "/istanbul-l56/istanbul-dolmabahce-palace-skip-the-line-ticket-with-audio-guide-t450203/"
@@ -2386,7 +2371,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_thames_river_cruise_1797947389749.jpg"
+      "image": "/src/assets/images/ticket_london_thames_river_cruise_1797947389749.webp"
     },
     "london-kensington-palace": {
       "cityId": "london",
@@ -2445,7 +2430,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_kensington_palace_1797947391575.jpg"
+      "image": "/src/assets/images/ticket_london_kensington_palace_1797947391575.webp"
     },
     "london-harry-potter-warner": {
       "cityId": "london",
@@ -2505,7 +2490,7 @@
         }
       ],
       "directProductUrl": "/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/",
-      "image": "/src/assets/images/ticket_london_harry_potter_warner_1797947392055.jpg"
+      "image": "/src/assets/images/ticket_london_harry_potter_warner_1797947392055.webp"
     },
     "london-london-explorer-pass": {
       "cityId": "london",
@@ -2562,7 +2547,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_london_explorer_pass_1797947390853.jpg"
+      "image": "/src/assets/images/ticket_london_london_explorer_pass_1797947390853.webp"
     },
     "london-british-museum-highlights": {
       "cityId": "london",
@@ -2621,7 +2606,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_british_museum_highlights_1797947391569.jpg"
+      "image": "/src/assets/images/ticket_london_british_museum_highlights_1797947391569.webp"
     },
     "london-buckingham-palace-state": {
       "cityId": "london",
@@ -2680,7 +2665,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_buckingham_palace_state_1797947391884.jpg"
+      "image": "/src/assets/images/ticket_london_buckingham_palace_state_1797947391884.webp"
     },
     "london-churchill-war-rooms": {
       "cityId": "london",
@@ -12550,15 +12535,14 @@
           "partnerId": "getyourguide",
           "priceEur": 25,
           "originalPriceEur": 24,
-          "url": "https://www.getyourguide.com/berlin-l17/berlin-1-hour-city-tour-by-boat-with-guaranteed-seating-t14961/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=1-Hour%20Berlin%20Spree%20River%20Landmark%20Cruise%20Berlin&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/berlin-l17/berlin-1-hour-city-tour-by-boat-with-guaranteed-seating-t14961/"
+          "availability": "Available"
         }
       ],
-      "directProductUrl": "/berlin-l17/berlin-1-hour-city-tour-by-boat-with-guaranteed-seating-t14961/"
+      "directProductUrl": ""
     },
     "berlin-checkpoint-charlie-wall": {
       "cityId": "berlin",
