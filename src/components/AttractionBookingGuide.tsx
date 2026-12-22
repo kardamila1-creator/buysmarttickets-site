@@ -1301,6 +1301,7 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
     buildPartnerCheckoutUrl({
       partnerId: 'getyourguide',
       directProductUrl: effectiveDirectUrl,
+      urlStatus: attraction.urlStatus,
       canonicalEnglishTitle,
       canonicalEnglishCity: canonicalCityName,
       cityName: canonicalCityName,

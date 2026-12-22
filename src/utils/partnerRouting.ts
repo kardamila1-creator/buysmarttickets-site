@@ -40,6 +40,8 @@ export interface PartnerCheckoutParams {
   trackingIdOverride?: string;
   /** Optional dynamic tracking parameter name override (e.g. from owner routing config). */
   trackingParamOverride?: string;
+  /** Optional monitor health flag; when 'expired', directProductUrl is bypassed cleanly. */
+  urlStatus?: 'active' | 'expired';
 }
 
 const DEFAULT_PARAM_MAPPING: Required<PartnerParamMapping> = {
@@ -235,6 +237,161 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
   } catch {
     return true;
   }
+}
+
+const LANDMARK_MATCH_STOP_WORDS = new Set([
+  'the',
+  'and',
+  'for',
+  'with',
+  'from',
+  'into',
+  'your',
+  'our',
+  'tour',
+  'tours',
+  'ticket',
+  'tickets',
+  'pass',
+  'passes',
+  'entry',
+  'skip',
+  'line',
+  'fast',
+  'track',
+  'guided',
+  'access',
+  'admission',
+  'audio',
+  'guide',
+  'timed',
+  'mobile',
+  'official',
+  'combo',
+  'experience',
+  'reserved',
+  'standard',
+  'flexible',
+  'plus',
+  'visit',
+  'day',
+  'trip',
+  'half',
+  'full',
+  'hour',
+  'hours',
+  'one',
+  'two',
+  'three',
+  'city',
+  'view',
+  'views',
+  'top',
+  'all',
+  'new',
+  'old',
+]);
+
+const AFFILIATE_HOST_FRAGMENTS = [
+  'getyourguide',
+  'tiqets',
+  'klook',
+  'viator',
+  'musement',
+  'civitatis',
+  'headout',
+  'raynatours',
+  'feverup',
+  'pxf.io',
+];
+
+function normalizeLandmarkText(text: string): string {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function extractLandmarkKeywords(text: string): string[] {
+  const normalized = normalizeLandmarkText(text);
+  if (!normalized) return [];
+  return normalized
+    .split(/\s+/)
+    .filter((tok) => tok.length >= 3 && !LANDMARK_MATCH_STOP_WORDS.has(tok));
+}
+
+/**
+ * Validates that a candidate `directProductUrl` slug contains at least one core
+ * keyword from the attraction's canonical English title or city name (excluding
+ * generic stop words). For registered affiliate hosts, only the URL pathname slug
+ * is checked; for official external venue sites, hostname + pathname are checked.
+ * Prevents wrong-city or unrelated-product redirects across all 36 cities.
+ */
+export function doesDirectUrlMatchLandmark(
+  rawUrl: string,
+  canonicalEnglishTitle: string,
+  cityName?: string
+): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+
+  const keywords = Array.from(
+    new Set([
+      ...extractLandmarkKeywords(canonicalEnglishTitle),
+      ...extractLandmarkKeywords(cityName || ''),
+    ])
+  );
+
+  // If neither title nor city yields usable keywords, avoid blocking blindly.
+  if (keywords.length === 0) return true;
+
+  let slugText = '';
+  try {
+    const parsed =
+      trimmed.startsWith('/') && !trimmed.startsWith('//')
+        ? new URL(trimmed, 'https://www.getyourguide.com')
+        : new URL(trimmed);
+
+    // Unwrap pxf.io affiliate redirect wrapper if present so we validate the destination slug.
+    let targetParsed = parsed;
+    if (/(^|\.)pxf\.io$/i.test(parsed.hostname)) {
+      const innerU = parsed.searchParams.get('u')?.trim() || '';
+      if (innerU) {
+        try {
+          targetParsed = new URL(innerU);
+        } catch {
+          return false;
+        }
+      }
+    }
+
+    const hostLower = targetParsed.hostname.toLowerCase();
+    const decodedPath = (() => {
+      try {
+        return decodeURIComponent(targetParsed.pathname);
+      } catch {
+        return targetParsed.pathname;
+      }
+    })();
+
+    const isAffiliate =
+      AFFILIATE_HOST_FRAGMENTS.some((frag) => hostLower.includes(frag)) ||
+      isKnownAffiliateHost(hostLower);
+
+    slugText = isAffiliate ? decodedPath : `${hostLower} ${decodedPath}`;
+  } catch {
+    return false;
+  }
+
+  const haystack = normalizeLandmarkText(slugText);
+  if (!haystack) return false;
+
+  const compactHaystack = haystack.replace(/\s+/g, '');
+  return keywords.some(
+    (keyword) => haystack.includes(keyword) || compactHaystack.includes(keyword)
+  );
 }
 
 const GENERIC_INTERNAL_TIER_LABELS = new Set([
@@ -581,6 +738,11 @@ export function buildPartnerCheckoutUrl(
     'utm_content',
   ];
 
+  // Priority 0: If nightly monitor flagged the ticket URL as expired, always bypass to safe GYG search
+  if (params.urlStatus === 'expired') {
+    return buildGetYourGuideFallbackUrl(params);
+  }
+
   // Priority 1: Direct product URL (relative `/` path OR full `http://`/`https://` URL)
   if (trimmedDirect) {
     const validation = validateAndNormalizeDirectProductUrl(
@@ -589,6 +751,18 @@ export function buildPartnerCheckoutUrl(
     );
 
     if (validation.isValid) {
+      // Strict global landmark/city keyword safeguard across all 36 cities:
+      // never allow a mismatched directProductUrl to send visitors to an unrelated city/attraction.
+      if (
+        !doesDirectUrlMatchLandmark(
+          validation.normalizedUrl,
+          params.canonicalEnglishTitle,
+          canonicalCity
+        )
+      ) {
+        return buildGetYourGuideFallbackUrl(params);
+      }
+
       // Non-affiliate external URLs (official museum sites, etc.) open directly as-is
       if (validation.isExternalNonPartner) {
         return validation.normalizedUrl;
@@ -605,12 +779,19 @@ export function buildPartnerCheckoutUrl(
               if (
                 (innerParsed.protocol === 'https:' ||
                   innerParsed.protocol === 'http:') &&
-                !isGenericCityOrHomepageUrl(innerParsed.toString())
+                !isGenericCityOrHomepageUrl(innerParsed.toString()) &&
+                doesDirectUrlMatchLandmark(
+                  innerParsed.toString(),
+                  params.canonicalEnglishTitle,
+                  canonicalCity
+                )
               ) {
                 return validation.normalizedUrl;
               }
+              return buildGetYourGuideFallbackUrl(params);
             } catch {
               // Invalid inner URL -> fall through to Rule 3 smart fallback
+              return buildGetYourGuideFallbackUrl(params);
             }
           }
         } else {

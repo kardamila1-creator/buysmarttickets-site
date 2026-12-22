@@ -963,6 +963,74 @@ function scoreDiscoveryCandidate(href, linkText, titleTokens, cityTokens) {
   };
 }
 
+const MONITOR_AFFILIATE_HOST_FRAGMENTS = [
+  'getyourguide',
+  'tiqets',
+  'klook',
+  'viator',
+  'musement',
+  'civitatis',
+  'headout',
+  'raynatours',
+  'feverup',
+];
+
+function checkLandmarkKeywordMatch(
+  candidateUrl,
+  pageTitle,
+  pageHeading,
+  ticketLabel,
+  cityLabel
+) {
+  const titleTokens = tokenizeForMatch(ticketLabel);
+  const cityTokens = tokenizeForMatch(cityLabel);
+  const keywords = Array.from(new Set([...titleTokens, ...cityTokens]));
+  if (keywords.length === 0) {
+    return { matched: true, reason: '' };
+  }
+
+  let slugPart = '';
+  try {
+    const parsed = new URL(candidateUrl);
+    const hostLower = parsed.hostname.toLowerCase();
+    const isAff = MONITOR_AFFILIATE_HOST_FRAGMENTS.some((frag) =>
+      hostLower.includes(frag)
+    );
+    const decodedPath = (() => {
+      try {
+        return decodeURIComponent(parsed.pathname);
+      } catch {
+        return parsed.pathname;
+      }
+    })();
+    slugPart = isAff ? decodedPath : `${hostLower} ${decodedPath}`;
+  } catch {
+    return { matched: false, reason: `invalid URL during landmark check (${candidateUrl})` };
+  }
+
+  const combinedText = `${slugPart} ${String(pageTitle || '')} ${String(pageHeading || '')}`
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+  const compactText = combinedText.replace(/\s+/g, '');
+
+  const hasKeyword = keywords.some(
+    (tok) => combinedText.includes(tok) || compactText.includes(tok)
+  );
+
+  if (!hasKeyword) {
+    const contextHint = pageTitle ? ` | page title: "${String(pageTitle).slice(0, 70)}"` : '';
+    return {
+      matched: false,
+      reason: `LANDMARK_MISMATCH: URL/page does not match "${ticketLabel}" (${cityLabel})${contextHint}`,
+    };
+  }
+
+  return { matched: true, reason: '' };
+}
+
 async function discoverCanonicalProductUrl(
   page,
   searchUrl,
@@ -1753,6 +1821,46 @@ async function main() {
         }
       }
 
+      // Pre-flight landmark/city keyword check on the stored directProductUrl slug itself:
+      // flags cross-city / unrelated URLs immediately even before network navigation.
+      const preflightMatch = checkLandmarkKeywordMatch(
+        target.fullUrl,
+        '',
+        '',
+        ticketLabel,
+        cityLabel
+      );
+      if (!preflightMatch.matched) {
+        expiredRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: target.ticketId,
+          partner: partnerLabel,
+          url: target.fullUrl,
+          reason: preflightMatch.reason,
+        });
+        if (clearBrokenDirectUrl(ticketsData, target)) {
+          ticketsJsonModified = true;
+        }
+        reportLines.push(
+          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — EXPIRED_OR_INVALID (${target.scope}, ${partnerLabel}): ${preflightMatch.reason}`
+        );
+        missingOffers.push({
+          ticketId: target.ticketId,
+          cityId: target.cityId,
+          slug: target.slug,
+          currency: target.currency,
+          lowestPrice: target.lowestPrice,
+          scope: target.scope,
+          offerIndex: target.offerIndex,
+          partnerId: target.partnerId || 'getyourguide',
+          offerUrl: target.offerUrl,
+          wasExpiredUrl: target.fullUrl,
+          reason: `EXPIRED_OR_INVALID (${preflightMatch.reason})`,
+        });
+        continue;
+      }
+
       let result = urlCheckCache.get(target.fullUrl);
 
       if (!result) {
@@ -1789,10 +1897,14 @@ async function main() {
           const statusCode = response ? response.status() : null;
 
           let titleText = '';
+          let headingText = '';
           let bodySample = '';
           let canonicalHref = '';
           try {
             titleText = await page.title();
+            headingText = await page.evaluate(
+              () => document.querySelector('h1')?.innerText?.trim() || ''
+            );
             bodySample = await page.evaluate(() =>
               (document.body?.innerText || '').slice(0, 1400)
             );
@@ -1817,6 +1929,8 @@ async function main() {
               reason: antiBotReason,
               livePrice: null,
               finalUrl,
+              titleText,
+              headingText,
               canonicalHref: '',
             };
           } else {
@@ -1836,6 +1950,8 @@ async function main() {
                 reason: linkCheck.reason,
                 livePrice: null,
                 finalUrl,
+                titleText,
+                headingText,
                 canonicalHref: '',
               };
             } else {
@@ -1855,6 +1971,8 @@ async function main() {
                 reason: '',
                 livePrice,
                 finalUrl,
+                titleText,
+                headingText,
                 canonicalHref,
               };
             }
@@ -1922,6 +2040,46 @@ async function main() {
           offerUrl: target.offerUrl,
           wasExpiredUrl: target.fullUrl,
           reason: `EXPIRED_OR_INVALID (${result.reason})`,
+        });
+        continue;
+      }
+
+      // Post-navigation landmark/city validation against resolved finalUrl + page title/h1
+      // (catches product IDs whose slug looked right locally but resolved to a different city/tour).
+      const postFlightMatch = checkLandmarkKeywordMatch(
+        result.finalUrl || target.fullUrl,
+        result.titleText,
+        result.headingText,
+        ticketLabel,
+        cityLabel
+      );
+      if (!postFlightMatch.matched) {
+        expiredRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: target.ticketId,
+          partner: partnerLabel,
+          url: result.finalUrl || target.fullUrl,
+          reason: postFlightMatch.reason,
+        });
+        if (clearBrokenDirectUrl(ticketsData, target)) {
+          ticketsJsonModified = true;
+        }
+        reportLines.push(
+          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — EXPIRED_OR_INVALID (${target.scope}, ${partnerLabel}): ${postFlightMatch.reason}`
+        );
+        missingOffers.push({
+          ticketId: target.ticketId,
+          cityId: target.cityId,
+          slug: target.slug,
+          currency: target.currency,
+          lowestPrice: target.lowestPrice,
+          scope: target.scope,
+          offerIndex: target.offerIndex,
+          partnerId: target.partnerId || 'getyourguide',
+          offerUrl: target.offerUrl,
+          wasExpiredUrl: target.fullUrl,
+          reason: `EXPIRED_OR_INVALID (${postFlightMatch.reason})`,
         });
         continue;
       }

@@ -1990,8 +1990,8 @@
       "cityId": "london",
       "slug": "london-eye-fast",
       "currency": "EUR",
-      "lowestPrice": 44,
-      "originalPrice": 54,
+      "lowestPrice": 34,
+      "originalPrice": 43,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2003,9 +2003,9 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 44,
-          "originalPriceEur": 54,
-          "url": "",
+          "priceEur": 34,
+          "originalPriceEur": 43,
+          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2013,9 +2013,9 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 44,
-          "originalPriceEur": 54,
-          "url": "",
+          "priceEur": 34,
+          "originalPriceEur": 43,
+          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2023,9 +2023,9 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 47.5,
-          "originalPriceEur": 54,
-          "url": "",
+          "priceEur": 37.5,
+          "originalPriceEur": 43,
+          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2033,17 +2033,17 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 50,
-          "originalPriceEur": 54,
-          "url": "https://www.getyourguide.com/london-l57/the-london-eye-standard-ticket-t46529/?partner_id=JZDJSIG",
+          "priceEur": 40,
+          "originalPriceEur": 43,
+          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available",
-          "directProductUrl": "/london-l57/the-london-eye-standard-ticket-t46529/"
+          "directProductUrl": ""
         }
       ],
-      "directProductUrl": "/london-l57/the-london-eye-standard-ticket-t46529/"
+      "directProductUrl": ""
     },
     "london-tower-of-london": {
       "cityId": "london",
