@@ -28,6 +28,7 @@ import {
   AcropolisDurationSummary,
   AcropolisLiveRatesBadge,
   AcropolisPartnerComparison,
+  getAcropolisStickyCtaLabel,
   isAcropolisPrototypeTicket,
 } from './AcropolisPrototype';
 import { EN_UI, formatTemplate } from '../i18n';
@@ -2208,34 +2209,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           aria-label={ui.popular.bookTickets}
           className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
         >
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 overflow-visible">
-            <div className="min-w-0 flex-1 overflow-visible">
-              {isAcropolis ? (
-                <AcropolisLiveRatesBadge locale={locale} variant="compact" />
-              ) : (
-                <>
-                  <div className="overflow-visible text-[11px] font-semibold leading-tight text-slate-500">
-                    <SafeParenText text={ui.citiesGrid.fromPricePrefix} />
-                  </div>{' '}
-                  <div className="flex flex-wrap items-baseline gap-1.5 overflow-visible font-mono text-lg font-extrabold leading-tight text-[#0B132B] tabular-nums">
-                    <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
-                    <span className="font-sans text-xs font-semibold text-slate-600">
-                      <SafeParenText text={ui.cityDetail.perAdultUnit} />
-                    </span>
-                  </div>
-                  {displayCurrency !== partnerCurrency && (
-                    <div className="overflow-visible font-mono text-[11px] font-semibold leading-tight text-[#0F2B6B] tabular-nums">
-                      {formatPartnerAmount(
-                        startingPerAdult,
-                        partnerCurrency,
-                        Number.isInteger(startingPerAdult) ? 0 : 2
-                      )}{' '}
-                      {partnerCurrency}
-                    </div>
-                  )}
-                </>
-              )}
-            </div>
+          {isAcropolis ? (
             <button
               type="button"
               onClick={() => {
@@ -2243,14 +2217,49 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   .getElementById('ticket-options')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:px-5"
+              className="inline-flex min-h-[46px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812]"
             >
-              <Ticket className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
-                <SafeParenText text={ui.popular.bookTickets} />
-              </span>
+              <span>{getAcropolisStickyCtaLabel(locale)}</span>
             </button>
-          </div>
+          ) : (
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 overflow-visible">
+              <div className="min-w-0 flex-1 overflow-visible">
+                <div className="overflow-visible text-[11px] font-semibold leading-tight text-slate-500">
+                  <SafeParenText text={ui.citiesGrid.fromPricePrefix} />
+                </div>{' '}
+                <div className="flex flex-wrap items-baseline gap-1.5 overflow-visible font-mono text-lg font-extrabold leading-tight text-[#0B132B] tabular-nums">
+                  <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
+                  <span className="font-sans text-xs font-semibold text-slate-600">
+                    <SafeParenText text={ui.cityDetail.perAdultUnit} />
+                  </span>
+                </div>
+                {displayCurrency !== partnerCurrency && (
+                  <div className="overflow-visible font-mono text-[11px] font-semibold leading-tight text-[#0F2B6B] tabular-nums">
+                    {formatPartnerAmount(
+                      startingPerAdult,
+                      partnerCurrency,
+                      Number.isInteger(startingPerAdult) ? 0 : 2
+                    )}{' '}
+                    {partnerCurrency}
+                  </div>
+                )}
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById('ticket-options')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:px-5"
+              >
+                <Ticket className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>
+                  <SafeParenText text={ui.popular.bookTickets} />
+                </span>
+              </button>
+            </div>
+          )}
         </div>
       </main>
     );

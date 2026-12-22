@@ -3,8 +3,8 @@ import {
   CheckCircle2,
   Clock,
   ExternalLink,
-  Info,
-  ShieldCheck,
+  Headphones,
+  Lightbulb,
   Smartphone,
   Users,
 } from 'lucide-react';
@@ -26,147 +26,148 @@ export function isAcropolisPrototypeTicket(
 
 interface AcropolisPrototypeCopy {
   liveRatesBadge: string;
-  durationsHeading: string;
+  planHeading: string;
   selfGuidedLabel: string;
   selfGuidedDuration: string;
+  selfGuidedCopy: string;
   guidedLabel: string;
   guidedDuration: string;
-  officialBookingHeading: string;
+  guidedCopy: string;
+  visitorTipLabel: string;
+  visitorTipText: string;
   primaryBadge: string;
-  primaryNote: string;
   primaryCta: string;
-  transparencyNote: string;
-  pickOnceHint: string;
+  stickyCta: string;
   trustMobile: string;
-  trustOfficial: string;
   trustCancel: string;
 }
 
 const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
   en: {
     liveRatesBadge: 'Live Official Rates · Instant QR',
-    durationsHeading: 'Estimated visit times',
-    selfGuidedLabel: 'Self-guided (Skip-the-Line / Audio Guide)',
+    planHeading: 'Plan Your Visit',
+    selfGuidedLabel: 'Self-Guided / Audio Guide',
     selfGuidedDuration: '~1.5–2 hrs',
+    selfGuidedCopy: 'Skip the ticket-office queue and explore at your own pace.',
     guidedLabel: 'With Live Guide',
     guidedDuration: '~2.5–3 hrs',
-    officialBookingHeading: 'Official live tickets & guided tours',
+    guidedCopy: 'A licensed guide shares the full history and hidden stories.',
+    visitorTipLabel: 'Visitor Tip:',
+    visitorTipText:
+      'Book early morning (08:00–09:30) or late afternoon for shorter lines and softer light.',
     primaryBadge: 'Official Partner',
-    primaryNote:
-      'Direct timed-entry ticket & guided Acropolis options with real-time prices',
     primaryCta: 'View Live Rates & Availability →',
-    transparencyNote:
-      'Real-time official prices appear in the live widget below and are confirmed directly on GetYourGuide.',
-    pickOnceHint:
-      'Choose your date and guests directly on GetYourGuide checkout.',
-    trustMobile: 'Instant mobile QR ticket',
-    trustOfficial: 'Official partner checkout',
+    stickyCta: 'View Live Rates →',
+    trustMobile: 'Instant mobile QR',
     trustCancel: 'Free cancellation options',
   },
   el: {
     liveRatesBadge: 'Επίσημες Live Τιμές · Άμεσο QR',
-    durationsHeading: 'Ενδεικτική διάρκεια επίσκεψης',
-    selfGuidedLabel: 'Χωρίς ξεναγό (Skip-the-Line / Audio Guide)',
+    planHeading: 'Οργανώστε την Επίσκεψή σας',
+    selfGuidedLabel: 'Απλή Είσοδος / Audio Guide',
     selfGuidedDuration: '~1,5–2 ώρες',
-    guidedLabel: 'Με ζωντανό ξεναγό',
+    selfGuidedCopy:
+      'Μπαίνετε χωρίς ουρά στα εκδοτήρια και εξερευνείτε με τον δικό σας ρυθμό.',
+    guidedLabel: 'Με Ζωντανό Ξεναγό',
     guidedDuration: '~2,5–3 ώρες',
-    officialBookingHeading: 'Επίσημα live εισιτήρια & ξεναγήσεις',
+    guidedCopy:
+      'Αδειούχος ξεναγός σας εξηγεί όλη την ιστορία και τα μυστικά του μνημείου.',
+    visitorTipLabel: 'Χρήσιμο Tip:',
+    visitorTipText:
+      'Προτιμήστε 08:00–09:30 ή αργά το απόγευμα για λιγότερο κόσμο και καλύτερο φως.',
     primaryBadge: 'Επίσημος Συνεργάτης',
-    primaryNote:
-      'Άμεσο εισιτήριο χρονομετρημένης εισόδου & ξεναγήσεις στην Ακρόπολη με τιμές σε πραγματικό χρόνο',
-    primaryCta: 'Δείτε Live Τιμές & Διαθεσιμότητα →',
-    transparencyNote:
-      'Οι επίσημες live τιμές εμφανίζονται σε πραγματικό χρόνο στο widget παρακάτω και επιβεβαιώνονται απευθείας στο GetYourGuide.',
-    pickOnceHint:
-      'Επιλέξτε ημερομηνία και άτομα απευθείας στη σελίδα του GetYourGuide.',
-    trustMobile: 'Άμεσο εισιτήριο QR στο κινητό',
-    trustOfficial: 'Επίσημη πληρωμή συνεργάτη',
+    primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
+    stickyCta: 'Δείτε Live Τιμές →',
+    trustMobile: 'Άμεσο mobile QR',
     trustCancel: 'Επιλογές δωρεάν ακύρωσης',
   },
   es: {
     liveRatesBadge: 'Tarifas Oficiales en Vivo · QR Instantáneo',
-    durationsHeading: 'Duración estimada de la visita',
-    selfGuidedLabel: 'Sin guía (Sin colas / Audioguía)',
+    planHeading: 'Planifica tu Visita',
+    selfGuidedLabel: 'Sin guía / Audioguía',
     selfGuidedDuration: '~1,5–2 h',
+    selfGuidedCopy: 'Evita la cola de taquilla y explora a tu propio ritmo.',
     guidedLabel: 'Con guía en vivo',
     guidedDuration: '~2,5–3 h',
-    officialBookingHeading: 'Entradas oficiales y visitas guiadas en vivo',
+    guidedCopy:
+      'Un guía autorizado comparte toda la historia y los relatos ocultos.',
+    visitorTipLabel: 'Consejo:',
+    visitorTipText:
+      'Reserva a primera hora (08:00–09:30) o a última hora de la tarde para menos colas y mejor luz.',
     primaryBadge: 'Socio oficial',
-    primaryNote:
-      'Entrada con hora reservada y opciones guiadas a la Acrópolis con precios en tiempo real',
     primaryCta: 'Ver precios y disponibilidad en vivo →',
-    transparencyNote:
-      'Los precios oficiales en vivo aparecen en el widget inferior y se confirman directamente en GetYourGuide.',
-    pickOnceHint:
-      'Elige tu fecha y número de personas directamente en GetYourGuide.',
-    trustMobile: 'Entrada QR móvil al instante',
-    trustOfficial: 'Pago oficial del socio',
+    stickyCta: 'Ver tarifas en vivo →',
+    trustMobile: 'QR móvil al instante',
     trustCancel: 'Opciones con cancelación gratuita',
   },
   de: {
     liveRatesBadge: 'Offizielle Live-Preise · Sofort-QR',
-    durationsHeading: 'Geschätzte Besuchsdauer',
-    selfGuidedLabel: 'Ohne Guide (Ohne Anstehen / Audioguide)',
+    planHeading: 'Besuch planen',
+    selfGuidedLabel: 'Ohne Guide / Audioguide',
     selfGuidedDuration: '~1,5–2 Std.',
+    selfGuidedCopy:
+      'Umgehen Sie die Kassenschlange und erkunden Sie in Ihrem eigenen Tempo.',
     guidedLabel: 'Mit Live-Guide',
     guidedDuration: '~2,5–3 Std.',
-    officialBookingHeading: 'Offizielle Live-Tickets & Führungen',
+    guidedCopy:
+      'Ein lizenzierter Guide teilt die ganze Geschichte und verborgene Anekdoten.',
+    visitorTipLabel: 'Besuchertipp:',
+    visitorTipText:
+      'Buchen Sie früh morgens (08:00–09:30) oder am späten Nachmittag für kürzere Schlangen und weicheres Licht.',
     primaryBadge: 'Offizieller Partner',
-    primaryNote:
-      'Direktes Zeitfenster-Ticket & geführte Akropolis-Touren mit Echtzeitpreisen',
     primaryCta: 'Live-Preise & Verfügbarkeit ansehen →',
-    transparencyNote:
-      'Offizielle Echtzeitpreise erscheinen im Live-Widget unten und werden direkt bei GetYourGuide bestätigt.',
-    pickOnceHint:
-      'Wählen Sie Datum und Personenzahl direkt bei GetYourGuide.',
-    trustMobile: 'Sofortiges Mobile-QR-Ticket',
-    trustOfficial: 'Offizieller Partner-Checkout',
+    stickyCta: 'Live-Preise ansehen →',
+    trustMobile: 'Sofortiges Mobile-QR',
     trustCancel: 'Kostenlose Stornierungsoptionen',
   },
   fr: {
     liveRatesBadge: 'Tarifs Officiels en Direct · QR Instantané',
-    durationsHeading: 'Durée estimée de la visite',
-    selfGuidedLabel: 'Sans guide (Coupe-file / Audioguide)',
+    planHeading: 'Préparez votre visite',
+    selfGuidedLabel: 'Sans guide / Audioguide',
     selfGuidedDuration: '~1,5–2 h',
+    selfGuidedCopy:
+      'Évitez la file d’attente aux guichets et explorez à votre rythme.',
     guidedLabel: 'Avec guide en direct',
     guidedDuration: '~2,5–3 h',
-    officialBookingHeading: 'Billets officiels et visites guidées en direct',
+    guidedCopy:
+      'Un guide agréé partage toute l’histoire et les anecdotes cachées.',
+    visitorTipLabel: 'Conseil :',
+    visitorTipText:
+      'Réservez tôt le matin (08:00–09:30) ou en fin d’après-midi pour moins d’attente et une lumière plus douce.',
     primaryBadge: 'Partenaire officiel',
-    primaryNote:
-      'Billet horodaté direct et visites guidées de l’Acropole avec tarifs en temps réel',
     primaryCta: 'Voir les tarifs et disponibilités en direct →',
-    transparencyNote:
-      'Les tarifs officiels en direct s’affichent dans le widget ci-dessous et sont confirmés sur GetYourGuide.',
-    pickOnceHint:
-      'Choisissez votre date et vos participants directement sur GetYourGuide.',
-    trustMobile: 'Billet QR mobile instantané',
-    trustOfficial: 'Paiement officiel partenaire',
+    stickyCta: 'Voir les tarifs →',
+    trustMobile: 'QR mobile instantané',
     trustCancel: 'Options d’annulation gratuite',
   },
   it: {
     liveRatesBadge: 'Tariffe Ufficiali Live · QR Immediato',
-    durationsHeading: 'Durata stimata della visita',
-    selfGuidedLabel: 'Senza guida (Salta la fila / Audioguida)',
+    planHeading: 'Pianifica la visita',
+    selfGuidedLabel: 'Senza guida / Audioguida',
     selfGuidedDuration: '~1,5–2 ore',
     guidedLabel: 'Con guida dal vivo',
     guidedDuration: '~2,5–3 ore',
-    officialBookingHeading: 'Biglietti ufficiali e visite guidate live',
+    guidedCopy:
+      'Una guida abilitata racconta tutta la storia e i segreti del monumento.',
+    selfGuidedCopy:
+      'Salta la fila in biglietteria ed esplora al tuo ritmo.',
+    visitorTipLabel: 'Consiglio:',
+    visitorTipText:
+      'Prenota al mattino presto (08:00–09:30) o nel tardo pomeriggio per meno fila e luce migliore.',
     primaryBadge: 'Partner ufficiale',
-    primaryNote:
-      'Biglietto diretto a orario prestabilito e tour guidati dell’Acropoli con prezzi in tempo reale',
     primaryCta: 'Vedi prezzi e disponibilità live →',
-    transparencyNote:
-      'I prezzi ufficiali live compaiono nel widget qui sotto e vengono confermati direttamente su GetYourGuide.',
-    pickOnceHint:
-      'Seleziona data e partecipanti direttamente sul checkout di GetYourGuide.',
-    trustMobile: 'Biglietto QR mobile immediato',
-    trustOfficial: 'Checkout ufficiale del partner',
+    stickyCta: 'Vedi tariffe live →',
+    trustMobile: 'QR mobile immediato',
     trustCancel: 'Opzioni con cancellazione gratuita',
   },
 };
 
 export function getAcropolisLiveRatesBadge(locale: LocaleCode): string {
   return (ACROPOLIS_COPY[locale] ?? ACROPOLIS_COPY.en).liveRatesBadge;
+}
+
+export function getAcropolisStickyCtaLabel(locale: LocaleCode): string {
+  return (ACROPOLIS_COPY[locale] ?? ACROPOLIS_COPY.en).stickyCta;
 }
 
 export const AcropolisLiveRatesBadge: React.FC<{
@@ -248,38 +249,48 @@ export const AcropolisDurationSummary: React.FC<{
   }
 
   return (
-    <div className="rounded-2xl border border-blue-200/80 bg-blue-50/60 p-4 sm:p-5">
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-xs sm:p-5">
       <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]">
-        {copy.durationsHeading}
+        {copy.planHeading}
       </h3>
       <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-white p-3.5">
-          <Clock
+        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-3.5 sm:p-4">
+          <Headphones
             className="mt-0.5 h-5 w-5 shrink-0 text-[#0066FF]"
             aria-hidden="true"
           />
           <div className="min-w-0">
-            <div className="text-xs font-bold text-[#0F2B6B] wrap-break-word">
-              {copy.selfGuidedLabel}
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
+                {copy.selfGuidedLabel}
+              </span>
+              <span className="font-mono text-xs font-extrabold text-[#0066FF] whitespace-nowrap">
+                {copy.selfGuidedDuration}
+              </span>
             </div>
-            <div className="mt-1 font-mono text-base font-extrabold text-[#0B132B]">
-              {copy.selfGuidedDuration}
-            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {copy.selfGuidedCopy}
+            </p>
           </div>
         </div>
 
-        <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-white p-3.5">
+        <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-3.5 sm:p-4">
           <Users
             className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5A1F]"
             aria-hidden="true"
           />
           <div className="min-w-0">
-            <div className="text-xs font-bold text-[#0F2B6B] wrap-break-word">
-              {copy.guidedLabel}
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <span className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
+                {copy.guidedLabel}
+              </span>
+              <span className="font-mono text-xs font-extrabold text-[#FF5A1F] whitespace-nowrap">
+                {copy.guidedDuration}
+              </span>
             </div>
-            <div className="mt-1 font-mono text-base font-extrabold text-[#0B132B]">
-              {copy.guidedDuration}
-            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {copy.guidedCopy}
+            </p>
           </div>
         </div>
       </div>
@@ -334,80 +345,101 @@ export const AcropolisPartnerComparison: React.FC<
     `https://www.getyourguide.com${ACROPOLIS_GYG_DIRECT_PATH}?partner_id=JZDJSIG`;
 
   return (
-    <div className="space-y-5">
-      <AcropolisDurationSummary locale={locale} />
-
-      <div className="rounded-2xl border-2 border-[#0F2B6B]/20 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h3 className="font-display text-lg font-extrabold text-[#0B132B]">
-              {copy.officialBookingHeading}
-            </h3>
-            <p className="mt-0.5 text-xs font-medium text-slate-600">
-              {copy.pickOnceHint}
-            </p>
-          </div>
-          <AcropolisLiveRatesBadge locale={locale} variant="light" />
-        </div>
-
-        <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border-2 border-[#FF5A1F]/40 bg-orange-50/40 p-4 sm:flex-row sm:items-center sm:p-5">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="font-display text-lg font-extrabold text-[#0B132B]">
-                GetYourGuide
-              </span>
-              <span className="rounded-md bg-[#0F2B6B] px-2 py-0.5 text-[11px] font-bold text-white">
-                {copy.primaryBadge}
-              </span>
-            </div>
-            <p className="mt-1.5 max-w-xl text-xs font-medium leading-relaxed text-slate-700 sm:text-sm">
-              {copy.primaryNote}
-            </p>
-          </div>
-
-          <a
-            href={primaryUrl}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            onClick={() => onPrimaryClick?.(primaryUrl)}
-            className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] sm:w-auto"
-          >
-            <span>{copy.primaryCta}</span>
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
-        </div>
-
-        <p className="mt-4 flex items-start gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-medium text-slate-600">
-          <Info
-            className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#0066FF]"
+    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-3.5 sm:p-4">
+          <Headphones
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#0066FF]"
             aria-hidden="true"
           />
-          <span>{copy.transparencyNote}</span>
-        </p>
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+              <h3 className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
+                {copy.selfGuidedLabel}
+              </h3>
+              <span className="font-mono text-xs font-extrabold text-[#0066FF] whitespace-nowrap">
+                {copy.selfGuidedDuration}
+              </span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {copy.selfGuidedCopy}
+            </p>
+          </div>
+        </div>
 
-        <ul className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-3 text-[11px] font-semibold text-slate-600 sm:grid-cols-3">
-          <li className="flex items-center gap-1.5">
-            <Smartphone
-              className="h-3.5 w-3.5 shrink-0 text-[#0066FF]"
-              aria-hidden="true"
-            />
-            <span>{copy.trustMobile}</span>
-          </li>
-          <li className="flex items-center gap-1.5">
-            <ShieldCheck
-              className="h-3.5 w-3.5 shrink-0 text-[#0F2B6B]"
-              aria-hidden="true"
-            />
-            <span>{copy.trustOfficial}</span>
-          </li>
-          <li className="flex items-center gap-1.5">
-            <CheckCircle2
-              className="h-3.5 w-3.5 shrink-0 text-emerald-600"
-              aria-hidden="true"
-            />
-            <span>{copy.trustCancel}</span>
-          </li>
-        </ul>
+        <div className="flex items-start gap-3 rounded-xl border border-amber-100 bg-amber-50/70 p-3.5 sm:p-4">
+          <Users
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#FF5A1F]"
+            aria-hidden="true"
+          />
+          <div className="min-w-0 flex-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
+              <h3 className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
+                {copy.guidedLabel}
+              </h3>
+              <span className="font-mono text-xs font-extrabold text-[#FF5A1F] whitespace-nowrap">
+                {copy.guidedDuration}
+              </span>
+            </div>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {copy.guidedCopy}
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3.5 py-2.5 text-xs leading-snug text-emerald-950">
+        <Lightbulb
+          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
+          aria-hidden="true"
+        />
+        <p className="min-w-0">
+          <strong className="font-bold">{copy.visitorTipLabel}</strong>{' '}
+          {copy.visitorTipText}
+        </p>
+      </div>
+
+      <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="font-display text-base font-extrabold text-[#0B132B] sm:text-lg">
+              GetYourGuide
+            </span>
+            <span className="rounded-md bg-[#0F2B6B] px-2 py-0.5 text-[11px] font-bold text-white">
+              {copy.primaryBadge}
+            </span>
+          </div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600">
+            <span className="inline-flex items-center gap-1.5">
+              <Smartphone
+                className="h-3.5 w-3.5 shrink-0 text-[#0066FF]"
+                aria-hidden="true"
+              />
+              <span>{copy.trustMobile}</span>
+            </span>
+            <span aria-hidden="true" className="text-slate-300">
+              ·
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <CheckCircle2
+                className="h-3.5 w-3.5 shrink-0 text-emerald-600"
+                aria-hidden="true"
+              />
+              <span>{copy.trustCancel}</span>
+            </span>
+          </div>
+        </div>
+
+        <a
+          href={primaryUrl}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          onClick={() => onPrimaryClick?.(primaryUrl)}
+          className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] sm:w-auto"
+        >
+          <span>{copy.primaryCta}</span>
+          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+        </a>
       </div>
     </div>
   );
