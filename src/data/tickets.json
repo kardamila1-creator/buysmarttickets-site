@@ -2385,7 +2385,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_thames_river_cruise_1797947389749.jpg"
     },
     "london-kensington-palace": {
       "cityId": "london",
@@ -2443,7 +2444,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_kensington_palace_1797947391575.jpg"
     },
     "london-harry-potter-warner": {
       "cityId": "london",
@@ -2502,7 +2504,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/"
+      "directProductUrl": "/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/",
+      "image": "/src/assets/images/ticket_london_harry_potter_warner_1797947392055.jpg"
     },
     "london-london-explorer-pass": {
       "cityId": "london",
@@ -2558,7 +2561,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_london_explorer_pass_1797947390853.jpg"
     },
     "london-british-museum-highlights": {
       "cityId": "london",
@@ -2616,7 +2620,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_british_museum_highlights_1797947391569.jpg"
     },
     "london-buckingham-palace-state": {
       "cityId": "london",
@@ -2674,7 +2679,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_buckingham_palace_state_1797947391884.jpg"
     },
     "london-churchill-war-rooms": {
       "cityId": "london",
