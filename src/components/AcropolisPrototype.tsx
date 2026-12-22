@@ -24,7 +24,13 @@ export function isAcropolisPrototypeTicket(
   return cityId === ACROPOLIS_CITY_ID && attractionId === ACROPOLIS_ATTRACTION_ID;
 }
 
+interface AcropolisInsiderTip {
+  label: string;
+  text: string;
+}
+
 interface AcropolisPrototypeCopy {
+  categoryPill: string;
   liveRatesBadge: string;
   planHeading: string;
   selfGuidedLabel: string;
@@ -33,8 +39,8 @@ interface AcropolisPrototypeCopy {
   guidedLabel: string;
   guidedDuration: string;
   guidedCopy: string;
-  visitorTipLabel: string;
-  visitorTipText: string;
+  insiderTipsHeading: string;
+  insiderTips: AcropolisInsiderTip[];
   primaryBadge: string;
   primaryCta: string;
   stickyCta: string;
@@ -44,17 +50,31 @@ interface AcropolisPrototypeCopy {
 
 const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
   en: {
+    categoryPill: 'Skip-the-Line Monument · Instant QR',
     liveRatesBadge: 'Live Official Rates · Instant QR',
-    planHeading: 'Plan Your Visit',
+    planHeading: 'Quick Visit Guide & Insider Tips',
     selfGuidedLabel: 'Self-Guided / Audio Guide',
     selfGuidedDuration: '~1.5–2 hrs',
-    selfGuidedCopy: 'Skip the ticket-office queue and explore at your own pace.',
+    selfGuidedCopy:
+      'Skip the ticket-office line and walk around at your own pace.',
     guidedLabel: 'With Live Guide',
     guidedDuration: '~2.5–3 hrs',
-    guidedCopy: 'A licensed guide shares the full history and hidden stories.',
-    visitorTipLabel: 'Visitor Tip:',
-    visitorTipText:
-      'Book early morning (08:00–09:30) or late afternoon for shorter lines and softer light.',
+    guidedCopy: 'A licensed guide brings the history and stories to life.',
+    insiderTipsHeading: 'Pocket Insider Tips',
+    insiderTips: [
+      {
+        label: 'Best Time:',
+        text: 'Go at 08:00–09:30 or late afternoon to avoid midday crowds and heat.',
+      },
+      {
+        label: 'Entrance Tip:',
+        text: 'Use the South Slope entrance (near Acropolis metro) for shorter lines.',
+      },
+      {
+        label: 'Good to Know:',
+        text: 'Wear grippy shoes (marble is slippery) and bring ID for reduced EU youth/senior tickets.',
+      },
+    ],
     primaryBadge: 'Official Partner',
     primaryCta: 'View Live Rates & Availability →',
     stickyCta: 'View Live Rates →',
@@ -62,8 +82,9 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     trustCancel: 'Free cancellation options',
   },
   el: {
+    categoryPill: 'Μνημείο Χωρίς Ουρά · Άμεσο QR',
     liveRatesBadge: 'Επίσημες Live Τιμές · Άμεσο QR',
-    planHeading: 'Οργανώστε την Επίσκεψή σας',
+    planHeading: 'Γρήγορος Οδηγός Επίσκεψης & Χρήσιμα Tips',
     selfGuidedLabel: 'Απλή Είσοδος / Audio Guide',
     selfGuidedDuration: '~1,5–2 ώρες',
     selfGuidedCopy:
@@ -71,10 +92,22 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     guidedLabel: 'Με Ζωντανό Ξεναγό',
     guidedDuration: '~2,5–3 ώρες',
     guidedCopy:
-      'Αδειούχος ξεναγός σας εξηγεί όλη την ιστορία και τα μυστικά του μνημείου.',
-    visitorTipLabel: 'Χρήσιμο Tip:',
-    visitorTipText:
-      'Προτιμήστε 08:00–09:30 ή αργά το απόγευμα για λιγότερο κόσμο και καλύτερο φως.',
+      'Αδειούχος ξεναγός σας εξηγεί την ιστορία και τα μυστικά του μνημείου.',
+    insiderTipsHeading: 'Χρήσιμα Tips για την Επίσκεψη',
+    insiderTips: [
+      {
+        label: 'Ιδανική Ώρα:',
+        text: 'Ελάτε 08:00–09:30 ή αργά το απόγευμα για λιγότερο κόσμο και ζέστη.',
+      },
+      {
+        label: 'Καλύτερη Είσοδος:',
+        text: 'Διαλέξτε τη Νότια Κλιτύ (δίπλα στο μετρό Ακρόπολη) για πιο γρήγορη είσοδο.',
+      },
+      {
+        label: 'Να Ξέρετε:',
+        text: 'Φορέστε παπούτσια που δεν γλιστράνε (τα μάρμαρα γλιστράνε) και έχετε ταυτότητα για μειωμένα εισιτήρια ΕΕ.',
+      },
+    ],
     primaryBadge: 'Επίσημος Συνεργάτης',
     primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
     stickyCta: 'Δείτε Live Τιμές →',
@@ -82,18 +115,32 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     trustCancel: 'Επιλογές δωρεάν ακύρωσης',
   },
   es: {
+    categoryPill: 'Monumento Sin Colas · QR Instantáneo',
     liveRatesBadge: 'Tarifas Oficiales en Vivo · QR Instantáneo',
-    planHeading: 'Planifica tu Visita',
+    planHeading: 'Guía Rápida y Consejos Prácticos',
     selfGuidedLabel: 'Sin guía / Audioguía',
     selfGuidedDuration: '~1,5–2 h',
-    selfGuidedCopy: 'Evita la cola de taquilla y explora a tu propio ritmo.',
+    selfGuidedCopy:
+      'Evita la fila de la taquilla y recorre el sitio a tu aire.',
     guidedLabel: 'Con guía en vivo',
     guidedDuration: '~2,5–3 h',
     guidedCopy:
-      'Un guía autorizado comparte toda la historia y los relatos ocultos.',
-    visitorTipLabel: 'Consejo:',
-    visitorTipText:
-      'Reserva a primera hora (08:00–09:30) o a última hora de la tarde para menos colas y mejor luz.',
+      'Un guía oficial da vida a la historia y te cuenta lo que no ves a simple vista.',
+    insiderTipsHeading: 'Consejos de Bolsillo',
+    insiderTips: [
+      {
+        label: 'Mejor Hora:',
+        text: 'Ve de 08:00 a 09:30 o a última hora de la tarde para evitar el calor y la multitud.',
+      },
+      {
+        label: 'Entrada Recomendada:',
+        text: 'Entra por la Ladera Sur (junto al metro Akropoli) para hacer menos cola.',
+      },
+      {
+        label: 'Ten en Cuenta:',
+        text: 'Lleva calzado con buen agarre (el mármol resbala) y tu DNI para tarifas reducidas de la UE.',
+      },
+    ],
     primaryBadge: 'Socio oficial',
     primaryCta: 'Ver precios y disponibilidad en vivo →',
     stickyCta: 'Ver tarifas en vivo →',
@@ -101,19 +148,32 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     trustCancel: 'Opciones con cancelación gratuita',
   },
   de: {
+    categoryPill: 'Denkmal ohne Anstehen · Sofort-QR',
     liveRatesBadge: 'Offizielle Live-Preise · Sofort-QR',
-    planHeading: 'Besuch planen',
+    planHeading: 'Kurzer Besuchsguide & Insider-Tipps',
     selfGuidedLabel: 'Ohne Guide / Audioguide',
     selfGuidedDuration: '~1,5–2 Std.',
     selfGuidedCopy:
-      'Umgehen Sie die Kassenschlange und erkunden Sie in Ihrem eigenen Tempo.',
+      'Spar dir die Kassenschlange und entdecke alles in deinem eigenen Tempo.',
     guidedLabel: 'Mit Live-Guide',
     guidedDuration: '~2,5–3 Std.',
     guidedCopy:
-      'Ein lizenzierter Guide teilt die ganze Geschichte und verborgene Anekdoten.',
-    visitorTipLabel: 'Besuchertipp:',
-    visitorTipText:
-      'Buchen Sie früh morgens (08:00–09:30) oder am späten Nachmittag für kürzere Schlangen und weicheres Licht.',
+      'Ein lizenzierter Guide macht Geschichte und kleine Details lebendig.',
+    insiderTipsHeading: 'Praktische Insider-Tipps',
+    insiderTips: [
+      {
+        label: 'Beste Zeit:',
+        text: 'Komm zwischen 08:00–09:30 Uhr oder am späten Nachmittag, um Mittagshitze und Andrang zu meiden.',
+      },
+      {
+        label: 'Eingangs-Tipp:',
+        text: 'Nimm den Südhang-Eingang (nahe der Metro Akropoli) für kürzere Warteschlangen.',
+      },
+      {
+        label: 'Gut zu Wissen:',
+        text: 'Zieh rutschfeste Schuhe an (der Marmor ist glatt) und bring deinen Ausweis für EU-Ermäßigungen mit.',
+      },
+    ],
     primaryBadge: 'Offizieller Partner',
     primaryCta: 'Live-Preise & Verfügbarkeit ansehen →',
     stickyCta: 'Live-Preise ansehen →',
@@ -121,19 +181,32 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     trustCancel: 'Kostenlose Stornierungsoptionen',
   },
   fr: {
+    categoryPill: 'Monument Coupe-File · QR Instantané',
     liveRatesBadge: 'Tarifs Officiels en Direct · QR Instantané',
-    planHeading: 'Préparez votre visite',
+    planHeading: 'Guide Express & Conseils Pratiques',
     selfGuidedLabel: 'Sans guide / Audioguide',
     selfGuidedDuration: '~1,5–2 h',
     selfGuidedCopy:
-      'Évitez la file d’attente aux guichets et explorez à votre rythme.',
+      'Évitez la queue au guichet et profitez du site à votre rythme.',
     guidedLabel: 'Avec guide en direct',
     guidedDuration: '~2,5–3 h',
     guidedCopy:
-      'Un guide agréé partage toute l’histoire et les anecdotes cachées.',
-    visitorTipLabel: 'Conseil :',
-    visitorTipText:
-      'Réservez tôt le matin (08:00–09:30) ou en fin d’après-midi pour moins d’attente et une lumière plus douce.',
+      'Un guide agréé fait revivre l’histoire et les anecdotes du monument.',
+    insiderTipsHeading: 'Astuces de Visite',
+    insiderTips: [
+      {
+        label: 'Meilleur Horaire :',
+        text: 'Venez entre 08:00 et 09:30 ou en fin d’après-midi pour éviter la foule et la chaleur.',
+      },
+      {
+        label: 'Côté Entrée :',
+        text: 'Passez par le versant Sud (près du métro Akropoli) pour une file plus courte.',
+      },
+      {
+        label: 'Bon à Savoir :',
+        text: 'Prévoyez des chaussures antidérapantes (le marbre glisse) et une pièce d’identité pour les tarifs réduits UE.',
+      },
+    ],
     primaryBadge: 'Partenaire officiel',
     primaryCta: 'Voir les tarifs et disponibilités en direct →',
     stickyCta: 'Voir les tarifs →',
@@ -141,19 +214,32 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     trustCancel: 'Options d’annulation gratuite',
   },
   it: {
+    categoryPill: 'Monumento Salta-Fila · QR Immediato',
     liveRatesBadge: 'Tariffe Ufficiali Live · QR Immediato',
-    planHeading: 'Pianifica la visita',
+    planHeading: 'Guida Rapida e Consigli Pratici',
     selfGuidedLabel: 'Senza guida / Audioguida',
     selfGuidedDuration: '~1,5–2 ore',
+    selfGuidedCopy:
+      'Salta la coda in biglietteria e visita il sito con i tuoi tempi.',
     guidedLabel: 'Con guida dal vivo',
     guidedDuration: '~2,5–3 ore',
     guidedCopy:
-      'Una guida abilitata racconta tutta la storia e i segreti del monumento.',
-    selfGuidedCopy:
-      'Salta la fila in biglietteria ed esplora al tuo ritmo.',
-    visitorTipLabel: 'Consiglio:',
-    visitorTipText:
-      'Prenota al mattino presto (08:00–09:30) o nel tardo pomeriggio per meno fila e luce migliore.',
+      'Una guida abilitata racconta la storia e i dettagli nascosti del monumento.',
+    insiderTipsHeading: 'Consigli Furbi',
+    insiderTips: [
+      {
+        label: 'Orario Migliore:',
+        text: 'Vai tra le 08:00 e le 09:30 o nel tardo pomeriggio per evitare folla e caldo.',
+      },
+      {
+        label: 'Ingresso Consigliato:',
+        text: 'Usa l’ingresso del Pendio Sud (vicino alla metro Acropoli) per trovare meno fila.',
+      },
+      {
+        label: 'Buono a Sapersi:',
+        text: 'Indossa scarpe con buona suola (il marmo scivola) e porta un documento per le riduzioni UE.',
+      },
+    ],
     primaryBadge: 'Partner ufficiale',
     primaryCta: 'Vedi prezzi e disponibilità live →',
     stickyCta: 'Vedi tariffe live →',
@@ -161,6 +247,10 @@ const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
     trustCancel: 'Opzioni con cancellazione gratuita',
   },
 };
+
+export function getAcropolisCategoryPill(locale: LocaleCode): string {
+  return (ACROPOLIS_COPY[locale] ?? ACROPOLIS_COPY.en).categoryPill;
+}
 
 export function getAcropolisLiveRatesBadge(locale: LocaleCode): string {
   return (ACROPOLIS_COPY[locale] ?? ACROPOLIS_COPY.en).liveRatesBadge;
@@ -346,6 +436,10 @@ export const AcropolisPartnerComparison: React.FC<
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+      <h3 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]">
+        {copy.planHeading}
+      </h3>
+
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         <div className="flex items-start gap-3 rounded-xl border border-blue-100 bg-blue-50/70 p-3.5 sm:p-4">
           <Headphones
@@ -354,9 +448,9 @@ export const AcropolisPartnerComparison: React.FC<
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <h3 className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
+              <h4 className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
                 {copy.selfGuidedLabel}
-              </h3>
+              </h4>
               <span className="font-mono text-xs font-extrabold text-[#0066FF] whitespace-nowrap">
                 {copy.selfGuidedDuration}
               </span>
@@ -374,9 +468,9 @@ export const AcropolisPartnerComparison: React.FC<
           />
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
-              <h3 className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
+              <h4 className="text-sm font-bold text-[#0F2B6B] wrap-break-word">
                 {copy.guidedLabel}
-              </h3>
+              </h4>
               <span className="font-mono text-xs font-extrabold text-[#FF5A1F] whitespace-nowrap">
                 {copy.guidedDuration}
               </span>
@@ -388,15 +482,27 @@ export const AcropolisPartnerComparison: React.FC<
         </div>
       </div>
 
-      <div className="mt-3 flex items-start gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3.5 py-2.5 text-xs leading-snug text-emerald-950">
-        <Lightbulb
-          className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600"
-          aria-hidden="true"
-        />
-        <p className="min-w-0">
-          <strong className="font-bold">{copy.visitorTipLabel}</strong>{' '}
-          {copy.visitorTipText}
-        </p>
+      <div className="mt-3 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3.5 py-3 text-xs text-emerald-950 sm:px-4">
+        <div className="flex items-center gap-1.5 font-extrabold text-emerald-900">
+          <Lightbulb
+            className="h-4 w-4 shrink-0 text-emerald-600"
+            aria-hidden="true"
+          />
+          <span>{copy.insiderTipsHeading}</span>
+        </div>
+        <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-3">
+          {copy.insiderTips.map((tip) => (
+            <li
+              key={tip.label}
+              className="leading-snug text-emerald-950/95 wrap-break-word"
+            >
+              <strong className="font-bold text-emerald-900">
+                {tip.label}
+              </strong>{' '}
+              {tip.text}
+            </li>
+          ))}
+        </ul>
       </div>
 
       <div className="mt-4 flex flex-col gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-between sm:gap-4">

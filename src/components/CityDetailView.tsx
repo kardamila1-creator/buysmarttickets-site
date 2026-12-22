@@ -28,6 +28,7 @@ import {
   AcropolisDurationSummary,
   AcropolisLiveRatesBadge,
   AcropolisPartnerComparison,
+  getAcropolisCategoryPill,
   getAcropolisStickyCtaLabel,
   isAcropolisPrototypeTicket,
 } from './AcropolisPrototype';
@@ -2508,12 +2509,43 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 attraction.id
               );
 
+              const isAcropolisCard = isAcropolisPrototypeTicket(
+                city.id,
+                attraction.id
+              );
+
               return (
                 <article
                   key={attraction.id}
                   id={`attraction-${attraction.id}`}
-                  className="group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white p-4 transition-all hover:border-[#0066FF]/60 hover:shadow-md sm:p-5"
+                  className={`group flex h-full min-w-0 flex-col justify-between rounded-2xl border border-slate-200 bg-white transition-all hover:border-[#0066FF]/60 hover:shadow-md ${
+                    isAcropolisCard ? 'overflow-hidden p-0' : 'p-4 sm:p-5'
+                  }`}
                 >
+                  {isAcropolisCard && (
+                    <a
+                      href={attractionHref}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        openAttractionModal(attraction.id);
+                      }}
+                      className="relative block aspect-video w-full overflow-hidden bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
+                    >
+                      <LandmarkVisual city={city} className="h-full w-full" />
+                      <div
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/45 via-transparent to-slate-950/15"
+                        aria-hidden="true"
+                      />
+                      <span className="absolute left-3 top-3 inline-flex max-w-[calc(100%-1.5rem)] items-center rounded-lg border border-white/25 bg-[#0F2B6B]/85 px-2.5 py-1 text-[11px] font-bold leading-tight text-white shadow-sm backdrop-blur-xs">
+                        {getAcropolisCategoryPill(locale)}
+                      </span>
+                    </a>
+                  )}
+                  <div
+                    className={`flex min-w-0 flex-1 flex-col justify-between ${
+                      isAcropolisCard ? 'p-4 sm:p-5' : ''
+                    }`}
+                  >
                   <div className="flex min-w-0 flex-1 flex-col">
                     {/* Compact Category & Clock Duration Badge Row */}
                     <div className="flex flex-wrap items-center justify-between gap-2">
@@ -2535,7 +2567,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         </span>
                       </div>
 
-                      {!isAcropolisPrototypeTicket(city.id, attraction.id) && (
+                      {!isAcropolisCard && (
                         <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700 shrink-0">
                           <Clock
                             className="h-3.5 w-3.5 text-[#0066FF] shrink-0"
@@ -2569,7 +2601,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 wrap-break-word">
                       <SafeParenText text={attraction.description} />
                     </p>
-                    {isAcropolisPrototypeTicket(city.id, attraction.id) && (
+                    {isAcropolisCard && (
                       <AcropolisDurationSummary locale={locale} compact />
                     )}
                     {hasRaynaDubaiPromo(city.id, attraction) && (
@@ -2584,7 +2616,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   {/* Card Footer: Per-Adult Price & Action CTA */}
                   <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
-                      {isAcropolisPrototypeTicket(city.id, attraction.id) ? (
+                      {isAcropolisCard ? (
                         <AcropolisLiveRatesBadge locale={locale} variant="compact" />
                       ) : (
                         <>
@@ -2636,6 +2668,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </span>
                       <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     </a>
+                  </div>
                   </div>
                 </article>
               );
