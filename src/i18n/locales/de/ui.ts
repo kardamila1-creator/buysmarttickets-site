@@ -353,7 +353,7 @@ export const DE_UI: LocaleUi = {
     convertCurrencyAria: 'Gesamtpreis für {title} umrechnen',
     approxPrefix: 'Ca.',
     currencyDisclaimer:
-      'Unverbindlicher Richtpreis (Live-EZB-Kurs) · Der Endpreis wird beim Partner bestätigt und kann je nach Saison, Verfügbarkeit, Eintrittszeit, Option oder lokalen Steuern variieren.',
+      'Richtpreis (EZB-Kurs) · Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
     directPartnerCheckout: 'Direkter Partner-Checkout:',
     paymentMethods: {
       card: 'Karte',
@@ -367,7 +367,7 @@ export const DE_UI: LocaleUi = {
     continueToPayment: 'Weiter zum Offiziellen Partner-Checkout →',
     priceFromLabel: 'Richtpreis ab',
     finalPricePartnerNote:
-      'Der Endpreis wird beim Partner bestätigt und kann je nach Saison, Verfügbarkeit, Eintrittszeit, Option oder lokalen Steuern variieren.',
+      'Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
     yourTicketHeading: 'IHR TICKET',
     yourTicketGuide:
       'Ihr ausgewähltes Ticket erscheint auf der Partnerseite GANZ OBEN – Datum & Personen sind bereits vorausgefüllt.',

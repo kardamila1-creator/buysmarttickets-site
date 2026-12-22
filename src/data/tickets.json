@@ -37,8 +37,8 @@
       "cityId": "athens",
       "slug": "acropolis-parthenon",
       "currency": "EUR",
-      "lowestPrice": 20,
-      "originalPrice": 20,
+      "lowestPrice": 30,
+      "originalPrice": 30,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -50,8 +50,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 20,
-          "originalPriceEur": 20,
+          "priceEur": 30,
+          "originalPriceEur": 30,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -60,8 +60,8 @@
         },
         {
           "partnerId": "cliomuse",
-          "priceEur": 20,
-          "originalPriceEur": 20,
+          "priceEur": 30,
+          "originalPriceEur": 30,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -70,8 +70,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 20,
-          "originalPriceEur": 20,
+          "priceEur": 30,
+          "originalPriceEur": 30,
           "url": "https://www.getyourguide.com/athens-l91/athens-acropolis-skip-the-line-entry-ticket-t331161/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -81,8 +81,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 20,
-          "originalPriceEur": 20,
+          "priceEur": 30,
+          "originalPriceEur": 30,
           "url": "https://www.viator.com/searchResults/all?text=Acropolis+%26+Parthenon+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
@@ -97,8 +97,8 @@
       "cityId": "athens",
       "slug": "acropolis-museum",
       "currency": "EUR",
-      "lowestPrice": 18,
-      "originalPrice": 22,
+      "lowestPrice": 26,
+      "originalPrice": 32,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -110,8 +110,8 @@
       "offers": [
         {
           "partnerId": "musement",
-          "priceEur": 18,
-          "originalPriceEur": 22,
+          "priceEur": 26,
+          "originalPriceEur": 32,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -121,8 +121,8 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 18,
-          "originalPriceEur": 22,
+          "priceEur": 26,
+          "originalPriceEur": 32,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -132,8 +132,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 21.5,
-          "originalPriceEur": 22,
+          "priceEur": 29.5,
+          "originalPriceEur": 32,
           "url": "https://www.getyourguide.com/athens-l91/skip-the-line-acropolis-museum-entry-ticket-t450179/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -143,8 +143,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 24,
-          "originalPriceEur": 22,
+          "priceEur": 32,
+          "originalPriceEur": 32,
           "url": "https://www.klook.com/search/result/?query=Acropolis+Museum+Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -159,8 +159,8 @@
       "cityId": "athens",
       "slug": "ancient-agora",
       "currency": "EUR",
-      "lowestPrice": 14,
-      "originalPrice": 18,
+      "lowestPrice": 20,
+      "originalPrice": 25,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -170,8 +170,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 14,
-          "originalPriceEur": 18,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -180,8 +180,8 @@
         },
         {
           "partnerId": "cliomuse",
-          "priceEur": 14,
-          "originalPriceEur": 18,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -190,8 +190,8 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 17.5,
-          "originalPriceEur": 18,
+          "priceEur": 23.5,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -201,8 +201,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 20,
-          "originalPriceEur": 18,
+          "priceEur": 26,
+          "originalPriceEur": 25,
           "url": "https://www.viator.com/searchResults/all?text=Ancient+Agora+%26+Temple+of+Hephaestus+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
@@ -211,8 +211,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 14,
-          "originalPriceEur": 18,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "directProductUrl": "",
           "skipTheLine": true,
@@ -228,8 +228,8 @@
       "cityId": "athens",
       "slug": "national-archaeological-museum",
       "currency": "EUR",
-      "lowestPrice": 15,
-      "originalPrice": 19,
+      "lowestPrice": 20,
+      "originalPrice": 25,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "20:00",
@@ -239,8 +239,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 15,
-          "originalPriceEur": 19,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -249,8 +249,8 @@
         },
         {
           "partnerId": "musement",
-          "priceEur": 15,
-          "originalPriceEur": 19,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -260,8 +260,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 18.5,
-          "originalPriceEur": 19,
+          "priceEur": 23.5,
+          "originalPriceEur": 25,
           "url": "https://www.getyourguide.com/athens-l91/athens-national-archaeological-museum-ticket-audio-guide-t402009/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -271,8 +271,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 21,
-          "originalPriceEur": 19,
+          "priceEur": 26,
+          "originalPriceEur": 25,
           "url": "https://www.klook.com/search/result/?query=National+Archaeological+Museum+of+Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -280,14 +280,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/athens-l91/athens-national-archaeological-museum-ticket-audio-guide-t402009/"
+      "directProductUrl": "/athens-l91/athens-national-archaeological-museum-ticket-audio-guide-t402009/",
+      "image": "/src/assets/images/ticket_athens_national_archaeological_museum_1797941934979.jpg"
     },
     "athens-temple-of-zeus": {
       "cityId": "athens",
       "slug": "temple-of-zeus",
       "currency": "EUR",
-      "lowestPrice": 11,
-      "originalPrice": 14,
+      "lowestPrice": 20,
+      "originalPrice": 25,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -297,8 +298,8 @@
       "offers": [
         {
           "partnerId": "civitatis",
-          "priceEur": 11,
-          "originalPriceEur": 14,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -308,8 +309,8 @@
         },
         {
           "partnerId": "cliomuse",
-          "priceEur": 11,
-          "originalPriceEur": 14,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -318,8 +319,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 14.5,
-          "originalPriceEur": 14,
+          "priceEur": 23.5,
+          "originalPriceEur": 25,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -328,8 +329,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 17,
-          "originalPriceEur": 14,
+          "priceEur": 26,
+          "originalPriceEur": 25,
           "url": "https://www.viator.com/searchResults/all?text=Temple+of+Olympian+Zeus+%26+Hadrian%E2%80%99s+Arch+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
@@ -338,8 +339,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 11,
-          "originalPriceEur": 14,
+          "priceEur": 20,
+          "originalPriceEur": 25,
           "url": "https://www.getyourguide.com/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/?partner_id=JZDJSIG",
           "directProductUrl": "/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/",
           "skipTheLine": true,
@@ -348,14 +349,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/"
+      "directProductUrl": "/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/",
+      "image": "/src/assets/images/ticket_athens_temple_of_zeus_1797941934007.jpg"
     },
     "athens-cape-sounion-sunset": {
       "cityId": "athens",
       "slug": "cape-sounion-sunset",
       "currency": "EUR",
-      "lowestPrice": 39,
-      "originalPrice": 48,
+      "lowestPrice": 19,
+      "originalPrice": 23,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -367,8 +369,8 @@
       "offers": [
         {
           "partnerId": "civitatis",
-          "priceEur": 39,
-          "originalPriceEur": 48,
+          "priceEur": 19,
+          "originalPriceEur": 23,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -378,8 +380,8 @@
         },
         {
           "partnerId": "keytours",
-          "priceEur": 39,
-          "originalPriceEur": 48,
+          "priceEur": 19,
+          "originalPriceEur": 23,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -388,8 +390,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 42.5,
-          "originalPriceEur": 48,
+          "priceEur": 22.5,
+          "originalPriceEur": 23,
           "url": "https://www.viator.com/searchResults/all?text=Cape+Sounion+%26+Temple+of+Poseidon+Sunset+Tour+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -398,8 +400,8 @@
         },
         {
           "partnerId": "bigbus",
-          "priceEur": 45,
-          "originalPriceEur": 48,
+          "priceEur": 25,
+          "originalPriceEur": 23,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -408,8 +410,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 39,
-          "originalPriceEur": 48,
+          "priceEur": 19,
+          "originalPriceEur": 23,
           "url": "https://www.getyourguide.com/athens-l91/athens-temple-of-poseidon-and-cape-sounion-sunset-tour-t206961/?partner_id=JZDJSIG",
           "directProductUrl": "/athens-l91/athens-temple-of-poseidon-and-cape-sounion-sunset-tour-t206961/",
           "skipTheLine": true,
@@ -478,14 +480,15 @@
           "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         }
       ],
-      "directProductUrl": "/athens-l91/athens-private-tour-with-panathenaic-stadium-entry-t1133950/"
+      "directProductUrl": "/athens-l91/athens-private-tour-with-panathenaic-stadium-entry-t1133950/",
+      "image": "/src/assets/images/ticket_athens_panathenaic_stadium_1797941937723.jpg"
     },
     "athens-benaki-museum": {
       "cityId": "athens",
       "slug": "benaki-museum",
       "currency": "EUR",
-      "lowestPrice": 19,
-      "originalPrice": 24,
+      "lowestPrice": 12,
+      "originalPrice": 15,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -516,8 +519,8 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 19,
-          "originalPriceEur": 24,
+          "priceEur": 12,
+          "originalPriceEur": 15,
           "url": "",
           "directProductUrl": "https://benaki.org/",
           "skipTheLine": true,
@@ -527,8 +530,8 @@
         },
         {
           "partnerId": "musement",
-          "priceEur": 19,
-          "originalPriceEur": 24,
+          "priceEur": 12,
+          "originalPriceEur": 15,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -538,8 +541,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 19,
-          "originalPriceEur": 24,
+          "priceEur": 12,
+          "originalPriceEur": 15,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -548,8 +551,8 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 21,
-          "originalPriceEur": 24,
+          "priceEur": 14,
+          "originalPriceEur": 15,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -559,8 +562,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 24,
-          "originalPriceEur": 24,
+          "priceEur": 17,
+          "originalPriceEur": 15,
           "url": "https://www.klook.com/search/result/?query=Benaki+Museum+of+Greek+Culture+Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -568,14 +571,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "https://benaki.org/"
+      "directProductUrl": "https://benaki.org/",
+      "image": "/src/assets/images/ticket_athens_benaki_museum_1797941936881.jpg"
     },
     "athens-athens-food-walk": {
       "cityId": "athens",
       "slug": "athens-food-walk",
       "currency": "EUR",
-      "lowestPrice": 44,
-      "originalPrice": 54,
+      "lowestPrice": 35,
+      "originalPrice": 43,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -587,8 +591,8 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 44,
-          "originalPriceEur": 54,
+          "priceEur": 35,
+          "originalPriceEur": 43,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -598,8 +602,8 @@
         },
         {
           "partnerId": "keytours",
-          "priceEur": 44,
-          "originalPriceEur": 54,
+          "priceEur": 35,
+          "originalPriceEur": 43,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -608,8 +612,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 47.5,
-          "originalPriceEur": 54,
+          "priceEur": 38.5,
+          "originalPriceEur": 43,
           "url": "https://www.viator.com/searchResults/all?text=Athens+Street+Food+%26+Market+Tasting+Walk&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -618,8 +622,8 @@
         },
         {
           "partnerId": "fever",
-          "priceEur": 50,
-          "originalPriceEur": 54,
+          "priceEur": 41,
+          "originalPriceEur": 43,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -627,14 +631,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_food_walk_1797941936508.jpg"
     },
     "athens-delphi-day-trip": {
       "cityId": "athens",
       "slug": "delphi-day-trip",
       "currency": "EUR",
-      "lowestPrice": 68,
-      "originalPrice": 82,
+      "lowestPrice": 26,
+      "originalPrice": 31,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -646,8 +651,8 @@
       "offers": [
         {
           "partnerId": "civitatis",
-          "priceEur": 68,
-          "originalPriceEur": 82,
+          "priceEur": 26,
+          "originalPriceEur": 31,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -657,8 +662,8 @@
         },
         {
           "partnerId": "keytours",
-          "priceEur": 68,
-          "originalPriceEur": 82,
+          "priceEur": 26,
+          "originalPriceEur": 31,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -667,8 +672,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 71.5,
-          "originalPriceEur": 82,
+          "priceEur": 29.5,
+          "originalPriceEur": 31,
           "url": "https://www.viator.com/searchResults/all?text=Delphi+Archaeological+Site+%26+Museum+Day+Trip+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -677,8 +682,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 74,
-          "originalPriceEur": 82,
+          "priceEur": 32,
+          "originalPriceEur": 31,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -745,7 +750,8 @@
           "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_combo_pass_1797941938268.jpg"
     },
     "athens-cycladic-art-museum": {
       "cityId": "athens",
@@ -809,8 +815,8 @@
       "cityId": "athens",
       "slug": "byzantine-christian-museum",
       "currency": "EUR",
-      "lowestPrice": 10,
-      "originalPrice": 13,
+      "lowestPrice": 8,
+      "originalPrice": 10,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -820,8 +826,8 @@
       "offers": [
         {
           "partnerId": "musement",
-          "priceEur": 10,
-          "originalPriceEur": 13,
+          "priceEur": 8,
+          "originalPriceEur": 10,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -831,8 +837,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 10,
-          "originalPriceEur": 13,
+          "priceEur": 8,
+          "originalPriceEur": 10,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -841,8 +847,8 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 13.5,
-          "originalPriceEur": 13,
+          "priceEur": 11.5,
+          "originalPriceEur": 10,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -852,8 +858,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 16,
-          "originalPriceEur": 13,
+          "priceEur": 14,
+          "originalPriceEur": 10,
           "url": "https://www.viator.com/searchResults/all?text=Byzantine+%26+Christian+Museum+of+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
@@ -867,8 +873,8 @@
       "cityId": "athens",
       "slug": "kerameikos-cemetery",
       "currency": "EUR",
-      "lowestPrice": 9,
-      "originalPrice": 12,
+      "lowestPrice": 10,
+      "originalPrice": 13,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -878,8 +884,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 9,
-          "originalPriceEur": 12,
+          "priceEur": 10,
+          "originalPriceEur": 13,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -888,8 +894,8 @@
         },
         {
           "partnerId": "cliomuse",
-          "priceEur": 9,
-          "originalPriceEur": 12,
+          "priceEur": 10,
+          "originalPriceEur": 13,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -898,8 +904,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 12.5,
-          "originalPriceEur": 12,
+          "priceEur": 13.5,
+          "originalPriceEur": 13,
           "url": "https://www.getyourguide.com/s/?q=Kerameikos+Ancient+Cemetery+%26+Museum+Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -909,8 +915,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 15,
-          "originalPriceEur": 12,
+          "priceEur": 16,
+          "originalPriceEur": 13,
           "url": "https://www.klook.com/search/result/?query=Kerameikos+Ancient+Cemetery+%26+Museum+Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -924,8 +930,8 @@
       "cityId": "athens",
       "slug": "saronic-three-islands",
       "currency": "EUR",
-      "lowestPrice": 98,
-      "originalPrice": 125,
+      "lowestPrice": 113,
+      "originalPrice": 141,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -937,8 +943,8 @@
       "offers": [
         {
           "partnerId": "viator",
-          "priceEur": 98,
-          "originalPriceEur": 125,
+          "priceEur": 113,
+          "originalPriceEur": 141,
           "url": "https://www.viator.com/searchResults/all?text=Hydra%2C+Poros+%26+Aegina+Day+Cruise+%2B+Lunch+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -947,8 +953,8 @@
         },
         {
           "partnerId": "keytours",
-          "priceEur": 98,
-          "originalPriceEur": 125,
+          "priceEur": 113,
+          "originalPriceEur": 141,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -957,8 +963,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 101.5,
-          "originalPriceEur": 125,
+          "priceEur": 116.5,
+          "originalPriceEur": 141,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -968,8 +974,8 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 104,
-          "originalPriceEur": 125,
+          "priceEur": 119,
+          "originalPriceEur": 141,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -985,8 +991,8 @@
       "cityId": "athens",
       "slug": "lycabettus-cable-car",
       "currency": "EUR",
-      "lowestPrice": 22,
-      "originalPrice": 28,
+      "lowestPrice": 15,
+      "originalPrice": 19,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -998,8 +1004,8 @@
       "offers": [
         {
           "partnerId": "civitatis",
-          "priceEur": 22,
-          "originalPriceEur": 28,
+          "priceEur": 15,
+          "originalPriceEur": 19,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -1009,8 +1015,8 @@
         },
         {
           "partnerId": "keytours",
-          "priceEur": 22,
-          "originalPriceEur": 28,
+          "priceEur": 15,
+          "originalPriceEur": 19,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -1019,8 +1025,8 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 25.5,
-          "originalPriceEur": 28,
+          "priceEur": 18.5,
+          "originalPriceEur": 19,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -1030,8 +1036,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 28,
-          "originalPriceEur": 28,
+          "priceEur": 21,
+          "originalPriceEur": 19,
           "url": "https://www.viator.com/searchResults/all?text=Mount+Lycabettus+Evening+Walk+%26+Acropolis+View+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,

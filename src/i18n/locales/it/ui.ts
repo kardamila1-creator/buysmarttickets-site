@@ -353,7 +353,7 @@ export const IT_UI: LocaleUi = {
     convertCurrencyAria: 'Converti valuta del totale per {title}',
     approxPrefix: 'Circa',
     currencyDisclaimer:
-      'Prezzo iniziale indicativo (tasso BCE live) · Il prezzo finale viene confermato dal partner e può variare per stagione, disponibilità, orario, opzione o tasse locali.',
+      'Prezzo indicativo (tasso BCE) · Tariffa finale confermata dal partner in base a data, disponibilità e opzione.',
     directPartnerCheckout: 'Checkout Diretto Partner:',
     paymentMethods: {
       card: 'Carta',
@@ -367,7 +367,7 @@ export const IT_UI: LocaleUi = {
     continueToPayment: 'Continua al Checkout Ufficiale del Partner →',
     priceFromLabel: 'Indicativo da',
     finalPricePartnerNote:
-      'Il prezzo finale viene confermato dal partner e può variare per stagione, disponibilità, orario, opzione o tasse locali.',
+      'Tariffa finale confermata dal partner in base a data, disponibilità e opzione.',
     yourTicketHeading: 'IL TUO BIGLIETTO',
     yourTicketGuide:
       'Il tuo biglietto selezionato appare PER PRIMO in alto nella pagina del partner — con data e partecipanti già impostati.',

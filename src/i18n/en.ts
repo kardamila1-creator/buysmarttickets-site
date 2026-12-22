@@ -278,7 +278,7 @@ export const EN_UI: LocaleUi = {
     convertCurrencyAria: 'Convert total price currency for {title}',
     approxPrefix: 'Approx.',
     currencyDisclaimer:
-      "Indicative starting price (live ECB rate) · Final price is confirmed on the partner's checkout and may vary by season, availability, entry time, ticket option, or local taxes.",
+      'Indicative price (ECB rate) · Final rate confirmed on partner checkout by date, availability & option.',
     directPartnerCheckout: 'Direct Partner Checkout:',
     paymentMethods: {
       card: 'Card',
@@ -292,7 +292,7 @@ export const EN_UI: LocaleUi = {
     continueToPayment: 'Continue to Official Partner Checkout →',
     priceFromLabel: 'Indicative from',
     finalPricePartnerNote:
-      "Final price is confirmed on the partner's checkout and may vary by season, availability, entry time, ticket option, or local taxes.",
+      'Final rate confirmed on partner checkout by date, availability & option.',
     yourTicketHeading: 'YOUR TICKET',
     yourTicketGuide:
       'Your selected ticket appears FIRST at the top of the partner page — with your date & guests already filled in.',

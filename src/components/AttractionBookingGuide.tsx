@@ -94,7 +94,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     insiderTipsHeading: 'Pocket Insider Tips',
     indicativeFromPrefix: 'Indicative from',
     indicativeDisclaimer:
-      "Indicative starting price (live ECB rate) · Final price is confirmed on the partner's checkout and may vary by season, availability, entry time, ticket option, or local taxes.",
+      "Indicative price (ECB rate) · Final rate confirmed on partner checkout by date, availability & option.",
     primaryBadge: 'Official Partner',
     primaryCta: 'View Live Rates & Availability →',
     stickyCta: 'View Live Rates →',
@@ -208,7 +208,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     insiderTipsHeading: 'Χρήσιμα Tips για την Επίσκεψη',
     indicativeFromPrefix: 'Ενδεικτικά από',
     indicativeDisclaimer:
-      'Ενδεικτική τιμή εκκίνησης (με ζωντανή ισοτιμία ΕΚΤ) · Η τελική τιμή επιβεβαιώνεται στον συνεργάτη και ενδέχεται να διαφέρει ανάλογα με την εποχικότητα, τη διαθεσιμότητα, την ώρα εισόδου, το πακέτο ή τυχόν φόρους.',
+      'Ενδεικτική τιμή (ισοτιμία ΕΚΤ) · Η τελική τιμή επιβεβαιώνεται στον συνεργάτη ανάλογα με ημερομηνία, διαθεσιμότητα & πακέτο.',
     primaryBadge: 'Επίσημος Συνεργάτης',
     primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
     stickyCta: 'Δείτε Live Τιμές →',
@@ -322,7 +322,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     insiderTipsHeading: 'Consejos de Bolsillo',
     indicativeFromPrefix: 'Orientativo desde',
     indicativeDisclaimer:
-      'Precio inicial orientativo (tipo BCE en vivo) · El precio final se confirma en el pago del socio y puede variar según temporada, disponibilidad, horario, opción o impuestos locales.',
+      'Precio orientativo (tasa BCE) · Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
     primaryBadge: 'Socio Oficial',
     primaryCta: 'Ver Precios y Disponibilidad en Vivo →',
     stickyCta: 'Ver Tarifas Live →',
@@ -436,7 +436,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     insiderTipsHeading: 'Praktische Insider-Tipps',
     indicativeFromPrefix: 'Richtpreis ab',
     indicativeDisclaimer:
-      'Unverbindlicher Richtpreis (Live-EZB-Kurs) · Der Endpreis wird beim Partner bestätigt und kann je nach Saison, Verfügbarkeit, Eintrittszeit, Option oder lokalen Steuern variieren.',
+      'Richtpreis (EZB-Kurs) · Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
     primaryBadge: 'Offizieller Partner',
     primaryCta: 'Live-Preise & Verfügbarkeit prüfen →',
     stickyCta: 'Live-Preise ansehen →',
@@ -550,7 +550,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     insiderTipsHeading: 'Astuces de Visite',
     indicativeFromPrefix: 'Indicatif dès',
     indicativeDisclaimer:
-      'Tarif indicatif de départ (taux BCE en direct) · Le prix final est confirmé chez le partenaire et peut varier selon la saison, la disponibilité, l’horaire, l’option ou les taxes locales.',
+      "Prix indicatif (taux BCE) · Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
     primaryBadge: 'Partenaire Officiel',
     primaryCta: 'Voir Tarifs & Disponibilités en Direct →',
     stickyCta: 'Voir les Tarifs →',
@@ -664,7 +664,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     insiderTipsHeading: 'Consigli Furbi',
     indicativeFromPrefix: 'Indicativo da',
     indicativeDisclaimer:
-      'Prezzo iniziale indicativo (tasso BCE live) · Il prezzo finale viene confermato dal partner e può variare per stagione, disponibilità, orario, opzione o tasse locali.',
+      'Prezzo indicativo (tasso BCE) · Tariffa finale confermata dal partner in base a data, disponibilità e opzione.',
     primaryBadge: 'Partner Ufficiale',
     primaryCta: 'Verifica Prezzi e Disponibilità Live →',
     stickyCta: 'Vedi Tariffe Live →',
@@ -1204,7 +1204,7 @@ export const IndicativePriceDisplay: React.FC<IndicativePriceDisplayProps> = ({
             </span>
           )}
         </div>
-        <p className="mt-1.5 max-w-xl text-[11px] leading-snug text-slate-500">
+        <p className="mt-1.5 max-w-md text-xs leading-snug text-slate-500">
           {copy.indicativeDisclaimer}
         </p>
       </div>

@@ -353,7 +353,7 @@ export const FR_UI: LocaleUi = {
     convertCurrencyAria: 'Convertir le total pour {title}',
     approxPrefix: 'Env.',
     currencyDisclaimer:
-      'Tarif indicatif de départ (taux BCE en direct) · Le prix final est confirmé chez le partenaire et peut varier selon la saison, la disponibilité, l’horaire, l’option ou les taxes locales.',
+      "Prix indicatif (taux BCE) · Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
     directPartnerCheckout: 'Paiement Partenaire Direct :',
     paymentMethods: {
       card: 'Carte',
@@ -367,7 +367,7 @@ export const FR_UI: LocaleUi = {
     continueToPayment: 'Continuer vers le Paiement Partenaire Officiel →',
     priceFromLabel: 'Indicatif dès',
     finalPricePartnerNote:
-      'Le prix final est confirmé chez le partenaire et peut varier selon la saison, la disponibilité, l’horaire, l’option ou les taxes locales.',
+      "Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
     yourTicketHeading: 'VOTRE BILLET',
     yourTicketGuide:
       'Votre billet sélectionné apparaît EN PREMIER en haut de la page partenaire — avec date et participants déjà remplis.',

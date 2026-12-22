@@ -354,7 +354,7 @@ export const ES_UI: LocaleUi = {
     convertCurrencyAria: 'Cambiar moneda estimada para {title}',
     approxPrefix: 'Aprox.',
     currencyDisclaimer:
-      'Precio inicial orientativo (tipo BCE en vivo) · El precio final se confirma en el pago del socio y puede variar según temporada, disponibilidad, horario, opción o impuestos locales.',
+      'Precio orientativo (tasa BCE) · Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
     directPartnerCheckout: 'Pago Directo en Socio Oficial:',
     paymentMethods: {
       card: 'Tarjeta',
@@ -368,7 +368,7 @@ export const ES_UI: LocaleUi = {
     continueToPayment: 'Continuar al Pago Oficial del Socio →',
     priceFromLabel: 'Orientativo desde',
     finalPricePartnerNote:
-      'El precio final se confirma en el pago del socio y puede variar según temporada, disponibilidad, horario, opción o impuestos locales.',
+      'Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
     yourTicketHeading: 'TU ENTRADA',
     yourTicketGuide:
       'Tu entrada seleccionada aparece PRIMERA en la parte superior de la página del socio — con fecha y personas ya listas.',
