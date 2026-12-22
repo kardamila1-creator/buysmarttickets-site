@@ -686,7 +686,7 @@ export function App() {
           <section className="relative overflow-hidden bg-[#0055E6] text-white">
             <div className="absolute inset-0">
               <img
-                src="/src/assets/images/hero_europe_travel_1796381221040.jpg"
+                src="/src/assets/images/hero_europe_travel_1796381221040.webp"
                 alt=""
                 aria-hidden="true"
                 referrerPolicy="no-referrer"
@@ -1124,6 +1124,7 @@ export function App() {
                         src={attraction.image}
                         alt={shortName}
                         loading="lazy"
+                        decoding="async"
                         referrerPolicy="no-referrer"
                         className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                       />

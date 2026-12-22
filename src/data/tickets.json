@@ -91,7 +91,7 @@
         }
       ],
       "directProductUrl": "/athens-l91/athens-acropolis-skip-the-line-entry-ticket-t331161/",
-      "image": "/src/assets/images/ticket_athens_acropolis_parthenon_1797939799424.jpg"
+      "image": "/src/assets/images/ticket_athens_acropolis_parthenon_1797939799424.webp"
     },
     "athens-acropolis-museum": {
       "cityId": "athens",
@@ -152,7 +152,7 @@
         }
       ],
       "directProductUrl": "/athens-l91/skip-the-line-acropolis-museum-entry-ticket-t450179/",
-      "image": "/src/assets/images/ticket_athens_acropolis_museum_1797939799825.jpg"
+      "image": "/src/assets/images/ticket_athens_acropolis_museum_1797939799825.webp"
     },
     "athens-ancient-agora": {
       "cityId": "athens",
@@ -220,7 +220,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_ancient_agora_1797939800930.jpg"
+      "image": "/src/assets/images/ticket_athens_ancient_agora_1797939800930.webp"
     },
     "athens-national-archaeological-museum": {
       "cityId": "athens",
@@ -278,7 +278,7 @@
         }
       ],
       "directProductUrl": "/athens-l91/athens-national-archaeological-museum-ticket-audio-guide-t402009/",
-      "image": "/src/assets/images/ticket_athens_national_archaeological_museum_1797941934979.jpg"
+      "image": "/src/assets/images/ticket_athens_national_archaeological_museum_1797941934979.webp"
     },
     "athens-temple-of-zeus": {
       "cityId": "athens",
@@ -346,7 +346,7 @@
         }
       ],
       "directProductUrl": "/athens-l91/athens-temple-of-olympian-zeus-entrance-ticket-t792344/",
-      "image": "/src/assets/images/ticket_athens_temple_of_zeus_1797941934007.jpg"
+      "image": "/src/assets/images/ticket_athens_temple_of_zeus_1797941934007.webp"
     },
     "athens-cape-sounion-sunset": {
       "cityId": "athens",
@@ -416,7 +416,7 @@
         }
       ],
       "directProductUrl": "/athens-l91/athens-temple-of-poseidon-and-cape-sounion-sunset-tour-t206961/",
-      "image": "/src/assets/images/ticket_athens_cape_sounion_sunset_1797939800247.jpg"
+      "image": "/src/assets/images/ticket_athens_cape_sounion_sunset_1797939800247.webp"
     },
     "athens-panathenaic-stadium": {
       "cityId": "athens",
@@ -475,7 +475,7 @@
         }
       ],
       "directProductUrl": "/athens-l91/athens-private-tour-with-panathenaic-stadium-entry-t1133950/",
-      "image": "/src/assets/images/ticket_athens_panathenaic_stadium_1797941937723.jpg"
+      "image": "/src/assets/images/ticket_athens_panathenaic_stadium_1797941937723.webp"
     },
     "athens-benaki-museum": {
       "cityId": "athens",
@@ -564,7 +564,7 @@
         }
       ],
       "directProductUrl": "https://benaki.org/",
-      "image": "/src/assets/images/ticket_athens_benaki_museum_1797941936881.jpg"
+      "image": "/src/assets/images/ticket_athens_benaki_museum_1797941936881.webp"
     },
     "athens-athens-food-walk": {
       "cityId": "athens",
@@ -624,7 +624,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_food_walk_1797941936508.jpg"
+      "image": "/src/assets/images/ticket_athens_food_walk_1797941936508.webp"
     },
     "athens-delphi-day-trip": {
       "cityId": "athens",
@@ -684,7 +684,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_delphi_day_trip_1797939800891.jpg"
+      "image": "/src/assets/images/ticket_athens_delphi_day_trip_1797939800891.webp"
     },
     "athens-athens-combo-pass": {
       "cityId": "athens",
@@ -741,7 +741,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_combo_pass_1797941938268.jpg"
+      "image": "/src/assets/images/ticket_athens_combo_pass_1797941938268.webp"
     },
     "athens-cycladic-art-museum": {
       "cityId": "athens",
@@ -799,7 +799,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_cycladic_art_museum_1797942418662.jpg"
+      "image": "/src/assets/images/ticket_athens_cycladic_art_museum_1797942418662.webp"
     },
     "athens-epidaurus-mycenae-nafplio": {
       "cityId": "athens",
@@ -848,7 +848,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_epidaurus_1797946274764.jpg"
+      "image": "/src/assets/images/ticket_athens_epidaurus_1797946274764.webp"
     },
     "athens-meteora-monasteries-day-trip": {
       "cityId": "athens",
@@ -897,7 +897,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_meteora_1797946273445.jpg"
+      "image": "/src/assets/images/ticket_athens_meteora_1797946273445.webp"
     },
     "athens-saronic-three-islands": {
       "cityId": "athens",
@@ -957,7 +957,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_saronic_three_islands_1797939799442.jpg"
+      "image": "/src/assets/images/ticket_athens_saronic_three_islands_1797939799442.webp"
     },
     "athens-lycabettus-cable-car": {
       "cityId": "athens",
@@ -1016,7 +1016,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_lycabettus_cable_car_1797942418674.jpg"
+      "image": "/src/assets/images/ticket_athens_lycabettus_cable_car_1797942418674.webp"
     },
     "istanbul-hagia-sophia-skip": {
       "cityId": "istanbul",
@@ -1957,8 +1957,8 @@
       "cityId": "london",
       "slug": "london-eye-fast",
       "currency": "EUR",
-      "lowestPrice": 34,
-      "originalPrice": 43,
+      "lowestPrice": 35,
+      "originalPrice": 44,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -1970,8 +1970,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 34,
-          "originalPriceEur": 43,
+          "priceEur": 35,
+          "originalPriceEur": 44,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -1980,8 +1980,8 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 34,
-          "originalPriceEur": 43,
+          "priceEur": 35,
+          "originalPriceEur": 44,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -1990,8 +1990,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 37.5,
-          "originalPriceEur": 43,
+          "priceEur": 38.5,
+          "originalPriceEur": 44,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2000,24 +2000,24 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 40,
-          "originalPriceEur": 43,
+          "priceEur": 41,
+          "originalPriceEur": 44,
           "url": "https://www.getyourguide.com/s/?q=London+Eye+Fast-Track+Boarding+Pass+London&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
+          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_london_eye_fast_1797946904845.webp"
     },
     "london-tower-of-london": {
       "cityId": "london",
       "slug": "tower-of-london",
       "currency": "EUR",
-      "lowestPrice": 38,
-      "originalPrice": 45,
+      "lowestPrice": 44,
+      "originalPrice": 52,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2029,8 +2029,8 @@
       "offers": [
         {
           "partnerId": "visitbritain",
-          "priceEur": 38,
-          "originalPriceEur": 45,
+          "priceEur": 44,
+          "originalPriceEur": 52,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2039,8 +2039,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 38,
-          "originalPriceEur": 45,
+          "priceEur": 44,
+          "originalPriceEur": 52,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2049,8 +2049,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 41.5,
-          "originalPriceEur": 45,
+          "priceEur": 47.5,
+          "originalPriceEur": 52,
           "url": "https://www.viator.com/searchResults/all?text=Tower+of+London+%26+Crown+Jewels&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2059,8 +2059,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 44,
-          "originalPriceEur": 45,
+          "priceEur": 50,
+          "originalPriceEur": 52,
           "url": "https://www.klook.com/search/result/?query=Tower+of+London+%26+Crown+Jewels&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2069,8 +2069,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 38,
-          "originalPriceEur": 45,
+          "priceEur": 44,
+          "originalPriceEur": 52,
           "url": "https://www.getyourguide.com/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/?partner_id=JZDJSIG",
           "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/",
           "skipTheLine": true,
@@ -2079,14 +2079,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/"
+      "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/",
+      "image": "/src/assets/images/ticket_london_tower_of_london_1797946907000.webp"
     },
     "london-westminster-abbey": {
       "cityId": "london",
       "slug": "westminster-abbey",
       "currency": "EUR",
-      "lowestPrice": 34,
-      "originalPrice": 42,
+      "lowestPrice": 38,
+      "originalPrice": 46,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2098,8 +2099,8 @@
       "offers": [
         {
           "partnerId": "civitatis",
-          "priceEur": 34,
-          "originalPriceEur": 42,
+          "priceEur": 38,
+          "originalPriceEur": 46,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2108,8 +2109,8 @@
         },
         {
           "partnerId": "musement",
-          "priceEur": 34,
-          "originalPriceEur": 42,
+          "priceEur": 38,
+          "originalPriceEur": 46,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2118,8 +2119,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 37.5,
-          "originalPriceEur": 42,
+          "priceEur": 41.5,
+          "originalPriceEur": 46,
           "url": "https://www.getyourguide.com/london-l57/westminster-abbey-entrance-ticket-t53827/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2129,8 +2130,8 @@
         },
         {
           "partnerId": "bigbus",
-          "priceEur": 40,
-          "originalPriceEur": 42,
+          "priceEur": 44,
+          "originalPriceEur": 46,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2138,14 +2139,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/westminster-abbey-entrance-ticket-t53827/"
+      "directProductUrl": "/london-l57/westminster-abbey-entrance-ticket-t53827/",
+      "image": "/src/assets/images/ticket_london_westminster_abbey_1797946904272.webp"
     },
     "london-the-shard-view": {
       "cityId": "london",
       "slug": "the-shard-view",
       "currency": "EUR",
-      "lowestPrice": 36,
-      "originalPrice": 44,
+      "lowestPrice": 29,
+      "originalPrice": 36,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2157,8 +2159,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 36,
-          "originalPriceEur": 44,
+          "priceEur": 29,
+          "originalPriceEur": 36,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2167,8 +2169,8 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 36,
-          "originalPriceEur": 44,
+          "priceEur": 29,
+          "originalPriceEur": 36,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2177,8 +2179,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 39.5,
-          "originalPriceEur": 44,
+          "priceEur": 32.5,
+          "originalPriceEur": 36,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2187,8 +2189,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 42,
-          "originalPriceEur": 44,
+          "priceEur": 35,
+          "originalPriceEur": 36,
           "url": "https://www.klook.com/search/result/?query=The+View+from+The+Shard+London&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2197,8 +2199,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 36,
-          "originalPriceEur": 44,
+          "priceEur": 29,
+          "originalPriceEur": 36,
           "url": "https://www.getyourguide.com/london-l57/the-view-from-the-shard-entrance-ticket-t51853/?partner_id=JZDJSIG",
           "directProductUrl": "/london-l57/the-view-from-the-shard-entrance-ticket-t51853/",
           "skipTheLine": true,
@@ -2207,7 +2209,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/the-view-from-the-shard-entrance-ticket-t51853/"
+      "directProductUrl": "/london-l57/the-view-from-the-shard-entrance-ticket-t51853/",
+      "image": "/src/assets/images/ticket_london_the_shard_view_1797946906445.webp"
     },
     "london-tower-bridge": {
       "cityId": "london",
@@ -2265,14 +2268,15 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/tower-bridge-exhibition-entry-ticket-t66812/"
+      "directProductUrl": "/london-l57/tower-bridge-exhibition-entry-ticket-t66812/",
+      "image": "/src/assets/images/ticket_london_tower_bridge_1797946907127.webp"
     },
     "london-st-pauls-cathedral": {
       "cityId": "london",
       "slug": "st-pauls-cathedral",
       "currency": "EUR",
-      "lowestPrice": 28,
-      "originalPrice": 33,
+      "lowestPrice": 30,
+      "originalPrice": 36,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2284,8 +2288,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 28,
-          "originalPriceEur": 33,
+          "priceEur": 30,
+          "originalPriceEur": 36,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2294,8 +2298,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 28,
-          "originalPriceEur": 33,
+          "priceEur": 30,
+          "originalPriceEur": 36,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2304,8 +2308,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 31.5,
-          "originalPriceEur": 33,
+          "priceEur": 33.5,
+          "originalPriceEur": 36,
           "url": "https://www.getyourguide.com/london-l57/st-pauls-cathedral-fast-track-entry-ticket-t46528/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2315,8 +2319,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 34,
-          "originalPriceEur": 33,
+          "priceEur": 36,
+          "originalPriceEur": 36,
           "url": "https://www.viator.com/searchResults/all?text=St.+Paul%E2%80%99s+Cathedral+%26+Dome+Galleries+London&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2324,7 +2328,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/st-pauls-cathedral-fast-track-entry-ticket-t46528/"
+      "directProductUrl": "/london-l57/st-pauls-cathedral-fast-track-entry-ticket-t46528/",
+      "image": "/src/assets/images/ticket_london_st_pauls_cathedral_1797946908381.webp"
     },
     "london-thames-river-cruise": {
       "cityId": "london",
@@ -2373,12 +2378,11 @@
           "partnerId": "getyourguide",
           "priceEur": 24,
           "originalPriceEur": 23,
-          "url": "https://www.getyourguide.com/s/?q=Thames+Sightseeing+Cruise+%28Westminster+to+Greenwich%29+London&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Thames+River+Sightseeing+Cruise+London&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
+          "availability": "Available"
         }
       ],
       "directProductUrl": ""
@@ -2387,8 +2391,8 @@
       "cityId": "london",
       "slug": "kensington-palace",
       "currency": "EUR",
-      "lowestPrice": 26,
-      "originalPrice": 31,
+      "lowestPrice": 28,
+      "originalPrice": 33,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2400,8 +2404,8 @@
       "offers": [
         {
           "partnerId": "musement",
-          "priceEur": 26,
-          "originalPriceEur": 31,
+          "priceEur": 28,
+          "originalPriceEur": 33,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2410,8 +2414,8 @@
         },
         {
           "partnerId": "visitbritain",
-          "priceEur": 26,
-          "originalPriceEur": 31,
+          "priceEur": 28,
+          "originalPriceEur": 33,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2420,8 +2424,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 29.5,
-          "originalPriceEur": 31,
+          "priceEur": 31.5,
+          "originalPriceEur": 33,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2430,8 +2434,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 32,
-          "originalPriceEur": 31,
+          "priceEur": 34,
+          "originalPriceEur": 33,
           "url": "https://www.klook.com/search/result/?query=Kensington+Palace+%26+Royal+Gardens+London&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2445,8 +2449,8 @@
       "cityId": "london",
       "slug": "harry-potter-warner",
       "currency": "EUR",
-      "lowestPrice": 112,
-      "originalPrice": 129,
+      "lowestPrice": 115,
+      "originalPrice": 132,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2458,8 +2462,8 @@
       "offers": [
         {
           "partnerId": "viator",
-          "priceEur": 112,
-          "originalPriceEur": 129,
+          "priceEur": 115,
+          "originalPriceEur": 132,
           "url": "https://www.viator.com/searchResults/all?text=Harry+Potter+Warner+Bros.+Studio+Tour+%2B+Coach+London&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2468,8 +2472,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 112,
-          "originalPriceEur": 129,
+          "priceEur": 115,
+          "originalPriceEur": 132,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2478,8 +2482,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 115.5,
-          "originalPriceEur": 129,
+          "priceEur": 118.5,
+          "originalPriceEur": 132,
           "url": "https://www.getyourguide.com/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2489,8 +2493,8 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 118,
-          "originalPriceEur": 129,
+          "priceEur": 121,
+          "originalPriceEur": 132,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2504,8 +2508,8 @@
       "cityId": "london",
       "slug": "london-explorer-pass",
       "currency": "EUR",
-      "lowestPrice": 98,
-      "originalPrice": 120,
+      "lowestPrice": 89,
+      "originalPrice": 109,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
@@ -2515,8 +2519,8 @@
       "offers": [
         {
           "partnerId": "klook",
-          "priceEur": 98,
-          "originalPriceEur": 120,
+          "priceEur": 89,
+          "originalPriceEur": 109,
           "url": "https://www.klook.com/search/result/?query=London+Go+City+All-Inclusive+2-Day+Pass&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2525,8 +2529,8 @@
         },
         {
           "partnerId": "gocity",
-          "priceEur": 98,
-          "originalPriceEur": 120,
+          "priceEur": 89,
+          "originalPriceEur": 109,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2535,8 +2539,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 101.5,
-          "originalPriceEur": 120,
+          "priceEur": 92.5,
+          "originalPriceEur": 109,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2545,8 +2549,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 104,
-          "originalPriceEur": 120,
+          "priceEur": 95,
+          "originalPriceEur": 109,
           "url": "https://www.viator.com/searchResults/all?text=London+Go+City+All-Inclusive+2-Day+Pass&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2599,8 +2603,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": ""
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "viator",
@@ -2668,8 +2671,7 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
+          "availability": "Available"
         }
       ],
       "directProductUrl": ""
@@ -2736,8 +2738,8 @@
       "cityId": "london",
       "slug": "madame-tussauds-london",
       "currency": "EUR",
-      "lowestPrice": 41,
-      "originalPrice": 49,
+      "lowestPrice": 34,
+      "originalPrice": 42,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2749,8 +2751,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 41,
-          "originalPriceEur": 49,
+          "priceEur": 34,
+          "originalPriceEur": 42,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2759,8 +2761,8 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 41,
-          "originalPriceEur": 49,
+          "priceEur": 34,
+          "originalPriceEur": 42,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2769,8 +2771,8 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 44.5,
-          "originalPriceEur": 49,
+          "priceEur": 37.5,
+          "originalPriceEur": 42,
           "url": "https://www.klook.com/search/result/?query=Madame+Tussauds+London&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2779,8 +2781,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 47,
-          "originalPriceEur": 49,
+          "priceEur": 40,
+          "originalPriceEur": 42,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2789,8 +2791,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 41,
-          "originalPriceEur": 49,
+          "priceEur": 34,
+          "originalPriceEur": 42,
           "url": "https://www.getyourguide.com/london-l57/madame-tussauds-london-entry-ticket-t46531/?partner_id=JZDJSIG",
           "directProductUrl": "/london-l57/madame-tussauds-london-entry-ticket-t46531/",
           "skipTheLine": true,
@@ -2805,8 +2807,8 @@
       "cityId": "london",
       "slug": "windsor-stonehenge-bath",
       "currency": "EUR",
-      "lowestPrice": 109,
-      "originalPrice": 132,
+      "lowestPrice": 79,
+      "originalPrice": 99,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2818,8 +2820,8 @@
       "offers": [
         {
           "partnerId": "viator",
-          "priceEur": 109,
-          "originalPriceEur": 132,
+          "priceEur": 79,
+          "originalPriceEur": 99,
           "url": "https://www.viator.com/searchResults/all?text=Windsor+Castle%2C+Stonehenge+%26+Bath+Full-Day+Tour+London&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2828,8 +2830,8 @@
         },
         {
           "partnerId": "goldentours",
-          "priceEur": 109,
-          "originalPriceEur": 132,
+          "priceEur": 79,
+          "originalPriceEur": 99,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2838,8 +2840,8 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 112.5,
-          "originalPriceEur": 132,
+          "priceEur": 82.5,
+          "originalPriceEur": 99,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2848,14 +2850,13 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 115,
-          "originalPriceEur": 132,
-          "url": "https://www.getyourguide.com/s/?q=Windsor+Castle%2C+Stonehenge+%26+Bath+Full-Day+Tour+London&partner_id=JZDJSIG",
+          "priceEur": 85,
+          "originalPriceEur": 99,
+          "url": "https://www.getyourguide.com/s/?q=Stonehenge+Windsor+Castle+%26+Bath+Day+Trip+London&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
+          "availability": "Available"
         }
       ],
       "directProductUrl": ""
@@ -2918,7 +2919,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/louvre-museum-timed-entrance-ticket-t395825/",
-      "image": "/src/assets/images/ticket_paris_louvre_priority_1797943741871.jpg"
+      "image": "/src/assets/images/ticket_paris_louvre_priority_1797943741871.webp"
     },
     "paris-eiffel-tower-summit": {
       "cityId": "paris",
@@ -2978,7 +2979,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/eiffel-tower-direct-access-to-summit-or-2nd-floor-by-elevator-t390261/",
-      "image": "/src/assets/images/ticket_paris_eiffel_tower_summit_1797943744038.jpg"
+      "image": "/src/assets/images/ticket_paris_eiffel_tower_summit_1797943744038.webp"
     },
     "paris-versailles-palace": {
       "cityId": "paris",
@@ -3048,7 +3049,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/versailles-skip-the-line-ticket-gardens-access-t59581/",
-      "image": "/src/assets/images/ticket_paris_versailles_palace_1797943742770.jpg"
+      "image": "/src/assets/images/ticket_paris_versailles_palace_1797943742770.webp"
     },
     "paris-musee-dorsay": {
       "cityId": "paris",
@@ -3108,7 +3109,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/paris-musee-d-orsay-dedicated-entrance-ticket-t72189/",
-      "image": "/src/assets/images/ticket_paris_musee_dorsay_1797943745089.jpg"
+      "image": "/src/assets/images/ticket_paris_musee_dorsay_1797943745089.webp"
     },
     "paris-arc-de-triomphe": {
       "cityId": "paris",
@@ -3178,7 +3179,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/paris-arc-de-triomphe-rooftop-tickets-t66157/",
-      "image": "/src/assets/images/ticket_paris_arc_de_triomphe_1797943742977.jpg"
+      "image": "/src/assets/images/ticket_paris_arc_de_triomphe_1797943742977.webp"
     },
     "paris-sainte-chapelle": {
       "cityId": "paris",
@@ -3238,7 +3239,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/paris-sainte-chapelle-entry-ticket-t106441/",
-      "image": "/src/assets/images/ticket_paris_sainte_chapelle_1797943743233.jpg"
+      "image": "/src/assets/images/ticket_paris_sainte_chapelle_1797943743233.webp"
     },
     "paris-seine-evening-cruise": {
       "cityId": "paris",
@@ -3297,7 +3298,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/paris-1-hour-river-seine-cruise-t65632/",
-      "image": "/src/assets/images/ticket_paris_seine_evening_cruise_1797945002780.jpg"
+      "image": "/src/assets/images/ticket_paris_seine_evening_cruise_1797945002780.webp"
     },
     "paris-paris-catacombs": {
       "cityId": "paris",
@@ -3357,7 +3358,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/paris-catacombs-entry-ticket-with-audio-guide-t110228/",
-      "image": "/src/assets/images/ticket_paris_paris_catacombs_1797945004741.jpg"
+      "image": "/src/assets/images/ticket_paris_paris_catacombs_1797945004741.webp"
     },
     "paris-disneyland-paris": {
       "cityId": "paris",
@@ -3415,7 +3416,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/disneyland-paris-1-day-ticket-t395320/",
-      "image": "/src/assets/images/ticket_paris_disneyland_paris_1797945007082.jpg"
+      "image": "/src/assets/images/ticket_paris_disneyland_paris_1797945007082.webp"
     },
     "paris-moulin-rouge-show": {
       "cityId": "paris",
@@ -3474,7 +3475,7 @@
         }
       ],
       "directProductUrl": "/paris-l16/paris-moulin-rouge-cabaret-show-ticket-with-champagne-t39909/",
-      "image": "/src/assets/images/ticket_paris_moulin_rouge_show_1797945005080.jpg"
+      "image": "/src/assets/images/ticket_paris_moulin_rouge_show_1797945005080.webp"
     },
     "paris-paris-museum-pass": {
       "cityId": "paris",
@@ -3531,7 +3532,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_paris_museum_pass_1797945006497.jpg"
+      "image": "/src/assets/images/ticket_paris_paris_museum_pass_1797945006497.webp"
     },
     "paris-musee-rodin": {
       "cityId": "paris",
@@ -3591,7 +3592,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_musee_rodin_1797945008497.jpg"
+      "image": "/src/assets/images/ticket_paris_musee_rodin_1797945008497.webp"
     },
     "paris-centre-pompidou-pass": {
       "cityId": "paris",
@@ -3885,7 +3886,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/colosseum-entry-with-digital-audioguide-and-arena-option-t674321/",
-      "image": "/src/assets/images/ticket_rome_colosseum_arena_1797942860408.jpg"
+      "image": "/src/assets/images/ticket_rome_colosseum_arena_1797942860408.webp"
     },
     "rome-vatican-sistine": {
       "cityId": "rome",
@@ -3955,7 +3956,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/",
-      "image": "/src/assets/images/ticket_rome_vatican_sistine_1797942862613.jpg"
+      "image": "/src/assets/images/ticket_rome_vatican_sistine_1797942862613.webp"
     },
     "rome-borghese-gallery": {
       "cityId": "rome",
@@ -4015,7 +4016,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/rome-borghese-gallery-entry-with-skip-the-line-tickets-t636087/",
-      "image": "/src/assets/images/ticket_rome_borghese_gallery_1797942863716.jpg"
+      "image": "/src/assets/images/ticket_rome_borghese_gallery_1797942863716.webp"
     },
     "rome-pantheon-rome": {
       "cityId": "rome",
@@ -4085,7 +4086,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/pantheon-rome-fast-track-ticket-and-only-official-audioguide-t122912/",
-      "image": "/src/assets/images/ticket_rome_pantheon_rome_1797942863986.jpg"
+      "image": "/src/assets/images/ticket_rome_pantheon_rome_1797942863986.webp"
     },
     "rome-castel-sant-angelo": {
       "cityId": "rome",
@@ -4145,7 +4146,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/rome-castel-sant-angelo-entry-ticket-digital-audioguide-t476598/",
-      "image": "/src/assets/images/ticket_rome_castel_sant_angelo_1797943405360.jpg"
+      "image": "/src/assets/images/ticket_rome_castel_sant_angelo_1797943405360.webp"
     },
     "rome-capitoline-museums": {
       "cityId": "rome",
@@ -4215,7 +4216,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/rome-capitoline-museums-guided-tour-with-forum-views-t1365984/",
-      "image": "/src/assets/images/ticket_rome_capitoline_museums_1797942866437.jpg"
+      "image": "/src/assets/images/ticket_rome_capitoline_museums_1797942866437.webp"
     },
     "rome-roman-catacombs": {
       "cityId": "rome",
@@ -4275,7 +4276,7 @@
         }
       ],
       "directProductUrl": "/rome-l33/rome-the-underground-the-catacombs-t214083/",
-      "image": "/src/assets/images/ticket_rome_roman_catacombs_1797943137059.jpg"
+      "image": "/src/assets/images/ticket_rome_roman_catacombs_1797943137059.webp"
     },
     "rome-pasta-making-class": {
       "cityId": "rome",
@@ -4335,7 +4336,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_pasta_making_class_1797943138598.jpg"
+      "image": "/src/assets/images/ticket_rome_pasta_making_class_1797943138598.webp"
     },
     "rome-rome-hop-on-bus": {
       "cityId": "rome",
@@ -4402,7 +4403,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_rome_hop_on_bus_1797943139108.jpg"
+      "image": "/src/assets/images/ticket_rome_rome_hop_on_bus_1797943139108.webp"
     },
     "rome-st-peters-dome": {
       "cityId": "rome",
@@ -4462,7 +4463,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_st_peters_dome_1797943139354.jpg"
+      "image": "/src/assets/images/ticket_rome_st_peters_dome_1797943139354.webp"
     },
     "rome-omnia-rome-pass": {
       "cityId": "rome",
@@ -4519,7 +4520,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_omnia_rome_pass_1797943142116.jpg"
+      "image": "/src/assets/images/ticket_rome_omnia_rome_pass_1797943142116.webp"
     },
     "rome-ara-pacis-museum": {
       "cityId": "rome",
@@ -4579,7 +4580,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_ara_pacis_museum_1797943141553.jpg"
+      "image": "/src/assets/images/ticket_rome_ara_pacis_museum_1797943141553.webp"
     },
     "rome-baths-of-caracalla": {
       "cityId": "rome",
@@ -4638,7 +4639,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_baths_of_caracalla_1797943401313.jpg"
+      "image": "/src/assets/images/ticket_rome_baths_of_caracalla_1797943401313.webp"
     },
     "rome-domus-aurea": {
       "cityId": "rome",
@@ -4698,7 +4699,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_domus_aurea_1797943404339.jpg"
+      "image": "/src/assets/images/ticket_rome_domus_aurea_1797943404339.webp"
     },
     "rome-palazzo-doria-pamphilj": {
       "cityId": "rome",
@@ -4755,7 +4756,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_palazzo_doria_pamphilj_1797943403882.jpg"
+      "image": "/src/assets/images/ticket_rome_palazzo_doria_pamphilj_1797943403882.webp"
     },
     "rome-tivoli-villas-day": {
       "cityId": "rome",
@@ -4815,7 +4816,7 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_tivoli_villas_day_1797943404554.jpg"
+      "image": "/src/assets/images/ticket_rome_tivoli_villas_day_1797943404554.webp"
     },
     "barcelona-sagrada-familia": {
       "cityId": "barcelona",

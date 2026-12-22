@@ -942,6 +942,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       src={attraction.image}
                       alt={attraction.title}
                       loading="eager"
+                      decoding="async"
+                      fetchPriority="high"
                       referrerPolicy="no-referrer"
                       className="h-full w-full object-cover"
                     />
