@@ -950,6 +950,70 @@ const CURATED_INSIDER_TIPS: Record<string, Record<LocaleCode, AttractionInsiderT
       { label: 'Buono a Sapersi:', text: 'Porta crema solare, occhiali, costume e qualcosa di leggero per la brezza.' },
     ],
   },
+  'athens-epidaurus-mycenae-nafplio': {
+    en: [
+      { label: 'Acoustic Spot:', text: 'Stand at the center stone of Epidaurus’ round orchestra—even a whisper reaches the top row.' },
+      { label: 'What to Bring:', text: 'Wear comfy walking shoes, sunscreen, and a hat for the open hillside paths at Mycenae.' },
+      { label: 'Nafplio Break:', text: 'Use free time along the waterfront for a quick Greek lunch or gelato before heading back.' },
+    ],
+    el: [
+      { label: 'Μυστικό Ακουστικής:', text: 'Σταθείτε στο κέντρο της ορχήστρας στην Επίδαυρο — ακόμα κι ένας ψίθυρος ακούγεται πάνω-πάνω.' },
+      { label: 'Τι να Πάρετε:', text: 'Άνετα παπούτσια, αντηλιακό και καπέλο για τα ανοιχτά μονοπάτια στις Μυκήνες.' },
+      { label: 'Στάση στο Ναύπλιο:', text: 'Αξιοποιήστε τον ελεύθερο χρόνο στην παραλία για καφέ, φαγητό ή παγωτό πριν την επιστροφή.' },
+    ],
+    es: [
+      { label: 'Punto Acústico:', text: 'Colócate en la piedra central de la orquesta de Epidauro: hasta un susurro llega arriba.' },
+      { label: 'Qué Llevar:', text: 'Calzado cómodo, protector solar y gorra para los senderos al sol de Micenas.' },
+      { label: 'Pausa en Nauplia:', text: 'Aprovecha el tiempo libre frente al mar para comer algo griego o tomar un helado.' },
+    ],
+    de: [
+      { label: 'Akustik-Tipp:', text: 'Stell dich auf den Mittelstein in Epidauros – selbst ein Flüstern hört man bis ganz oben.' },
+      { label: 'Pack-Tipp:', text: 'Bequeme Schuhe, Sonnenschutz und Hut für die offenen Wege in Mykene einpacken.' },
+      { label: 'Pause in Nafplio:', text: 'Nutze die freie Zeit an der Uferpromenade für ein leichtes Mittagessen oder Eis.' },
+    ],
+    fr: [
+      { label: 'Point Acoustique :', text: 'Placez-vous au centre de l’orchestre d’Épidaure : même un murmure porte jusqu’en haut.' },
+      { label: 'À Prévoir :', text: 'De bonnes chaussures, de la crème solaire et un chapeau pour les sentiers de Mycènes.' },
+      { label: 'Pause à Nauplie :', text: 'Profitez du temps libre sur le port pour déjeuner ou goûter une glace avant le retour.' },
+    ],
+    it: [
+      { label: 'Punto Acustico:', text: 'Mettiti al centro dell’orchestra di Epidauro: anche un sussurro arriva fino in cima.' },
+      { label: 'Cosa Portare:', text: 'Scarpe comode, crema solare e cappello per i sentieri esposti al sole di Micene.' },
+      { label: 'Sosta a Nauplia:', text: 'Sfrutta il tempo libero sul lungomare per un pranzo veloce o un gelato prima del rientro.' },
+    ],
+  },
+  'athens-meteora-monasteries-day-trip': {
+    en: [
+      { label: 'Dress Code:', text: 'Monasteries require covered shoulders and knees—bring a light scarf or wrap skirt for easy entry.' },
+      { label: 'Best Packing:', text: 'Wear grippy shoes for the carved stone steps and carry water and snacks for the scenic ride.' },
+      { label: 'Photo Tip:', text: 'Ask which hillside viewpoints are included—golden hour light on the rock pillars is unforgettable.' },
+    ],
+    el: [
+      { label: 'Κώδικας Ενδυμασίας:', text: 'Τα μοναστήρια ζητούν καλυμμένους ώμους και γόνατα — πάρτε ένα ελαφρύ φουλάρι ή φούστα.' },
+      { label: 'Τι να Πάρετε:', text: 'Παπούτσια που δεν γλιστράνε για τα σκαλιά και λίγο νερό ή σνακ για τη διαδρομή.' },
+      { label: 'Tip Φωτογραφίας:', text: 'Τα σημεία θέας στους βράχους έχουν μαγικό φως, ειδικά όσο πλησιάζει το απόγευμα.' },
+    ],
+    es: [
+      { label: 'Código de Vestimenta:', text: 'Los monasterios exigen hombros y rodillas cubiertos; lleva un pañuelo ligero o falda.' },
+      { label: 'Qué Llevar:', text: 'Calzado antideslizante para los escalones de piedra, agua y algún snack para el trayecto.' },
+      { label: 'Consejo de Fotos:', text: 'Pregunta por las paradas panorámicas: la luz dorada sobre las rocas es inolvidable.' },
+    ],
+    de: [
+      { label: 'Kleiderordnung:', text: 'In den Klöstern müssen Schultern und Knie bedeckt sein – ein leichtes Tuch ist ideal.' },
+      { label: 'Pack-Tipp:', text: 'Rutschfeste Schuhe für die Steinstufen sowie Wasser und Snacks für die lange Fahrt.' },
+      { label: 'Foto-Tipp:', text: 'Nach den Aussichtspunkten fragen – das warme Licht auf den Felssäulen ist unvergesslich.' },
+    ],
+    fr: [
+      { label: 'Tenue Exigée :', text: 'Épaules et genoux couverts dans les monastères : prévoyez un foulard léger ou une jupe.' },
+      { label: 'À Prévoir :', text: 'Des chaussures adhérentes pour les marches en pierre, de l’eau et un en-cas pour le trajet.' },
+      { label: 'Astuce Photo :', text: 'Demandez les arrêts panoramiques : la lumière dorée sur les falaises est spectaculaire.' },
+    ],
+    it: [
+      { label: 'Abbigliamento:', text: 'Nei monasteri servono spalle e ginocchia coperte: porta un foulard leggero o una gonna.' },
+      { label: 'Cosa Portare:', text: 'Scarpe con buona presa per i gradini in pietra, acqua e uno snack per il lungo viaggio.' },
+      { label: 'Consiglio Foto:', text: 'Goditi i belvedere lungo la strada: la luce dorata sui pilastri di roccia è indimenticabile.' },
+    ],
+  },
 };
 
 export function getGuideCopy(locale: LocaleCode): GuideCopy {

@@ -60,15 +60,15 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Berühmte 5.000 Jahre alte Marmoridole in Kolonaki',
     'Entdecken Sie minimalistische Marmorskulpturen der Ägäis, antike Bronzegefäße und wechselnde Gegenwartskunst',
   ],
-  'athens-byzantine-christian-museum': [
-    'Byzantinisches & Christliches Museum Athen – Ticket',
-    'Seltene Handschriften, Mosaike & goldene Ikonen',
-    'Untergebracht in der historischen Villa Ilissia mit ruhigen Zypressengärten und über 25.000 mittelalterlichen Exponaten',
+  'athens-epidaurus-mycenae-nafplio': [
+    'Tagesausflug Mykene, Antikes Theater von Epidauros & Nafplio ab Athen',
+    'UNESCO-Stätten auf dem Peloponnes, legendäre Akustik & Küstenstädtchen Nafplio',
+    'Fahren Sie über den Kanal von Korinth ins antike Mykene, erleben Sie die weltberühmte Akustik im Theater von Epidauros und bummeln Sie durch die Gassen von Nafplio.',
   ],
-  'athens-kerameikos-cemetery': [
-    'Antiker Friedhof & Museum Kerameikos – Ticket',
-    'Themistokleische Stadtmauer & Ruinen des Dipylon-Tors',
-    'Gehen Sie entlang der alten Gräberstraße mit klassischen Marmorreliefs in einem schattigen Park',
+  'athens-meteora-monasteries-day-trip': [
+    'Meteora-Klöster – Ganztägiger Ausflug ab Athen',
+    'Spektakuläre Felssäulen & byzantinische Klöster hoch über dem Tal',
+    'Entdecken Sie die beeindruckenden Sandsteinfelsen von Meteora, besichtigen Sie historische Klöster und genießen Sie weite Ausblicke über Thessalien.',
   ],
   'athens-saronic-three-islands': [
     'Kreuzfahrt Hydra, Poros & Ägina ab Athen + Mittagessen',

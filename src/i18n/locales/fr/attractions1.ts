@@ -60,15 +60,15 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Célèbres statuettes en marbre vieilles de 5 000 ans',
     'Découvrez des sculptures cycladiques minimalistes, vases de bronze et expositions d’art contemporain',
   ],
-  'athens-byzantine-christian-museum': [
-    'Musée Byzantin & Chrétien d’Athènes – Entrée',
-    'Manuscrits enluminés, mosaïques & icônes dorées',
-    'Installé dans la Villa Ilissia entourée de cyprès avec plus de 25 000 pièces d’art médiéval',
+  'athens-epidaurus-mycenae-nafplio': [
+    'Excursion à Mycènes, Théâtre Antique d’Épidaure & Nauplie depuis Athènes',
+    'Sites UNESCO du Péloponnèse, acoustique légendaire & port vénitien',
+    'Traversez le canal de Corinthe pour découvrir l’ancienne Mycènes, tester l’acoustique célèbre du théâtre d’Épidaure et flâner dans les ruelles de Nauplie.',
   ],
-  'athens-kerameikos-cemetery': [
-    'Nécropole Antique & Musée du Céramique (Kerameikos)',
-    'Mur de Thémistocle & vestiges de la Porte du Dipylon',
-    'Marchez sur l’ancienne Voie des Tombeaux entre stèles en marbre classique et céramiques en plein parc ombragé',
+  'athens-meteora-monasteries-day-trip': [
+    'Excursion d’une Journée aux Monastères des Météores depuis Athènes',
+    'Imposants pitons rocheux & monastères byzantins perchés en hauteur',
+    'Partez à travers la Grèce centrale pour admirer les falaises spectaculaires des Météores, visiter des monastères historiques et profiter de panoramas grandioses.',
   ],
   'athens-saronic-three-islands': [
     'Croisière Îles d’Hydra, Poros & Égine + Déjeuner',

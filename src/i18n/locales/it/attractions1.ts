@@ -60,15 +60,15 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Iconiche statuette in marmo di 5.000 anni fa a Kolonaki',
     'Ammira le celebri sculture minimaliste dell’Egeo, bronzi antichi ed esposizioni d’arte contemporanea.',
   ],
-  'athens-byzantine-christian-museum': [
-    'Museo Bizantino e Cristiano di Atene',
-    'Rari manoscritti miniati, mosaici e icone dorate',
-    'Ospitato nella storica Villa Ilissia tra giardini di cipressi con oltre 25.000 reperti medievali.',
+  'athens-epidaurus-mycenae-nafplio': [
+    'Escursione a Micene, Teatro Antico di Epidauro e Nauplia da Atene',
+    'Siti UNESCO del Peloponneso, acustica leggendaria e borgo sul mare',
+    'Attraversa il Canale di Corinto per visitare l’antica Micene, provare la celebre acustica del Teatro di Epidauro e passeggiare nel centro storico di Nauplia.',
   ],
-  'athens-kerameikos-cemetery': [
-    'Necropoli e Museo del Ceramico',
-    'Rovine delle Mura di Temistocle e Porta del Dipylon',
-    'Passeggia lungo l’antica Via delle Tombe dove stele marmoree e ceramiche classiche riposano in un parco ombreggiato.',
+  'athens-meteora-monasteries-day-trip': [
+    'Escursione di un’Intera Giornata ai Monasteri di Meteora da Atene',
+    'Imponenti pilastri di roccia e monasteri bizantini sospesi nel cielo',
+    'Viaggia nella Grecia centrale per ammirare le spettacolari formazioni rocciose di Meteora, visitare antichi monasteri e goderti splendidi punti panoramici.',
   ],
   'athens-saronic-three-islands': [
     'Crociera a Idra, Poros ed Egina + Pranzo',

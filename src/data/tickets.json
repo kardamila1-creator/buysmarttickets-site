@@ -116,8 +116,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         },
         {
           "partnerId": "headout",
@@ -196,8 +195,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "viator",
@@ -213,7 +211,7 @@
           "partnerId": "getyourguide",
           "priceEur": 20,
           "originalPriceEur": 25,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=Ancient+Agora+%26+Temple+of+Hephaestus+Athens&partner_id=JZDJSIG",
           "directProductUrl": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -255,8 +253,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         },
         {
           "partnerId": "getyourguide",
@@ -304,8 +301,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Available"
         },
         {
           "partnerId": "cliomuse",
@@ -375,8 +371,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Available"
         },
         {
           "partnerId": "keytours",
@@ -476,8 +471,7 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         }
       ],
       "directProductUrl": "/athens-l91/athens-private-tour-with-panathenaic-stadium-entry-t1133950/",
@@ -536,8 +530,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         },
         {
           "partnerId": "tiqets",
@@ -557,8 +550,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "klook",
@@ -593,7 +585,7 @@
           "partnerId": "getyourguide",
           "priceEur": 35,
           "originalPriceEur": 43,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=Athens+Street+Food+%26+Market+Tasting+Walk&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -657,8 +649,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Available"
         },
         {
           "partnerId": "keytours",
@@ -684,7 +675,7 @@
           "partnerId": "getyourguide",
           "priceEur": 32,
           "originalPriceEur": 31,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=Delphi+Archaeological+Site+%26+Museum+Day+Trip+Athens&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -746,8 +737,7 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
@@ -794,8 +784,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "getyourguide",
@@ -812,114 +801,46 @@
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_cycladic_art_museum_1797942418662.jpg"
     },
-    "athens-byzantine-christian-museum": {
+    "athens-epidaurus-mycenae-nafplio": {
       "cityId": "athens",
-      "slug": "byzantine-christian-museum",
+      "slug": "epidaurus-mycenae-nafplio",
       "currency": "EUR",
-      "lowestPrice": 8,
-      "originalPrice": 10,
-      "entryMode": "flexible",
-      "openingHours": {
-        "openUntil": "18:00",
-        "lastEntry": "17:30"
-      },
-      "timeSlots": [],
+      "lowestPrice": 46,
+      "originalPrice": 56,
+      "entryMode": "timed",
+      "timeSlots": [
+        "07:30",
+        "08:00",
+        "08:30"
+      ],
+      "selfGuidedDuration": "~10–11 hrs",
+      "guidedDuration": "~10–11 hrs",
       "offers": [
         {
-          "partnerId": "musement",
-          "priceEur": 8,
-          "originalPriceEur": 10,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
-        },
-        {
-          "partnerId": "tiqets",
-          "priceEur": 8,
-          "originalPriceEur": 10,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 46,
+          "originalPriceEur": 56,
+          "url": "https://www.getyourguide.com/s/?q=Mycenae+Ancient+Theatre+of+Epidaurus+Nafplio+Day+Trip+Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "civitatis",
-          "priceEur": 11.5,
-          "originalPriceEur": 10,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "viator",
-          "priceEur": 14,
-          "originalPriceEur": 10,
-          "url": "https://www.viator.com/searchResults/all?text=Byzantine+%26+Christian+Museum+of+Athens&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        }
-      ],
-      "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_byzantine_christian_museum_1797942419958.jpg"
-    },
-    "athens-kerameikos-cemetery": {
-      "cityId": "athens",
-      "slug": "kerameikos-cemetery",
-      "currency": "EUR",
-      "lowestPrice": 10,
-      "originalPrice": 13,
-      "entryMode": "flexible",
-      "openingHours": {
-        "openUntil": "18:00",
-        "lastEntry": "17:30"
-      },
-      "timeSlots": [],
-      "offers": [
-        {
-          "partnerId": "tiqets",
-          "priceEur": 10,
-          "originalPriceEur": 13,
-          "url": "",
+          "priceEur": 49.5,
+          "originalPriceEur": 56,
+          "url": "https://www.viator.com/searchResults/all?text=Mycenae+Ancient+Theatre+of+Epidaurus+Nafplio+Day+Trip+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "cliomuse",
-          "priceEur": 10,
-          "originalPriceEur": 13,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 13.5,
-          "originalPriceEur": 13,
-          "url": "https://www.getyourguide.com/s/?q=Kerameikos+Ancient+Cemetery+%26+Museum+Athens&partner_id=JZDJSIG",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": ""
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "klook",
-          "priceEur": 16,
-          "originalPriceEur": 13,
-          "url": "https://www.klook.com/search/result/?query=Kerameikos+Ancient+Cemetery+%26+Museum+Athens&aid=148136",
+          "priceEur": 52,
+          "originalPriceEur": 56,
+          "url": "https://www.klook.com/search/result/?query=Mycenae+Epidaurus+Nafplio+Day+Trip+Athens&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -927,7 +848,56 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_athens_kerameikos_cemetery_1797942419627.jpg"
+      "image": "/src/assets/images/ticket_athens_epidaurus_1797946274764.jpg"
+    },
+    "athens-meteora-monasteries-day-trip": {
+      "cityId": "athens",
+      "slug": "meteora-monasteries-day-trip",
+      "currency": "EUR",
+      "lowestPrice": 65,
+      "originalPrice": 79,
+      "entryMode": "timed",
+      "timeSlots": [
+        "07:00",
+        "07:30",
+        "08:00"
+      ],
+      "selfGuidedDuration": "~13–14 hrs",
+      "guidedDuration": "~13–14 hrs",
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 65,
+          "originalPriceEur": 79,
+          "url": "https://www.getyourguide.com/s/?q=Meteora+Monasteries+Full-Day+Trip+Athens&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 69,
+          "originalPriceEur": 79,
+          "url": "https://www.viator.com/searchResults/all?text=Meteora+Monasteries+Full-Day+Trip+Athens&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 72,
+          "originalPriceEur": 79,
+          "url": "https://www.klook.com/search/result/?query=Meteora+Monasteries+Day+Trip+Athens&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
+        }
+      ],
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_meteora_1797946273445.jpg"
     },
     "athens-saronic-three-islands": {
       "cityId": "athens",
@@ -968,7 +938,7 @@
           "partnerId": "getyourguide",
           "priceEur": 116.5,
           "originalPriceEur": 141,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=Hydra+Poros+%26+Aegina+Day+Cruise+%2B+Lunch+Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -983,8 +953,7 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
@@ -1013,8 +982,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "https://www.civitatis.com/en/cookies/"
+          "availability": "Available"
         },
         {
           "partnerId": "keytours",
@@ -1034,8 +1002,7 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "https://www.headout.com/athens-acropolis-tickets/acropolis-guided-tour-with-entry-tickets-e-15140/"
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "viator",
@@ -2005,7 +1972,7 @@
           "partnerId": "tiqets",
           "priceEur": 34,
           "originalPriceEur": 43,
-          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
+          "url": "",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2015,7 +1982,7 @@
           "partnerId": "headout",
           "priceEur": 34,
           "originalPriceEur": 43,
-          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
+          "url": "",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2025,7 +1992,7 @@
           "partnerId": "goldentours",
           "priceEur": 37.5,
           "originalPriceEur": 43,
-          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
+          "url": "",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2035,7 +2002,7 @@
           "partnerId": "getyourguide",
           "priceEur": 40,
           "originalPriceEur": 43,
-          "url": "https://www.getyourguide.com/s/?q=London%20Eye%20Fast-Track%20Boarding%20Pass%20London&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=London+Eye+Fast-Track+Boarding+Pass+London&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -4427,15 +4394,14 @@
           "partnerId": "getyourguide",
           "priceEur": 22,
           "originalPriceEur": 28,
-          "url": "https://www.getyourguide.com/rome-l33/romehop-on-hop-off-panoramic-open-bus-ticket-3-circuits-x-1-t30720/?partner_id=JZDJSIG",
-          "directProductUrl": "/rome-l33/romehop-on-hop-off-panoramic-open-bus-ticket-3-circuits-x-1-t30720/",
+          "url": "https://www.getyourguide.com/s/?q=Rome+Hop-On+Hop-Off+Panoramic+Bus&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/romehop-on-hop-off-panoramic-open-bus-ticket-3-circuits-x-1-t30720/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_rome_hop_on_bus_1797943139108.jpg"
     },
     "rome-st-peters-dome": {
@@ -4477,7 +4443,7 @@
           "partnerId": "getyourguide",
           "priceEur": 13.5,
           "originalPriceEur": 12,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=St.+Peters+Basilica+Dome+Climb+Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,

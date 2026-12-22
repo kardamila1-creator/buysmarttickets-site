@@ -61,15 +61,15 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Icónicas figurillas de mármol de 5.000 años en Kolonaki',
     'Descubre esculturas cicládicas minimalistas, vasijas de bronce y exposiciones contemporáneas',
   ],
-  'athens-byzantine-christian-museum': [
-    'Museo Bizantino y Cristiano de Atenas – Entrada',
-    'Manuscritos iluminados, mosaicos e iconos dorados',
-    'Ubicado en la histórica Villa Ilissia con apacibles jardines y más de 25.000 piezas medievales',
+  'athens-epidaurus-mycenae-nafplio': [
+    'Excursión a Micenas, Teatro Antiguo de Epidauro y Nauplia desde Atenas',
+    'Sitios UNESCO del Peloponeso, acústica increíble y casco histórico costero',
+    'Cruza el Canal de Corinto para recorrer la antigua Micenas, probar la famosa acústica del Teatro de Epidauro y pasear por las calles tranquilas de Nauplia.',
   ],
-  'athens-kerameikos-cemetery': [
-    'Cementerio Antiguo y Museo del Cerámico (Kerameikos)',
-    'Muralla de Temístocles y ruinas de la Puerta Dípilon',
-    'Camina por la antigua Vía de las Tumbas entre relieves clásicos en mármol y cerámica en un parque sombreado',
+  'athens-meteora-monasteries-day-trip': [
+    'Excursión de Día Completo a los Monasterios de Meteora desde Atenas',
+    'Imponentes pilares de roca y monasterios bizantinos en lo alto del acantilado',
+    'Viaja por el centro de Grecia para contemplar las enormes torres de piedra de Meteora, visitar monasterios históricos y disfrutar de miradores inolvidables.',
   ],
   'athens-saronic-three-islands': [
     'Crucero de un Día por Hidra, Poros y Egina + Almuerzo',
