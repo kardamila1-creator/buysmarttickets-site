@@ -809,7 +809,8 @@
           "directProductUrl": ""
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_cycladic_art_museum_1797942418662.jpg"
     },
     "athens-byzantine-christian-museum": {
       "cityId": "athens",
@@ -867,7 +868,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_byzantine_christian_museum_1797942419958.jpg"
     },
     "athens-kerameikos-cemetery": {
       "cityId": "athens",
@@ -924,7 +926,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_kerameikos_cemetery_1797942419627.jpg"
     },
     "athens-saronic-three-islands": {
       "cityId": "athens",
@@ -1045,7 +1048,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_athens_lycabettus_cable_car_1797942418674.jpg"
     },
     "istanbul-hagia-sophia-skip": {
       "cityId": "istanbul",
