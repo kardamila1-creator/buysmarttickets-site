@@ -27,7 +27,17 @@ const KNOWN_PARTNER_LABELS = {
   headout: 'Headout',
   musement: 'Musement',
   expedia: 'Expedia',
+  fever: 'Fever',
 };
+
+const CORE_DISCOVERY_PRIORITY = new Map([
+  ['getyourguide', 0],
+  ['tiqets', 1],
+  ['klook', 2],
+  ['raynatours', 3],
+  ['viator', 4],
+  ['fever', 5],
+]);
 
 const ANTI_BOT_STATUS_CODES = new Set([403, 429, 502, 503, 504]);
 const BROKEN_STATUS_CODES = new Set([404, 410]);
@@ -199,14 +209,74 @@ function resolvePartnerLabel(fullUrl, partnerId) {
   return normalizedId ? titleCaseFromSlug(normalizedId) : 'Partner';
 }
 
-function extractProductId(rawUrl) {
+function extractProductId(rawUrl, partnerId = '') {
   try {
     const parsed = new URL(rawUrl);
-    const match = parsed.pathname.match(/-t(\d+)(?:\/|$)/i);
-    return match ? match[1] : null;
+    const host = parsed.hostname.toLowerCase();
+    const cleanPath = parsed.pathname.replace(/\/+$/, '');
+    const pid = String(partnerId || '').toLowerCase();
+
+    if (host.includes('getyourguide.com') || pid === 'getyourguide') {
+      const m = cleanPath.match(/-t(\d+)$/i);
+      return m ? `gyg:${m[1]}` : null;
+    }
+    if (host.includes('tiqets.com') || pid === 'tiqets') {
+      const m = cleanPath.match(/-p(\d+)$/i);
+      return m ? `tiqets:${m[1]}` : null;
+    }
+    if (host.includes('klook.com') || pid === 'klook') {
+      const m = cleanPath.match(/\/activity\/(\d+)/i);
+      return m ? `klook:${m[1]}` : null;
+    }
+    if (host.includes('viator.com') || pid === 'viator') {
+      const m = cleanPath.match(/\/d(\d+-\d+)(?:\/|$)/i);
+      return m ? `viator:${m[1]}` : null;
+    }
+    if (host.includes('feverup.com') || pid === 'fever') {
+      const m = cleanPath.match(/\/m\/(\d+)/i);
+      return m ? `fever:${m[1]}` : null;
+    }
+    return null;
   } catch {
     return null;
   }
+}
+
+function detectSoft404(titleText, bodySample) {
+  const title = String(titleText || '').trim();
+  const body = String(bodySample || '').trim();
+
+  const titlePatterns = [
+    /\b404\b/i,
+    /page not found/i,
+    /not found/i,
+    /activity (?:not found|no longer available|unavailable)/i,
+    /tour (?:not found|no longer available|unavailable)/i,
+    /experience (?:not found|no longer available|unavailable)/i,
+    /ticket (?:not found|no longer available|unavailable)/i,
+    /something went wrong/i,
+  ];
+  for (const pat of titlePatterns) {
+    if (title && pat.test(title)) {
+      return `soft-404 page title ("${title.slice(0, 80)}")`;
+    }
+  }
+
+  const bodyPatterns = [
+    /this (?:activity|tour|experience|product|ticket) is no longer available/i,
+    /sorry,\s*we (?:couldn't|could not) find (?:this|the) (?:page|activity|tour|experience)/i,
+    /the page you(?:'re| are) looking for (?:doesn't|does not|can't|cannot) (?:exist|be found)/i,
+    /oops!\s*(?:page not found|we couldn't find)/i,
+    /this tour has been discontinued/i,
+    /this listing is no longer active/i,
+  ];
+  for (const pat of bodyPatterns) {
+    if (body && pat.test(body)) {
+      return 'soft-404 / expired activity notice on page';
+    }
+  }
+
+  return '';
 }
 
 function isAntiBotResponse(statusCode, finalUrl, titleText, bodySample) {
@@ -250,7 +320,7 @@ function isAntiBotResponse(statusCode, finalUrl, titleText, bodySample) {
   return '';
 }
 
-function isBrokenOrRedirectedUrl(targetUrl, finalUrl, statusCode) {
+function isBrokenOrRedirectedUrl(targetUrl, finalUrl, statusCode, partnerId = '') {
   if (typeof statusCode === 'number' && BROKEN_STATUS_CODES.has(statusCode)) {
     return {
       broken: true,
@@ -272,7 +342,8 @@ function isBrokenOrRedirectedUrl(targetUrl, finalUrl, statusCode) {
 
   const targetPath = targetParsed.pathname.replace(/\/+$/, '');
   const finalPath = finalParsed.pathname.replace(/\/+$/, '');
-  const isGetYourGuide = /getyourguide\.com$/i.test(finalParsed.hostname);
+  const host = finalParsed.hostname.toLowerCase();
+  const isGetYourGuide = /getyourguide\.com$/i.test(host);
 
   if (isGetYourGuide) {
     // Redirected to bare homepage or locale root
@@ -295,23 +366,73 @@ function isBrokenOrRedirectedUrl(targetUrl, finalUrl, statusCode) {
       return { broken: true, reason: `redirected to category page (${finalUrl})` };
     }
     // Original link pointed to a specific product (-t<id>), but final URL lost/changed it
-    const targetProductId = extractProductId(targetUrl);
-    const finalProductId = extractProductId(finalUrl);
+    const targetProductId = extractProductId(targetUrl, 'getyourguide');
+    const finalProductId = extractProductId(finalUrl, 'getyourguide');
     if (targetProductId && targetProductId !== finalProductId) {
-      return { broken: true, reason: `redirected away from product t${targetProductId} (${finalUrl})` };
+      return {
+        broken: true,
+        reason: `redirected away from product ${targetProductId} (${finalUrl})`,
+      };
     }
   } else {
-    // Partner-agnostic checks for ANY non-GYG partner URL:
-    // Clear only when a deep product URL redirects to bare homepage, search page, or generic -tc<id>/ category page
+    // Partner-agnostic checks for Tiqets, Klook, Rayna Tours, Viator, Fever, and future partners
     if (targetPath && (!finalPath || /^\/[a-z]{2}(?:-[a-z]{2})?$/i.test(finalPath))) {
       return { broken: true, reason: `redirected to homepage (${finalUrl})` };
     }
     if (
-      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?s$/i.test(finalPath) ||
-      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search$/i.test(finalPath) ||
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
+        finalPath
+      ) ||
       /(?:^|\/)[a-z0-9-]+-tc\d+$/i.test(finalPath)
     ) {
-      return { broken: true, reason: `redirected to generic page (${finalUrl})` };
+      return { broken: true, reason: `redirected to search/category page (${finalUrl})` };
+    }
+    if (
+      host.includes('tiqets.com') &&
+      (/^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(finalPath) ||
+        /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-tickets-l\d+$/i.test(finalPath))
+    ) {
+      return { broken: true, reason: `redirected to Tiqets listing page (${finalUrl})` };
+    }
+    if (
+      host.includes('klook.com') &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:city|destination|experiences|things-to-do)\/(?:\d+(?:-[a-z0-9-]+)?|[a-z0-9-]+)?$/i.test(
+        finalPath
+      )
+    ) {
+      return { broken: true, reason: `redirected to Klook city/category page (${finalUrl})` };
+    }
+    if (
+      host.includes('viator.com') &&
+      /^\/[a-z0-9-]+\/d\d+(?:-ttd)?$/i.test(finalPath)
+    ) {
+      return { broken: true, reason: `redirected to Viator city page (${finalUrl})` };
+    }
+    if (
+      host.includes('raynatours.com') &&
+      (/^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(finalPath) ||
+        /^\/(?:[a-z]{2}\/)?(?:[a-z-]+)\/(?:tours|activities|experiences)$/i.test(
+          finalPath
+        ) ||
+        /^\/(?:[a-z]{2}\/)?(?:tours|activities|city)$/i.test(finalPath))
+    ) {
+      return { broken: true, reason: `redirected to Rayna Tours listing page (${finalUrl})` };
+    }
+    if (
+      host.includes('feverup.com') &&
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z-]+$/i.test(finalPath) &&
+      !/^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?m\/\d+/i.test(finalPath)
+    ) {
+      return { broken: true, reason: `redirected to Fever city page (${finalUrl})` };
+    }
+
+    const targetProductId = extractProductId(targetUrl, partnerId);
+    const finalProductId = extractProductId(finalUrl, partnerId);
+    if (targetProductId && finalProductId && targetProductId !== finalProductId) {
+      return {
+        broken: true,
+        reason: `redirected away from product ${targetProductId} to ${finalProductId} (${finalUrl})`,
+      };
     }
   }
 
@@ -367,17 +488,17 @@ function parseNumericPrice(raw) {
   return Number(num.toFixed(2));
 }
 
-function collectJsonLdPrices(node, results) {
+function collectJsonLdPrices(node, results, expectedCurrency = 'EUR') {
   if (!node || typeof node !== 'object') return;
   if (Array.isArray(node)) {
     for (const item of node) {
-      collectJsonLdPrices(item, results);
+      collectJsonLdPrices(item, results, expectedCurrency);
     }
     return;
   }
 
   if (node['@graph']) {
-    collectJsonLdPrices(node['@graph'], results);
+    collectJsonLdPrices(node['@graph'], results, expectedCurrency);
   }
 
   const rawType = Array.isArray(node['@type'])
@@ -393,8 +514,10 @@ function collectJsonLdPrices(node, results) {
 
   if (isOffer) {
     const currency = String(node.priceCurrency || '').toUpperCase().trim();
-    const isEurOrUnspecified = !currency || currency === 'EUR';
-    if (isEurOrUnspecified) {
+    const targetCur = String(expectedCurrency || 'EUR').toUpperCase().trim();
+    const matchesCurrency =
+      currency === targetCur || (!currency && targetCur === 'EUR');
+    if (matchesCurrency) {
       const candidate = node.lowPrice ?? node.price;
       const numeric = parseNumericPrice(candidate);
       if (numeric !== null) {
@@ -404,15 +527,17 @@ function collectJsonLdPrices(node, results) {
   }
 
   if (node.priceSpecification) {
-    collectJsonLdPrices(node.priceSpecification, results);
+    collectJsonLdPrices(node.priceSpecification, results, expectedCurrency);
   }
 
   if (node.offers) {
-    collectJsonLdPrices(node.offers, results);
+    collectJsonLdPrices(node.offers, results, expectedCurrency);
   }
 }
 
-async function extractLiveEurPrice(page) {
+async function extractLivePrice(page, expectedCurrency = 'EUR') {
+  const targetCur = String(expectedCurrency || 'EUR').toUpperCase().trim();
+
   // 1. Universal structured data: application/ld+json Offer / AggregateOffer
   const jsonLdScripts = await page
     .locator('script[type="application/ld+json"]')
@@ -423,7 +548,7 @@ async function extractLiveEurPrice(page) {
     if (!rawScript?.trim()) continue;
     try {
       const parsed = JSON.parse(rawScript);
-      collectJsonLdPrices(parsed, jsonLdPrices);
+      collectJsonLdPrices(parsed, jsonLdPrices, targetCur);
     } catch {
       // Ignore malformed JSON-LD blocks
     }
@@ -434,8 +559,8 @@ async function extractLiveEurPrice(page) {
   }
 
   // 2. Meta tags (product:price:amount / og:price:amount / itemprop="price")
-  // 3. Visible EUR price selectors across booking platforms
-  const domCandidates = await page.evaluate(() => {
+  // 3. Visible price selectors strictly matching expectedCurrency
+  const domCandidates = await page.evaluate((curCode) => {
     const metaPrices = [];
     const metaSelectors = [
       'meta[property="product:price:amount"]',
@@ -450,7 +575,7 @@ async function extractLiveEurPrice(page) {
         'meta[property="product:price:currency"], meta[property="og:price:currency"], meta[itemprop="priceCurrency"]'
       );
       const cur = curEl?.getAttribute('content')?.trim().toUpperCase();
-      if (!cur || cur === 'EUR') {
+      if (cur === curCode || (!cur && curCode === 'EUR')) {
         metaPrices.push(val);
       }
     }
@@ -472,31 +597,47 @@ async function extractLiveEurPrice(page) {
       '[itemprop="price"]',
     ];
 
+    const symbol = curCode === 'EUR' ? '€' : curCode === 'USD' ? '$' : '';
+    const escSymbol = symbol ? symbol.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') : '';
+    const beforeRe = escSymbol
+      ? new RegExp(`${escSymbol}\\s*(\\d{1,4}(?:[.,]\\d{1,2})?)`)
+      : null;
+    const afterRe = escSymbol
+      ? new RegExp(`(\\d{1,4}(?:[.,]\\d{1,2})?)\\s*${escSymbol}`)
+      : null;
+    const codeRe = new RegExp(`\\b${curCode}\\s*(\\d{1,4}(?:[.,]\\d{1,2})?)`, 'i');
+
     for (const sel of priceSelectors) {
       const elements = Array.from(document.querySelectorAll(sel));
       for (const el of elements) {
         const text = (el.textContent || '').replace(/\s+/g, ' ').trim();
         if (!text || text.length > 60) continue;
-        const eurBefore = text.match(/€\s*(\d{1,4}(?:[.,]\d{1,2})?)/);
-        if (eurBefore) {
-          visiblePrices.push(eurBefore[1]);
-          continue;
+        // Avoid matching US$/AU$/CA$ when expecting USD
+        if (curCode === 'USD' && /(?:AU|CA|NZ|SG|HK)\$/i.test(text)) continue;
+        if (beforeRe) {
+          const m = text.match(beforeRe);
+          if (m) {
+            visiblePrices.push(m[1]);
+            continue;
+          }
         }
-        const eurAfter = text.match(/(\d{1,4}(?:[.,]\d{1,2})?)\s*€/);
-        if (eurAfter) {
-          visiblePrices.push(eurAfter[1]);
-          continue;
+        if (afterRe) {
+          const m = text.match(afterRe);
+          if (m) {
+            visiblePrices.push(m[1]);
+            continue;
+          }
         }
-        const eurCode = text.match(/EUR\s*(\d{1,4}(?:[.,]\d{1,2})?)/i);
-        if (eurCode) {
-          visiblePrices.push(eurCode[1]);
+        const mCode = text.match(codeRe);
+        if (mCode) {
+          visiblePrices.push(mCode[1]);
         }
       }
       if (visiblePrices.length > 0) break;
     }
 
     return visiblePrices;
-  });
+  }, targetCur);
 
   const validDomPrices = domCandidates
     .map((candidate) => parseNumericPrice(candidate))
@@ -553,7 +694,11 @@ function isTrackingParam(key) {
   return TRACKING_PARAM_KEYS.has(lower) || lower.startsWith('utm_');
 }
 
-function cleanCanonicalDirectProductUrl(rawUrl, preserveRelative = false) {
+function cleanCanonicalDirectProductUrl(
+  rawUrl,
+  preserveRelative = false,
+  stripAllQueryParams = false
+) {
   const raw = String(rawUrl || '').trim();
   if (!raw) return '';
   const strippedDup = raw.replace(/^(?:https?:\/\/[^/]+)+(https?:\/\/)/i, '$1');
@@ -564,15 +709,23 @@ function cleanCanonicalDirectProductUrl(rawUrl, preserveRelative = false) {
       isRelative ? 'https://www.getyourguide.com' : undefined
     );
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
-    const seen = new Set();
-    const cleaned = new URLSearchParams();
-    for (const [k, v] of parsed.searchParams.entries()) {
-      const lower = k.toLowerCase();
-      if (isTrackingParam(lower) || seen.has(lower)) continue;
-      seen.add(lower);
-      cleaned.append(k, v);
+    if (!isRelative && /getyourguide\.com|tiqets\.com|klook\.com|raynatours\.com|viator\.com|feverup\.com/i.test(parsed.hostname)) {
+      parsed.protocol = 'https:';
     }
-    parsed.search = cleaned.toString();
+    if (stripAllQueryParams) {
+      parsed.search = '';
+      parsed.hash = '';
+    } else {
+      const seen = new Set();
+      const cleaned = new URLSearchParams();
+      for (const [k, v] of parsed.searchParams.entries()) {
+        const lower = k.toLowerCase();
+        if (isTrackingParam(lower) || seen.has(lower)) continue;
+        seen.add(lower);
+        cleaned.append(k, v);
+      }
+      parsed.search = cleaned.toString();
+    }
     if (isRelative && preserveRelative) {
       return `${parsed.pathname}${parsed.search}${parsed.hash}`;
     }
@@ -580,6 +733,68 @@ function cleanCanonicalDirectProductUrl(rawUrl, preserveRelative = false) {
   } catch {
     return '';
   }
+}
+
+function resolveUpdatedCanonicalUrl(
+  target,
+  finalUrl,
+  canonicalHref
+) {
+  const isRelativeRaw =
+    target.rawDirectUrl.startsWith('/') &&
+    !target.rawDirectUrl.startsWith('//');
+  const originalProductId = extractProductId(target.fullUrl, target.partnerId);
+
+  const normalizeComparablePath = (u) => {
+    try {
+      const p = new URL(u);
+      return `${p.hostname.replace(/^www\./i, '').toLowerCase()}${p.pathname.replace(/\/+$/, '')}/`;
+    } catch {
+      return '';
+    }
+  };
+  const originalComparable = normalizeComparablePath(target.fullUrl);
+  if (!originalComparable) return '';
+
+  const candidates = [];
+  if (canonicalHref && isLikelyProductUrl(canonicalHref, target.partnerId)) {
+    candidates.push(canonicalHref);
+  }
+  if (finalUrl && isLikelyProductUrl(finalUrl, target.partnerId)) {
+    candidates.push(finalUrl);
+  }
+
+  for (const candidate of candidates) {
+    const candidateProductId = extractProductId(candidate, target.partnerId);
+    // Only auto-canonicalize when the product ID matches (slug rename) on the same partner host
+    if (originalProductId && candidateProductId && originalProductId !== candidateProductId) {
+      continue;
+    }
+    try {
+      const origHost = new URL(target.fullUrl).hostname.replace(/^www\./i, '').toLowerCase();
+      const candHost = new URL(candidate).hostname.replace(/^www\./i, '').toLowerCase();
+      if (origHost !== candHost) continue;
+    } catch {
+      continue;
+    }
+    const candidateComparable = normalizeComparablePath(candidate);
+    if (!candidateComparable || candidateComparable === originalComparable) {
+      return '';
+    }
+    const cleanedFull = cleanCanonicalDirectProductUrl(candidate, false, true);
+    if (!cleanedFull) continue;
+    if (isRelativeRaw) {
+      try {
+        const parsed = new URL(cleanedFull);
+        return `${parsed.pathname}`;
+      } catch {
+        continue;
+      }
+    }
+    return cleanedFull;
+  }
+
+  return '';
 }
 
 function buildPartnerSearchUrl(partnerId, title, city, existingOfferUrl) {
@@ -628,22 +843,141 @@ function isLikelyProductUrl(candidateUrl, partnerId) {
       return /\/activity\/\d+/i.test(cleanPath);
     }
     if (host.includes('tiqets.com') || pid === 'tiqets') {
+      if (
+        /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-tickets-l\d+$/i.test(cleanPath)
+      ) {
+        return false;
+      }
       return /-p\d+$/i.test(cleanPath);
+    }
+    if (host.includes('raynatours.com') || pid === 'raynatours') {
+      if (
+        /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?(?:[a-z-]+)\/(?:tours|activities|experiences)$/i.test(
+          cleanPath
+        ) ||
+        /^\/(?:[a-z]{2}\/)?(?:tours|activities|city|contact|about|blog|faq)$/i.test(
+          cleanPath
+        )
+      ) {
+        return false;
+      }
+      const segments = cleanPath.split('/').filter(Boolean);
+      return segments.length >= 2 && segments[segments.length - 1].length >= 6;
     }
     if (host.includes('feverup.com') || pid === 'fever') {
       return /\/m\/\d+/i.test(cleanPath);
     }
-    // Generic fallback for any future partner: deep non-listing path with >= 2 segments or numeric ID
+    // Generic fallback for any future partner: deep non-listing path with >= 2 segments
     const segments = cleanPath.split('/').filter(Boolean);
-    return segments.length >= 2 && !/(?:tours|activities|attractions|category|city)$/i.test(cleanPath);
+    return (
+      segments.length >= 2 &&
+      !/(?:tours|activities|attractions|category|city|things-to-do)$/i.test(cleanPath)
+    );
   } catch {
     return false;
   }
 }
 
-async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
+const MATCH_STOP_WORDS = new Set([
+  'the',
+  'and',
+  'for',
+  'with',
+  'from',
+  'into',
+  'tour',
+  'tours',
+  'ticket',
+  'tickets',
+  'entry',
+  'pass',
+  'skip',
+  'line',
+  'fast',
+  'track',
+  'guided',
+  'access',
+  'admission',
+  'audio',
+  'guide',
+  'museum',
+  'royal',
+  'national',
+  'city',
+  'day',
+  'trip',
+  'visit',
+  'timed',
+  'mobile',
+  'official',
+  'combo',
+  'experience',
+  'reserved',
+  'standard',
+  'flexible',
+]);
+
+function tokenizeForMatch(text) {
+  return String(text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .split(/\s+/)
+    .filter((tok) => tok.length >= 3 && !MATCH_STOP_WORDS.has(tok));
+}
+
+function scoreDiscoveryCandidate(href, linkText, titleTokens, cityTokens) {
+  let slugText = '';
+  try {
+    slugText = new URL(href).pathname.toLowerCase().replace(/[^a-z0-9]+/g, ' ');
+  } catch {
+    slugText = '';
+  }
+  const haystack = `${slugText} ${String(linkText || '').toLowerCase()}`
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  let titleHits = 0;
+  for (const tok of titleTokens) {
+    if (haystack.includes(tok)) titleHits += 1;
+  }
+  let cityHits = 0;
+  for (const tok of cityTokens) {
+    if (haystack.includes(tok)) cityHits += 1;
+  }
+
+  const requiredTitleHits = titleTokens.length >= 2 ? 2 : titleTokens.length;
+  const titleRatio =
+    titleTokens.length > 0 ? titleHits / titleTokens.length : 0;
+
+  return {
+    titleHits,
+    cityHits,
+    isStrongMatch:
+      titleTokens.length > 0 &&
+      (titleHits >= requiredTitleHits || titleRatio >= 0.5),
+    score: titleHits * 10 + cityHits * 3,
+  };
+}
+
+async function discoverCanonicalProductUrl(
+  page,
+  searchUrl,
+  partnerId,
+  ticketLabel,
+  cityLabel,
+  expectedCurrency = 'EUR'
+) {
   if (!searchUrl) {
-    return { status: 'missing', reason: 'no partner search URL template available', canonicalUrl: '' };
+    return {
+      status: 'missing',
+      reason: 'no partner search URL template available',
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
   let response = null;
@@ -655,7 +989,12 @@ async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
     await page.waitForTimeout(1500);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    return { status: 'unchecked', reason: `discovery navigation error (${message})`, canonicalUrl: '' };
+    return {
+      status: 'unchecked',
+      reason: `discovery navigation error (${message})`,
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
   const finalSearchUrl = page.url();
@@ -678,18 +1017,30 @@ async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
     bodySample
   );
   if (antiBotReason) {
-    return { status: 'unchecked', reason: antiBotReason, canonicalUrl: '' };
+    return {
+      status: 'unchecked',
+      reason: antiBotReason,
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
   if (typeof statusCode === 'number' && BROKEN_STATUS_CODES.has(statusCode)) {
-    return { status: 'missing', reason: `search returned HTTP ${statusCode}`, canonicalUrl: '' };
+    return {
+      status: 'missing',
+      reason: `search returned HTTP ${statusCode}`,
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
-  // Extract candidate product links on the same host
-  let candidateUrls = [];
+  // Extract candidate product links (with anchor text for attraction/city relevance scoring)
+  let rawCandidates = [];
   try {
-    const searchHost = new URL(finalSearchUrl).hostname.replace(/^www\./i, '').toLowerCase();
-    candidateUrls = await page.evaluate((host) => {
+    const searchHost = new URL(finalSearchUrl)
+      .hostname.replace(/^www\./i, '')
+      .toLowerCase();
+    rawCandidates = await page.evaluate((host) => {
       const links = Array.from(document.querySelectorAll('a[href]'));
       const seen = new Set();
       const out = [];
@@ -700,26 +1051,46 @@ async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
           const u = new URL(href);
           if (!u.hostname.toLowerCase().includes(host)) continue;
           seen.add(href);
-          out.push(href);
+          const text = (a.innerText || a.getAttribute('aria-label') || '')
+            .replace(/\s+/g, ' ')
+            .trim()
+            .slice(0, 180);
+          out.push({ href, text });
         } catch {
           // Ignore malformed href
         }
-        if (out.length >= 40) break;
+        if (out.length >= 60) break;
       }
       return out;
     }, searchHost);
   } catch {
-    return { status: 'missing', reason: 'failed to scan search result links', canonicalUrl: '' };
+    return {
+      status: 'missing',
+      reason: 'failed to scan search result links',
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
-  const matchedCandidate = candidateUrls.find((href) =>
-    isLikelyProductUrl(href, partnerId)
-  );
+  const titleTokens = tokenizeForMatch(ticketLabel);
+  const cityTokens = tokenizeForMatch(cityLabel);
+
+  const scoredCandidates = rawCandidates
+    .filter((c) => isLikelyProductUrl(c.href, partnerId))
+    .map((c) => ({
+      ...c,
+      ...scoreDiscoveryCandidate(c.href, c.text, titleTokens, cityTokens),
+    }))
+    .filter((c) => c.isStrongMatch)
+    .sort((a, b) => b.score - a.score);
+
+  const matchedCandidate = scoredCandidates[0]?.href || '';
   if (!matchedCandidate) {
     return {
       status: 'missing',
-      reason: 'no canonical product page found in search results',
+      reason: 'no matching canonical product page found in search results',
       canonicalUrl: '',
+      livePrice: null,
     };
   }
 
@@ -733,16 +1104,25 @@ async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
     await page.waitForTimeout(1000);
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    return { status: 'unchecked', reason: `candidate check error (${message})`, canonicalUrl: '' };
+    return {
+      status: 'unchecked',
+      reason: `candidate check error (${message})`,
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
   const productFinalUrl = page.url();
   const productStatus = productResponse ? productResponse.status() : null;
   let productTitle = '';
+  let productHeading = '';
   let productBody = '';
   let canonicalHref = '';
   try {
     productTitle = await page.title();
+    productHeading = await page.evaluate(
+      () => document.querySelector('h1')?.innerText?.trim() || ''
+    );
     productBody = await page.evaluate(() =>
       (document.body?.innerText || '').slice(0, 1400)
     );
@@ -760,35 +1140,82 @@ async function discoverCanonicalProductUrl(page, searchUrl, partnerId) {
     productBody
   );
   if (productAntiBot) {
-    return { status: 'unchecked', reason: productAntiBot, canonicalUrl: '' };
+    return {
+      status: 'unchecked',
+      reason: productAntiBot,
+      canonicalUrl: '',
+      livePrice: null,
+    };
+  }
+
+  const soft404Reason = detectSoft404(productTitle, productBody);
+  if (soft404Reason) {
+    return {
+      status: 'missing',
+      reason: soft404Reason,
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
   const linkCheck = isBrokenOrRedirectedUrl(
     matchedCandidate,
     productFinalUrl,
-    productStatus
+    productStatus,
+    partnerId
   );
   if (linkCheck.broken) {
-    return { status: 'missing', reason: linkCheck.reason, canonicalUrl: '' };
+    return {
+      status: 'missing',
+      reason: linkCheck.reason,
+      canonicalUrl: '',
+      livePrice: null,
+    };
+  }
+
+  // Confirm destination page <title>/<h1> genuinely matches the target attraction
+  const pageMatch = scoreDiscoveryCandidate(
+    productFinalUrl,
+    `${productTitle} ${productHeading}`,
+    titleTokens,
+    cityTokens
+  );
+  if (titleTokens.length > 0 && pageMatch.titleHits === 0) {
+    return {
+      status: 'missing',
+      reason: `destination page title mismatch ("${productTitle.slice(0, 60)}")`,
+      canonicalUrl: '',
+      livePrice: null,
+    };
   }
 
   const preferredRaw =
     canonicalHref && isLikelyProductUrl(canonicalHref, partnerId)
       ? canonicalHref
       : productFinalUrl;
-  const cleanedCanonical = cleanCanonicalDirectProductUrl(preferredRaw, false);
+  // Save newly discovered URL cleanly WITHOUT query string
+  const cleanedCanonical = cleanCanonicalDirectProductUrl(preferredRaw, false, true);
   if (!cleanedCanonical || !isLikelyProductUrl(cleanedCanonical, partnerId)) {
     return {
       status: 'missing',
       reason: 'discovered URL did not pass canonical validation',
       canonicalUrl: '',
+      livePrice: null,
     };
+  }
+
+  let livePrice = null;
+  try {
+    livePrice = await extractLivePrice(page, expectedCurrency);
+  } catch {
+    // Non-fatal: save discovered URL even if price selector wasn't matched
   }
 
   return {
     status: 'discovered',
     reason: '',
     canonicalUrl: cleanedCanonical,
+    livePrice,
   };
 }
 
@@ -814,10 +1241,12 @@ function collectMonitoredTargets(ticketsData) {
         ? ticket.lowestPrice
         : null;
 
-    if (
+    const hasTicketDirect =
       typeof ticket.directProductUrl === 'string' &&
-      ticket.directProductUrl.trim()
-    ) {
+      ticket.directProductUrl.trim().length > 0;
+    let hasOfferDirect = false;
+
+    if (hasTicketDirect) {
       const rawDirectUrl = ticket.directProductUrl.trim();
       const fullUrl = resolveFullUrl(rawDirectUrl);
       if (fullUrl) {
@@ -829,7 +1258,7 @@ function collectMonitoredTargets(ticketsData) {
           lowestPrice,
           scope: 'ticket',
           offerIndex: -1,
-          partnerId: '',
+          partnerId: 'getyourguide',
           offerUrl: '',
           rawDirectUrl,
           fullUrl,
@@ -848,6 +1277,7 @@ function collectMonitoredTargets(ticketsData) {
             : '';
 
         if (rawDirectUrl) {
+          hasOfferDirect = true;
           const fullUrl = resolveFullUrl(rawDirectUrl);
           if (!fullUrl) return;
           targets.push({
@@ -879,7 +1309,35 @@ function collectMonitoredTargets(ticketsData) {
         }
       });
     }
+
+    // Also include tickets with no directProductUrl and zero offers in discovery queue
+    if (!hasTicketDirect && !hasOfferDirect && (!Array.isArray(ticket.offers) || ticket.offers.length === 0)) {
+      missingOffers.push({
+        ticketId,
+        cityId,
+        slug,
+        currency,
+        lowestPrice,
+        scope: 'ticket',
+        offerIndex: -1,
+        partnerId: 'getyourguide',
+        offerUrl: '',
+        reason: 'empty ticket.directProductUrl (no offers)',
+      });
+    }
   }
+
+  // Prioritize core partners (GetYourGuide, Tiqets, Klook, Rayna Tours, Viator, Fever) during discovery
+  missingOffers.sort((a, b) => {
+    const pa = CORE_DISCOVERY_PRIORITY.has(String(a.partnerId).toLowerCase())
+      ? CORE_DISCOVERY_PRIORITY.get(String(a.partnerId).toLowerCase())
+      : 99;
+    const pb = CORE_DISCOVERY_PRIORITY.has(String(b.partnerId).toLowerCase())
+      ? CORE_DISCOVERY_PRIORITY.get(String(b.partnerId).toLowerCase())
+      : 99;
+    if (pa !== pb) return pa - pb;
+    return a.ticketId.localeCompare(b.ticketId);
+  });
 
   return { targets, missingOffers };
 }
@@ -946,68 +1404,191 @@ function setDiscoveredDirectUrl(ticketsData, target, canonicalUrl) {
   return changed;
 }
 
-function writeUncheckedMarkdown(uncheckedRows, missingRows) {
+function writeUncheckedMarkdown(
+  autoResolvedRows,
+  updatedPrices,
+  missingRows,
+  expiredRows,
+  uncheckedRows
+) {
   const now = new Date();
-  const header = [
-    '# Daily Partner Monitor Report (Unchecked & Missing `directProductUrl`)',
+  const lines = [
+    '# Daily Partner Monitor Report',
     '',
     `_Last run: ${now.toISOString()} (${formatCyprusTimestamp(now)})_`,
     '',
+    `- **Auto-Resolved Direct URLs:** ${autoResolvedRows.length}`,
+    `- **Updated Prices:** ${updatedPrices.length}`,
+    `- **Missing \`directProductUrl\` (Action Required):** ${missingRows.length}`,
+    `- **Expired / Invalid Links (\`EXPIRED_OR_INVALID\`):** ${expiredRows.length}`,
+    `- **Blocked / Unchecked (Anti-Bot / Timeout):** ${uncheckedRows.length}`,
+    '',
   ];
 
-  if (uncheckedRows.length === 0 && missingRows.length === 0) {
-    const content = [
-      ...header,
-      'All monitored partner URLs were checked successfully with valid directProductUrl entries and zero anti-bot, captcha, or timeout errors.',
-      '',
-    ].join('\n');
-    fs.writeFileSync(UNCHECKED_PATH, content, 'utf8');
+  if (
+    autoResolvedRows.length === 0 &&
+    updatedPrices.length === 0 &&
+    missingRows.length === 0 &&
+    expiredRows.length === 0 &&
+    uncheckedRows.length === 0
+  ) {
+    lines.push(
+      'All monitored partner URLs were checked successfully with valid `directProductUrl` entries and zero errors.',
+      ''
+    );
+    fs.writeFileSync(UNCHECKED_PATH, lines.join('\n'), 'utf8');
     return;
   }
 
-  const lines = [...header];
-
-  if (uncheckedRows.length > 0) {
+  // Section 1: Auto-Resolved Direct URLs
+  lines.push(`## 1. Auto-Resolved Direct URLs (${autoResolvedRows.length})`, '');
+  if (autoResolvedRows.length === 0) {
+    lines.push('_No new or canonicalized URLs were saved in this run._', '');
+  } else {
     lines.push(
-      `## Blocked / Unchecked (Anti-Bot, Captcha, Rate Limit or Timeout) — ${uncheckedRows.length}`,
+      'Newly discovered or canonicalized product URLs automatically saved to `src/data/tickets.json`:',
       '',
-      'The URLs below could not be verified automatically. Their existing links and prices were left **unchanged**.',
-      '',
-      '| City | Ticket Title | ID | Partner | Reason | URL |',
+      '| City | Ticket Title | ID | Partner | Action | Canonical URL |',
       '| --- | --- | --- | --- | --- | --- |',
-      ...uncheckedRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
+      ...autoResolvedRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
         (row) =>
-          `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.reason || 'anti-bot / timeout')} | ${escapeMdCell(row.url)} |`
+          `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.action)} | ${escapeMdCell(row.url)} |`
       ),
       ''
     );
-    if (uncheckedRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
+    if (autoResolvedRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
       lines.push(
-        `_…and ${uncheckedRows.length - MAX_MISSING_ROWS_IN_ISSUE} more blocked entries omitted to fit GitHub Issue limits._`,
+        `_…and ${autoResolvedRows.length - MAX_MISSING_ROWS_IN_ISSUE} more auto-resolved entries omitted._`,
         ''
       );
     }
   }
 
-  if (missingRows.length > 0) {
+  // Section 2: Updated Prices
+  lines.push(`## 2. Updated Prices (${updatedPrices.length})`, '');
+  if (updatedPrices.length === 0) {
+    lines.push('_No `lowestPrice` changes (>= 0.50) were detected in this run._', '');
+  } else {
     lines.push(
-      `## Missing / Unresolved \`directProductUrl\` — ${missingRows.length}`,
-      '',
-      'The partner offers below currently have no verified `directProductUrl` (empty, expired, or unresolved by auto-discovery).',
-      '',
-      '| City | Ticket Title | ID | Partner | Reason |',
-      '| --- | --- | --- | --- | --- |',
-      ...missingRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
+      '| City | Ticket Title | ID | Currency | Old Price | New Price |',
+      '| --- | --- | --- | --- | --- | --- |',
+      ...updatedPrices.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
         (row) =>
-          `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.reason)} |`
+          `| ${escapeMdCell(row.city)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.currency)} | ${row.oldPrice.toFixed(2)} | ${row.newPrice.toFixed(2)} |`
       ),
       ''
     );
-    if (missingRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
+    if (updatedPrices.length > MAX_MISSING_ROWS_IN_ISSUE) {
       lines.push(
-        `_…and ${missingRows.length - MAX_MISSING_ROWS_IN_ISSUE} more unresolved entries omitted to fit GitHub Issue limits._`,
+        `_…and ${updatedPrices.length - MAX_MISSING_ROWS_IN_ISSUE} more price updates omitted._`,
         ''
       );
+    }
+  }
+
+  // Section 3: Missing directProductUrl (Action Required) — grouped by City -> Ticket ID & Title
+  lines.push(
+    `## 3. Missing \`directProductUrl\` (Action Required) — ${missingRows.length} offer(s)`,
+    ''
+  );
+  if (missingRows.length === 0) {
+    lines.push('_No missing `directProductUrl` entries remaining._', '');
+  } else {
+    lines.push(
+      'Grouped by **City → Ticket ID & Title** (ready for manual paste into `src/data/tickets.json`). Live buttons remain safe via smart search fallback.',
+      ''
+    );
+
+    const byCity = new Map();
+    for (const row of missingRows) {
+      if (!byCity.has(row.city)) {
+        byCity.set(row.city, new Map());
+      }
+      const cityTickets = byCity.get(row.city);
+      if (!cityTickets.has(row.id)) {
+        cityTickets.set(row.id, {
+          id: row.id,
+          title: row.title,
+          partners: new Set(),
+          reasons: new Set(),
+        });
+      }
+      const entry = cityTickets.get(row.id);
+      if (row.partner) entry.partners.add(row.partner);
+      if (row.reason) entry.reasons.add(row.reason);
+    }
+
+    const sortedCities = Array.from(byCity.keys()).sort((a, b) => a.localeCompare(b));
+    let emittedTickets = 0;
+    for (const city of sortedCities) {
+      if (emittedTickets >= MAX_MISSING_ROWS_IN_ISSUE) {
+        lines.push(
+          `_…additional cities omitted to fit GitHub Issue limits._`,
+          ''
+        );
+        break;
+      }
+      const cityTickets = Array.from(byCity.get(city).values()).sort((a, b) =>
+        a.id.localeCompare(b.id)
+      );
+      lines.push(`### ${city} (${cityTickets.length} ticket(s))`, '');
+      for (const ticketEntry of cityTickets) {
+        if (emittedTickets >= MAX_MISSING_ROWS_IN_ISSUE) break;
+        const partnersStr = Array.from(ticketEntry.partners).join(', ');
+        const reasonSample = Array.from(ticketEntry.reasons)[0] || 'empty directProductUrl';
+        lines.push(
+          `- **\`${ticketEntry.id}\`** — ${ticketEntry.title} | Partners: ${partnersStr} | _${reasonSample}_`
+        );
+        emittedTickets += 1;
+      }
+      lines.push('');
+    }
+  }
+
+  // Section 4: Expired / Broken / Blocked Links (Action Required)
+  lines.push(
+    `## 4. Expired / Broken / Blocked Links (Action Required) — ${expiredRows.length + uncheckedRows.length}`,
+    ''
+  );
+  if (expiredRows.length === 0 && uncheckedRows.length === 0) {
+    lines.push('_Zero expired, broken, or blocked links detected._', '');
+  } else {
+    if (expiredRows.length > 0) {
+      lines.push(
+        `### Expired / Invalid Links (\`EXPIRED_OR_INVALID\`) — ${expiredRows.length}`,
+        '',
+        'These links returned HTTP 404/410, a soft-404 notice, or redirected to a generic home/city/category/search page. Where auto-discovery did not find a replacement, the dead URL was cleared to `""` so live visitors route safely via fallback search.',
+        '',
+        '| Status | City | Ticket ID | Ticket Title | Partner | Broken URL | HTTP / Redirect Reason |',
+        '| --- | --- | --- | --- | --- | --- | --- |',
+        ...expiredRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
+          (row) =>
+            `| \`EXPIRED_OR_INVALID\` | ${escapeMdCell(row.city)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.url)} | ${escapeMdCell(row.reason)} |`
+        ),
+        ''
+      );
+    }
+
+    if (uncheckedRows.length > 0) {
+      lines.push(
+        `### Blocked / Unchecked (Anti-Bot, Captcha, Rate Limit or Timeout) — ${uncheckedRows.length}`,
+        '',
+        'These URLs could not be verified automatically. Their existing links and prices were left **unchanged**.',
+        '',
+        '| Status | City | Ticket ID | Ticket Title | Partner | URL | Reason |',
+        '| --- | --- | --- | --- | --- | --- | --- |',
+        ...uncheckedRows.slice(0, MAX_MISSING_ROWS_IN_ISSUE).map(
+          (row) =>
+            `| \`BLOCKED\` | ${escapeMdCell(row.city)} | ${escapeMdCell(row.id)} | ${escapeMdCell(row.title)} | ${escapeMdCell(row.partner)} | ${escapeMdCell(row.url)} | ${escapeMdCell(row.reason || 'anti-bot / timeout')} |`
+        ),
+        ''
+      );
+      if (uncheckedRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
+        lines.push(
+          `_…and ${uncheckedRows.length - MAX_MISSING_ROWS_IN_ISSUE} more blocked entries omitted._`,
+          ''
+        );
+      }
     }
   }
 
@@ -1026,6 +1607,9 @@ function writeGithubEnv(hasChanges) {
 
 async function main() {
   const reportLines = [];
+  const autoResolvedRows = [];
+  const updatedPrices = [];
+  const expiredRows = [];
   const uncheckedRows = [];
   const missingRows = [];
   const urlCheckCache = new Map();
@@ -1067,7 +1651,8 @@ async function main() {
 
     let fetchedCount = 0;
 
-    // Step 1: Verify ALL existing non-empty directProductUrl entries & clean redundant tracking params
+    // Step 1: Verify ALL existing non-empty directProductUrl entries, clean tracking params,
+    // detect soft-404/404/410/generic redirects, and canonicalize updated product slugs.
     for (let i = 0; i < monitoredTargets.length; i++) {
       const target = monitoredTargets[i];
       const cityLabel =
@@ -1082,11 +1667,14 @@ async function main() {
         !target.rawDirectUrl.startsWith('//');
       const cleanedStored = cleanCanonicalDirectProductUrl(
         target.rawDirectUrl,
-        isRelativeRaw
+        isRelativeRaw,
+        false
       );
       if (cleanedStored && cleanedStored !== target.rawDirectUrl) {
-        setDiscoveredDirectUrl(ticketsData, target, cleanedStored);
-        ticketsJsonModified = true;
+        if (setDiscoveredDirectUrl(ticketsData, target, cleanedStored)) {
+          target.rawDirectUrl = cleanedStored;
+          ticketsJsonModified = true;
+        }
       }
 
       let result = urlCheckCache.get(target.fullUrl);
@@ -1114,6 +1702,8 @@ async function main() {
             status: 'unchecked',
             reason: `timeout/navigation error (${message})`,
             livePrice: null,
+            finalUrl: target.fullUrl,
+            canonicalHref: '',
           };
           urlCheckCache.set(target.fullUrl, result);
         }
@@ -1124,10 +1714,15 @@ async function main() {
 
           let titleText = '';
           let bodySample = '';
+          let canonicalHref = '';
           try {
             titleText = await page.title();
             bodySample = await page.evaluate(() =>
               (document.body?.innerText || '').slice(0, 1400)
+            );
+            canonicalHref = await page.evaluate(
+              () =>
+                document.querySelector('link[rel="canonical"]')?.getAttribute('href') || ''
             );
           } catch {
             // Non-fatal
@@ -1145,38 +1740,46 @@ async function main() {
               status: 'unchecked',
               reason: antiBotReason,
               livePrice: null,
+              finalUrl,
+              canonicalHref: '',
             };
           } else {
-            const linkCheck = isBrokenOrRedirectedUrl(
-              target.fullUrl,
-              finalUrl,
-              statusCode
-            );
+            const soft404Reason = detectSoft404(titleText, bodySample);
+            const linkCheck = soft404Reason
+              ? { broken: true, reason: `${soft404Reason} (${finalUrl})` }
+              : isBrokenOrRedirectedUrl(
+                  target.fullUrl,
+                  finalUrl,
+                  statusCode,
+                  target.partnerId
+                );
 
             if (linkCheck.broken) {
               result = {
                 status: 'broken',
                 reason: linkCheck.reason,
                 livePrice: null,
+                finalUrl,
+                canonicalHref: '',
               };
             } else {
               let livePrice = null;
-              if (target.currency === 'EUR') {
-                try {
-                  livePrice = await extractLiveEurPrice(page);
-                } catch (err) {
-                  const message =
-                    err instanceof Error ? err.message : String(err);
-                  console.log(
-                    `  Failed to extract price for ${target.ticketId}: ${message}`
-                  );
-                }
+              try {
+                livePrice = await extractLivePrice(page, target.currency);
+              } catch (err) {
+                const message =
+                  err instanceof Error ? err.message : String(err);
+                console.log(
+                  `  Failed to extract price for ${target.ticketId}: ${message}`
+                );
               }
 
               result = {
                 status: 'ok',
                 reason: '',
                 livePrice,
+                finalUrl,
+                canonicalHref,
               };
             }
           }
@@ -1195,20 +1798,28 @@ async function main() {
           url: target.fullUrl,
         });
         reportLines.push(
-          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — Δεν ελέγχθηκε (${partnerLabel}): ${result.reason}`
+          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — BLOCKED/UNCHECKED (${partnerLabel}): ${result.reason}`
         );
         continue;
       }
 
       if (result.status === 'broken') {
+        // Queue broken/expired entry for auto-discovery first; clear only so live fallback stays safe
+        expiredRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: target.ticketId,
+          partner: partnerLabel,
+          url: target.fullUrl,
+          reason: result.reason,
+        });
         const cleared = clearBrokenDirectUrl(ticketsData, target);
         if (cleared) {
           ticketsJsonModified = true;
         }
         reportLines.push(
-          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — Καθαρίστηκε σπασμένο directProductUrl (${target.scope}): ${result.reason}`
+          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — EXPIRED_OR_INVALID (${target.scope}, ${partnerLabel}): ${result.reason}`
         );
-        // Queue broken entry for automatic canonical discovery
         missingOffers.push({
           ticketId: target.ticketId,
           cityId: target.cityId,
@@ -1219,15 +1830,38 @@ async function main() {
           offerIndex: target.offerIndex,
           partnerId: target.partnerId || 'getyourguide',
           offerUrl: target.offerUrl,
-          reason: `broken/redirected (${result.reason})`,
+          wasExpiredUrl: target.fullUrl,
+          reason: `EXPIRED_OR_INVALID (${result.reason})`,
         });
         continue;
       }
 
+      // If valid active URL redirected to an updated canonical product slug, update cleanly
+      const updatedCanonical = resolveUpdatedCanonicalUrl(
+        target,
+        result.finalUrl,
+        result.canonicalHref
+      );
+      if (updatedCanonical) {
+        if (setDiscoveredDirectUrl(ticketsData, target, updatedCanonical)) {
+          ticketsJsonModified = true;
+          autoResolvedRows.push({
+            city: cityLabel,
+            title: ticketLabel,
+            id: target.ticketId,
+            partner: partnerLabel,
+            action: 'CANONICALIZED',
+            url: updatedCanonical,
+          });
+          reportLines.push(
+            `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — CANONICALIZED (${partnerLabel}): ${updatedCanonical}`
+          );
+        }
+      }
+
       if (
         result.livePrice !== null &&
-        result.livePrice > MIN_VALID_EUR_PRICE &&
-        target.currency === 'EUR'
+        result.livePrice > MIN_VALID_EUR_PRICE
       ) {
         if (!livePricesByTicket.has(target.ticketId)) {
           livePricesByTicket.set(target.ticketId, []);
@@ -1236,7 +1870,7 @@ async function main() {
       }
     }
 
-    // Step 2: Auto-discover canonical product URLs for empty/broken offers (within budget)
+    // Step 2: Auto-discover canonical product URLs for empty/expired offers (within budget)
     for (const missing of missingOffers) {
       const cityLabel =
         cityNames.get(missing.cityId) || titleCaseFromSlug(missing.cityId);
@@ -1265,7 +1899,7 @@ async function main() {
           partner: partnerLabel,
           reason: !searchUrl
             ? missing.reason
-            : `${missing.reason} (deferred — discovery budget ${MAX_DISCOVERY_LOOKUPS_PER_RUN}/run reached)`,
+            : `${missing.reason} (deferred — budget ${MAX_DISCOVERY_LOOKUPS_PER_RUN}/run)`,
         });
         continue;
       }
@@ -1282,7 +1916,10 @@ async function main() {
       const discovery = await discoverCanonicalProductUrl(
         page,
         searchUrl,
-        missing.partnerId
+        missing.partnerId,
+        ticketLabel,
+        cityLabel,
+        missing.currency
       );
 
       if (discovery.status === 'discovered' && discovery.canonicalUrl) {
@@ -1291,8 +1928,25 @@ async function main() {
         ) {
           ticketsJsonModified = true;
         }
+        autoResolvedRows.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: missing.ticketId,
+          partner: partnerLabel,
+          action: missing.wasExpiredUrl ? 'REPLACED_EXPIRED' : 'DISCOVERED',
+          url: discovery.canonicalUrl,
+        });
+        if (
+          discovery.livePrice !== null &&
+          discovery.livePrice > MIN_VALID_EUR_PRICE
+        ) {
+          if (!livePricesByTicket.has(missing.ticketId)) {
+            livePricesByTicket.set(missing.ticketId, []);
+          }
+          livePricesByTicket.get(missing.ticketId).push(discovery.livePrice);
+        }
         reportLines.push(
-          `[${cityLabel}] ${ticketLabel} (ID: ${missing.ticketId}) — Εντοπίστηκε & αποθηκεύτηκε canonical directProductUrl (${partnerLabel}): ${discovery.canonicalUrl}`
+          `[${cityLabel}] ${ticketLabel} (ID: ${missing.ticketId}) — ${missing.wasExpiredUrl ? 'REPLACED_EXPIRED' : 'DISCOVERED'} (${partnerLabel}): ${discovery.canonicalUrl}`
         );
       } else if (discovery.status === 'unchecked') {
         uncheckedRows.push({
@@ -1321,12 +1975,12 @@ async function main() {
       }
     }
 
-    // Apply lowestPrice updates where live EUR price (> €1) differs by >= €0.50
+    // Step 3: Apply lowestPrice updates where verified live price (matching ticket.currency) differs by >= 0.50
     for (const [ticketId, livePrices] of livePricesByTicket.entries()) {
       const ticket = ticketsData?.tickets?.[ticketId];
       if (!ticket || typeof ticket.lowestPrice !== 'number') continue;
-      if (String(ticket.currency || 'EUR').toUpperCase() !== 'EUR') continue;
 
+      const curCode = String(ticket.currency || 'EUR').toUpperCase();
       const bestLivePrice = Number(Math.min(...livePrices).toFixed(2));
       if (bestLivePrice <= MIN_VALID_EUR_PRICE) continue;
 
@@ -1342,8 +1996,16 @@ async function main() {
           attractionTitles.get(ticketId) ||
           titleCaseFromSlug(ticket.slug || ticketId);
 
+        updatedPrices.push({
+          city: cityLabel,
+          title: ticketLabel,
+          id: ticketId,
+          currency: curCode,
+          oldPrice,
+          newPrice: bestLivePrice,
+        });
         reportLines.push(
-          `[${cityLabel}] ${ticketLabel} (ID: ${ticketId}) — Ενημερώθηκε τιμή: από €${oldPrice.toFixed(2)} σε €${bestLivePrice.toFixed(2)}`
+          `[${cityLabel}] ${ticketLabel} (ID: ${ticketId}) — UPDATED PRICE (${curCode}): ${oldPrice.toFixed(2)} -> ${bestLivePrice.toFixed(2)}`
         );
       }
     }
@@ -1366,9 +2028,15 @@ async function main() {
     }
 
     try {
-      writeUncheckedMarkdown(uncheckedRows, missingRows);
+      writeUncheckedMarkdown(
+        autoResolvedRows,
+        updatedPrices,
+        missingRows,
+        expiredRows,
+        uncheckedRows
+      );
       console.log(
-        `Wrote ${UNCHECKED_PATH} (${uncheckedRows.length} blocked, ${missingRows.length} missing/unresolved).`
+        `Wrote ${UNCHECKED_PATH} (${autoResolvedRows.length} resolved, ${updatedPrices.length} prices, ${missingRows.length} missing, ${expiredRows.length} expired, ${uncheckedRows.length} blocked).`
       );
     } catch (err) {
       console.error('Failed to write UNCHECKED_TICKETS.md:', err);
@@ -1376,13 +2044,15 @@ async function main() {
 
     const hasChanges =
       ticketsJsonModified ||
-      reportLines.length > 0 ||
+      autoResolvedRows.length > 0 ||
+      updatedPrices.length > 0 ||
+      expiredRows.length > 0 ||
       missingRows.length > 0;
     try {
       if (hasChanges) {
         const header =
-          `BuySmartTickets — Αναφορά Αυτόματου Συγχρονισμού Τιμών & Links (${formatCyprusTimestamp()})\n` +
-          `Εντοπίστηκαν ${reportLines.length} καταχώρηση/εις (${uncheckedRows.length} anti-bot/timeout, ${missingRows.length} χωρίς έγκυρο directProductUrl):\n\n`;
+          `BuySmartTickets — Daily Partner Monitor Report (${formatCyprusTimestamp()})\n` +
+          `Resolved: ${autoResolvedRows.length} | Updated Prices: ${updatedPrices.length} | Missing: ${missingRows.length} | EXPIRED_OR_INVALID: ${expiredRows.length} | Blocked: ${uncheckedRows.length}\n\n`;
         fs.writeFileSync(
           REPORT_PATH,
           header + reportLines.join('\n') + '\n',

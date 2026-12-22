@@ -2,6 +2,7 @@ import {
   type AffiliatePartnerEntry,
   type DirectProductUrlValidationResult,
   getAffiliatePartnerConfig,
+  getPartnerByHostname,
   getPartnerTrackingId,
   isRegisteredAffiliateHost,
   type PartnerParamMapping,
@@ -196,7 +197,7 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
     }
     if (
       host.includes('klook.com') &&
-      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?city\/\d+(?:-[a-z0-9-]+)?$/i.test(
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:city|destination|experiences|things-to-do)\/(?:\d+(?:-[a-z0-9-]+)?|[a-z0-9-]+)?$/i.test(
         cleanPath
       )
     ) {
@@ -204,13 +205,21 @@ export function isGenericCityOrHomepageUrl(rawUrl: string): boolean {
     }
     if (
       host.includes('tiqets.com') &&
-      /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath)
+      (/^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-tickets-l\d+$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?(?:things-to-do|city|category)(?:\/[a-z0-9-]+)?$/i.test(
+          cleanPath
+        ))
     ) {
       return true;
     }
     if (
       host.includes('raynatours.com') &&
-      /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath)
+      (/^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?(?:[a-z-]+)\/(?:tours|activities|experiences)$/i.test(
+          cleanPath
+        ) ||
+        /^\/(?:[a-z]{2}\/)?(?:tours|activities|city)$/i.test(cleanPath))
     ) {
       return true;
     }
@@ -307,7 +316,7 @@ function resolveCanonicalCity(params: PartnerCheckoutParams): string {
 function normalizeDirectProductUrl(rawUrl?: string | null): string {
   const trimmed = rawUrl?.trim() || '';
   if (!trimmed) return '';
-  return trimmed.replace(/^(https?:\/\/[^/]+)(https?:\/\/)/i, '$2');
+  return trimmed.replace(/^(?:https?:\/\/[^/]+)+(https?:\/\/)/i, '$1');
 }
 
 function appendOrReplaceQueryParams(
@@ -372,16 +381,16 @@ function resolveGetYourGuideTracking(
   params: PartnerCheckoutParams
 ): { trackingParamKey: string; trackingId: string } {
   const gygPartner = getAffiliatePartnerConfig('getyourguide');
+  const requestedPartner = getAffiliatePartnerConfig(params.partnerId);
+  const isRequestedGyg = requestedPartner?.id === 'getyourguide';
   const trackingParamKey =
-    (params.partnerId === 'getyourguide'
-      ? params.trackingParamOverride?.trim()
-      : '') ||
+    (isRequestedGyg ? params.trackingParamOverride?.trim() : '') ||
     gygPartner?.trackingParam ||
     'partner_id';
   const trackingId = gygPartner
     ? getPartnerTrackingId(
         gygPartner,
-        params.partnerId === 'getyourguide' ? params.trackingIdOverride : undefined
+        isRequestedGyg ? params.trackingIdOverride : undefined
       )
     : '';
   return { trackingParamKey, trackingId };
@@ -459,47 +468,45 @@ function resolveParamMapping(
   };
 }
 
-function applyPartnerCheckoutParams(
-  url: URL,
+function buildPartnerDirectEnrichmentEntries(
   partner: AffiliatePartnerEntry,
-  params: PartnerCheckoutParams
-): void {
+  params: PartnerCheckoutParams,
+  allowOverrides: boolean
+): Array<[string, string]> {
   const mapping = resolveParamMapping(partner);
+  const entries = new Map<string, string>();
 
   for (const [key, value] of Object.entries(partner.trackingParams)) {
     if (key && value !== undefined && value !== '') {
-      url.searchParams.set(key, value);
+      entries.set(key, value);
     }
   }
 
   const resolvedTrackingId = getPartnerTrackingId(
     partner,
-    params.trackingIdOverride
+    allowOverrides ? params.trackingIdOverride : undefined
   );
   const trackingParamKey =
-    params.trackingParamOverride?.trim() || partner.trackingParam;
+    (allowOverrides ? params.trackingParamOverride?.trim() : '') ||
+    partner.trackingParam;
   if (trackingParamKey && resolvedTrackingId) {
-    url.searchParams.set(trackingParamKey, resolvedTrackingId);
+    entries.set(trackingParamKey, resolvedTrackingId);
   }
 
   const safeDate = sanitizeDate(params.selectedDate);
   if (safeDate) {
-    if (mapping.date) {
-      url.searchParams.set(mapping.date, safeDate);
-    }
-    if (mapping.dateTo) {
-      url.searchParams.set(mapping.dateTo, safeDate);
-    }
+    if (mapping.date) entries.set(mapping.date, safeDate);
+    if (mapping.dateTo) entries.set(mapping.dateTo, safeDate);
   }
 
   const safeGuests = sanitizeGuests(params.guests);
   if (safeGuests && mapping.adults) {
-    url.searchParams.set(mapping.adults, safeGuests);
+    entries.set(mapping.adults, safeGuests);
   }
 
   const safeCurrency = sanitizeCurrency(params.selectedCurrency);
   if (safeCurrency && mapping.currency) {
-    url.searchParams.set(mapping.currency, safeCurrency);
+    entries.set(mapping.currency, safeCurrency);
   }
 
   const safeLang =
@@ -507,12 +514,27 @@ function applyPartnerCheckoutParams(
       ? resolveGetYourGuideLanguage(params.language)
       : sanitizeLanguage(params.language);
   if (safeLang && mapping.language) {
-    url.searchParams.set(mapping.language, safeLang);
+    entries.set(mapping.language, safeLang);
   }
 
   const promo = params.promoCode?.trim() || partner.defaultPromoCode?.trim() || '';
   if (promo && mapping.promoCode) {
-    url.searchParams.set(mapping.promoCode, promo);
+    entries.set(mapping.promoCode, promo);
+  }
+
+  return Array.from(entries.entries());
+}
+
+function applyPartnerCheckoutParams(
+  url: URL,
+  partner: AffiliatePartnerEntry,
+  params: PartnerCheckoutParams
+): void {
+  const entries = buildPartnerDirectEnrichmentEntries(partner, params, true);
+  for (const [key, value] of entries) {
+    if (key && value !== '') {
+      url.searchParams.set(key, value);
+    }
   }
 }
 
@@ -614,23 +636,39 @@ export function buildPartnerCheckoutUrl(
           }
 
           // Any other current or future registered affiliate partner direct product URL:
-          // preserve the product URL, deduplicate/strip junk params, enrich tracking/date/adults/currency/language
-          if (partner) {
-            const enriched = new URL(parsed.toString());
-            for (const key of Array.from(enriched.searchParams.keys())) {
-              const lower = key.toLowerCase();
-              if (
-                REDUNDANT_PARAMS.includes(lower) ||
-                lower.startsWith('utm_')
-              ) {
-                enriched.searchParams.delete(key);
-              }
+          // resolve the destination host's own partner config so tracking IDs always match
+          // the domain, preserve non-conflicting query params & #hash fragments, and enforce HTTPS.
+          const destinationPartner =
+            (validation.matchedPartnerId &&
+              getAffiliatePartnerConfig(validation.matchedPartnerId)) ||
+            getPartnerByHostname(parsed.hostname) ||
+            partner;
+
+          if (destinationPartner) {
+            const allowOverrides =
+              !partner || destinationPartner.id === partner.id;
+            const entries = buildPartnerDirectEnrichmentEntries(
+              destinationPartner,
+              params,
+              allowOverrides
+            );
+            const stripList = Array.from(
+              new Set([
+                ...REDUNDANT_PARAMS,
+                ...Array.from(parsed.searchParams.keys()).filter((k) =>
+                  k.toLowerCase().startsWith('utm_')
+                ),
+              ])
+            );
+            const enrichedHref = appendOrReplaceQueryParams(
+              parsed.toString(),
+              entries,
+              stripList
+            );
+            if (destinationPartner.urlWrapperBase) {
+              return `${destinationPartner.urlWrapperBase}?u=${encodeURIComponent(enrichedHref)}`;
             }
-            applyPartnerCheckoutParams(enriched, partner, params);
-            if (partner.urlWrapperBase) {
-              return `${partner.urlWrapperBase}?u=${encodeURIComponent(enriched.toString())}`;
-            }
-            return enriched.toString();
+            return enrichedHref;
           }
 
           return validation.normalizedUrl;

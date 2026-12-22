@@ -46,22 +46,22 @@ jobs:
             git push
           fi
 
-      - name: Check if UNCHECKED_TICKETS.md has blocked or missing directProductUrl rows
+      - name: Check if UNCHECKED_TICKETS.md has actionable items or updates
         id: check_unchecked
         run: |
           if [ -s UNCHECKED_TICKETS.md ] \
-            && grep -qE '^\| [^ -]' UNCHECKED_TICKETS.md \
-            && grep -vE '^\| (City|---) ' UNCHECKED_TICKETS.md | grep -qE '^\| '; then
+            && grep -qE 'EXPIRED_OR_INVALID|`BLOCKED`|^- \*\*`|^\|\s+[^-|]' UNCHECKED_TICKETS.md \
+            && ! grep -q 'All monitored partner URLs were checked successfully' UNCHECKED_TICKETS.md; then
             echo "has_issues=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_issues=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Open GitHub Issue if any tickets are missing directProductUrl or blocked by anti-bot
+      - name: Open GitHub Issue with daily partner monitor summary
         if: steps.check_unchecked.outputs.has_issues == 'true'
         uses: peter-evans/create-issue-from-file@v5
         with:
-          title: "⚠️ Εισιτήρια χωρίς έγκυρο directProductUrl ή μπλοκαρισμένα από Anti-Bot (04:00)"
+          title: "Daily Partner Monitor Report: Direct URLs, Prices & Action Required (04:00)"
           content-filepath: ./UNCHECKED_TICKETS.md
 
       - name: Send email alert when changes or broken links are detected

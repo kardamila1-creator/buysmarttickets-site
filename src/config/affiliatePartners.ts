@@ -657,13 +657,48 @@ export const ACTIVE_AFFILIATE_PARTNERS: AffiliatePartnerEntry[] =
 export function getAffiliatePartnerConfig(
   partnerId: string
 ): AffiliatePartnerEntry | undefined {
+  if (!partnerId || typeof partnerId !== 'string') return undefined;
   const normalized = partnerId.trim().toLowerCase();
-  const canonicalId = Object.prototype.hasOwnProperty.call(PARTNER_ALIASES, normalized)
+  if (!normalized) return undefined;
+  const canonicalId = Object.prototype.hasOwnProperty.call(
+    PARTNER_ALIASES,
+    normalized
+  )
     ? PARTNER_ALIASES[normalized]
-    : partnerId;
+    : normalized;
   return Object.prototype.hasOwnProperty.call(AFFILIATE_PARTNERS, canonicalId)
     ? AFFILIATE_PARTNERS[canonicalId]
     : undefined;
+}
+
+/**
+ * Resolves the registered affiliate partner config whose base hostname matches
+ * the given URL hostname (e.g. `www.klook.com` -> `AFFILIATE_PARTNERS.klook`).
+ */
+export function getPartnerByHostname(
+  hostname: string
+): AffiliatePartnerEntry | undefined {
+  const normalized = hostname.trim().toLowerCase().replace(/^www\./, '');
+  if (!normalized) return undefined;
+  for (const entry of AFFILIATE_PARTNERS_LIST) {
+    for (const candidate of [entry.baseSearchUrl, entry.exactSearchTemplate]) {
+      if (!candidate) continue;
+      try {
+        const entryHost = new URL(candidate).hostname
+          .toLowerCase()
+          .replace(/^www\./, '');
+        if (
+          entryHost &&
+          (normalized === entryHost || normalized.endsWith(`.${entryHost}`))
+        ) {
+          return entry;
+        }
+      } catch {
+        // Ignore malformed template URLs
+      }
+    }
+  }
+  return undefined;
 }
 
 /**
@@ -813,6 +848,7 @@ export interface DirectProductUrlValidationResult {
   isRelativeGyg: boolean;
   isGetYourGuide: boolean;
   isExternalNonPartner: boolean;
+  matchedPartnerId?: string;
   reason?: string;
 }
 
@@ -878,7 +914,7 @@ function isBarePartnerHomepageUrl(rawUrl: string): boolean {
     }
     if (
       host.includes('klook.com') &&
-      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?city\/\d+(?:-[a-z0-9-]+)?$/i.test(
+      /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:city|destination|experiences|things-to-do)\/(?:\d+(?:-[a-z0-9-]+)?|[a-z0-9-]+)?$/i.test(
         cleanPath
       )
     ) {
@@ -886,13 +922,21 @@ function isBarePartnerHomepageUrl(rawUrl: string): boolean {
     }
     if (
       host.includes('tiqets.com') &&
-      /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath)
+      (/^\/(?:[a-z]{2}\/)?[a-z0-9-]+-attractions-c\d+$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?[a-z0-9-]+-tickets-l\d+$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?(?:things-to-do|city|category)(?:\/[a-z0-9-]+)?$/i.test(
+          cleanPath
+        ))
     ) {
       return true;
     }
     if (
       host.includes('raynatours.com') &&
-      /^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath)
+      (/^\/(?:[a-z]{2}\/)?(?:[a-z-]+-tours|[a-z-]+-activities)$/i.test(cleanPath) ||
+        /^\/(?:[a-z]{2}\/)?(?:[a-z-]+)\/(?:tours|activities|experiences)$/i.test(
+          cleanPath
+        ) ||
+        /^\/(?:[a-z]{2}\/)?(?:tours|activities|city)$/i.test(cleanPath))
     ) {
       return true;
     }
@@ -963,6 +1007,7 @@ export function validateAndNormalizeDirectProductUrl(
 
     try {
       const parsed = new URL(trimmed, baseOrigin);
+      parsed.protocol = 'https:';
       const seenKeys = new Set<string>();
       const cleaned = new URLSearchParams();
       for (const [k, v] of parsed.searchParams.entries()) {
@@ -978,6 +1023,7 @@ export function validateAndNormalizeDirectProductUrl(
         isRelativeGyg: isGyg,
         isGetYourGuide: isGyg,
         isExternalNonPartner: false,
+        matchedPartnerId: isGyg ? 'getyourguide' : partner?.id,
       };
     } catch {
       return {
@@ -1004,16 +1050,40 @@ export function validateAndNormalizeDirectProductUrl(
       };
     }
 
+    if (parsed.username || parsed.password) {
+      return {
+        isValid: false,
+        normalizedUrl: '',
+        isRelativeGyg: false,
+        isGetYourGuide: false,
+        isExternalNonPartner: false,
+        reason: 'embedded_credentials_not_allowed',
+      };
+    }
+
     const isKnownHost = isRegisteredAffiliateHost(parsed.hostname);
     if (!isKnownHost) {
+      if (parsed.protocol !== 'https:') {
+        return {
+          isValid: false,
+          normalizedUrl: '',
+          isRelativeGyg: false,
+          isGetYourGuide: false,
+          isExternalNonPartner: true,
+          reason: 'insecure_external_protocol',
+        };
+      }
       return {
         isValid: true,
-        normalizedUrl: trimmed,
+        normalizedUrl: parsed.toString(),
         isRelativeGyg: false,
         isGetYourGuide: false,
         isExternalNonPartner: true,
       };
     }
+
+    // Always enforce HTTPS for registered affiliate partner domains.
+    parsed.protocol = 'https:';
 
     const isSearchListing =
       /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:s|search|search\/result|searchResults\/all)$/i.test(
@@ -1041,12 +1111,14 @@ export function validateAndNormalizeDirectProductUrl(
     parsed.search = cleaned.toString();
 
     const isGyg = /(^|\.)getyourguide\.com$/i.test(parsed.hostname);
+    const matchedPartner = getPartnerByHostname(parsed.hostname);
     return {
       isValid: true,
       normalizedUrl: parsed.toString(),
       isRelativeGyg: false,
       isGetYourGuide: isGyg,
       isExternalNonPartner: false,
+      matchedPartnerId: matchedPartner?.id || (isGyg ? 'getyourguide' : partner?.id),
     };
   } catch {
     return {
@@ -1384,20 +1456,24 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
       // Never wrap external official venue URLs (e.g. https://benaki.org) in partner params or /s? search.
       trackedUrl = validation.normalizedUrl;
     } else if (validation.isValid) {
-      if (partner.id === 'fever') {
+      const destinationPartner =
+        (validation.matchedPartnerId &&
+          getAffiliatePartnerConfig(validation.matchedPartnerId)) ||
+        partner;
+      if (destinationPartner.id === 'fever') {
         trackedUrl = resolveFeverImpactUrl(
           validation.normalizedUrl,
           itemTitle,
           cityName
         );
       } else {
-        const enrichmentParams = buildPartnerEnrichmentParams(partner);
+        const enrichmentParams = buildPartnerEnrichmentParams(destinationPartner);
         trackedUrl = appendTrackingParams(
           validation.normalizedUrl,
           enrichmentParams
         );
-        if (trackedUrl && partner.urlWrapperBase) {
-          trackedUrl = `${partner.urlWrapperBase}?u=${encodeURIComponent(trackedUrl)}`;
+        if (trackedUrl && destinationPartner.urlWrapperBase) {
+          trackedUrl = `${destinationPartner.urlWrapperBase}?u=${encodeURIComponent(trackedUrl)}`;
         }
       }
     } else {
