@@ -24,6 +24,11 @@ import {
 import { resolveBestBookingOption } from '../config/affiliatePartners';
 import { CITIES } from '../data/cities';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
+import {
+  AcropolisDurationSummary,
+  AcropolisPartnerComparison,
+  isAcropolisPrototypeTicket,
+} from './AcropolisPrototype';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
 import { LOCALE_META, type LocaleCode, type LocaleUi } from '../i18n/types';
@@ -964,6 +969,53 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             )}
           </div>
 
+          {isAcropolisPrototypeTicket(city.id, attraction.id) ? (
+            <AcropolisPartnerComparison
+              locale={locale}
+              formattedStartingPrice={formattedStartingPrice}
+              displayCurrency={displayCurrency}
+              canonicalEnglishTitle={canonicalEnglishTitle}
+              canonicalCityName={canonicalCityName}
+              directProductUrl={
+                canonicalAttraction?.directProductUrl ||
+                attraction.directProductUrl
+              }
+              onPrimaryClick={() => {
+                const gygEval =
+                  evaluated.find((item) => item.partner.id === 'getyourguide') ??
+                  winner;
+                handleAffiliateClick(
+                  attraction,
+                  gygEval,
+                  activeOption,
+                  1,
+                  activeDate
+                );
+              }}
+              onSecondaryClick={(tiqetsUrl) => {
+                const tiqetsOffer =
+                  attraction.offers.find(
+                    (offer) => offer.partnerId === 'tiqets'
+                  ) ?? winner.offer;
+                handleAffiliateClick(
+                  attraction,
+                  {
+                    ...winner,
+                    offer: tiqetsOffer,
+                    partner: {
+                      ...winner.partner,
+                      id: 'tiqets',
+                      name: 'Tiqets',
+                    },
+                    affiliateDeepLink: tiqetsUrl,
+                  },
+                  activeOption,
+                  1,
+                  activeDate
+                );
+              }}
+            />
+          ) : (
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Column: Date/Time + Ticket Options + Adults */}
             <div className="space-y-5 lg:col-span-7">
@@ -1862,6 +1914,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
             </div>
           </div>
+          )}
         </section>
 
         {/* Live GetYourGuide Automatic Activity Widget */}
@@ -2507,6 +2560,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-slate-600 wrap-break-word">
                       <SafeParenText text={attraction.description} />
                     </p>
+                    {isAcropolisPrototypeTicket(city.id, attraction.id) && (
+                      <AcropolisDurationSummary locale={locale} compact />
+                    )}
                     {hasRaynaDubaiPromo(city.id, attraction) && (
                       <RaynaPromoPill
                         locale={locale}

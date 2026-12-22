@@ -1,5 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Clock, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
+import {
+  AcropolisDurationSummary,
+  isAcropolisPrototypeTicket,
+} from './components/AcropolisPrototype';
 import { CityDetailView } from './components/CityDetailView';
 import { ClarityTracker } from './components/ClarityTracker';
 import { CookieConsentGate } from './components/CookieConsentGate';
@@ -1147,6 +1151,9 @@ export function App() {
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
                         <SafeParenText text={attraction.description} />
                       </p>
+                      {isAcropolisPrototypeTicket(city.id, attraction.id) && (
+                        <AcropolisDurationSummary locale={locale} compact />
+                      )}
                       {hasRaynaDubaiPromo(city.id, attraction) && (
                         <RaynaPromoPill
                           locale={locale}

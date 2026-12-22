@@ -37,8 +37,8 @@
       "cityId": "athens",
       "slug": "acropolis-parthenon",
       "currency": "EUR",
-      "lowestPrice": 28,
-      "originalPrice": 34,
+      "lowestPrice": 39,
+      "originalPrice": 39,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -50,8 +50,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 28,
-          "originalPriceEur": 34,
+          "priceEur": 39,
+          "originalPriceEur": 39,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -60,8 +60,8 @@
         },
         {
           "partnerId": "cliomuse",
-          "priceEur": 28,
-          "originalPriceEur": 34,
+          "priceEur": 39,
+          "originalPriceEur": 39,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -70,8 +70,8 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 31.5,
-          "originalPriceEur": 34,
+          "priceEur": 39,
+          "originalPriceEur": 39,
           "url": "https://www.getyourguide.com/athens-l91/athens-acropolis-skip-the-line-entry-ticket-t331161/?partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -81,8 +81,8 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 34,
-          "originalPriceEur": 34,
+          "priceEur": 39,
+          "originalPriceEur": 39,
           "url": "https://www.viator.com/searchResults/all?text=Acropolis+%26+Parthenon+Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
