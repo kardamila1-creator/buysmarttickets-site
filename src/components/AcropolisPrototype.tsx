@@ -25,19 +25,16 @@ export function isAcropolisPrototypeTicket(
 }
 
 interface AcropolisPrototypeCopy {
+  liveRatesBadge: string;
   durationsHeading: string;
   selfGuidedLabel: string;
   selfGuidedDuration: string;
   guidedLabel: string;
   guidedDuration: string;
-  comparisonHeading: string;
+  officialBookingHeading: string;
   primaryBadge: string;
   primaryNote: string;
-  indicativeFrom: (price: string) => string;
   primaryCta: string;
-  secondaryBadge: string;
-  secondaryNote: string;
-  secondaryCta: string;
   transparencyNote: string;
   pickOnceHint: string;
   trustMobile: string;
@@ -47,137 +44,170 @@ interface AcropolisPrototypeCopy {
 
 const ACROPOLIS_COPY: Record<LocaleCode, AcropolisPrototypeCopy> = {
   en: {
+    liveRatesBadge: 'Live Official Rates · Instant QR',
     durationsHeading: 'Estimated visit times',
     selfGuidedLabel: 'Self-guided (Skip-the-Line / Audio Guide)',
     selfGuidedDuration: '~1.5–2 hrs',
     guidedLabel: 'With Live Guide',
     guidedDuration: '~2.5–3 hrs',
-    comparisonHeading: 'Compare live availability on official partners',
-    primaryBadge: 'Primary Partner',
-    primaryNote: 'Direct timed-entry ticket & guided options',
-    indicativeFrom: (price) => `Indicative from ${price}`,
-    primaryCta: 'Check Live Price & Availability →',
-    secondaryBadge: 'Price Comparison',
-    secondaryNote: 'Check alternate time slots & mobile bundles',
-    secondaryCta: 'Compare Live Price on Tiqets →',
+    officialBookingHeading: 'Official live tickets & guided tours',
+    primaryBadge: 'Official Partner',
+    primaryNote:
+      'Direct timed-entry ticket & guided Acropolis options with real-time prices',
+    primaryCta: 'View Live Rates & Availability →',
     transparencyNote:
-      'Indicative starting price · Exact live rate confirmed on partner site',
+      'Real-time official prices appear in the live widget below and are confirmed directly on GetYourGuide.',
     pickOnceHint:
-      'Select your date and number of guests once directly on the partner checkout.',
-    trustMobile: 'Instant mobile ticket',
+      'Choose your date and guests directly on GetYourGuide checkout.',
+    trustMobile: 'Instant mobile QR ticket',
     trustOfficial: 'Official partner checkout',
     trustCancel: 'Free cancellation options',
   },
   el: {
+    liveRatesBadge: 'Επίσημες Live Τιμές · Άμεσο QR',
     durationsHeading: 'Ενδεικτική διάρκεια επίσκεψης',
-    selfGuidedLabel: 'Χωρίς ξεναγό',
+    selfGuidedLabel: 'Χωρίς ξεναγό (Skip-the-Line / Audio Guide)',
     selfGuidedDuration: '~1,5–2 ώρες',
-    guidedLabel: 'Με ξεναγό',
+    guidedLabel: 'Με ζωντανό ξεναγό',
     guidedDuration: '~2,5–3 ώρες',
-    comparisonHeading: 'Σύγκριση live διαθεσιμότητας σε συνεργάτες',
-    primaryBadge: 'Κύριος Συνεργάτης',
-    primaryNote: 'Άμεσο εισιτήριο χρονομετρημένης εισόδου & ξεναγήσεις',
-    indicativeFrom: (price) => `Ενδεικτική τιμή από ${price}`,
-    primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
-    secondaryBadge: 'Σύγκριση Τιμής',
-    secondaryNote: 'Δείτε εναλλακτικές ώρες εισόδου & πακέτα',
-    secondaryCta: 'Σύγκριση Live Τιμής σε Tiqets →',
+    officialBookingHeading: 'Επίσημα live εισιτήρια & ξεναγήσεις',
+    primaryBadge: 'Επίσημος Συνεργάτης',
+    primaryNote:
+      'Άμεσο εισιτήριο χρονομετρημένης εισόδου & ξεναγήσεις στην Ακρόπολη με τιμές σε πραγματικό χρόνο',
+    primaryCta: 'Δείτε Live Τιμές & Διαθεσιμότητα →',
     transparencyNote:
-      'Ενδεικτική τιμή εκκίνησης · Η ακριβής live τιμή επιβεβαιώνεται στον συνεργάτη',
+      'Οι επίσημες live τιμές εμφανίζονται σε πραγματικό χρόνο στο widget παρακάτω και επιβεβαιώνονται απευθείας στο GetYourGuide.',
     pickOnceHint:
-      'Επιλέξτε ημερομηνία και άτομα μία φορά απευθείας στη σελίδα του συνεργάτη.',
-    trustMobile: 'Άμεσο εισιτήριο στο κινητό',
+      'Επιλέξτε ημερομηνία και άτομα απευθείας στη σελίδα του GetYourGuide.',
+    trustMobile: 'Άμεσο εισιτήριο QR στο κινητό',
     trustOfficial: 'Επίσημη πληρωμή συνεργάτη',
     trustCancel: 'Επιλογές δωρεάν ακύρωσης',
   },
   es: {
+    liveRatesBadge: 'Tarifas Oficiales en Vivo · QR Instantáneo',
     durationsHeading: 'Duración estimada de la visita',
     selfGuidedLabel: 'Sin guía (Sin colas / Audioguía)',
     selfGuidedDuration: '~1,5–2 h',
     guidedLabel: 'Con guía en vivo',
     guidedDuration: '~2,5–3 h',
-    comparisonHeading: 'Compara disponibilidad en vivo en socios oficiales',
-    primaryBadge: 'Socio principal',
-    primaryNote: 'Entrada con hora reservada y opciones guiadas',
-    indicativeFrom: (price) => `Precio orientativo desde ${price}`,
-    primaryCta: 'Ver precio y disponibilidad en vivo →',
-    secondaryBadge: 'Comparación',
-    secondaryNote: 'Consulta horarios alternativos y paquetes móviles',
-    secondaryCta: 'Comparar precio en Tiqets →',
+    officialBookingHeading: 'Entradas oficiales y visitas guiadas en vivo',
+    primaryBadge: 'Socio oficial',
+    primaryNote:
+      'Entrada con hora reservada y opciones guiadas a la Acrópolis con precios en tiempo real',
+    primaryCta: 'Ver precios y disponibilidad en vivo →',
     transparencyNote:
-      'Precio inicial orientativo · La tarifa exacta en vivo se confirma en el sitio del socio',
+      'Los precios oficiales en vivo aparecen en el widget inferior y se confirman directamente en GetYourGuide.',
     pickOnceHint:
-      'Elige tu fecha y número de personas una sola vez en la página del socio.',
-    trustMobile: 'Entrada móvil al instante',
+      'Elige tu fecha y número de personas directamente en GetYourGuide.',
+    trustMobile: 'Entrada QR móvil al instante',
     trustOfficial: 'Pago oficial del socio',
     trustCancel: 'Opciones con cancelación gratuita',
   },
   de: {
+    liveRatesBadge: 'Offizielle Live-Preise · Sofort-QR',
     durationsHeading: 'Geschätzte Besuchsdauer',
     selfGuidedLabel: 'Ohne Guide (Ohne Anstehen / Audioguide)',
     selfGuidedDuration: '~1,5–2 Std.',
     guidedLabel: 'Mit Live-Guide',
     guidedDuration: '~2,5–3 Std.',
-    comparisonHeading: 'Live-Verfügbarkeit bei offiziellen Partnern vergleichen',
-    primaryBadge: 'Hauptpartner',
-    primaryNote: 'Direktes Zeitfenster-Ticket & geführte Touren',
-    indicativeFrom: (price) => `Richtpreis ab ${price}`,
-    primaryCta: 'Live-Preis & Verfügbarkeit prüfen →',
-    secondaryBadge: 'Preisvergleich',
-    secondaryNote: 'Alternative Zeitfenster & Mobile-Kombiangebote ansehen',
-    secondaryCta: 'Live-Preis bei Tiqets vergleichen →',
+    officialBookingHeading: 'Offizielle Live-Tickets & Führungen',
+    primaryBadge: 'Offizieller Partner',
+    primaryNote:
+      'Direktes Zeitfenster-Ticket & geführte Akropolis-Touren mit Echtzeitpreisen',
+    primaryCta: 'Live-Preise & Verfügbarkeit ansehen →',
     transparencyNote:
-      'Unverbindlicher Startpreis · Der genaue Live-Preis wird auf der Partnerseite bestätigt',
+      'Offizielle Echtzeitpreise erscheinen im Live-Widget unten und werden direkt bei GetYourGuide bestätigt.',
     pickOnceHint:
-      'Wählen Sie Datum und Personenzahl nur einmal direkt auf der Partnerseite.',
-    trustMobile: 'Sofortiges Mobile-Ticket',
+      'Wählen Sie Datum und Personenzahl direkt bei GetYourGuide.',
+    trustMobile: 'Sofortiges Mobile-QR-Ticket',
     trustOfficial: 'Offizieller Partner-Checkout',
     trustCancel: 'Kostenlose Stornierungsoptionen',
   },
   fr: {
+    liveRatesBadge: 'Tarifs Officiels en Direct · QR Instantané',
     durationsHeading: 'Durée estimée de la visite',
     selfGuidedLabel: 'Sans guide (Coupe-file / Audioguide)',
     selfGuidedDuration: '~1,5–2 h',
     guidedLabel: 'Avec guide en direct',
     guidedDuration: '~2,5–3 h',
-    comparisonHeading: 'Comparer les disponibilités en direct chez les partenaires',
-    primaryBadge: 'Partenaire principal',
-    primaryNote: 'Billet horodaté direct et visites guidées',
-    indicativeFrom: (price) => `Tarif indicatif dès ${price}`,
-    primaryCta: 'Voir le prix et les disponibilités →',
-    secondaryBadge: 'Comparaison',
-    secondaryNote: 'Consulter d’autres créneaux et billets combinés',
-    secondaryCta: 'Comparer le prix sur Tiqets →',
+    officialBookingHeading: 'Billets officiels et visites guidées en direct',
+    primaryBadge: 'Partenaire officiel',
+    primaryNote:
+      'Billet horodaté direct et visites guidées de l’Acropole avec tarifs en temps réel',
+    primaryCta: 'Voir les tarifs et disponibilités en direct →',
     transparencyNote:
-      'Prix de départ indicatif · Le tarif exact en direct est confirmé sur le site du partenaire',
+      'Les tarifs officiels en direct s’affichent dans le widget ci-dessous et sont confirmés sur GetYourGuide.',
     pickOnceHint:
-      'Choisissez votre date et vos participants une seule fois sur la page du partenaire.',
-    trustMobile: 'Billet mobile instantané',
+      'Choisissez votre date et vos participants directement sur GetYourGuide.',
+    trustMobile: 'Billet QR mobile instantané',
     trustOfficial: 'Paiement officiel partenaire',
     trustCancel: 'Options d’annulation gratuite',
   },
   it: {
+    liveRatesBadge: 'Tariffe Ufficiali Live · QR Immediato',
     durationsHeading: 'Durata stimata della visita',
     selfGuidedLabel: 'Senza guida (Salta la fila / Audioguida)',
     selfGuidedDuration: '~1,5–2 ore',
     guidedLabel: 'Con guida dal vivo',
     guidedDuration: '~2,5–3 ore',
-    comparisonHeading: 'Confronta la disponibilità live sui partner ufficiali',
-    primaryBadge: 'Partner principale',
-    primaryNote: 'Biglietto diretto a orario prestabilito e tour guidati',
-    indicativeFrom: (price) => `Prezzo indicativo da ${price}`,
-    primaryCta: 'Verifica prezzo e disponibilità live →',
-    secondaryBadge: 'Confronto prezzi',
-    secondaryNote: 'Controlla fasce orarie alternative e bundle mobile',
-    secondaryCta: 'Confronta il prezzo su Tiqets →',
+    officialBookingHeading: 'Biglietti ufficiali e visite guidate live',
+    primaryBadge: 'Partner ufficiale',
+    primaryNote:
+      'Biglietto diretto a orario prestabilito e tour guidati dell’Acropoli con prezzi in tempo reale',
+    primaryCta: 'Vedi prezzi e disponibilità live →',
     transparencyNote:
-      'Prezzo iniziale indicativo · La tariffa live esatta è confermata sul sito del partner',
+      'I prezzi ufficiali live compaiono nel widget qui sotto e vengono confermati direttamente su GetYourGuide.',
     pickOnceHint:
-      'Seleziona data e numero di partecipanti una sola volta direttamente sul sito del partner.',
-    trustMobile: 'Biglietto mobile immediato',
+      'Seleziona data e partecipanti direttamente sul checkout di GetYourGuide.',
+    trustMobile: 'Biglietto QR mobile immediato',
     trustOfficial: 'Checkout ufficiale del partner',
     trustCancel: 'Opzioni con cancellazione gratuita',
   },
+};
+
+export function getAcropolisLiveRatesBadge(locale: LocaleCode): string {
+  return (ACROPOLIS_COPY[locale] ?? ACROPOLIS_COPY.en).liveRatesBadge;
+}
+
+export const AcropolisLiveRatesBadge: React.FC<{
+  locale: LocaleCode;
+  variant?: 'compact' | 'light' | 'hero';
+}> = ({ locale, variant = 'light' }) => {
+  const label = getAcropolisLiveRatesBadge(locale);
+
+  if (variant === 'hero') {
+    return (
+      <span className="inline-flex items-center gap-1.5 rounded-xl border border-emerald-300/50 bg-emerald-500/20 px-3.5 py-2 text-xs font-extrabold text-white backdrop-blur-xs sm:text-sm">
+        <CheckCircle2
+          className="h-4 w-4 shrink-0 text-emerald-300"
+          aria-hidden="true"
+        />
+        <span className="wrap-break-word">{label}</span>
+      </span>
+    );
+  }
+
+  if (variant === 'compact') {
+    return (
+      <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[11px] font-extrabold leading-tight text-emerald-900">
+        <CheckCircle2
+          className="h-3.5 w-3.5 shrink-0 text-emerald-600"
+          aria-hidden="true"
+        />
+        <span className="wrap-break-word">{label}</span>
+      </span>
+    );
+  }
+
+  return (
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-900">
+      <CheckCircle2
+        className="h-4 w-4 shrink-0 text-emerald-600"
+        aria-hidden="true"
+      />
+      <span className="wrap-break-word">{label}</span>
+    </span>
+  );
 };
 
 export const AcropolisDurationSummary: React.FC<{
@@ -259,26 +289,22 @@ export const AcropolisDurationSummary: React.FC<{
 
 interface AcropolisPartnerComparisonProps {
   locale: LocaleCode;
-  formattedStartingPrice: string;
   displayCurrency: string;
   canonicalEnglishTitle: string;
   canonicalCityName: string;
   directProductUrl?: string;
   onPrimaryClick?: (url: string) => void;
-  onSecondaryClick?: (url: string) => void;
 }
 
 export const AcropolisPartnerComparison: React.FC<
   AcropolisPartnerComparisonProps
 > = ({
   locale,
-  formattedStartingPrice,
   displayCurrency,
   canonicalEnglishTitle,
   canonicalCityName,
   directProductUrl,
   onPrimaryClick,
-  onSecondaryClick,
 }) => {
   const copy = ACROPOLIS_COPY[locale] ?? ACROPOLIS_COPY.en;
   const routingCfg = getPublicRoutingConfig();
@@ -299,7 +325,7 @@ export const AcropolisPartnerComparison: React.FC<
       trackingIdOverride:
         gygTrackingId && !/^bst_/i.test(gygTrackingId)
           ? gygTrackingId
-          : undefined,
+          : 'JZDJSIG',
       trackingParamOverride:
         gygTrackingParam && gygTrackingParam !== 'aff_id'
           ? gygTrackingParam
@@ -307,100 +333,48 @@ export const AcropolisPartnerComparison: React.FC<
     }) ||
     `https://www.getyourguide.com${ACROPOLIS_GYG_DIRECT_PATH}?partner_id=JZDJSIG`;
 
-  const tiqetsTrackingId = routingCfg.trackingCodes.tiqets?.trim();
-  const tiqetsTrackingParam = routingCfg.trackingParams.tiqets?.trim();
-  const secondaryUrl =
-    buildPartnerCheckoutUrl({
-      partnerId: 'tiqets',
-      canonicalEnglishTitle: 'Acropolis of Athens Parthenon',
-      canonicalEnglishCity: canonicalCityName,
-      cityName: canonicalCityName,
-      selectedCurrency: displayCurrency,
-      language: locale,
-      trackingIdOverride:
-        tiqetsTrackingId && !/^bst_/i.test(tiqetsTrackingId)
-          ? tiqetsTrackingId
-          : undefined,
-      trackingParamOverride:
-        tiqetsTrackingParam && tiqetsTrackingParam !== 'aff_id'
-          ? tiqetsTrackingParam
-          : undefined,
-    }) ||
-    'https://www.tiqets.com/en/search/?q=Acropolis+of+Athens+Parthenon+Athens';
-
   return (
     <div className="space-y-5">
       <AcropolisDurationSummary locale={locale} />
 
       <div className="rounded-2xl border-2 border-[#0F2B6B]/20 bg-white p-5 shadow-sm sm:p-6">
-        <div className="flex flex-col gap-1 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
-          <h3 className="font-display text-lg font-extrabold text-[#0B132B]">
-            {copy.comparisonHeading}
-          </h3>
-          <span className="text-xs font-medium text-slate-600">
-            {copy.pickOnceHint}
-          </span>
+        <div className="flex flex-col gap-2 border-b border-slate-100 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h3 className="font-display text-lg font-extrabold text-[#0B132B]">
+              {copy.officialBookingHeading}
+            </h3>
+            <p className="mt-0.5 text-xs font-medium text-slate-600">
+              {copy.pickOnceHint}
+            </p>
+          </div>
+          <AcropolisLiveRatesBadge locale={locale} variant="light" />
         </div>
 
-        <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
-          {/* Primary Partner: GetYourGuide */}
-          <div className="flex flex-col justify-between rounded-xl border-2 border-[#FF5A1F]/40 bg-orange-50/40 p-4 sm:p-5">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display text-lg font-extrabold text-[#0B132B]">
-                  GetYourGuide
-                </span>
-                <span className="rounded-md bg-[#0F2B6B] px-2 py-0.5 text-[11px] font-bold text-white">
-                  {copy.primaryBadge}
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs font-medium text-slate-600">
-                {copy.primaryNote}
-              </p>
-              <div className="mt-4 font-mono text-xl font-black text-[#0F2B6B] tabular-nums sm:text-2xl">
-                {copy.indicativeFrom(formattedStartingPrice)}
-              </div>
+        <div className="mt-4 flex flex-col justify-between gap-4 rounded-xl border-2 border-[#FF5A1F]/40 bg-orange-50/40 p-4 sm:flex-row sm:items-center sm:p-5">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-display text-lg font-extrabold text-[#0B132B]">
+                GetYourGuide
+              </span>
+              <span className="rounded-md bg-[#0F2B6B] px-2 py-0.5 text-[11px] font-bold text-white">
+                {copy.primaryBadge}
+              </span>
             </div>
-
-            <a
-              href={primaryUrl}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() => onPrimaryClick?.(primaryUrl)}
-              className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812]"
-            >
-              <span>{copy.primaryCta}</span>
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
+            <p className="mt-1.5 max-w-xl text-xs font-medium leading-relaxed text-slate-700 sm:text-sm">
+              {copy.primaryNote}
+            </p>
           </div>
 
-          {/* Secondary Partner: Tiqets */}
-          <div className="flex flex-col justify-between rounded-xl border border-slate-200 bg-slate-50/70 p-4 sm:p-5">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <span className="font-display text-lg font-extrabold text-[#0B132B]">
-                  Tiqets
-                </span>
-                <span className="rounded-md border border-slate-300 bg-white px-2 py-0.5 text-[11px] font-bold text-slate-700">
-                  {copy.secondaryBadge}
-                </span>
-              </div>
-              <p className="mt-1.5 text-xs font-medium text-slate-600">
-                {copy.secondaryNote}
-              </p>
-            </div>
-
-            <a
-              href={secondaryUrl}
-              target="_blank"
-              rel="noopener noreferrer sponsored"
-              onClick={() => onSecondaryClick?.(secondaryUrl)}
-              className="mt-4 inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border-2 border-[#0F2B6B] bg-white px-4 py-3 text-center text-sm font-extrabold text-[#0F2B6B] transition-colors hover:bg-[#0F2B6B] hover:text-white"
-            >
-              <span>{copy.secondaryCta}</span>
-              <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-            </a>
-          </div>
+          <a
+            href={primaryUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            onClick={() => onPrimaryClick?.(primaryUrl)}
+            className="inline-flex min-h-[48px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] sm:w-auto"
+          >
+            <span>{copy.primaryCta}</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
         </div>
 
         <p className="mt-4 flex items-start gap-1.5 border-t border-slate-100 pt-3.5 text-xs font-medium text-slate-600">

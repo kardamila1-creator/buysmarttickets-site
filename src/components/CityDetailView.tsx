@@ -26,6 +26,7 @@ import { CITIES } from '../data/cities';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import {
   AcropolisDurationSummary,
+  AcropolisLiveRatesBadge,
   AcropolisPartnerComparison,
   isAcropolisPrototypeTicket,
 } from './AcropolisPrototype';
@@ -735,7 +736,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       city.id === 'dubai' &&
       attraction.offers.length > 0 &&
       attraction.offers.every((offer) => offer.partnerId === 'raynatours');
-    const showGetYourGuideWidget = !isExclusiveRaynaDubai;
+    const isAcropolis = isAcropolisPrototypeTicket(city.id, attraction.id);
+    const showGetYourGuideWidget = isAcropolis || !isExclusiveRaynaDubai;
 
     const totalNumeric = Number(
       (winner.offer.priceEur * cardGuestCount).toFixed(2)
@@ -882,10 +884,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <span className="text-emerald-200 wrap-break-word">
                     <SafeParenText text={attraction.entryType} />
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-md border border-white/25 bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
-                    <Clock className="h-3.5 w-3.5 text-amber-300 shrink-0" aria-hidden="true" />
-                    <SafeParenText text={attraction.suggestedDuration} />
-                  </span>
+                  {!isAcropolis && (
+                    <span className="inline-flex items-center gap-1 rounded-md border border-white/25 bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
+                      <Clock className="h-3.5 w-3.5 text-amber-300 shrink-0" aria-hidden="true" />
+                      <SafeParenText text={attraction.suggestedDuration} />
+                    </span>
+                  )}
                 </div>
 
                 <h1
@@ -908,20 +912,24 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-semibold text-white/95 sm:mt-5 sm:text-sm">
-                  <span
-                    title={
-                      displayCurrency !== partnerCurrency
-                        ? ui.modal.currencyDisclaimer
-                        : undefined
-                    }
-                    className="inline-flex flex-wrap items-baseline gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 font-mono font-extrabold text-white"
-                  >
-                    <span>{ui.citiesGrid.fromPricePrefix}</span>{' '}
-                    <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
-                    <span className="font-sans text-xs font-semibold text-white/90">
-                      {ui.cityDetail.perAdultUnit}
+                  {isAcropolis ? (
+                    <AcropolisLiveRatesBadge locale={locale} variant="hero" />
+                  ) : (
+                    <span
+                      title={
+                        displayCurrency !== partnerCurrency
+                          ? ui.modal.currencyDisclaimer
+                          : undefined
+                      }
+                      className="inline-flex flex-wrap items-baseline gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 font-mono font-extrabold text-white"
+                    >
+                      <span>{ui.citiesGrid.fromPricePrefix}</span>{' '}
+                      <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
+                      <span className="font-sans text-xs font-semibold text-white/90">
+                        {ui.cityDetail.perAdultUnit}
+                      </span>
                     </span>
-                  </span>
+                  )}
                   <span className="flex items-center gap-1.5">
                     <Smartphone className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={ui.modal.trustInstantTicket} />
@@ -969,10 +977,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             )}
           </div>
 
-          {isAcropolisPrototypeTicket(city.id, attraction.id) ? (
+          {isAcropolis ? (
             <AcropolisPartnerComparison
               locale={locale}
-              formattedStartingPrice={formattedStartingPrice}
               displayCurrency={displayCurrency}
               canonicalEnglishTitle={canonicalEnglishTitle}
               canonicalCityName={canonicalCityName}
@@ -987,28 +994,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 handleAffiliateClick(
                   attraction,
                   gygEval,
-                  activeOption,
-                  1,
-                  activeDate
-                );
-              }}
-              onSecondaryClick={(tiqetsUrl) => {
-                const tiqetsOffer =
-                  attraction.offers.find(
-                    (offer) => offer.partnerId === 'tiqets'
-                  ) ?? winner.offer;
-                handleAffiliateClick(
-                  attraction,
-                  {
-                    ...winner,
-                    offer: tiqetsOffer,
-                    partner: {
-                      ...winner.partner,
-                      id: 'tiqets',
-                      name: 'Tiqets',
-                    },
-                    affiliateDeepLink: tiqetsUrl,
-                  },
                   activeOption,
                   1,
                   activeDate
@@ -1922,10 +1907,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           <GetYourGuideWidget
             key={attraction.id}
             attractionId={attraction.id}
-            canonicalEnglishTitle={canonicalEnglishTitle}
-            canonicalEnglishCity={canonicalCityName}
+            canonicalEnglishTitle={
+              isAcropolis ? 'Acropolis & Parthenon' : canonicalEnglishTitle
+            }
+            canonicalEnglishCity={isAcropolis ? 'Athens' : canonicalCityName}
             locale={locale}
             currency={displayCurrency}
+            partnerId={isAcropolis ? 'JZDJSIG' : undefined}
           />
         )}
 
@@ -2083,29 +2071,33 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </p>
                     </div>
                     <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
-                      <span
-                        title={
-                          displayCurrency !== partnerCurrency
-                            ? ui.modal.currencyDisclaimer
-                            : undefined
-                        }
-                        className="inline-flex flex-wrap items-baseline gap-1 font-mono text-sm font-extrabold text-[#0B132B]"
-                      >
-                        <span>{ui.citiesGrid.fromPricePrefix}</span>{' '}
-                        <span className="whitespace-nowrap">
-                          {formatDisplayPrice(
-                            relPrice,
-                            partnerCurrency,
-                            displayCurrency,
-                            exchangeRates,
-                            intlLocale,
-                            displayCurrency === partnerCurrency &&
-                              Number.isInteger(relPrice)
-                              ? 0
+                      {isAcropolisPrototypeTicket(city.id, rel.id) ? (
+                        <AcropolisLiveRatesBadge locale={locale} variant="compact" />
+                      ) : (
+                        <span
+                          title={
+                            displayCurrency !== partnerCurrency
+                              ? ui.modal.currencyDisclaimer
                               : undefined
-                          )}
+                          }
+                          className="inline-flex flex-wrap items-baseline gap-1 font-mono text-sm font-extrabold text-[#0B132B]"
+                        >
+                          <span>{ui.citiesGrid.fromPricePrefix}</span>{' '}
+                          <span className="whitespace-nowrap">
+                            {formatDisplayPrice(
+                              relPrice,
+                              partnerCurrency,
+                              displayCurrency,
+                              exchangeRates,
+                              intlLocale,
+                              displayCurrency === partnerCurrency &&
+                                Number.isInteger(relPrice)
+                                ? 0
+                                : undefined
+                            )}
+                          </span>
                         </span>
-                      </span>
+                      )}
                       <span className="inline-flex items-center gap-1 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B]">
                         <span>
                           <SafeParenText text={ui.cityDetail.selectTicketsBtn} />
@@ -2218,24 +2210,30 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         >
           <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 overflow-visible">
             <div className="min-w-0 flex-1 overflow-visible">
-              <div className="overflow-visible text-[11px] font-semibold leading-tight text-slate-500">
-                <SafeParenText text={ui.citiesGrid.fromPricePrefix} />
-              </div>{' '}
-              <div className="flex flex-wrap items-baseline gap-1.5 overflow-visible font-mono text-lg font-extrabold leading-tight text-[#0B132B] tabular-nums">
-                <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
-                <span className="font-sans text-xs font-semibold text-slate-600">
-                  <SafeParenText text={ui.cityDetail.perAdultUnit} />
-                </span>
-              </div>
-              {displayCurrency !== partnerCurrency && (
-                <div className="overflow-visible font-mono text-[11px] font-semibold leading-tight text-[#0F2B6B] tabular-nums">
-                  {formatPartnerAmount(
-                    startingPerAdult,
-                    partnerCurrency,
-                    Number.isInteger(startingPerAdult) ? 0 : 2
-                  )}{' '}
-                  {partnerCurrency}
-                </div>
+              {isAcropolis ? (
+                <AcropolisLiveRatesBadge locale={locale} variant="compact" />
+              ) : (
+                <>
+                  <div className="overflow-visible text-[11px] font-semibold leading-tight text-slate-500">
+                    <SafeParenText text={ui.citiesGrid.fromPricePrefix} />
+                  </div>{' '}
+                  <div className="flex flex-wrap items-baseline gap-1.5 overflow-visible font-mono text-lg font-extrabold leading-tight text-[#0B132B] tabular-nums">
+                    <span className="whitespace-nowrap">{formattedStartingPrice}</span>{' '}
+                    <span className="font-sans text-xs font-semibold text-slate-600">
+                      <SafeParenText text={ui.cityDetail.perAdultUnit} />
+                    </span>
+                  </div>
+                  {displayCurrency !== partnerCurrency && (
+                    <div className="overflow-visible font-mono text-[11px] font-semibold leading-tight text-[#0F2B6B] tabular-nums">
+                      {formatPartnerAmount(
+                        startingPerAdult,
+                        partnerCurrency,
+                        Number.isInteger(startingPerAdult) ? 0 : 2
+                      )}{' '}
+                      {partnerCurrency}
+                    </div>
+                  )}
+                </>
               )}
             </div>
             <button
@@ -2528,15 +2526,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         </span>
                       </div>
 
-                      <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700 shrink-0">
-                        <Clock
-                          className="h-3.5 w-3.5 text-[#0066FF] shrink-0"
-                          aria-hidden="true"
-                        />
-                        <span className="wrap-break-word">
-                          <SafeParenText text={attraction.durationBadge} />
+                      {!isAcropolisPrototypeTicket(city.id, attraction.id) && (
+                        <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-xs font-semibold text-slate-700 shrink-0">
+                          <Clock
+                            className="h-3.5 w-3.5 text-[#0066FF] shrink-0"
+                            aria-hidden="true"
+                          />
+                          <span className="wrap-break-word">
+                            <SafeParenText text={attraction.durationBadge} />
+                          </span>
                         </span>
-                      </span>
+                      )}
                     </div>
 
                     {/* Title Link + Description */}
@@ -2575,36 +2575,42 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   {/* Card Footer: Per-Adult Price & Action CTA */}
                   <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
                     <div className="min-w-0">
-                      <div className="text-[11px] font-semibold text-slate-600 wrap-break-word">
-                        <SafeParenText text={ui.cityDetail.standardAdultTicket} />
-                      </div>{' '}
-                      <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
-                        <span className="inline-block whitespace-nowrap">
-                          {formatDisplayPrice(
-                            adultPrice,
-                            partnerCurrency,
-                            displayCurrency,
-                            exchangeRates,
-                            intlLocale,
-                            displayCurrency === partnerCurrency &&
-                              Number.isInteger(adultPrice)
-                              ? 0
-                              : undefined
+                      {isAcropolisPrototypeTicket(city.id, attraction.id) ? (
+                        <AcropolisLiveRatesBadge locale={locale} variant="compact" />
+                      ) : (
+                        <>
+                          <div className="text-[11px] font-semibold text-slate-600 wrap-break-word">
+                            <SafeParenText text={ui.cityDetail.standardAdultTicket} />
+                          </div>{' '}
+                          <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 font-mono text-lg font-extrabold text-[#0B132B] tabular-nums">
+                            <span className="inline-block whitespace-nowrap">
+                              {formatDisplayPrice(
+                                adultPrice,
+                                partnerCurrency,
+                                displayCurrency,
+                                exchangeRates,
+                                intlLocale,
+                                displayCurrency === partnerCurrency &&
+                                  Number.isInteger(adultPrice)
+                                  ? 0
+                                  : undefined
+                              )}
+                            </span>{' '}
+                            <span className="font-sans text-xs font-semibold text-slate-700">
+                              <SafeParenText text={ui.cityDetail.perAdultUnit} />
+                            </span>
+                          </div>
+                          {displayCurrency !== partnerCurrency && (
+                            <div className="mt-0.5 font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
+                              {formatPartnerAmount(
+                                adultPrice,
+                                partnerCurrency,
+                                Number.isInteger(adultPrice) ? 0 : 2
+                              )}{' '}
+                              {partnerCurrency}
+                            </div>
                           )}
-                        </span>{' '}
-                        <span className="font-sans text-xs font-semibold text-slate-700">
-                          <SafeParenText text={ui.cityDetail.perAdultUnit} />
-                        </span>
-                      </div>
-                      {displayCurrency !== partnerCurrency && (
-                        <div className="mt-0.5 font-mono text-[11px] font-semibold text-slate-500 tabular-nums">
-                          {formatPartnerAmount(
-                            adultPrice,
-                            partnerCurrency,
-                            Number.isInteger(adultPrice) ? 0 : 2
-                          )}{' '}
-                          {partnerCurrency}
-                        </div>
+                        </>
                       )}
                     </div>
 

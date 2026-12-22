@@ -9,10 +9,7 @@ import {
   type LocaleUi,
 } from '../i18n/types';
 
-import {
-  CURRENCY_OPTIONS,
-  type DisplayCurrency,
-} from '../utils/currency';
+import type { DisplayCurrency } from '../utils/currency';
 
 interface HeaderProps {
   locale?: LocaleCode;
@@ -32,9 +29,6 @@ export const Header: React.FC<HeaderProps> = ({
   labels = EN_UI.header,
   selectedCityId,
   focusAttractionId = null,
-  displayCurrency,
-  currencyAriaLabel = 'Select display currency',
-  onChangeDisplayCurrency,
   onChangeLocale,
   onNavigateHome,
   onScrollToSection,
@@ -145,24 +139,8 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Zone 3: Compact Currency Switcher + Language Switcher Dropdown + Primary CTA + Mobile Menu Toggle */}
+        {/* Zone 3: Language Switcher Dropdown + Primary CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          {displayCurrency && onChangeDisplayCurrency && (
-            <select
-              value={displayCurrency}
-              onChange={(e) =>
-                onChangeDisplayCurrency(e.target.value as DisplayCurrency)
-              }
-              aria-label={currencyAriaLabel}
-              className="min-h-[44px] cursor-pointer rounded-lg border border-slate-200 bg-slate-50 px-2 py-2 font-mono text-xs font-bold text-[#0F2B6B] transition-colors hover:border-[#0066FF] hover:bg-blue-50/70 focus:border-[#0066FF] focus:outline-none"
-            >
-              {CURRENCY_OPTIONS.map((curr) => (
-                <option key={curr.code} value={curr.code}>
-                  {curr.code}
-                </option>
-              ))}
-            </select>
-          )}
           <div ref={langMenuRef} className="relative">
             <button
               type="button"

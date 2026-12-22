@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Clock, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
 import {
   AcropolisDurationSummary,
+  AcropolisLiveRatesBadge,
   isAcropolisPrototypeTicket,
 } from './components/AcropolisPrototype';
 import { CityDetailView } from './components/CityDetailView';
@@ -1138,12 +1139,14 @@ export function App() {
                         <span className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF] break-words">
                           {city.name}
                         </span>
-                        <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
-                          <Clock className="h-3 w-3 text-[#0066FF] shrink-0" aria-hidden="true" />
-                          <span className="wrap-break-word">
-                            <SafeParenText text={attraction.durationBadge} />
+                        {!isAcropolisPrototypeTicket(city.id, attraction.id) && (
+                          <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
+                            <Clock className="h-3 w-3 text-[#0066FF] shrink-0" aria-hidden="true" />
+                            <span className="wrap-break-word">
+                              <SafeParenText text={attraction.durationBadge} />
+                            </span>
                           </span>
-                        </span>
+                        )}
                       </div>
                       <h3 className="font-display mt-1.5 line-clamp-2 text-base font-extrabold leading-snug text-[#0B132B] wrap-break-word">
                         <SafeParenText text={shortName} />
@@ -1165,29 +1168,35 @@ export function App() {
 
                     <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0">
-                        <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-                          <SafeParenText text={ui.popular.fromPerAdult} />
-                        </span>{' '}
-                        <span
-                          title={
-                            displayCurrency !== partnerCurrency
-                              ? ui.modal.currencyDisclaimer
-                              : undefined
-                          }
-                          className="mt-0.5 inline-block whitespace-nowrap font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums"
-                        >
-                          {formatDisplayPrice(
-                            startingPrice,
-                            partnerCurrency,
-                            displayCurrency,
-                            exchangeRates,
-                            locale,
-                            displayCurrency === partnerCurrency &&
-                              Number.isInteger(startingPrice)
-                              ? 0
-                              : undefined
-                          )}
-                        </span>
+                        {isAcropolisPrototypeTicket(city.id, attraction.id) ? (
+                          <AcropolisLiveRatesBadge locale={locale} variant="compact" />
+                        ) : (
+                          <>
+                            <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
+                              <SafeParenText text={ui.popular.fromPerAdult} />
+                            </span>{' '}
+                            <span
+                              title={
+                                displayCurrency !== partnerCurrency
+                                  ? ui.modal.currencyDisclaimer
+                                  : undefined
+                              }
+                              className="mt-0.5 inline-block whitespace-nowrap font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums"
+                            >
+                              {formatDisplayPrice(
+                                startingPrice,
+                                partnerCurrency,
+                                displayCurrency,
+                                exchangeRates,
+                                locale,
+                                displayCurrency === partnerCurrency &&
+                                  Number.isInteger(startingPrice)
+                                  ? 0
+                                  : undefined
+                              )}
+                            </span>
+                          </>
+                        )}
                       </div>
                       <a
                         href={buildLocalizedPath(locale, city.id, attraction.id)}
