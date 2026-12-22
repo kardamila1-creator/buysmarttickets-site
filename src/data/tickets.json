@@ -115,7 +115,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         },
         {
           "partnerId": "headout",
@@ -125,7 +126,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.headout.com/acropolis-museum-tickets/acropolis-museum-tickets-e-11988/"
         },
         {
           "partnerId": "getyourguide",
@@ -192,7 +194,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "viator",
@@ -249,7 +252,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         },
         {
           "partnerId": "getyourguide",
@@ -296,7 +300,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "cliomuse",
@@ -365,7 +370,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "keytours",
@@ -442,7 +448,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.headout.com/walking-tours/athens-highlights-guided-walking-tour-with-panathenaic-stadium-entry-e-53889/"
         },
         {
           "partnerId": "getyourguide",
@@ -463,7 +470,8 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         }
       ],
       "directProductUrl": "/athens-l91/athens-private-tour-with-panathenaic-stadium-entry-t1133950/"
@@ -507,7 +515,7 @@
           "priceEur": 19,
           "originalPriceEur": 24,
           "url": "",
-          "directProductUrl": "https://benaki.org",
+          "directProductUrl": "https://benaki.org/",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -521,7 +529,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         },
         {
           "partnerId": "tiqets",
@@ -541,7 +550,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "klook",
@@ -553,7 +563,8 @@
           "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "directProductUrl": "https://benaki.org/"
     },
     "athens-athens-food-walk": {
       "cityId": "athens",
@@ -637,7 +648,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "keytours",
@@ -724,7 +736,8 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         }
       ],
       "directProductUrl": ""
@@ -770,7 +783,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         },
         {
           "partnerId": "getyourguide",
@@ -807,7 +821,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         },
         {
           "partnerId": "tiqets",
@@ -827,7 +842,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "viator",
@@ -953,7 +969,8 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         }
       ],
       "directProductUrl": ""
@@ -981,7 +998,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         },
         {
           "partnerId": "keytours",
@@ -1001,7 +1019,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.headout.com/athens-acropolis-tickets/acropolis-guided-tour-with-entry-tickets-e-15140/"
         },
         {
           "partnerId": "viator",
@@ -1059,7 +1078,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Selling Fast",
+          "directProductUrl": "https://www.headout.com/museums/istanbul-beylerbeyi-palace-skip-the-line-ticket-audio-guide-e-32582/"
         },
         {
           "partnerId": "getyourguide",
@@ -1156,7 +1176,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         },
         {
           "partnerId": "headout",
@@ -1166,7 +1187,8 @@
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.headout.com/topkapi-palace-tickets/topkapi-palace-and-harem-small-group-guided-tour-with-fast-track-entry-e-46892/"
         },
         {
           "partnerId": "getyourguide",
@@ -1187,7 +1209,8 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.civitatis.com/en/cookies/"
         }
       ],
       "directProductUrl": "/istanbul-l56/istanbul-topkapi-palace-and-harem-skip-the-line-ticket-t450201/"
@@ -1304,7 +1327,8 @@
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
+          "availability": "Available",
+          "directProductUrl": "https://www.tuimusement.com/us/spain/barcelona/sagrada-familia-entrance-tickets-with-audioguide/e_ne9wv-d_60-c_161/"
         }
       ],
       "directProductUrl": "/istanbul-l56/istanbul-dolmabahce-palace-skip-the-line-ticket-with-audio-guide-t450203/"
