@@ -3329,7 +3329,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/paris-l16/paris-1-hour-river-seine-cruise-t65632/"
+      "directProductUrl": "/paris-l16/paris-1-hour-river-seine-cruise-t65632/",
+      "image": "/src/assets/images/ticket_paris_seine_evening_cruise_1797945002780.jpg"
     },
     "paris-paris-catacombs": {
       "cityId": "paris",
@@ -3388,7 +3389,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/paris-l16/paris-catacombs-entry-ticket-with-audio-guide-t110228/"
+      "directProductUrl": "/paris-l16/paris-catacombs-entry-ticket-with-audio-guide-t110228/",
+      "image": "/src/assets/images/ticket_paris_paris_catacombs_1797945004741.jpg"
     },
     "paris-disneyland-paris": {
       "cityId": "paris",
@@ -3445,7 +3447,8 @@
           "directProductUrl": "/paris-l16/disneyland-paris-1-day-ticket-t395320/"
         }
       ],
-      "directProductUrl": "/paris-l16/disneyland-paris-1-day-ticket-t395320/"
+      "directProductUrl": "/paris-l16/disneyland-paris-1-day-ticket-t395320/",
+      "image": "/src/assets/images/ticket_paris_disneyland_paris_1797945007082.jpg"
     },
     "paris-moulin-rouge-show": {
       "cityId": "paris",
@@ -3503,7 +3506,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/paris-l16/paris-moulin-rouge-cabaret-show-ticket-with-champagne-t39909/"
+      "directProductUrl": "/paris-l16/paris-moulin-rouge-cabaret-show-ticket-with-champagne-t39909/",
+      "image": "/src/assets/images/ticket_paris_moulin_rouge_show_1797945005080.jpg"
     },
     "paris-paris-museum-pass": {
       "cityId": "paris",
@@ -3559,7 +3563,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_paris_paris_museum_pass_1797945006497.jpg"
     },
     "paris-musee-rodin": {
       "cityId": "paris",
@@ -3618,7 +3623,8 @@
           "directProductUrl": ""
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_paris_musee_rodin_1797945008497.jpg"
     },
     "paris-centre-pompidou-pass": {
       "cityId": "paris",
