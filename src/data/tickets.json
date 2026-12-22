@@ -3866,17 +3866,16 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 30,
+          "priceEur": 24,
           "originalPriceEur": 30,
-          "url": "https://www.getyourguide.com/rome-l33/colosseum-entry-with-digital-audioguide-and-arena-option-t674321/?partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "url": "https://www.getyourguide.com/s/?q=Colosseum%2C%20Roman%20Forum%20%26%20Palatine%20Hill%20Skip-the-Line%20Rome&partner_id=JZDJSIG",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/rome-l33/colosseum-entry-with-digital-audioguide-and-arena-option-t674321/"
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/colosseum-entry-with-digital-audioguide-and-arena-option-t674321/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_colosseum_arena_1797942860408.webp"
     },
     "rome-vatican-sistine": {
@@ -3926,9 +3925,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 31,
+          "priceEur": 25,
           "originalPriceEur": 31,
-          "url": "https://www.viator.com/searchResults/all?text=Vatican+Museums+%26+Sistine+Chapel+Fast-Track+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Vatican%20Museums%20%26%20Sistine%20Chapel%20Fast-Track%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -3938,15 +3937,14 @@
           "partnerId": "getyourguide",
           "priceEur": 25,
           "originalPriceEur": 31,
-          "url": "https://www.getyourguide.com/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/?partner_id=JZDJSIG",
-          "directProductUrl": "/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/",
+          "url": "https://www.getyourguide.com/s/?q=Vatican%20Museums%20%26%20Sistine%20Chapel%20Fast-Track%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/skip-the-line-vatican-museums-sistine-chapel-ticket-t62214/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_vatican_sistine_1797942862613.webp"
     },
     "rome-borghese-gallery": {
@@ -3996,17 +3994,16 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 26,
+          "priceEur": 20,
           "originalPriceEur": 25,
-          "url": "https://www.getyourguide.com/rome-l33/rome-borghese-gallery-entry-with-skip-the-line-tickets-t636087/?partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "url": "https://www.getyourguide.com/s/?q=Borghese%20Gallery%20Reserved%20Timed%20Admission%20Rome&partner_id=JZDJSIG",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/rome-l33/rome-borghese-gallery-entry-with-skip-the-line-tickets-t636087/"
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/rome-borghese-gallery-entry-with-skip-the-line-tickets-t636087/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_borghese_gallery_1797942863716.webp"
     },
     "rome-pantheon-rome": {
@@ -4068,15 +4065,14 @@
           "partnerId": "getyourguide",
           "priceEur": 7,
           "originalPriceEur": 9,
-          "url": "https://www.getyourguide.com/rome-l33/pantheon-rome-fast-track-ticket-and-only-official-audioguide-t122912/?partner_id=JZDJSIG",
-          "directProductUrl": "/rome-l33/pantheon-rome-fast-track-ticket-and-only-official-audioguide-t122912/",
+          "url": "https://www.getyourguide.com/s/?q=Pantheon%20Rome%20Fast-Track%20Ticket%20%2B%20Audio%20Guide&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/pantheon-rome-fast-track-ticket-and-only-official-audioguide-t122912/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_pantheon_rome_1797942863986.webp"
     },
     "rome-castel-sant-angelo": {
@@ -4116,27 +4112,26 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 21.5,
+          "priceEur": 18,
           "originalPriceEur": 22,
-          "url": "https://www.getyourguide.com/rome-l33/rome-castel-sant-angelo-entry-ticket-digital-audioguide-t476598/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Castel%20Sant%E2%80%99Angelo%20Skip-the-Line%20%2B%20Terrace%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "/rome-l33/rome-castel-sant-angelo-entry-ticket-digital-audioguide-t476598/"
+          "availability": "Selling Fast"
         },
         {
           "partnerId": "viator",
-          "priceEur": 24,
+          "priceEur": 18,
           "originalPriceEur": 22,
-          "url": "https://www.viator.com/searchResults/all?text=Castel+Sant%E2%80%99Angelo+Skip-the-Line+%2B+Terrace+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Castel%20Sant%E2%80%99Angelo%20Skip-the-Line%20%2B%20Terrace%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/rome-castel-sant-angelo-entry-ticket-digital-audioguide-t476598/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_castel_sant_angelo_1797943405360.webp"
     },
     "rome-capitoline-museums": {
@@ -4198,15 +4193,14 @@
           "partnerId": "getyourguide",
           "priceEur": 16,
           "originalPriceEur": 20,
-          "url": "https://www.getyourguide.com/rome-l33/rome-capitoline-museums-guided-tour-with-forum-views-t1365984/?partner_id=JZDJSIG",
-          "directProductUrl": "/rome-l33/rome-capitoline-museums-guided-tour-with-forum-views-t1365984/",
+          "url": "https://www.getyourguide.com/s/?q=Capitoline%20Museums%20Reserved%20Entry%20Ticket%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/rome-capitoline-museums-guided-tour-with-forum-views-t1365984/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_capitoline_museums_1797942866437.webp"
     },
     "rome-roman-catacombs": {
@@ -4228,12 +4222,11 @@
           "partnerId": "getyourguide",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.getyourguide.com/rome-l33/rome-the-underground-the-catacombs-t214083/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Appian%20Way%20%26%20Christian%20Catacombs%20Guided%20Tour%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available",
-          "directProductUrl": "/rome-l33/rome-the-underground-the-catacombs-t214083/"
+          "availability": "Available"
         },
         {
           "partnerId": "civitatis",
@@ -4247,9 +4240,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 15.5,
+          "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.viator.com/searchResults/all?text=Appian+Way+%26+Christian+Catacombs+Guided+Tour+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Appian%20Way%20%26%20Christian%20Catacombs%20Guided%20Tour%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4266,7 +4259,7 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/rome-l33/rome-the-underground-the-catacombs-t214083/",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_roman_catacombs_1797943137059.webp"
     },
     "rome-pasta-making-class": {
@@ -4288,7 +4281,7 @@
           "partnerId": "viator",
           "priceEur": 45,
           "originalPriceEur": 55,
-          "url": "https://www.viator.com/searchResults/all?text=Authentic+Fettuccine+%26+Tiramisu+Cooking+Class+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Authentic%20Fettuccine%20%26%20Tiramisu%20Cooking%20Class%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4306,9 +4299,9 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 48.5,
+          "priceEur": 45,
           "originalPriceEur": 55,
-          "url": "https://www.getyourguide.com/s/?q=Authentic+Fettuccine+%26+Tiramisu+Cooking+Class+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Authentic%20Fettuccine%20%26%20Tiramisu%20Cooking%20Class%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4364,9 +4357,9 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 25.5,
+          "priceEur": 22,
           "originalPriceEur": 28,
-          "url": "https://www.klook.com/search/result/?query=Rome+24h+Hop-On+Hop-Off+Panoramic+Bus&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Rome%2024h%20Hop-On%20Hop-Off%20Panoramic%20Bus&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4386,7 +4379,7 @@
           "partnerId": "getyourguide",
           "priceEur": 22,
           "originalPriceEur": 28,
-          "url": "https://www.getyourguide.com/s/?q=Rome+Hop-On+Hop-Off+Panoramic+Bus&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Rome%2024h%20Hop-On%20Hop-Off%20Panoramic%20Bus&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4433,9 +4426,9 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 13.5,
+          "priceEur": 10,
           "originalPriceEur": 12,
-          "url": "https://www.getyourguide.com/s/?q=St.+Peters+Basilica+Dome+Climb+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=St.%20Peter%E2%80%99s%20Basilica%20Dome%20Climb%20%26%20Guided%20Access%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4444,9 +4437,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 16,
+          "priceEur": 10,
           "originalPriceEur": 12,
-          "url": "https://www.viator.com/searchResults/all?text=St.+Peter%E2%80%99s+Basilica+Dome+Climb+%26+Guided+Access+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=St.%20Peter%E2%80%99s%20Basilica%20Dome%20Climb%20%26%20Guided%20Access%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -4501,12 +4494,22 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 95,
+          "priceEur": 89,
           "originalPriceEur": 109,
-          "url": "https://www.klook.com/search/result/?query=Rome+%26+Vatican+72-Hour+City+Card&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Rome%20%26%20Vatican%2072-Hour%20City%20Card&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 89,
+          "originalPriceEur": 109,
+          "url": "https://www.getyourguide.com/s/?q=Rome%20%26%20Vatican%2072-Hour%20City%20Card&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -4560,12 +4563,12 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 21,
+          "priceEur": 15,
           "originalPriceEur": 19,
-          "url": "https://www.getyourguide.com/s/?q=Museo+dell%E2%80%99Ara+Pacis+Reserved+Timed+Rome&partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "url": "https://www.getyourguide.com/s/?q=Museo%20dell%E2%80%99Ara%20Pacis%20Reserved%20Timed%20Ticket%20Rome&partner_id=JZDJSIG",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available",
           "directProductUrl": ""
         }
@@ -4620,12 +4623,22 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 16,
+          "priceEur": 10,
           "originalPriceEur": 13,
-          "url": "https://www.viator.com/searchResults/all?text=Baths+of+Caracalla+Reserved+Imperial+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Baths%20of%20Caracalla%20Reserved%20Imperial%20Entry%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 10,
+          "originalPriceEur": 13,
+          "url": "https://www.getyourguide.com/s/?q=Baths%20of%20Caracalla%20Reserved%20Imperial%20Entry%20Rome&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -4669,9 +4682,9 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 21.5,
+          "priceEur": 18,
           "originalPriceEur": 23,
-          "url": "https://www.getyourguide.com/s/?q=Nero%E2%80%99s+Domus+Aurea+VR+Archaeological+Experience+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Nero%E2%80%99s%20Domus%20Aurea%20VR%20Archaeological%20Experience%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4680,9 +4693,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 24,
+          "priceEur": 18,
           "originalPriceEur": 23,
-          "url": "https://www.viator.com/searchResults/all?text=Nero%E2%80%99s+Domus+Aurea+VR+Archaeological+Experience+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Nero%E2%80%99s%20Domus%20Aurea%20VR%20Archaeological%20Experience%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -4737,12 +4750,22 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 21,
+          "priceEur": 15,
           "originalPriceEur": 19,
-          "url": "https://www.klook.com/search/result/?query=Galleria+Doria+Pamphilj+%2B+Bernini+%26+Vel%C3%A1zquez+Rome&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Galleria%20Doria%20Pamphilj%20%2B%20Bernini%20%26%20Vel%C3%A1zquez%20Rome&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 15,
+          "originalPriceEur": 19,
+          "url": "https://www.getyourguide.com/s/?q=Galleria%20Doria%20Pamphilj%20%2B%20Bernini%20%26%20Vel%C3%A1zquez%20Rome&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -4768,7 +4791,7 @@
           "partnerId": "viator",
           "priceEur": 59,
           "originalPriceEur": 72,
-          "url": "https://www.viator.com/searchResults/all?text=Villa+d%E2%80%99Este+%26+Hadrian%E2%80%99s+Villa+Half-Day+Escape+Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Villa%20d%E2%80%99Este%20%26%20Hadrian%E2%80%99s%20Villa%20Half-Day%20Escape%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4786,9 +4809,9 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 62.5,
+          "priceEur": 59,
           "originalPriceEur": 72,
-          "url": "https://www.getyourguide.com/s/?q=Villa+d%E2%80%99Este+%26+Hadrian%E2%80%99s+Villa+Half-Day+Escape+Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Villa%20d%E2%80%99Este%20%26%20Hadrian%E2%80%99s%20Villa%20Half-Day%20Escape%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
