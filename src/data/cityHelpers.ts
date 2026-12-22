@@ -22,6 +22,12 @@ export interface TicketJsonEntry {
   unavailableDates?: string[];
   partnerUrl?: string;
   directProductUrl?: string;
+  urlStatus?: 'active' | 'expired';
+  blockedSince?: string;
+  image?: string;
+  insiderTips?: Array<{ label: string; text: string }>;
+  selfGuidedDuration?: string;
+  guidedDuration?: string;
   partnerLinks?: Record<string, string>;
   offers: TicketOffer[];
   options?: TicketOptionTier[];
@@ -502,6 +508,17 @@ export function createCityAttractions(
       offers,
       ...(ticketEntry?.options?.length ? { options: ticketEntry.options } : {}),
       ...(topDirectProductUrl ? { directProductUrl: topDirectProductUrl } : {}),
+      ...(ticketEntry?.urlStatus ? { urlStatus: ticketEntry.urlStatus } : {}),
+      ...(ticketEntry?.image?.trim() ? { image: ticketEntry.image.trim() } : {}),
+      ...(ticketEntry?.insiderTips?.length
+        ? { insiderTips: ticketEntry.insiderTips }
+        : {}),
+      ...(ticketEntry?.selfGuidedDuration
+        ? { selfGuidedDuration: ticketEntry.selfGuidedDuration }
+        : {}),
+      ...(ticketEntry?.guidedDuration
+        ? { guidedDuration: ticketEntry.guidedDuration }
+        : {}),
     };
   });
 }

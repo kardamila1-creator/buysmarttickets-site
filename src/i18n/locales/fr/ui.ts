@@ -80,7 +80,7 @@ export const FR_UI: LocaleUi = {
     regionAll: 'Toutes',
     regionEurope: 'Europe',
     regionGlobal: 'Monde',
-    fromPricePrefix: 'Dès',
+    fromPricePrefix: 'Indicatif dès',
     seeTicketsCta: 'Voir Billets & Disponibilités',
     showLess: 'Afficher moins',
     showAllDestinations: 'Voir toutes les destinations ({count})',
@@ -93,21 +93,21 @@ export const FR_UI: LocaleUi = {
     heading: 'Attractions les Plus Populaires',
     subheading:
       'Accédez directement aux billets coupe-file pour les monuments et sites les plus visités au monde.',
-    fromPerAdult: 'Dès · par adulte',
+    fromPerAdult: 'Indicatif dès · par adulte',
     bookTickets: 'Réserver',
   },
   howItWorks: {
     kicker: 'Votre Choix, Tarifs Officiels',
     heading: 'Comment BuySmartTickets Fonctionne pour les Voyageurs',
-    step1Title: 'Choisissez d’Abord Votre Ville',
+    step1Title: 'Choisissez Votre Ville',
     step1Body:
-      'Recherchez ou sélectionnez l’une de nos 36 grandes villes touristiques pour consulter ses monuments, musées, spectacles et pass.',
-    step2Title: 'Choisissez Date, Formule & Visiteurs',
+      'Recherchez ou sélectionnez l’une de nos 36 grandes villes touristiques pour découvrir monuments, musées, visites et pass.',
+    step2Title: 'Consultez Conseils & Tarifs Indicatifs',
     step2Body:
-      'Sélectionnez votre date de visite, choisissez Coupe-File Rapide, Audioguide ou Visite Guidée (Billets Adultes Standard) et indiquez le nombre d’adultes.',
-    step3Title: 'Réservez sur le Site Partenaire',
+      'Comparez visite libre ou guidée, lisez nos astuces pratiques et estimez les tarifs indicatifs dans votre devise grâce aux taux BCE en direct.',
+    step3Title: 'Voir les Tarifs Live & Réserver en QR',
     step3Body:
-      'Cliquez sur Continuer vers le Paiement pour ouvrir le paiement officiel de notre partenaire agréé dans un nouvel onglet par Carte, Apple Pay, Google Pay ou PayPal avec QR immédiat.',
+      'Vérifiez les prix et disponibilités officiels en temps réel chez notre partenaire agréé pour recevoir vos billets QR immédiatement.',
   },
   footer: {
     affiliateDisclosureStrong: 'Transparence d’affiliation :',
@@ -353,7 +353,7 @@ export const FR_UI: LocaleUi = {
     convertCurrencyAria: 'Convertir le total pour {title}',
     approxPrefix: 'Env.',
     currencyDisclaimer:
-      'Taux indicatifs BCE · Facturation en EUR/USD chez le partenaire',
+      'Tarif indicatif de départ (taux BCE en direct) · Le prix final est confirmé chez le partenaire et peut varier selon la saison, la disponibilité, l’horaire, l’option ou les taxes locales.',
     directPartnerCheckout: 'Paiement Partenaire Direct :',
     paymentMethods: {
       card: 'Carte',
@@ -365,9 +365,9 @@ export const FR_UI: LocaleUi = {
     selectTomorrowToBook: 'Choisir demain ({date}) pour réserver',
     selectNextDayToBook: 'Choisir le jour suivant pour réserver',
     continueToPayment: 'Continuer vers le Paiement Partenaire Officiel →',
-    priceFromLabel: 'À partir de',
+    priceFromLabel: 'Indicatif dès',
     finalPricePartnerNote:
-      'Le prix final est confirmé sur le site du partenaire officiel selon la date et la disponibilité.',
+      'Le prix final est confirmé chez le partenaire et peut varier selon la saison, la disponibilité, l’horaire, l’option ou les taxes locales.',
     yourTicketHeading: 'VOTRE BILLET',
     yourTicketGuide:
       'Votre billet sélectionné apparaît EN PREMIER en haut de la page partenaire — avec date et participants déjà remplis.',

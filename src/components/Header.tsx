@@ -9,7 +9,7 @@ import {
   type LocaleUi,
 } from '../i18n/types';
 
-import type { DisplayCurrency } from '../utils/currency';
+import { CURRENCY_OPTIONS, type DisplayCurrency } from '../utils/currency';
 
 interface HeaderProps {
   locale?: LocaleCode;
@@ -29,6 +29,9 @@ export const Header: React.FC<HeaderProps> = ({
   labels = EN_UI.header,
   selectedCityId,
   focusAttractionId = null,
+  displayCurrency = 'EUR',
+  currencyAriaLabel = 'Select currency',
+  onChangeDisplayCurrency,
   onChangeLocale,
   onNavigateHome,
   onScrollToSection,
@@ -139,8 +142,28 @@ export const Header: React.FC<HeaderProps> = ({
           </button>
         </nav>
 
-        {/* Zone 3: Language Switcher Dropdown + Primary CTA + Mobile Menu Toggle */}
+        {/* Zone 3: Currency Switcher + Language Switcher Dropdown + Primary CTA + Mobile Menu Toggle */}
         <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {onChangeDisplayCurrency && (
+            <label className="hidden sm:inline-flex min-h-[44px] items-center rounded-lg border border-slate-200 bg-slate-50 px-2 text-xs font-bold text-[#0F2B6B] hover:border-[#0066FF] hover:bg-blue-50/70 transition-colors focus-within:border-[#0066FF]">
+              <span className="sr-only">{currencyAriaLabel}</span>
+              <select
+                value={displayCurrency}
+                onChange={(e) =>
+                  onChangeDisplayCurrency(e.target.value as DisplayCurrency)
+                }
+                aria-label={currencyAriaLabel}
+                className="cursor-pointer bg-transparent py-2 pr-1 font-mono text-xs font-extrabold text-[#0F2B6B] focus:outline-none"
+              >
+                {CURRENCY_OPTIONS.map((opt) => (
+                  <option key={opt.code} value={opt.code}>
+                    {opt.code}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+
           <div ref={langMenuRef} className="relative">
             <button
               type="button"
@@ -278,6 +301,27 @@ export const Header: React.FC<HeaderProps> = ({
             >
               {labels.legalLink}
             </button>
+            {onChangeDisplayCurrency && (
+              <div className="mt-1 flex items-center justify-between gap-3 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 sm:hidden">
+                <span className="text-xs font-bold text-[#0F2B6B]">
+                  {currencyAriaLabel}
+                </span>
+                <select
+                  value={displayCurrency}
+                  onChange={(e) => {
+                    onChangeDisplayCurrency(e.target.value as DisplayCurrency);
+                  }}
+                  aria-label={currencyAriaLabel}
+                  className="min-h-[36px] cursor-pointer rounded-md border border-slate-200 bg-white px-2.5 py-1 font-mono text-xs font-extrabold text-[#0F2B6B] focus:border-[#0066FF] focus:outline-none"
+                >
+                  {CURRENCY_OPTIONS.map((opt) => (
+                    <option key={opt.code} value={opt.code}>
+                      {opt.code} ({opt.symbol})
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <button
               type="button"
               onClick={handlePrimaryCta}

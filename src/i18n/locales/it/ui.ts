@@ -80,7 +80,7 @@ export const IT_UI: LocaleUi = {
     regionAll: 'Tutte',
     regionEurope: 'Europa',
     regionGlobal: 'Mondo',
-    fromPricePrefix: 'Da',
+    fromPricePrefix: 'Indicativo da',
     seeTicketsCta: 'Vedi Biglietti & Orari',
     showLess: 'Mostra meno',
     showAllDestinations: 'Mostra tutte le destinazioni ({count})',
@@ -93,21 +93,21 @@ export const IT_UI: LocaleUi = {
     heading: 'Attrazioni Più Popolari',
     subheading:
       'Accedi direttamente ai biglietti salta la fila per i monumenti e i siti più visitati al mondo.',
-    fromPerAdult: 'Da · per adulto',
+    fromPerAdult: 'Indicativo da · per adulto',
     bookTickets: 'Prenota Biglietti',
   },
   howItWorks: {
     kicker: 'La Tua Scelta, Tariffe Ufficiali',
     heading: 'Come Funziona BuySmartTickets per i Viaggiatori',
-    step1Title: 'Scegli Prima la Tua Destinazione',
+    step1Title: 'Scegli la Tua Città',
     step1Body:
-      'Cerca o seleziona una delle nostre 36 città turistiche top al mondo per vedere monumenti celebri, musei, eventi e pass.',
-    step2Title: 'Scegli Data, Biglietto & Ospiti',
+      'Cerca o seleziona una delle nostre 36 città turistiche top al mondo per scoprire monumenti, musei, tour e pass.',
+    step2Title: 'Leggi Consigli & Prezzi Indicativi',
     step2Body:
-      'Imposta la data di visita, scegli Ingresso Rapido Salta la Fila, Audioguida o Tour Guidato dal vivo (Biglietti Adulto Standard) e il numero di adulti.',
-    step3Title: 'Prenota sui Siti Partner Ufficiali',
+      'Confronta visita autonoma o guidata, scopri consigli pratici e visualizza prezzi iniziali indicativi nella tua valuta con tassi BCE live.',
+    step3Title: 'Vedi Prezzi Live & Prenota Biglietti QR',
     step3Body:
-      'Clicca su Continua al Pagamento per aprire in una nuova scheda il checkout ufficiale del partner autorizzato selezionato con Carta, Apple Pay, Google Pay o PayPal e QR immediato.',
+      'Controlla prezzi e disponibilità ufficiali in tempo reale sul nostro partner autorizzato per ricevere subito il tuo QR mobile.',
   },
   footer: {
     affiliateDisclosureStrong: 'Informativa di Affiliazione:',
@@ -352,7 +352,8 @@ export const IT_UI: LocaleUi = {
     estimateInLabel: 'Stima in:',
     convertCurrencyAria: 'Converti valuta del totale per {title}',
     approxPrefix: 'Circa',
-    currencyDisclaimer: 'Tassi indicativi BCE · Addebito in EUR/USD dal partner',
+    currencyDisclaimer:
+      'Prezzo iniziale indicativo (tasso BCE live) · Il prezzo finale viene confermato dal partner e può variare per stagione, disponibilità, orario, opzione o tasse locali.',
     directPartnerCheckout: 'Checkout Diretto Partner:',
     paymentMethods: {
       card: 'Carta',
@@ -364,9 +365,9 @@ export const IT_UI: LocaleUi = {
     selectTomorrowToBook: 'Seleziona Domani ({date}) per prenotare',
     selectNextDayToBook: 'Seleziona giorno seguente per prenotare',
     continueToPayment: 'Continua al Checkout Ufficiale del Partner →',
-    priceFromLabel: 'Da',
+    priceFromLabel: 'Indicativo da',
     finalPricePartnerNote:
-      'Il prezzo finale viene confermato sul sito del partner ufficiale in base alla data e alla disponibilità.',
+      'Il prezzo finale viene confermato dal partner e può variare per stagione, disponibilità, orario, opzione o tasse locali.',
     yourTicketHeading: 'IL TUO BIGLIETTO',
     yourTicketGuide:
       'Il tuo biglietto selezionato appare PER PRIMO in alto nella pagina del partner — con data e partecipanti già impostati.',

@@ -80,7 +80,7 @@ export const DE_UI: LocaleUi = {
     regionAll: 'Alle',
     regionEurope: 'Europa',
     regionGlobal: 'Weltweit',
-    fromPricePrefix: 'Ab',
+    fromPricePrefix: 'Richtpreis ab',
     seeTicketsCta: 'Tickets & Verfügbarkeit',
     showLess: 'Weniger anzeigen',
     showAllDestinations: 'Alle Reiseziele anzeigen ({count})',
@@ -93,21 +93,21 @@ export const DE_UI: LocaleUi = {
     heading: 'Beliebteste Sehenswürdigkeiten',
     subheading:
       'Direkt zu Tickets ohne Anstehen für die meistbesuchten Monumente und Wahrzeichen der Welt.',
-    fromPerAdult: 'Ab · pro Erwachsenen',
+    fromPerAdult: 'Richtpreis ab · pro Erwachsenen',
     bookTickets: 'Tickets buchen',
   },
   howItWorks: {
     kicker: 'Ihre Wahl, offizielle Tarife',
     heading: 'So funktioniert BuySmartTickets für Reisende',
-    step1Title: 'Zuerst Ihr Reiseziel wählen',
+    step1Title: 'Stadt auswählen',
     step1Body:
-      'Suchen oder wählen Sie eine unserer 36 Top-Reisestädte weltweit, um die berühmtesten Wahrzeichen, Museen, Events und Pässe zu sehen.',
-    step2Title: 'Datum, Ticketart & Personen wählen',
+      'Suchen oder wählen Sie eine unserer 36 Top-Reisestädte weltweit mit ihren bekanntesten Wahrzeichen, Museen, Touren und Pässen.',
+    step2Title: 'Besuchstipps & Richtpreise prüfen',
     step2Body:
-      'Wählen Sie Ihren Besuchstag, entscheiden Sie zwischen Schnelleinlass, Audioguide oder Live-Führung (Standard-Erwachsenentickets) und legen Sie die Personenanzahl fest.',
-    step3Title: 'Direkt beim Partner buchen',
+      'Vergleichen Sie Besuchsdauer mit oder ohne Guide, lesen Sie Insider-Tipps und prüfen Sie Richtpreise in Ihrer Währung per Live-EZB-Kurs.',
+    step3Title: 'Live-Preise ansehen & Sofort-QR buchen',
     step3Body:
-      'Klicken Sie auf Weiter zur Zahlung, um den offiziellen Partner-Checkout direkt in einem neuen Tab per Karte, Apple Pay, Google Pay oder PayPal mit sofortigem QR-Ticket abzuschließen.',
+      'Prüfen Sie aktuelle offizielle Preise und Verfügbarkeiten direkt beim autorisierten Partner für sofortige mobile QR-Tickets.',
   },
   footer: {
     affiliateDisclosureStrong: 'Affiliate-Hinweis:',
@@ -352,7 +352,8 @@ export const DE_UI: LocaleUi = {
     estimateInLabel: 'Schätzung in:',
     convertCurrencyAria: 'Gesamtpreis für {title} umrechnen',
     approxPrefix: 'Ca.',
-    currencyDisclaimer: 'Unverbindliche EZB-Kurse · Abrechnung in EUR/USD beim Partner',
+    currencyDisclaimer:
+      'Unverbindlicher Richtpreis (Live-EZB-Kurs) · Der Endpreis wird beim Partner bestätigt und kann je nach Saison, Verfügbarkeit, Eintrittszeit, Option oder lokalen Steuern variieren.',
     directPartnerCheckout: 'Direkter Partner-Checkout:',
     paymentMethods: {
       card: 'Karte',
@@ -364,9 +365,9 @@ export const DE_UI: LocaleUi = {
     selectTomorrowToBook: 'Morgen ({date}) wählen zum Buchen',
     selectNextDayToBook: 'Nächsten Tag wählen zum Buchen',
     continueToPayment: 'Weiter zum Offiziellen Partner-Checkout →',
-    priceFromLabel: 'Ab',
+    priceFromLabel: 'Richtpreis ab',
     finalPricePartnerNote:
-      'Der Endpreis wird beim offiziellen Partner-Checkout je nach Datum und Verfügbarkeit bestätigt.',
+      'Der Endpreis wird beim Partner bestätigt und kann je nach Saison, Verfügbarkeit, Eintrittszeit, Option oder lokalen Steuern variieren.',
     yourTicketHeading: 'IHR TICKET',
     yourTicketGuide:
       'Ihr ausgewähltes Ticket erscheint auf der Partnerseite GANZ OBEN – Datum & Personen sind bereits vorausgefüllt.',

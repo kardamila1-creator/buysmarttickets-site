@@ -81,7 +81,7 @@ export const EN_UI: LocaleUi = {
     regionAll: 'All',
     regionEurope: 'Europe',
     regionGlobal: 'Global',
-    fromPricePrefix: 'From',
+    fromPricePrefix: 'Indicative from',
     seeTicketsCta: 'See Tickets & Availability',
     showLess: 'Show Less',
     showAllDestinations: 'Show All Destinations ({count})',
@@ -94,21 +94,21 @@ export const EN_UI: LocaleUi = {
     heading: 'Most Popular Attractions',
     subheading:
       'Jump straight to skip-the-line tickets for the world’s most visited monuments and landmarks.',
-    fromPerAdult: 'From · per adult',
+    fromPerAdult: 'Indicative from · per adult',
     bookTickets: 'Book Tickets',
   },
   howItWorks: {
     kicker: 'Your Choice, Official Rates',
     heading: 'How BuySmartTickets Works for Travelers',
-    step1Title: 'Pick Your Destination City First',
+    step1Title: 'Pick Your City',
     step1Body:
-      'Search or select any of our 36 top tourist cities worldwide to view its most famous landmarks, museums, events, and passes.',
-    step2Title: 'Pick Your Date, Ticket Type & Guests',
+      'Search or select any of our 36 top tourist cities worldwide to browse must-see landmarks, museums, tours, and passes.',
+    step2Title: 'Check Visit Tips & Indicative Starting Rates',
     step2Body:
-      'Choose your visit date, select Skip-the-Line Fast-Track, Audio Guide, or Live Guided Tour (Standard Adult Tickets), and set the number of adults.',
-    step3Title: 'Book Directly on Partner Sites',
+      'Compare Self-Guided vs. Live Guided visit times, read practical insider tips, and preview indicative starting prices in your currency via live ECB rates.',
+    step3Title: 'View Exact Live Rates & Book Instant QR Tickets',
     step3Body:
-      'Click Continue to Payment to open our top-selected, authorized partner checkout directly in a new tab with Card, Apple Pay, Google Pay, or PayPal and instant QR delivery.',
+      'Check real-time official prices and availability directly on our authorized partner widget or checkout for instant mobile QR delivery.',
   },
   footer: {
     affiliateDisclosureStrong: 'Affiliate Disclosure:',
@@ -277,7 +277,8 @@ export const EN_UI: LocaleUi = {
     estimateInLabel: 'Estimate in:',
     convertCurrencyAria: 'Convert total price currency for {title}',
     approxPrefix: 'Approx.',
-    currencyDisclaimer: 'Indicative ECB rates · Charged in EUR/USD at partner checkout',
+    currencyDisclaimer:
+      "Indicative starting price (live ECB rate) · Final price is confirmed on the partner's checkout and may vary by season, availability, entry time, ticket option, or local taxes.",
     directPartnerCheckout: 'Direct Partner Checkout:',
     paymentMethods: {
       card: 'Card',
@@ -289,9 +290,9 @@ export const EN_UI: LocaleUi = {
     selectTomorrowToBook: 'Select Tomorrow ({date}) to Book',
     selectNextDayToBook: 'Select Next Day to Book',
     continueToPayment: 'Continue to Official Partner Checkout →',
-    priceFromLabel: 'From',
+    priceFromLabel: 'Indicative from',
     finalPricePartnerNote:
-      'Final price is confirmed on the official partner checkout based on your selected date & availability.',
+      "Final price is confirmed on the partner's checkout and may vary by season, availability, entry time, ticket option, or local taxes.",
     yourTicketHeading: 'YOUR TICKET',
     yourTicketGuide:
       'Your selected ticket appears FIRST at the top of the partner page — with your date & guests already filled in.',

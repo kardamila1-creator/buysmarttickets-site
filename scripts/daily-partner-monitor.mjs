@@ -1342,16 +1342,24 @@ function collectMonitoredTargets(ticketsData) {
   return { targets, missingOffers };
 }
 
+const STALE_BLOCKED_DAYS = 7;
+const STALE_BLOCKED_MS = STALE_BLOCKED_DAYS * 24 * 60 * 60 * 1000;
+
 function clearBrokenDirectUrl(ticketsData, target) {
   const ticket = ticketsData?.tickets?.[target.ticketId];
   if (!ticket || typeof ticket !== 'object') return false;
 
+  let changed = false;
   if (target.scope === 'ticket') {
     if (ticket.directProductUrl !== '') {
       ticket.directProductUrl = '';
-      return true;
+      changed = true;
     }
-    return false;
+    if (ticket.urlStatus !== 'expired') {
+      ticket.urlStatus = 'expired';
+      changed = true;
+    }
+    return changed;
   }
 
   if (
@@ -1362,11 +1370,15 @@ function clearBrokenDirectUrl(ticketsData, target) {
   ) {
     if (ticket.offers[target.offerIndex].directProductUrl !== '') {
       ticket.offers[target.offerIndex].directProductUrl = '';
-      return true;
+      changed = true;
+    }
+    if (ticket.offers[target.offerIndex].urlStatus !== 'expired') {
+      ticket.offers[target.offerIndex].urlStatus = 'expired';
+      changed = true;
     }
   }
 
-  return false;
+  return changed;
 }
 
 function setDiscoveredDirectUrl(ticketsData, target, canonicalUrl) {
@@ -1377,6 +1389,14 @@ function setDiscoveredDirectUrl(ticketsData, target, canonicalUrl) {
   if (target.scope === 'ticket') {
     if (ticket.directProductUrl !== canonicalUrl) {
       ticket.directProductUrl = canonicalUrl;
+      changed = true;
+    }
+    if (ticket.urlStatus !== 'active') {
+      ticket.urlStatus = 'active';
+      changed = true;
+    }
+    if (ticket.blockedSince) {
+      delete ticket.blockedSince;
       changed = true;
     }
     return changed;
@@ -1392,16 +1412,55 @@ function setDiscoveredDirectUrl(ticketsData, target, canonicalUrl) {
       ticket.offers[target.offerIndex].directProductUrl = canonicalUrl;
       changed = true;
     }
+    if (ticket.offers[target.offerIndex].urlStatus !== 'active') {
+      ticket.offers[target.offerIndex].urlStatus = 'active';
+      changed = true;
+    }
     if (
       target.partnerId === 'getyourguide' &&
       (!ticket.directProductUrl || !String(ticket.directProductUrl).trim())
     ) {
       ticket.directProductUrl = canonicalUrl;
+      ticket.urlStatus = 'active';
+      changed = true;
+    }
+    if (ticket.blockedSince) {
+      delete ticket.blockedSince;
       changed = true;
     }
   }
 
   return changed;
+}
+
+function recordBlockedStatus(ticketsData, ticketId, nowIso) {
+  const ticket = ticketsData?.tickets?.[ticketId];
+  if (!ticket || typeof ticket !== 'object') {
+    return { blockedSince: nowIso, staleDays: 0, modified: false };
+  }
+  let modified = false;
+  if (!ticket.blockedSince || Number.isNaN(Date.parse(ticket.blockedSince))) {
+    ticket.blockedSince = nowIso;
+    modified = true;
+  }
+  const ageMs = Date.parse(nowIso) - Date.parse(ticket.blockedSince);
+  const staleDays = Math.max(0, Math.floor(ageMs / (24 * 60 * 60 * 1000)));
+  return { blockedSince: ticket.blockedSince, staleDays, modified };
+}
+
+function clearBlockedStatus(ticketsData, ticketId) {
+  const ticket = ticketsData?.tickets?.[ticketId];
+  if (!ticket || typeof ticket !== 'object') return false;
+  let modified = false;
+  if (ticket.blockedSince) {
+    delete ticket.blockedSince;
+    modified = true;
+  }
+  if (ticket.urlStatus === 'expired' && ticket.directProductUrl?.trim()) {
+    ticket.urlStatus = 'active';
+    modified = true;
+  }
+  return modified;
 }
 
 function writeUncheckedMarkdown(
@@ -1586,6 +1645,23 @@ function writeUncheckedMarkdown(
       if (uncheckedRows.length > MAX_MISSING_ROWS_IN_ISSUE) {
         lines.push(
           `_…and ${uncheckedRows.length - MAX_MISSING_ROWS_IN_ISSUE} more blocked entries omitted._`,
+          ''
+        );
+      }
+
+      const staleBlocked = uncheckedRows.filter(
+        (row) => typeof row.staleDays === 'number' && row.staleDays >= STALE_BLOCKED_DAYS
+      );
+      if (staleBlocked.length > 0) {
+        const promptIds = Array.from(new Set(staleBlocked.map((r) => `${r.id} (${r.city})`))).slice(0, 25);
+        lines.push(
+          `### Ready-to-Paste Update Prompt — Blocked >${STALE_BLOCKED_DAYS} Days (${staleBlocked.length})`,
+          '',
+          'These tickets have been blocked by anti-bot checks for more than 7 days. Paste this prompt into your workspace assistant to refresh their indicative starting prices:',
+          '',
+          '```text',
+          `Please verify and update the indicative lowestPrice (EUR/USD) and directProductUrl in src/data/tickets.json for these attractions that have been blocked by anti-bot checks for >7 days: ${promptIds.join(', ')}. Keep all tracking IDs (partner_id=JZDJSIG) intact and reset blockedSince after updating.`,
+          '```',
           ''
         );
       }
@@ -1789,6 +1865,14 @@ async function main() {
       }
 
       if (result.status === 'unchecked') {
+        const blockedInfo = recordBlockedStatus(
+          ticketsData,
+          target.ticketId,
+          new Date().toISOString()
+        );
+        if (blockedInfo.modified) {
+          ticketsJsonModified = true;
+        }
         uncheckedRows.push({
           city: cityLabel,
           title: ticketLabel,
@@ -1796,11 +1880,17 @@ async function main() {
           partner: partnerLabel,
           reason: result.reason,
           url: target.fullUrl,
+          blockedSince: blockedInfo.blockedSince,
+          staleDays: blockedInfo.staleDays,
         });
         reportLines.push(
-          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — BLOCKED/UNCHECKED (${partnerLabel}): ${result.reason}`
+          `[${cityLabel}] ${ticketLabel} (ID: ${target.ticketId}) — BLOCKED/UNCHECKED (${partnerLabel}, ${blockedInfo.staleDays}d): ${result.reason}`
         );
         continue;
+      }
+
+      if (clearBlockedStatus(ticketsData, target.ticketId)) {
+        ticketsJsonModified = true;
       }
 
       if (result.status === 'broken') {
@@ -1949,6 +2039,14 @@ async function main() {
           `[${cityLabel}] ${ticketLabel} (ID: ${missing.ticketId}) — ${missing.wasExpiredUrl ? 'REPLACED_EXPIRED' : 'DISCOVERED'} (${partnerLabel}): ${discovery.canonicalUrl}`
         );
       } else if (discovery.status === 'unchecked') {
+        const blockedInfo = recordBlockedStatus(
+          ticketsData,
+          missing.ticketId,
+          new Date().toISOString()
+        );
+        if (blockedInfo.modified) {
+          ticketsJsonModified = true;
+        }
         uncheckedRows.push({
           city: cityLabel,
           title: ticketLabel,
@@ -1956,6 +2054,8 @@ async function main() {
           partner: partnerLabel,
           reason: discovery.reason,
           url: searchUrl,
+          blockedSince: blockedInfo.blockedSince,
+          staleDays: blockedInfo.staleDays,
         });
         missingRows.push({
           city: cityLabel,

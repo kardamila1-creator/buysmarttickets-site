@@ -68,6 +68,7 @@ export interface TicketOffer {
   originalPriceEur?: number;
   url?: string;
   directProductUrl?: string;
+  urlStatus?: 'active' | 'expired';
   skipTheLine: boolean;
   instantMobile: boolean;
   freeCancellation: boolean;
@@ -90,6 +91,11 @@ export interface FlexibleOpeningHours {
   lastEntry: string;
 }
 
+export interface AttractionInsiderTip {
+  label: string;
+  text: string;
+}
+
 export interface AttractionItem {
   id: string;
   title: string;
@@ -110,6 +116,11 @@ export interface AttractionItem {
   offers: TicketOffer[];
   options?: TicketOptionTier[];
   directProductUrl?: string;
+  urlStatus?: 'active' | 'expired';
+  image?: string;
+  insiderTips?: AttractionInsiderTip[];
+  selfGuidedDuration?: string;
+  guidedDuration?: string;
 }
 
 export interface CityPalette {

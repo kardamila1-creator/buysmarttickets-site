@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Clock, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
 import {
-  AcropolisDurationSummary,
-  AcropolisLiveRatesBadge,
-  isAcropolisPrototypeTicket,
-} from './components/AcropolisPrototype';
+  getIndicativeDisclaimer,
+  getIndicativeFromPrefix,
+  IndicativePriceDisplay,
+} from './components/AttractionBookingGuide';
 import { CityDetailView } from './components/CityDetailView';
 import { ClarityTracker } from './components/ClarityTracker';
 import { CookieConsentGate } from './components/CookieConsentGate';
@@ -1006,14 +1006,12 @@ export function App() {
 
                         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
                           <span
-                            title={
-                              displayCurrency !== partnerCurrency
-                                ? ui.modal.currencyDisclaimer
-                                : undefined
-                            }
+                            title={getIndicativeDisclaimer(locale)}
                             className="inline-flex flex-wrap items-baseline gap-1 rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums"
                           >
-                            <SafeParenText text={ui.citiesGrid.fromPricePrefix} />{' '}
+                            <span className="font-sans font-semibold">
+                              {getIndicativeFromPrefix(locale)}
+                            </span>{' '}
                             <span className="inline-block whitespace-nowrap">
                               {formatDisplayPrice(
                                 lowestStartingPrice,
@@ -1120,8 +1118,18 @@ export function App() {
                   key={attraction.id}
                   className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
                 >
-                  <div className="relative aspect-video w-full overflow-hidden">
-                    <LandmarkVisual city={city} className="h-full w-full" />
+                  <div className="relative aspect-video w-full overflow-hidden bg-slate-100">
+                    {attraction.image ? (
+                      <img
+                        src={attraction.image}
+                        alt={shortName}
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                      />
+                    ) : (
+                      <LandmarkVisual city={city} className="h-full w-full" />
+                    )}
                     <div
                       className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-slate-950/80 via-slate-950/35 to-transparent"
                       aria-hidden="true"
@@ -1139,14 +1147,12 @@ export function App() {
                         <span className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF] break-words">
                           {city.name}
                         </span>
-                        {!isAcropolisPrototypeTicket(city.id, attraction.id) && (
-                          <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
-                            <Clock className="h-3 w-3 text-[#0066FF] shrink-0" aria-hidden="true" />
-                            <span className="wrap-break-word">
-                              <SafeParenText text={attraction.durationBadge} />
-                            </span>
+                        <span className="inline-flex max-w-full items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[11px] font-semibold text-slate-700 shrink-0">
+                          <Clock className="h-3 w-3 text-[#0066FF] shrink-0" aria-hidden="true" />
+                          <span className="wrap-break-word">
+                            <SafeParenText text={attraction.durationBadge} />
                           </span>
-                        )}
+                        </span>
                       </div>
                       <h3 className="font-display mt-1.5 line-clamp-2 text-base font-extrabold leading-snug text-[#0B132B] wrap-break-word">
                         <SafeParenText text={shortName} />
@@ -1154,9 +1160,6 @@ export function App() {
                       <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 wrap-break-word">
                         <SafeParenText text={attraction.description} />
                       </p>
-                      {isAcropolisPrototypeTicket(city.id, attraction.id) && (
-                        <AcropolisDurationSummary locale={locale} compact />
-                      )}
                       {hasRaynaDubaiPromo(city.id, attraction) && (
                         <RaynaPromoPill
                           locale={locale}
@@ -1167,37 +1170,15 @@ export function App() {
                     </div>
 
                     <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                      <div className="min-w-0">
-                        {isAcropolisPrototypeTicket(city.id, attraction.id) ? (
-                          <AcropolisLiveRatesBadge locale={locale} variant="compact" />
-                        ) : (
-                          <>
-                            <span className="block text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-                              <SafeParenText text={ui.popular.fromPerAdult} />
-                            </span>{' '}
-                            <span
-                              title={
-                                displayCurrency !== partnerCurrency
-                                  ? ui.modal.currencyDisclaimer
-                                  : undefined
-                              }
-                              className="mt-0.5 inline-block whitespace-nowrap font-mono text-base font-extrabold text-[#0F2B6B] tabular-nums"
-                            >
-                              {formatDisplayPrice(
-                                startingPrice,
-                                partnerCurrency,
-                                displayCurrency,
-                                exchangeRates,
-                                locale,
-                                displayCurrency === partnerCurrency &&
-                                  Number.isInteger(startingPrice)
-                                  ? 0
-                                  : undefined
-                              )}
-                            </span>
-                          </>
-                        )}
-                      </div>
+                      <IndicativePriceDisplay
+                        priceAmount={startingPrice}
+                        partnerCurrency={partnerCurrency}
+                        displayCurrency={displayCurrency}
+                        exchangeRates={exchangeRates}
+                        locale={locale}
+                        intlLocale={locale}
+                        variant="card"
+                      />
                       <a
                         href={buildLocalizedPath(locale, city.id, attraction.id)}
                         onClick={(e) => {
