@@ -58,6 +58,7 @@ export interface GetYourGuideWidgetProps {
   currency?: string;
   partnerId?: string;
   numberOfItems?: number;
+  hidden?: boolean;
   className?: string;
 }
 
@@ -91,7 +92,7 @@ const NOISE_PHRASE_PATTERNS: readonly RegExp[] = [
  * Pass, Guided Tour, etc.) so `data-gyg-q` stays short and matches the exact
  * landmark + English city name instead of triggering GetYourGuide's fallback widget.
  */
-function buildCleanLandmarkQuery(
+export function buildCleanLandmarkQuery(
   canonicalEnglishTitle?: string,
   canonicalEnglishCity?: string
 ): string {
@@ -179,6 +180,7 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
   currency = 'EUR',
   partnerId = DEFAULT_GYG_PARTNER_ID,
   numberOfItems = Number(DEFAULT_NUMBER_OF_ITEMS),
+  hidden = false,
   className = '',
 }) => {
   const widgetRef = useRef<HTMLDivElement | null>(null);
@@ -206,15 +208,15 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
 
   // Load singleton `widget.js` once in `<head>`.
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof document === 'undefined') {
+    if (hidden || typeof window === 'undefined' || typeof document === 'undefined') {
       return;
     }
     ensureGygV2ScriptLoaded(safePartnerId);
-  }, [safePartnerId]);
+  }, [hidden, safePartnerId]);
 
   // Watch widget height expansion via GYG postMessage, ResizeObserver & MutationObserver.
   useEffect(() => {
-    if (typeof window === 'undefined' || typeof document === 'undefined') {
+    if (hidden || typeof window === 'undefined' || typeof document === 'undefined') {
       return;
     }
 
@@ -280,7 +282,11 @@ export const GetYourGuideWidget: React.FC<GetYourGuideWidgetProps> = ({
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
     };
-  }, [attractionId, cleanQuery, gygLocaleCode, safeCurrency]);
+  }, [hidden, attractionId, cleanQuery, gygLocaleCode, safeCurrency]);
+
+  if (hidden) {
+    return null;
+  }
 
   return (
     <section

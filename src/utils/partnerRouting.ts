@@ -40,8 +40,8 @@ export interface PartnerCheckoutParams {
   trackingIdOverride?: string;
   /** Optional dynamic tracking parameter name override (e.g. from owner routing config). */
   trackingParamOverride?: string;
-  /** Optional monitor health flag; when 'expired', directProductUrl is bypassed cleanly. */
-  urlStatus?: 'active' | 'expired';
+  /** Optional monitor health flag; when 'expired', directProductUrl is bypassed cleanly; when 'unavailable', returns null. */
+  urlStatus?: 'active' | 'expired' | 'unavailable';
 }
 
 const DEFAULT_PARAM_MAPPING: Required<PartnerParamMapping> = {
@@ -745,7 +745,12 @@ export function buildPartnerCheckoutUrl(
     'utm_content',
   ];
 
-  // Priority 0: If nightly monitor flagged the ticket URL as expired, always bypass to safe GYG search
+  // Priority 0: If monitor marked ticket as unavailable across all active partners, do not produce a buy URL
+  if (params.urlStatus === 'unavailable') {
+    return null;
+  }
+
+  // Priority 0b: If nightly monitor flagged the ticket URL as expired, bypass directProductUrl to safe GYG search
   if (params.urlStatus === 'expired') {
     return buildGetYourGuideFallbackUrl(params);
   }

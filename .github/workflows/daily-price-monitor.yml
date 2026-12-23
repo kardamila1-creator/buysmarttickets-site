@@ -5,6 +5,17 @@ on:
     # 02:00 UTC = 04:00 AM Cyprus EET
     - cron: '0 2 * * *'
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run (log only — do not write files, commit, open issues, or email)'
+        required: false
+        type: boolean
+        default: false
+      limit:
+        description: 'Optional limit on number of items to check (empty = check ALL items)'
+        required: false
+        type: string
+        default: ''
 
 permissions:
   contents: write
@@ -13,7 +24,7 @@ permissions:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 90
 
     steps:
       - name: Checkout repository
@@ -31,10 +42,14 @@ jobs:
 
       - name: Run daily partner price & link monitor
         env:
-          MAX_DISCOVERY_LOOKUPS_PER_RUN: '60'
+          DRY_RUN: ${{ inputs.dry_run || 'false' }}
+          LIMIT: ${{ inputs.limit || '' }}
+          MAX_CONCURRENCY: '5'
+          PER_DOMAIN_CONCURRENCY: '1'
         run: node scripts/daily-partner-monitor.mjs
 
-      - name: Commit & push updated ticket prices and unchecked report
+      - name: Commit & push updated ticket data and monitor report
+        if: inputs.dry_run != true
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -46,26 +61,98 @@ jobs:
             git push
           fi
 
-      - name: Check if UNCHECKED_TICKETS.md has actionable items or updates
-        id: check_unchecked
-        run: |
-          if [ -s UNCHECKED_TICKETS.md ] \
-            && grep -qE 'EXPIRED_OR_INVALID|`BLOCKED`|^- \*\*`|^\|\s+[^-|]' UNCHECKED_TICKETS.md \
-            && ! grep -q 'All monitored partner URLs were checked successfully' UNCHECKED_TICKETS.md; then
-            echo "has_issues=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_issues=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Open GitHub Issue with daily partner monitor summary
-        if: steps.check_unchecked.outputs.has_issues == 'true'
-        uses: peter-evans/create-issue-from-file@v5
+      - name: Open deduplicated GitHub Issue for Needs your decision items
+        if: inputs.dry_run != true
+        uses: actions/github-script@v7
         with:
-          title: "Daily Partner Monitor Report: Direct URLs, Prices & Action Required (04:00)"
-          content-filepath: ./UNCHECKED_TICKETS.md
+          script: |
+            const fs = require('fs');
+            const summaryPath = './.monitor-needs-decision.json';
+            if (!fs.existsSync(summaryPath)) {
+              console.log('No decision summary file generated.');
+              return;
+            }
+            const summary = JSON.parse(fs.readFileSync(summaryPath, 'utf8'));
+            const needsItems = Array.isArray(summary.items) ? summary.items : [];
+            const breaker = Boolean(summary.circuitBreakerTriggered);
+            if (!breaker && needsItems.length === 0) {
+              console.log('No circuit-breaker alert or Needs your decision items.');
+              return;
+            }
 
-      - name: Send email alert when changes or broken links are detected
-        if: env.HAS_CHANGES == 'true'
+            const openIssues = await github.paginate(github.rest.issues.listForRepo, {
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 100,
+            });
+
+            const monitorIssues = openIssues.filter(
+              (issue) =>
+                !issue.pull_request &&
+                issue.title.startsWith('Daily Partner Monitor Report')
+            );
+
+            if (breaker) {
+              const alreadyOpenBreaker = monitorIssues.some((issue) =>
+                issue.body && issue.body.includes('SAFETY STOP — Probable Checker Problem')
+              );
+              if (!alreadyOpenBreaker) {
+                const cb = summary.circuitBreaker || {};
+                await github.rest.issues.create({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  title: 'Daily Partner Monitor Report: SAFETY STOP (>10% BROKEN)',
+                  body:
+                    `## ⚠️ SAFETY STOP — Probable Checker Problem\n\n` +
+                    `More than 10% of checked items (${cb.brokenCount}/${cb.checkedCount}, **${cb.ratioPct}%**) appeared \`BROKEN\`.\n\n` +
+                    `No links were changed in \`src/data/tickets.json\`. Please check the Actions run log.`,
+                });
+                console.log('Opened circuit-breaker GitHub issue.');
+              } else {
+                console.log('Circuit-breaker issue already open; skipping duplicate.');
+              }
+            }
+
+            const existingIds = new Set();
+            for (const issue of monitorIssues) {
+              const body = issue.body || '';
+              for (const m of body.matchAll(/`([a-z0-9-]+)`/g)) {
+                existingIds.add(m[1]);
+              }
+            }
+
+            const newItems = needsItems.filter((item) => !existingIds.has(item.id));
+            if (newItems.length === 0) {
+              console.log('All Needs your decision items are already tracked in open issues; skipping duplicate.');
+              return;
+            }
+
+            const lines = [
+              '## Needs your decision',
+              '',
+              'Only newly detected items with no verified match on any active partner are listed below:',
+              '',
+              '| City | Ticket ID | Ticket Title | Reason |',
+              '| --- | --- | --- | --- |',
+              ...newItems.map(
+                (row) =>
+                  `| ${row.city} | \`${row.id}\` | ${row.title} | ${String(row.reason || '').replace(/\|/g, '\\|')} |`
+              ),
+              '',
+              'Full run details are in the GitHub Actions log and `UNCHECKED_TICKETS.md`.',
+            ];
+
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `Daily Partner Monitor Report: Needs your decision (${newItems.length} new)`,
+              body: lines.join('\n'),
+            });
+            console.log(`Opened issue for ${newItems.length} new Needs your decision item(s).`);
+
+      - name: Send email alert when changes or items needing decision are detected
+        if: inputs.dry_run != true && env.HAS_CHANGES == 'true'
         continue-on-error: true
         uses: dawidd6/action-send-mail@v4
         with:

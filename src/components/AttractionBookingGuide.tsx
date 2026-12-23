@@ -20,6 +20,10 @@ import {
   formatDisplayPrice,
   formatPartnerAmount,
 } from '../utils/currency';
+import {
+  getAffiliatePartnerConfig,
+  isAffiliatePartnerActive,
+} from '../config/affiliatePartners';
 import { buildPartnerCheckoutUrl } from '../utils/partnerRouting';
 import { getPublicRoutingConfig } from '../utils/routing';
 import { RaynaPromoPill } from './RaynaPromoPill';
@@ -46,6 +50,8 @@ interface GuideCopy {
   stickyCta: string;
   trustMobile: string;
   trustCancel: string;
+  unavailableBadge: string;
+  unavailableCopy: string;
   nextDestinationHeading: string;
   categoryAccentLabels: Record<AttractionCategory, string>;
   defaultTips: Record<AttractionCategory, AttractionInsiderTip[]>;
@@ -100,6 +106,9 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     stickyCta: 'View Live Rates →',
     trustMobile: 'Instant mobile QR',
     trustCancel: 'Free cancellation options',
+    unavailableBadge: 'Temporarily Unavailable',
+    unavailableCopy:
+      'Tickets for this attraction are currently unavailable through our verified booking partners.',
     nextDestinationHeading: 'Next Destination?',
     categoryAccentLabels: {
       'Skip-the-Line': 'Skip-the-Line Monument · Instant QR',
@@ -214,6 +223,9 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     stickyCta: 'Δείτε Live Τιμές →',
     trustMobile: 'Άμεσο mobile QR',
     trustCancel: 'Επιλογές δωρεάν ακύρωσης',
+    unavailableBadge: 'Προσωρινά Μη Διαθέσιμο',
+    unavailableCopy:
+      'Τα εισιτήρια για αυτό το αξιοθέατο δεν είναι διαθέσιμα αυτή τη στιγμή μέσω των επιβεβαιωμένων συνεργατών μας.',
     nextDestinationHeading: 'Επόμενος Προορισμός;',
     categoryAccentLabels: {
       'Skip-the-Line': 'Μνημείο Χωρίς Ουρά · Άμεσο QR',
@@ -328,6 +340,9 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     stickyCta: 'Ver Tarifas Live →',
     trustMobile: 'QR móvil al instante',
     trustCancel: 'Opciones con cancelación gratuita',
+    unavailableBadge: 'No Disponible Temporalmente',
+    unavailableCopy:
+      'Las entradas para esta atracción no están disponibles actualmente a través de nuestros socios verificados.',
     nextDestinationHeading: '¿Próximo Destino?',
     categoryAccentLabels: {
       'Skip-the-Line': 'Monumento Sin Colas · QR Instantáneo',
@@ -442,6 +457,9 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     stickyCta: 'Live-Preise ansehen →',
     trustMobile: 'Sofortiges Mobile-QR',
     trustCancel: 'Kostenlose Stornierungsoptionen',
+    unavailableBadge: 'Derzeit Nicht Verfügbar',
+    unavailableCopy:
+      'Tickets für diese Attraktion sind derzeit über unsere geprüften Buchungspartner nicht verfügbar.',
     nextDestinationHeading: 'Nächstes Reiseziel?',
     categoryAccentLabels: {
       'Skip-the-Line': 'Denkmal ohne Anstehen · Sofort-QR',
@@ -556,6 +574,9 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     stickyCta: 'Voir les Tarifs →',
     trustMobile: 'QR mobile instantané',
     trustCancel: 'Options d’annulation gratuite',
+    unavailableBadge: 'Temporairement Indisponible',
+    unavailableCopy:
+      'Les billets pour cette attraction ne sont pas disponibles actuellement auprès de nos partenaires vérifiés.',
     nextDestinationHeading: 'Prochaine Destination ?',
     categoryAccentLabels: {
       'Skip-the-Line': 'Monument Coupe-File · QR Instantané',
@@ -670,6 +691,9 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     stickyCta: 'Vedi Tariffe Live →',
     trustMobile: 'QR mobile immediato',
     trustCancel: 'Opzioni con cancellazione gratuita',
+    unavailableBadge: 'Temporaneamente Non Disponibile',
+    unavailableCopy:
+      'I biglietti per questa attrazione non sono al momento disponibili tramite i nostri partner verificati.',
     nextDestinationHeading: 'Prossima Destinazione?',
     categoryAccentLabels: {
       'Skip-the-Line': 'Monumento Salta-Fila · QR Immediato',
@@ -1306,7 +1330,7 @@ interface AttractionBookingGuideProps {
   canonicalCityName: string;
   directProductUrl?: string;
   hasDubaiRaynaPromo?: boolean;
-  onPrimaryClick?: (url: string) => void;
+  onPrimaryClick?: (url: string, partnerId?: string) => void;
 }
 
 export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
@@ -1355,35 +1379,114 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
         ? copy.dayTripGuidedCopy
         : copy.guidedCopy;
 
-  const gygTrackingId = routingCfg.trackingCodes.getyourguide?.trim();
-  const gygTrackingParam = routingCfg.trackingParams.getyourguide?.trim();
-  // Safe fallback: if the nightly monitor flagged urlStatus as 'expired',
-  // never send users to a dead link — route strictly to the same attraction's official partner page.
-  const effectiveDirectUrl =
+  const isUnavailable = attraction.urlStatus === 'unavailable';
+  const topDirectUrl =
     attraction.urlStatus === 'expired' ? '' : directProductUrl?.trim() || '';
 
+  const activeWorkingOffers = (attraction.offers || []).filter((offer) => {
+    if (!offer || !isAffiliatePartnerActive(offer.partnerId)) return false;
+    return offer.urlStatus !== 'expired' && offer.urlStatus !== 'unavailable';
+  });
+
+  const preferredId = attraction.preferredPartnerId?.trim().toLowerCase() || '';
+  const preferredOffer =
+    preferredId && isAffiliatePartnerActive(preferredId)
+      ? activeWorkingOffers.find(
+          (o) => o.partnerId.toLowerCase() === preferredId
+        )
+      : undefined;
+
+  const gygOffer =
+    attraction.urlStatus === 'expired'
+      ? undefined
+      : activeWorkingOffers.find(
+          (o) => o.partnerId.toLowerCase() === 'getyourguide'
+        );
+
+  const otherActiveWithDirect = activeWorkingOffers.find(
+    (o) =>
+      o.partnerId.toLowerCase() !== 'getyourguide' &&
+      Boolean(o.directProductUrl?.trim())
+  );
+  const otherActiveWithUrl = activeWorkingOffers.find(
+    (o) =>
+      o.partnerId.toLowerCase() !== 'getyourguide' && Boolean(o.url?.trim())
+  );
+
+  // Dynamic active partner selection:
+  // 1. Explicit preferredPartnerId set by daily monitor after replacing a broken link
+  // 2. Active GetYourGuide offer with a valid directProductUrl (when not expired)
+  // 3. Any other active partner offer with a verified directProductUrl or URL
+  // 4. Active GetYourGuide fallback (only when not expired)
+  // 5. Any remaining active offer
+  const selectedOffer =
+    preferredOffer ||
+    (gygOffer && (gygOffer.directProductUrl?.trim() || topDirectUrl)
+      ? gygOffer
+      : undefined) ||
+    otherActiveWithDirect ||
+    otherActiveWithUrl ||
+    gygOffer ||
+    activeWorkingOffers[0];
+
+  const resolvedPartnerId =
+    (preferredId && isAffiliatePartnerActive(preferredId) && preferredId) ||
+    selectedOffer?.partnerId?.toLowerCase() ||
+    (attraction.urlStatus !== 'expired' ? 'getyourguide' : '');
+
+  const resolvedPartnerCfg = resolvedPartnerId
+    ? getAffiliatePartnerConfig(resolvedPartnerId)
+    : undefined;
+  const resolvedPartnerName = resolvedPartnerCfg?.name || 'GetYourGuide';
+
+  const rawOverrideCode = resolvedPartnerId
+    ? routingCfg.trackingCodes[resolvedPartnerId]?.trim()
+    : undefined;
+  const rawOverrideParam = resolvedPartnerId
+    ? routingCfg.trackingParams[resolvedPartnerId]?.trim()
+    : undefined;
+
+  const candidateDirectForPartner = (() => {
+    const offerDirect = selectedOffer?.directProductUrl?.trim() || '';
+    if (offerDirect) return offerDirect;
+    if (
+      topDirectUrl &&
+      ((preferredId && resolvedPartnerId === preferredId) ||
+        (!preferredId && resolvedPartnerId === 'getyourguide') ||
+        (/^https?:\/\//i.test(topDirectUrl) &&
+          !/getyourguide\.com/i.test(topDirectUrl)))
+    ) {
+      return topDirectUrl;
+    }
+    const offerUrl = selectedOffer?.url?.trim() || '';
+    if (offerUrl) return offerUrl;
+    return '';
+  })();
+
   const primaryUrl =
-    buildPartnerCheckoutUrl({
-      partnerId: 'getyourguide',
-      directProductUrl: effectiveDirectUrl,
-      urlStatus: attraction.urlStatus,
-      canonicalEnglishTitle,
-      canonicalEnglishCity: canonicalCityName,
-      cityName: canonicalCityName,
-      selectedCurrency: displayCurrency,
-      language: locale,
-      trackingIdOverride:
-        gygTrackingId && !/^bst_/i.test(gygTrackingId)
-          ? gygTrackingId
-          : 'JZDJSIG',
-      trackingParamOverride:
-        gygTrackingParam && gygTrackingParam !== 'aff_id'
-          ? gygTrackingParam
-          : undefined,
-    }) ||
-    `https://www.getyourguide.com/s/?q=${encodeURIComponent(
-      `${canonicalEnglishTitle} ${canonicalCityName}`.trim()
-    )}&partner_id=JZDJSIG`;
+    isUnavailable || !resolvedPartnerId
+      ? null
+      : buildPartnerCheckoutUrl({
+          partnerId: resolvedPartnerId,
+          directProductUrl: candidateDirectForPartner,
+          urlStatus:
+            selectedOffer?.urlStatus === 'expired'
+              ? 'expired'
+              : attraction.urlStatus,
+          canonicalEnglishTitle,
+          canonicalEnglishCity: canonicalCityName,
+          cityName: canonicalCityName,
+          selectedCurrency: displayCurrency,
+          language: locale,
+          trackingIdOverride:
+            rawOverrideCode && !/^bst_/i.test(rawOverrideCode)
+              ? rawOverrideCode
+              : undefined,
+          trackingParamOverride:
+            rawOverrideParam && rawOverrideParam !== 'aff_id'
+              ? rawOverrideParam
+              : undefined,
+        });
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
@@ -1391,9 +1494,11 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
         <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]">
           {copy.planHeading}
         </h3>
-        {hasDubaiRaynaPromo && cityId === 'dubai' && (
-          <RaynaPromoPill locale={locale} compact />
-        )}
+        {!isUnavailable &&
+          ((hasDubaiRaynaPromo && cityId === 'dubai') ||
+            resolvedPartnerId === 'raynatours') && (
+            <RaynaPromoPill locale={locale} compact />
+          )}
       </div>
 
       {/* 2-Option Visit Guide */}
@@ -1476,45 +1581,60 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
             variant="booking"
           />
           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="rounded bg-[#0F2B6B] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                {copy.primaryBadge}
+            {isUnavailable || !primaryUrl ? (
+              <span className="inline-flex items-center gap-1.5">
+                <span className="rounded bg-slate-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  {copy.unavailableBadge}
+                </span>
+                <span className="text-slate-600">{copy.unavailableCopy}</span>
               </span>
-              <span className="font-bold text-[#0B132B]">GetYourGuide</span>
-            </span>
-            <span aria-hidden="true" className="text-slate-300">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <Smartphone
-                className="h-3.5 w-3.5 shrink-0 text-[#0066FF]"
-                aria-hidden="true"
-              />
-              <span>{copy.trustMobile}</span>
-            </span>
-            <span aria-hidden="true" className="text-slate-300">
-              ·
-            </span>
-            <span className="inline-flex items-center gap-1">
-              <CheckCircle2
-                className="h-3.5 w-3.5 shrink-0 text-emerald-600"
-                aria-hidden="true"
-              />
-              <span>{copy.trustCancel}</span>
-            </span>
+            ) : (
+              <>
+                <span className="inline-flex items-center gap-1.5">
+                  <span className="rounded bg-[#0F2B6B] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                    {copy.primaryBadge}
+                  </span>
+                  <span className="font-bold text-[#0B132B]">
+                    {resolvedPartnerName}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-slate-300">
+                  ·
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Smartphone
+                    className="h-3.5 w-3.5 shrink-0 text-[#0066FF]"
+                    aria-hidden="true"
+                  />
+                  <span>{copy.trustMobile}</span>
+                </span>
+                <span aria-hidden="true" className="text-slate-300">
+                  ·
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <CheckCircle2
+                    className="h-3.5 w-3.5 shrink-0 text-emerald-600"
+                    aria-hidden="true"
+                  />
+                  <span>{copy.trustCancel}</span>
+                </span>
+              </>
+            )}
           </div>
         </div>
 
-        <a
-          href={primaryUrl}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          onClick={() => onPrimaryClick?.(primaryUrl)}
-          className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] md:w-auto"
-        >
-          <span>{copy.primaryCta}</span>
-          <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-        </a>
+        {!isUnavailable && primaryUrl && (
+          <a
+            href={primaryUrl}
+            target="_blank"
+            rel="noopener noreferrer sponsored"
+            onClick={() => onPrimaryClick?.(primaryUrl, resolvedPartnerId)}
+            className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] md:w-auto"
+          >
+            <span>{copy.primaryCta}</span>
+            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+          </a>
+        )}
       </div>
     </div>
   );

@@ -22,7 +22,10 @@ export interface TicketJsonEntry {
   unavailableDates?: string[];
   partnerUrl?: string;
   directProductUrl?: string;
-  urlStatus?: 'active' | 'expired';
+  urlStatus?: 'active' | 'expired' | 'unavailable';
+  preferredPartnerId?: string;
+  unavailableReason?: string;
+  widgetStatus?: 'ok' | 'broken' | 'unknown';
   blockedSince?: string;
   image?: string;
   insiderTips?: Array<{ label: string; text: string }>;
@@ -456,9 +459,12 @@ export function createCityAttractions(
           const explicitDirectUrl =
             offer.directProductUrl?.trim() ||
             (topDirectProductUrl &&
-            (offer.partnerId === 'getyourguide' ||
-              /^https?:\/\//i.test(topDirectProductUrl) &&
-                !/getyourguide\.com/i.test(topDirectProductUrl))
+            ((ticketEntry?.preferredPartnerId &&
+              offer.partnerId === ticketEntry.preferredPartnerId) ||
+              (!ticketEntry?.preferredPartnerId &&
+                (offer.partnerId === 'getyourguide' ||
+                  (/^https?:\/\//i.test(topDirectProductUrl) &&
+                    !/getyourguide\.com/i.test(topDirectProductUrl)))))
               ? topDirectProductUrl
               : '');
           return {
@@ -509,6 +515,15 @@ export function createCityAttractions(
       ...(ticketEntry?.options?.length ? { options: ticketEntry.options } : {}),
       ...(topDirectProductUrl ? { directProductUrl: topDirectProductUrl } : {}),
       ...(ticketEntry?.urlStatus ? { urlStatus: ticketEntry.urlStatus } : {}),
+      ...(ticketEntry?.preferredPartnerId
+        ? { preferredPartnerId: ticketEntry.preferredPartnerId }
+        : {}),
+      ...(ticketEntry?.unavailableReason
+        ? { unavailableReason: ticketEntry.unavailableReason }
+        : {}),
+      ...(ticketEntry?.widgetStatus
+        ? { widgetStatus: ticketEntry.widgetStatus }
+        : {}),
       ...(ticketEntry?.image?.trim() ? { image: ticketEntry.image.trim() } : {}),
       ...(ticketEntry?.insiderTips?.length
         ? { insiderTips: ticketEntry.insiderTips }

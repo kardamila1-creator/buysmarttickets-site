@@ -734,11 +734,25 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         : undefined
     );
     const hasDubaiRaynaPromo = hasRaynaDubaiPromo(city.id, attraction);
+    const isUnavailableAttraction = attraction.urlStatus === 'unavailable';
     const isExclusiveRaynaDubai =
       city.id === 'dubai' &&
       attraction.offers.length > 0 &&
       attraction.offers.every((offer) => offer.partnerId === 'raynatours');
-    const showGetYourGuideWidget = !isExclusiveRaynaDubai;
+    const replacedAwayFromGyg = Boolean(
+      attraction.preferredPartnerId &&
+        attraction.preferredPartnerId !== 'getyourguide' &&
+        attraction.offers.some(
+          (o) =>
+            o.partnerId === 'getyourguide' &&
+            (o.urlStatus === 'expired' || o.urlStatus === 'unavailable')
+        )
+    );
+    const showGetYourGuideWidget =
+      !isExclusiveRaynaDubai &&
+      !isUnavailableAttraction &&
+      attraction.widgetStatus !== 'broken' &&
+      !replacedAwayFromGyg;
 
     const totalNumeric = Number(
       (winner.offer.priceEur * cardGuestCount).toFixed(2)
@@ -995,13 +1009,17 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               attraction.directProductUrl
             }
             hasDubaiRaynaPromo={hasDubaiRaynaPromo}
-            onPrimaryClick={() => {
-              const gygEval =
-                evaluated.find((item) => item.partner.id === 'getyourguide') ??
+            onPrimaryClick={(_url, selectedPartnerId) => {
+              const targetEval =
+                (selectedPartnerId &&
+                  evaluated.find(
+                    (item) => item.partner.id === selectedPartnerId
+                  )) ||
+                evaluated.find((item) => item.partner.id === 'getyourguide') ||
                 winner;
               handleAffiliateClick(
                 attraction,
-                gygEval,
+                targetEval,
                 activeOption,
                 1,
                 activeDate
@@ -1019,7 +1037,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             canonicalEnglishCity={canonicalCityName}
             locale={locale}
             currency={displayCurrency}
-            partnerId="JZDJSIG"
+            partnerId={(() => {
+              const gygCode = getPublicRoutingConfig().trackingCodes.getyourguide?.trim();
+              return gygCode && !/^bst_/i.test(gygCode) ? gygCode : 'JZDJSIG';
+            })()}
+            hidden={!showGetYourGuideWidget}
           />
         )}
 
@@ -1291,34 +1313,36 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           </div>
         )}
         {/* Sticky Mobile & Tablet CTA Bar (<1024px) */}
-        <div
-          role="region"
-          aria-label={ui.popular.bookTickets}
-          className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
-        >
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 overflow-visible">
-            <IndicativePriceDisplay
-              priceAmount={startingPerAdult}
-              partnerCurrency={partnerCurrency}
-              displayCurrency={displayCurrency}
-              exchangeRates={exchangeRates}
-              locale={locale}
-              intlLocale={intlLocale}
-              variant="card"
-            />
-            <button
-              type="button"
-              onClick={() => {
-                document
-                  .getElementById('ticket-options')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:px-5"
-            >
-              <span>{getStickyLiveRatesCta(locale)}</span>
-            </button>
+        {!isUnavailableAttraction && (
+          <div
+            role="region"
+            aria-label={ui.popular.bookTickets}
+            className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
+          >
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 overflow-visible">
+              <IndicativePriceDisplay
+                priceAmount={startingPerAdult}
+                partnerCurrency={partnerCurrency}
+                displayCurrency={displayCurrency}
+                exchangeRates={exchangeRates}
+                locale={locale}
+                intlLocale={intlLocale}
+                variant="card"
+              />
+              <button
+                type="button"
+                onClick={() => {
+                  document
+                    .getElementById('ticket-options')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:px-5"
+              >
+                <span>{getStickyLiveRatesCta(locale)}</span>
+              </button>
+            </div>
           </div>
-        </div>
+        )}
       </main>
     );
   };
