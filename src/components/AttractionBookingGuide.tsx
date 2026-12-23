@@ -3,7 +3,6 @@ import {
   Building2,
   Compass,
   ExternalLink,
-  Flag,
   Headphones,
   Info,
   Landmark,
@@ -24,7 +23,6 @@ import {
   isAffiliatePartnerActive,
 } from '../config/affiliatePartners';
 import {
-  buildReportWrongLinkMailto,
   getVisiblePartnerSearchButtons,
   isDirectLinkVerified,
   normalizePartnerTemplateId,
@@ -1250,7 +1248,6 @@ interface SearchUiCopy {
   verifiedDirectLabel: string;
   verifiedDirectButton: string;
   affiliateDisclosure: string;
-  reportWrongLink: string;
   noPartnersAvailable: string;
 }
 
@@ -1264,7 +1261,6 @@ const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
     verifiedDirectButton: 'Open direct link on {partner}',
     affiliateDisclosure:
       'Affiliate disclosure: These are affiliate search links. If you make a booking through them, we may earn a commission at no extra cost to you. We do not confirm availability, exact ticket match, or prices—please check directly on each partner site.',
-    reportWrongLink: 'Report a wrong link',
     noPartnersAvailable:
       'No partner search links are currently shown for this attraction.',
   },
@@ -1277,7 +1273,6 @@ const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
     verifiedDirectButton: 'Άνοιγμα απευθείας συνδέσμου στο {partner}',
     affiliateDisclosure:
       'Γνωστοποίηση συνεργασίας: Οι παραπάνω είναι σύνδεσμοι συνεργατών (affiliate). Αν κάνετε κράτηση μέσω αυτών, ενδέχεται να λάβουμε προμήθεια χωρίς επιπλέον κόστος για εσάς. Δεν επιβεβαιώνουμε διαθεσιμότητα, αντιστοίχιση εισιτηρίου ή τιμές — ελέγξτε απευθείας στη σελίδα κάθε συνεργάτη.',
-    reportWrongLink: 'Αναφορά λάθος συνδέσμου',
     noPartnersAvailable:
       'Δεν εμφανίζονται σύνδεσμοι αναζήτησης συνεργατών για αυτό το αξιοθέατο.',
   },
@@ -1290,7 +1285,6 @@ const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
     verifiedDirectButton: 'Abrir enlace directo en {partner}',
     affiliateDisclosure:
       'Divulgación de afiliados: Son enlaces de búsqueda de afiliados. Si reservas a través de ellos, podemos recibir una comisión sin coste adicional. No garantizamos disponibilidad, coincidencia exacta ni precios; compruébalos en el sitio de cada socio.',
-    reportWrongLink: 'Informar de un enlace incorrecto',
     noPartnersAvailable:
       'Actualmente no se muestran enlaces de búsqueda de socios para esta atracción.',
   },
@@ -1303,7 +1297,6 @@ const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
     verifiedDirectButton: 'Direktlink bei {partner} öffnen',
     affiliateDisclosure:
       'Affiliate-Hinweis: Dies sind Affiliate-Suchlinks. Bei einer Buchung erhalten wir ggf. eine Provision ohne Mehrkosten für dich. Wir bestätigen weder Verfügbarkeit noch genaue Tickets oder Preise — prüfe alles direkt beim jeweiligen Anbieter.',
-    reportWrongLink: 'Falschen Link melden',
     noPartnersAvailable:
       'Für diese Sehenswürdigkeit werden derzeit keine Partner-Suchlinks angezeigt.',
   },
@@ -1316,7 +1309,6 @@ const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
     verifiedDirectButton: 'Ouvrir le lien direct sur {partner}',
     affiliateDisclosure:
       'Transparence affiliation : Ce sont des liens de recherche affiliés. Si vous réservez via ces liens, nous pouvons percevoir une commission sans frais supplémentaires. Nous ne confirmons ni la disponibilité, ni le billet exact, ni les tarifs — vérifiez directement chez chaque partenaire.',
-    reportWrongLink: 'Signaler un lien erroné',
     noPartnersAvailable:
       'Aucun lien de recherche partenaire n’est actuellement affiché pour cette attraction.',
   },
@@ -1329,7 +1321,6 @@ const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
     verifiedDirectButton: 'Apri link diretto su {partner}',
     affiliateDisclosure:
       'Informativa affiliazione: Questi sono link di ricerca affiliati. Se prenoti tramite questi link, potremmo ricevere una commissione senza costi aggiuntivi. Non confermiamo disponibilità, biglietto esatto o prezzi: verifica direttamente sul sito del partner.',
-    reportWrongLink: 'Segnala un link errato',
     noPartnersAvailable:
       'Al momento non sono mostrati link di ricerca dei partner per questa attrazione.',
   },
@@ -1469,12 +1460,6 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
       verifiedDate: effectiveVerifiedOn || '',
     };
   })();
-
-  const reportHref = buildReportWrongLinkMailto({
-    attractionTitle: attraction.title || canonicalEnglishTitle,
-    cityName: canonicalCityName,
-    attractionId: attraction.id,
-  });
 
   const displayAttraction =
     attraction.title?.trim() || canonicalEnglishTitle.trim();
@@ -1628,8 +1613,8 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
           </div>
         )}
 
-        {/* Visible Affiliate Disclosure & Report a Wrong Link */}
-        <div className="mt-4 flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+        {/* Visible Affiliate Disclosure */}
+        <div className="mt-4 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3">
           <p className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600">
             <Info
               className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500"
@@ -1637,13 +1622,6 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
             />
             <span>{searchCopy.affiliateDisclosure}</span>
           </p>
-          <a
-            href={reportHref}
-            className="inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap text-[11px] font-bold text-[#0F2B6B] underline decoration-slate-300 underline-offset-2 transition-colors hover:text-[#FF5A1F] hover:decoration-[#FF5A1F]"
-          >
-            <Flag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>{searchCopy.reportWrongLink}</span>
-          </a>
         </div>
       </div>
     </div>

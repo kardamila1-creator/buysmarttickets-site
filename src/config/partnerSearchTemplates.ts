@@ -47,12 +47,6 @@ export interface PartnerSearchTemplate {
 }
 
 /**
- * Public support email used by the "Report a wrong link" mailto link.
- * (Already published in the site footer.)
- */
-export const REPORT_WRONG_LINK_EMAIL = 'support@buysmarttickets.com';
-
-/**
  * Maximum age (in days) for a manually set `verifiedOn` date before a direct
  * product link is hidden automatically.
  */
@@ -279,33 +273,4 @@ export function isDirectLinkVerified(
     return false;
   }
   return ageMs < maxAgeMs;
-}
-
-/**
- * Build a `mailto:` link for reporting a wrong or broken attraction link.
- */
-export function buildReportWrongLinkMailto(options: {
-  attractionTitle: string;
-  cityName?: string;
-  attractionId?: string;
-  email?: string;
-}): string {
-  const recipient = (options.email || REPORT_WRONG_LINK_EMAIL).trim();
-  const subjectParts = ['Wrong link report:', options.attractionTitle.trim()];
-  if (options.cityName?.trim()) {
-    subjectParts.push(`(${options.cityName.trim()})`);
-  }
-  const subject = subjectParts.join(' ');
-  const bodyLines = [
-    `Hello,`,
-    ``,
-    `I would like to report a wrong link for:`,
-    `Attraction: ${options.attractionTitle.trim()}`,
-    ...(options.cityName?.trim() ? [`City: ${options.cityName.trim()}`] : []),
-    ...(options.attractionId?.trim() ? [`Item ID: ${options.attractionId.trim()}`] : []),
-    ``,
-    `Details:`,
-    ``,
-  ];
-  return `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyLines.join('\n'))}`;
 }
