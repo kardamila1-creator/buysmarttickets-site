@@ -27,10 +27,8 @@ import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import {
   AttractionBookingGuide,
   AttractionCardBanner,
-  getIndicativeDisclaimer,
   getNextDestinationHeading,
   getStickyLiveRatesCta,
-  IndicativePriceDisplay,
 } from './AttractionBookingGuide';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
@@ -85,7 +83,6 @@ import {
 import ProductFaq from './ProductFaq';
 import { SafeParenText } from './SafeParenText';
 import { SeoHead } from './SeoHead';
-import { GetYourGuideWidget } from './GetYourGuideWidget';
 import {
   hasRaynaDubaiPromo,
   RaynaPromoPill,
@@ -925,15 +922,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 </p>
 
                 <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-semibold text-white/95 sm:mt-5 sm:text-sm">
-                  <IndicativePriceDisplay
-                    priceAmount={startingPerAdult}
-                    partnerCurrency={partnerCurrency}
-                    displayCurrency={displayCurrency}
-                    exchangeRates={exchangeRates}
-                    locale={locale}
-                    intlLocale={intlLocale}
-                    variant="hero"
-                  />
                   <span className="flex items-center gap-1.5">
                     <Smartphone className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={ui.modal.trustInstantTicket} />
@@ -1008,6 +996,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               canonicalAttraction?.directProductUrl ||
               attraction.directProductUrl
             }
+            verifiedOn={
+              canonicalAttraction?.verifiedOn || attraction.verifiedOn
+            }
+            hiddenPartners={
+              canonicalAttraction?.hiddenPartners || attraction.hiddenPartners
+            }
             hasDubaiRaynaPromo={hasDubaiRaynaPromo}
             onPrimaryClick={(_url, selectedPartnerId) => {
               const targetEval =
@@ -1027,23 +1021,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             }}
           />
         </section>
-
-        {/* Live GetYourGuide Automatic Activity Widget */}
-        {showGetYourGuideWidget && (
-          <GetYourGuideWidget
-            key={attraction.id}
-            attractionId={attraction.id}
-            canonicalEnglishTitle={canonicalEnglishTitle}
-            canonicalEnglishCity={canonicalCityName}
-            locale={locale}
-            currency={displayCurrency}
-            partnerId={(() => {
-              const gygCode = getPublicRoutingConfig().trackingCodes.getyourguide?.trim();
-              return gygCode && !/^bst_/i.test(gygCode) ? gygCode : 'JZDJSIG';
-            })()}
-            hidden={!showGetYourGuideWidget}
-          />
-        )}
 
         {/* SECTION 2: Why Book Skip-the-Line Tickets */}
         <section
@@ -1198,16 +1175,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         <SafeParenText text={rel.description} />
                       </p>
                     </div>
-                    <div className="mt-3 flex items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                      <IndicativePriceDisplay
-                        priceAmount={relPrice}
-                        partnerCurrency={partnerCurrency}
-                        displayCurrency={displayCurrency}
-                        exchangeRates={exchangeRates}
-                        locale={locale}
-                        intlLocale={intlLocale}
-                        variant="card"
-                      />
+                    <div className="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
                       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B]">
                         <span>
                           <SafeParenText text={ui.cityDetail.selectTicketsBtn} />
@@ -1313,36 +1281,25 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           </div>
         )}
         {/* Sticky Mobile & Tablet CTA Bar (<1024px) */}
-        {!isUnavailableAttraction && (
-          <div
-            role="region"
-            aria-label={ui.popular.bookTickets}
-            className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
-          >
-            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3 overflow-visible">
-              <IndicativePriceDisplay
-                priceAmount={startingPerAdult}
-                partnerCurrency={partnerCurrency}
-                displayCurrency={displayCurrency}
-                exchangeRates={exchangeRates}
-                locale={locale}
-                intlLocale={intlLocale}
-                variant="card"
-              />
-              <button
-                type="button"
-                onClick={() => {
-                  document
-                    .getElementById('ticket-options')
-                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }}
-                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:px-5"
-              >
-                <span>{getStickyLiveRatesCta(locale)}</span>
-              </button>
-            </div>
+        <div
+          role="region"
+          aria-label={ui.popular.bookTickets}
+          className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
+        >
+          <div className="mx-auto flex w-full max-w-7xl items-center justify-center gap-3 overflow-visible">
+            <button
+              type="button"
+              onClick={() => {
+                document
+                  .getElementById('ticket-options')
+                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:w-auto"
+            >
+              <span>{getStickyLiveRatesCta(locale)}</span>
+            </button>
           </div>
-        )}
+        </div>
       </main>
     );
   };
@@ -1659,18 +1616,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       )}
                     </div>
 
-                    {/* Card Footer: Indicative Price & Action CTA */}
-                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-end sm:justify-between">
-                      <IndicativePriceDisplay
-                        priceAmount={adultPrice}
-                        partnerCurrency={partnerCurrency}
-                        displayCurrency={displayCurrency}
-                        exchangeRates={exchangeRates}
-                        locale={locale}
-                        intlLocale={intlLocale}
-                        variant="card"
-                      />
-
+                    {/* Card Footer: Action CTA (indicative prices hidden) */}
+                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-end">
                       <a
                         href={attractionHref}
                         onClick={(e) => {
@@ -1818,7 +1765,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           ))}
         </div>
       </section>
-      <span className="sr-only">{getIndicativeDisclaimer(locale)}</span>
     </main>
   );
 };

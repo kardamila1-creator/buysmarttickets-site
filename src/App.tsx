@@ -1,10 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, ChevronDown, ChevronUp, Clock, Mail, MapPin, Search, ShieldCheck, Ticket, X } from 'lucide-react';
-import {
-  getIndicativeDisclaimer,
-  getIndicativeFromPrefix,
-  IndicativePriceDisplay,
-} from './components/AttractionBookingGuide';
 import { CityDetailView } from './components/CityDetailView';
 import { ClarityTracker } from './components/ClarityTracker';
 import { CookieConsentGate } from './components/CookieConsentGate';
@@ -50,7 +45,6 @@ import {
   type DisplayCurrency,
   type ExchangeRates,
   fetchDailyExchangeRates,
-  formatDisplayPrice,
   getCachedOrDefaultExchangeRates,
   getPartnerCurrency,
   readSavedDisplayCurrency,
@@ -1004,28 +998,7 @@ export function App() {
                           <SafeParenText text={city.tagline} />
                         </p>
 
-                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                          <span
-                            title={getIndicativeDisclaimer(locale)}
-                            className="inline-flex flex-wrap items-baseline gap-1 rounded-md border border-blue-100 bg-blue-50 px-2 py-0.5 font-mono text-xs font-extrabold text-[#0F2B6B] tabular-nums"
-                          >
-                            <span className="font-sans font-semibold">
-                              {getIndicativeFromPrefix(locale)}
-                            </span>{' '}
-                            <span className="inline-block whitespace-nowrap">
-                              {formatDisplayPrice(
-                                lowestStartingPrice,
-                                partnerCurrency,
-                                displayCurrency,
-                                exchangeRates,
-                                locale,
-                                displayCurrency === partnerCurrency &&
-                                  Number.isInteger(lowestStartingPrice)
-                                  ? 0
-                                  : undefined
-                              )}
-                            </span>
-                          </span>
+                        <div className="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
                           <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-normal wrap-break-word">
                             <span>
                               <SafeParenText text={ui.citiesGrid.seeTicketsCta} />
@@ -1170,16 +1143,7 @@ export function App() {
                       )}
                     </div>
 
-                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-between">
-                      <IndicativePriceDisplay
-                        priceAmount={startingPrice}
-                        partnerCurrency={partnerCurrency}
-                        displayCurrency={displayCurrency}
-                        exchangeRates={exchangeRates}
-                        locale={locale}
-                        intlLocale={locale}
-                        variant="card"
-                      />
+                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-end">
                       <a
                         href={buildLocalizedPath(locale, city.id, attraction.id)}
                         onClick={(e) => {

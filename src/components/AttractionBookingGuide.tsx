@@ -1,13 +1,14 @@
 import React from 'react';
 import {
   Building2,
-  CheckCircle2,
   Compass,
   ExternalLink,
+  Flag,
   Headphones,
+  Info,
   Landmark,
   Lightbulb,
-  Smartphone,
+  Search,
   Ticket,
   Users,
 } from 'lucide-react';
@@ -17,15 +18,18 @@ import {
   type DisplayCurrency,
   type ExchangeRates,
   type PartnerCurrency,
-  formatDisplayPrice,
-  formatPartnerAmount,
 } from '../utils/currency';
 import {
   getAffiliatePartnerConfig,
   isAffiliatePartnerActive,
 } from '../config/affiliatePartners';
-import { buildPartnerCheckoutUrl } from '../utils/partnerRouting';
-import { getPublicRoutingConfig } from '../utils/routing';
+import {
+  buildReportWrongLinkMailto,
+  getVisiblePartnerSearchButtons,
+  isDirectLinkVerified,
+  normalizePartnerTemplateId,
+} from '../config/partnerSearchTemplates';
+import { isSearchFallbackUrl } from '../utils/routing';
 import { RaynaPromoPill } from './RaynaPromoPill';
 
 interface GuideCopy {
@@ -103,7 +107,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       "Indicative price (ECB rate) · Final rate confirmed on partner checkout by date, availability & option.",
     primaryBadge: 'Official Partner',
     primaryCta: 'View Live Rates & Availability →',
-    stickyCta: 'View Live Rates →',
+    stickyCta: 'Search Tickets →',
     trustMobile: 'Instant mobile QR',
     trustCancel: 'Free cancellation options',
     unavailableBadge: 'Temporarily Unavailable',
@@ -220,7 +224,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Ενδεικτική τιμή (ισοτιμία ΕΚΤ) · Η τελική τιμή επιβεβαιώνεται στον συνεργάτη ανάλογα με ημερομηνία, διαθεσιμότητα & πακέτο.',
     primaryBadge: 'Επίσημος Συνεργάτης',
     primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
-    stickyCta: 'Δείτε Live Τιμές →',
+    stickyCta: 'Αναζήτηση Εισιτηρίων →',
     trustMobile: 'Άμεσο mobile QR',
     trustCancel: 'Επιλογές δωρεάν ακύρωσης',
     unavailableBadge: 'Προσωρινά Μη Διαθέσιμο',
@@ -337,7 +341,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Precio orientativo (tasa BCE) · Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
     primaryBadge: 'Socio Oficial',
     primaryCta: 'Ver Precios y Disponibilidad en Vivo →',
-    stickyCta: 'Ver Tarifas Live →',
+    stickyCta: 'Buscar Entradas →',
     trustMobile: 'QR móvil al instante',
     trustCancel: 'Opciones con cancelación gratuita',
     unavailableBadge: 'No Disponible Temporalmente',
@@ -454,7 +458,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Richtpreis (EZB-Kurs) · Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
     primaryBadge: 'Offizieller Partner',
     primaryCta: 'Live-Preise & Verfügbarkeit prüfen →',
-    stickyCta: 'Live-Preise ansehen →',
+    stickyCta: 'Tickets suchen →',
     trustMobile: 'Sofortiges Mobile-QR',
     trustCancel: 'Kostenlose Stornierungsoptionen',
     unavailableBadge: 'Derzeit Nicht Verfügbar',
@@ -571,7 +575,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       "Prix indicatif (taux BCE) · Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
     primaryBadge: 'Partenaire Officiel',
     primaryCta: 'Voir Tarifs & Disponibilités en Direct →',
-    stickyCta: 'Voir les Tarifs →',
+    stickyCta: 'Rechercher des Billets →',
     trustMobile: 'QR mobile instantané',
     trustCancel: 'Options d’annulation gratuite',
     unavailableBadge: 'Temporairement Indisponible',
@@ -688,7 +692,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Prezzo indicativo (tasso BCE) · Tariffa finale confermata dal partner in base a data, disponibilità e opzione.',
     primaryBadge: 'Partner Ufficiale',
     primaryCta: 'Verifica Prezzi e Disponibilità Live →',
-    stickyCta: 'Vedi Tariffe Live →',
+    stickyCta: 'Cerca Biglietti →',
     trustMobile: 'QR mobile immediato',
     trustCancel: 'Opzioni con cancellazione gratuita',
     unavailableBadge: 'Temporaneamente Non Disponibile',
@@ -1231,90 +1235,104 @@ interface IndicativePriceDisplayProps {
   variant?: 'card' | 'hero' | 'booking';
 }
 
-export const IndicativePriceDisplay: React.FC<IndicativePriceDisplayProps> = ({
-  priceAmount,
-  partnerCurrency,
-  displayCurrency,
-  exchangeRates,
-  locale,
-  intlLocale,
-  variant = 'card',
-}) => {
-  const copy = getGuideCopy(locale);
-  const formatted = formatDisplayPrice(
-    priceAmount,
-    partnerCurrency,
-    displayCurrency,
-    exchangeRates,
-    intlLocale,
-    displayCurrency === partnerCurrency && Number.isInteger(priceAmount) ? 0 : undefined
-  );
-  const baseFormatted = formatPartnerAmount(
-    priceAmount,
-    partnerCurrency,
-    Number.isInteger(priceAmount) ? 0 : 2
-  );
-  const showConversion = displayCurrency !== partnerCurrency;
+/**
+ * Indicative prices are intentionally hidden because automated partner price
+ * updates are disabled. Component signature is kept for safe backwards
+ * compatibility.
+ */
+export const IndicativePriceDisplay: React.FC<IndicativePriceDisplayProps> = () =>
+  null;
 
-  if (variant === 'hero') {
-    return (
-      <span
-        title={copy.indicativeDisclaimer}
-        className="inline-flex flex-wrap items-baseline gap-1.5 rounded-xl border border-white/25 bg-white/15 px-3.5 py-2 font-extrabold text-white backdrop-blur-xs"
-      >
-        <span className="font-sans text-xs font-semibold text-white/90">
-          {copy.indicativeFromPrefix}
-        </span>{' '}
-        <span className="font-mono text-base whitespace-nowrap tabular-nums">
-          {formatted}
-        </span>
-        {showConversion && (
-          <span className="font-mono text-xs font-semibold text-amber-200 whitespace-nowrap tabular-nums">
-            (≈ {baseFormatted})
-          </span>
-        )}
-      </span>
-    );
-  }
+interface SearchUiCopy {
+  searchHeading: string;
+  searchSubtitle: string;
+  searchButton: string;
+  verifiedDirectLabel: string;
+  verifiedDirectButton: string;
+  affiliateDisclosure: string;
+  reportWrongLink: string;
+  noPartnersAvailable: string;
+}
 
-  if (variant === 'booking') {
-    return (
-      <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline gap-2">
-          <span className="text-xs font-bold text-slate-600">
-            {copy.indicativeFromPrefix}
-          </span>
-          <span className="font-mono text-2xl font-extrabold leading-none text-[#0F2B6B] tabular-nums sm:text-3xl">
-            {formatted}
-          </span>
-          {showConversion && (
-            <span className="font-mono text-xs font-semibold text-slate-500 whitespace-nowrap tabular-nums">
-              (≈ {baseFormatted} {partnerCurrency})
-            </span>
-          )}
-        </div>
-        <p className="mt-1.5 max-w-md text-xs leading-snug text-slate-500">
-          {copy.indicativeDisclaimer}
-        </p>
-      </div>
-    );
-  }
-
-  return (
-    <div className="min-w-0" title={copy.indicativeDisclaimer}>
-      <div className="text-[11px] font-semibold leading-tight text-slate-600">
-        {copy.indicativeFromPrefix}
-      </div>
-      <div className="mt-0.5 flex flex-wrap items-baseline gap-1.5 font-mono text-base font-extrabold leading-tight text-[#0F2B6B] tabular-nums sm:text-lg">
-        <span className="whitespace-nowrap">{formatted}</span>
-        {showConversion && (
-          <span className="text-[11px] font-semibold text-slate-500 whitespace-nowrap">
-            (≈ {baseFormatted})
-          </span>
-        )}
-      </div>
-    </div>
-  );
+const SEARCH_UI_COPY: Record<LocaleCode, SearchUiCopy> = {
+  en: {
+    searchHeading: 'Search ticket platforms',
+    searchSubtitle:
+      'Choose a platform below to run a search for this attraction in a new tab.',
+    searchButton: 'Search {attraction} on {partner}',
+    verifiedDirectLabel: 'Direct link manually verified on {date}',
+    verifiedDirectButton: 'Open direct link on {partner}',
+    affiliateDisclosure:
+      'Affiliate disclosure: These are affiliate search links. If you make a booking through them, we may earn a commission at no extra cost to you. We do not confirm availability, exact ticket match, or prices—please check directly on each partner site.',
+    reportWrongLink: 'Report a wrong link',
+    noPartnersAvailable:
+      'No partner search links are currently shown for this attraction.',
+  },
+  el: {
+    searchHeading: 'Αναζήτηση σε πλατφόρμες εισιτηρίων',
+    searchSubtitle:
+      'Επιλέξτε πλατφόρμα παρακάτω για να ανοίξετε αναζήτηση για αυτό το αξιοθέατο σε νέα καρτέλα.',
+    searchButton: 'Αναζήτηση {attraction} στο {partner}',
+    verifiedDirectLabel: 'Απευθείας σύνδεσμος που ελέγχθηκε χειροκίνητα στις {date}',
+    verifiedDirectButton: 'Άνοιγμα απευθείας συνδέσμου στο {partner}',
+    affiliateDisclosure:
+      'Γνωστοποίηση συνεργασίας: Οι παραπάνω είναι σύνδεσμοι συνεργατών (affiliate). Αν κάνετε κράτηση μέσω αυτών, ενδέχεται να λάβουμε προμήθεια χωρίς επιπλέον κόστος για εσάς. Δεν επιβεβαιώνουμε διαθεσιμότητα, αντιστοίχιση εισιτηρίου ή τιμές — ελέγξτε απευθείας στη σελίδα κάθε συνεργάτη.',
+    reportWrongLink: 'Αναφορά λάθος συνδέσμου',
+    noPartnersAvailable:
+      'Δεν εμφανίζονται σύνδεσμοι αναζήτησης συνεργατών για αυτό το αξιοθέατο.',
+  },
+  es: {
+    searchHeading: 'Buscar en plataformas de entradas',
+    searchSubtitle:
+      'Elige una plataforma para abrir una búsqueda de esta atracción en una nueva pestaña.',
+    searchButton: 'Buscar {attraction} en {partner}',
+    verifiedDirectLabel: 'Enlace directo verificado manualmente el {date}',
+    verifiedDirectButton: 'Abrir enlace directo en {partner}',
+    affiliateDisclosure:
+      'Divulgación de afiliados: Son enlaces de búsqueda de afiliados. Si reservas a través de ellos, podemos recibir una comisión sin coste adicional. No garantizamos disponibilidad, coincidencia exacta ni precios; compruébalos en el sitio de cada socio.',
+    reportWrongLink: 'Informar de un enlace incorrecto',
+    noPartnersAvailable:
+      'Actualmente no se muestran enlaces de búsqueda de socios para esta atracción.',
+  },
+  de: {
+    searchHeading: 'Auf Ticketplattformen suchen',
+    searchSubtitle:
+      'Wähle eine Plattform unten, um in einem neuen Tab nach dieser Sehenswürdigkeit zu suchen.',
+    searchButton: '{attraction} auf {partner} suchen',
+    verifiedDirectLabel: 'Direktlink manuell geprüft am {date}',
+    verifiedDirectButton: 'Direktlink bei {partner} öffnen',
+    affiliateDisclosure:
+      'Affiliate-Hinweis: Dies sind Affiliate-Suchlinks. Bei einer Buchung erhalten wir ggf. eine Provision ohne Mehrkosten für dich. Wir bestätigen weder Verfügbarkeit noch genaue Tickets oder Preise — prüfe alles direkt beim jeweiligen Anbieter.',
+    reportWrongLink: 'Falschen Link melden',
+    noPartnersAvailable:
+      'Für diese Sehenswürdigkeit werden derzeit keine Partner-Suchlinks angezeigt.',
+  },
+  fr: {
+    searchHeading: 'Rechercher sur les plateformes de billets',
+    searchSubtitle:
+      'Choisissez une plateforme ci-dessous pour lancer une recherche dans un nouvel onglet.',
+    searchButton: 'Rechercher {attraction} sur {partner}',
+    verifiedDirectLabel: 'Lien direct vérifié manuellement le {date}',
+    verifiedDirectButton: 'Ouvrir le lien direct sur {partner}',
+    affiliateDisclosure:
+      'Transparence affiliation : Ce sont des liens de recherche affiliés. Si vous réservez via ces liens, nous pouvons percevoir une commission sans frais supplémentaires. Nous ne confirmons ni la disponibilité, ni le billet exact, ni les tarifs — vérifiez directement chez chaque partenaire.',
+    reportWrongLink: 'Signaler un lien erroné',
+    noPartnersAvailable:
+      'Aucun lien de recherche partenaire n’est actuellement affiché pour cette attraction.',
+  },
+  it: {
+    searchHeading: 'Cerca sulle piattaforme di biglietti',
+    searchSubtitle:
+      'Scegli una piattaforma qui sotto per aprire una ricerca per questa attrazione in una nuova scheda.',
+    searchButton: 'Cerca {attraction} su {partner}',
+    verifiedDirectLabel: 'Link diretto verificato manualmente il {date}',
+    verifiedDirectButton: 'Apri link diretto su {partner}',
+    affiliateDisclosure:
+      'Informativa affiliazione: Questi sono link di ricerca affiliati. Se prenoti tramite questi link, potremmo ricevere una commissione senza costi aggiuntivi. Non confermiamo disponibilità, biglietto esatto o prezzi: verifica direttamente sul sito del partner.',
+    reportWrongLink: 'Segnala un link errato',
+    noPartnersAvailable:
+      'Al momento non sono mostrati link di ricerca dei partner per questa attrazione.',
+  },
 };
 
 interface AttractionBookingGuideProps {
@@ -1329,6 +1347,8 @@ interface AttractionBookingGuideProps {
   canonicalEnglishTitle: string;
   canonicalCityName: string;
   directProductUrl?: string;
+  verifiedOn?: string;
+  hiddenPartners?: string[];
   hasDubaiRaynaPromo?: boolean;
   onPrimaryClick?: (url: string, partnerId?: string) => void;
 }
@@ -1337,22 +1357,19 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
   cityId,
   attraction,
   locale,
-  intlLocale,
-  displayCurrency,
-  partnerCurrency,
-  exchangeRates,
-  startingPrice,
   canonicalEnglishTitle,
   canonicalCityName,
   directProductUrl,
+  verifiedOn,
+  hiddenPartners,
   hasDubaiRaynaPromo = false,
   onPrimaryClick,
 }) => {
   const copy = getGuideCopy(locale);
+  const searchCopy = SEARCH_UI_COPY[locale] ?? SEARCH_UI_COPY.en;
   const mode = resolveGuideMode(attraction);
   const { selfDuration, guidedDuration } = resolveDurations(attraction, copy);
   const tips = resolveInsiderTips(attraction, locale, copy);
-  const routingCfg = getPublicRoutingConfig();
 
   const option1Title =
     mode === 'pass'
@@ -1379,114 +1396,88 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
         ? copy.dayTripGuidedCopy
         : copy.guidedCopy;
 
-  const isUnavailable = attraction.urlStatus === 'unavailable';
-  const topDirectUrl =
-    attraction.urlStatus === 'expired' ? '' : directProductUrl?.trim() || '';
+  const effectiveHiddenPartners =
+    hiddenPartners && hiddenPartners.length > 0
+      ? hiddenPartners
+      : attraction.hiddenPartners;
 
-  const activeWorkingOffers = (attraction.offers || []).filter((offer) => {
-    if (!offer || !isAffiliatePartnerActive(offer.partnerId)) return false;
-    return offer.urlStatus !== 'expired' && offer.urlStatus !== 'unavailable';
+  const hiddenSet = new Set(
+    (effectiveHiddenPartners || []).map((p) => normalizePartnerTemplateId(p))
+  );
+
+  const searchButtons = getVisiblePartnerSearchButtons({
+    attractionName: canonicalEnglishTitle || attraction.title,
+    cityName: canonicalCityName,
+    hiddenPartners: effectiveHiddenPartners,
   });
 
-  const preferredId = attraction.preferredPartnerId?.trim().toLowerCase() || '';
-  const preferredOffer =
-    preferredId && isAffiliatePartnerActive(preferredId)
-      ? activeWorkingOffers.find(
-          (o) => o.partnerId.toLowerCase() === preferredId
-        )
-      : undefined;
+  const isRaynaVisible = searchButtons.some((btn) => btn.id === 'raynatours');
 
-  const gygOffer =
-    attraction.urlStatus === 'expired'
-      ? undefined
-      : activeWorkingOffers.find(
-          (o) => o.partnerId.toLowerCase() === 'getyourguide'
-        );
-
-  const otherActiveWithDirect = activeWorkingOffers.find(
-    (o) =>
-      o.partnerId.toLowerCase() !== 'getyourguide' &&
-      Boolean(o.directProductUrl?.trim())
-  );
-  const otherActiveWithUrl = activeWorkingOffers.find(
-    (o) =>
-      o.partnerId.toLowerCase() !== 'getyourguide' && Boolean(o.url?.trim())
-  );
-
-  // Dynamic active partner selection:
-  // 1. Explicit preferredPartnerId set by daily monitor after replacing a broken link
-  // 2. Active GetYourGuide offer with a valid directProductUrl (when not expired)
-  // 3. Any other active partner offer with a verified directProductUrl or URL
-  // 4. Active GetYourGuide fallback (only when not expired)
-  // 5. Any remaining active offer
-  const selectedOffer =
-    preferredOffer ||
-    (gygOffer && (gygOffer.directProductUrl?.trim() || topDirectUrl)
-      ? gygOffer
-      : undefined) ||
-    otherActiveWithDirect ||
-    otherActiveWithUrl ||
-    gygOffer ||
-    activeWorkingOffers[0];
-
-  const resolvedPartnerId =
-    (preferredId && isAffiliatePartnerActive(preferredId) && preferredId) ||
-    selectedOffer?.partnerId?.toLowerCase() ||
-    (attraction.urlStatus !== 'expired' ? 'getyourguide' : '');
-
-  const resolvedPartnerCfg = resolvedPartnerId
-    ? getAffiliatePartnerConfig(resolvedPartnerId)
-    : undefined;
-  const resolvedPartnerName = resolvedPartnerCfg?.name || 'GetYourGuide';
-
-  const rawOverrideCode = resolvedPartnerId
-    ? routingCfg.trackingCodes[resolvedPartnerId]?.trim()
-    : undefined;
-  const rawOverrideParam = resolvedPartnerId
-    ? routingCfg.trackingParams[resolvedPartnerId]?.trim()
-    : undefined;
-
-  const candidateDirectForPartner = (() => {
-    const offerDirect = selectedOffer?.directProductUrl?.trim() || '';
-    if (offerDirect) return offerDirect;
-    if (
-      topDirectUrl &&
-      ((preferredId && resolvedPartnerId === preferredId) ||
-        (!preferredId && resolvedPartnerId === 'getyourguide') ||
-        (/^https?:\/\//i.test(topDirectUrl) &&
-          !/getyourguide\.com/i.test(topDirectUrl)))
-    ) {
-      return topDirectUrl;
+  // Show an existing direct product link ONLY when the owner manually set a
+  // valid `verifiedOn` date less than 90 days old and the partner is not hidden.
+  const effectiveVerifiedOn = verifiedOn?.trim() || attraction.verifiedOn?.trim();
+  const verifiedDirectLink = (() => {
+    if (!isDirectLinkVerified(effectiveVerifiedOn)) {
+      return null;
     }
-    const offerUrl = selectedOffer?.url?.trim() || '';
-    if (offerUrl) return offerUrl;
-    return '';
+
+    const activeOffers = (attraction.offers || []).filter((offer) => {
+      if (!offer || !isAffiliatePartnerActive(offer.partnerId)) return false;
+      if (offer.urlStatus === 'expired' || offer.urlStatus === 'unavailable') {
+        return false;
+      }
+      return !hiddenSet.has(normalizePartnerTemplateId(offer.partnerId));
+    });
+
+    const preferredId = attraction.preferredPartnerId?.trim().toLowerCase() || '';
+    const candidateOffer =
+      (preferredId
+        ? activeOffers.find(
+            (o) =>
+              o.partnerId.toLowerCase() === preferredId &&
+              Boolean(o.directProductUrl?.trim())
+          )
+        : undefined) ||
+      activeOffers.find((o) => Boolean(o.directProductUrl?.trim()));
+
+    const candidateUrl =
+      candidateOffer?.directProductUrl?.trim() ||
+      (attraction.urlStatus !== 'expired' && attraction.urlStatus !== 'unavailable'
+        ? directProductUrl?.trim() || attraction.directProductUrl?.trim() || ''
+        : '');
+
+    if (!candidateUrl || !/^https?:\/\//i.test(candidateUrl)) {
+      return null;
+    }
+    if (isSearchFallbackUrl(candidateUrl)) {
+      return null;
+    }
+
+    const partnerId = normalizePartnerTemplateId(
+      candidateOffer?.partnerId || preferredId || 'getyourguide'
+    );
+    if (hiddenSet.has(partnerId)) {
+      return null;
+    }
+    const partnerName =
+      getAffiliatePartnerConfig(partnerId)?.name || partnerId;
+
+    return {
+      partnerId,
+      partnerName,
+      url: candidateUrl,
+      verifiedDate: effectiveVerifiedOn || '',
+    };
   })();
 
-  const primaryUrl =
-    isUnavailable || !resolvedPartnerId
-      ? null
-      : buildPartnerCheckoutUrl({
-          partnerId: resolvedPartnerId,
-          directProductUrl: candidateDirectForPartner,
-          urlStatus:
-            selectedOffer?.urlStatus === 'expired'
-              ? 'expired'
-              : attraction.urlStatus,
-          canonicalEnglishTitle,
-          canonicalEnglishCity: canonicalCityName,
-          cityName: canonicalCityName,
-          selectedCurrency: displayCurrency,
-          language: locale,
-          trackingIdOverride:
-            rawOverrideCode && !/^bst_/i.test(rawOverrideCode)
-              ? rawOverrideCode
-              : undefined,
-          trackingParamOverride:
-            rawOverrideParam && rawOverrideParam !== 'aff_id'
-              ? rawOverrideParam
-              : undefined,
-        });
+  const reportHref = buildReportWrongLinkMailto({
+    attractionTitle: attraction.title || canonicalEnglishTitle,
+    cityName: canonicalCityName,
+    attractionId: attraction.id,
+  });
+
+  const displayAttraction =
+    attraction.title?.trim() || canonicalEnglishTitle.trim();
 
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
@@ -1494,11 +1485,9 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
         <h3 className="text-xs font-extrabold uppercase tracking-wider text-[#0F2B6B]">
           {copy.planHeading}
         </h3>
-        {!isUnavailable &&
-          ((hasDubaiRaynaPromo && cityId === 'dubai') ||
-            resolvedPartnerId === 'raynatours') && (
-            <RaynaPromoPill locale={locale} compact />
-          )}
+        {hasDubaiRaynaPromo && cityId === 'dubai' && isRaynaVisible && (
+          <RaynaPromoPill locale={locale} compact />
+        )}
       </div>
 
       {/* 2-Option Visit Guide */}
@@ -1568,73 +1557,94 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
         </ul>
       </div>
 
-      {/* Unified Indicative Price + Single Official Live Partner CTA */}
-      <div className="mt-4 flex flex-col gap-4 border-t border-slate-100 pt-4 md:flex-row md:items-center md:justify-between">
-        <div className="min-w-0 flex-1">
-          <IndicativePriceDisplay
-            priceAmount={startingPrice}
-            partnerCurrency={partnerCurrency}
-            displayCurrency={displayCurrency}
-            exchangeRates={exchangeRates}
-            locale={locale}
-            intlLocale={intlLocale}
-            variant="booking"
-          />
-          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold text-slate-600">
-            {isUnavailable || !primaryUrl ? (
-              <span className="inline-flex items-center gap-1.5">
-                <span className="rounded bg-slate-600 px-1.5 py-0.5 text-[10px] font-bold text-white">
-                  {copy.unavailableBadge}
-                </span>
-                <span className="text-slate-600">{copy.unavailableCopy}</span>
-              </span>
-            ) : (
-              <>
-                <span className="inline-flex items-center gap-1.5">
-                  <span className="rounded bg-[#0F2B6B] px-1.5 py-0.5 text-[10px] font-bold text-white">
-                    {copy.primaryBadge}
-                  </span>
-                  <span className="font-bold text-[#0B132B]">
-                    {resolvedPartnerName}
-                  </span>
-                </span>
-                <span aria-hidden="true" className="text-slate-300">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <Smartphone
-                    className="h-3.5 w-3.5 shrink-0 text-[#0066FF]"
-                    aria-hidden="true"
-                  />
-                  <span>{copy.trustMobile}</span>
-                </span>
-                <span aria-hidden="true" className="text-slate-300">
-                  ·
-                </span>
-                <span className="inline-flex items-center gap-1">
-                  <CheckCircle2
-                    className="h-3.5 w-3.5 shrink-0 text-emerald-600"
-                    aria-hidden="true"
-                  />
-                  <span>{copy.trustCancel}</span>
-                </span>
-              </>
-            )}
-          </div>
+      {/* Primary Affiliate Search Buttons */}
+      <div className="mt-5 border-t border-slate-100 pt-5">
+        <div className="mb-3">
+          <h4 className="flex items-center gap-2 text-sm font-extrabold text-[#0B132B]">
+            <Search className="h-4 w-4 shrink-0 text-[#FF5A1F]" aria-hidden="true" />
+            <span>{searchCopy.searchHeading}</span>
+          </h4>
+          <p className="mt-1 text-xs leading-relaxed text-slate-600">
+            {searchCopy.searchSubtitle}
+          </p>
         </div>
 
-        {!isUnavailable && primaryUrl && (
-          <a
-            href={primaryUrl}
-            target="_blank"
-            rel="noopener noreferrer sponsored"
-            onClick={() => onPrimaryClick?.(primaryUrl, resolvedPartnerId)}
-            className="inline-flex min-h-[50px] w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] md:w-auto"
-          >
-            <span>{copy.primaryCta}</span>
-            <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </a>
+        {searchButtons.length === 0 ? (
+          <div className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs font-medium text-slate-600">
+            {searchCopy.noPartnersAvailable}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {searchButtons.map((btn) => {
+              const label = searchCopy.searchButton
+                .replace('{attraction}', displayAttraction)
+                .replace('{partner}', btn.name);
+              return (
+                <a
+                  key={btn.id}
+                  href={btn.url}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  onClick={() => onPrimaryClick?.(btn.url, btn.id)}
+                  className="inline-flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl bg-[#FF5A1F] px-4 py-3 text-left text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2B6B] sm:text-sm"
+                >
+                  <span className="wrap-break-word">{label}</span>
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+              );
+            })}
+          </div>
         )}
+
+        {/* Direct Product Link — hidden unless manually verifiedOn < 90 days ago */}
+        {verifiedDirectLink && (
+          <div className="mt-3 flex flex-col gap-2 rounded-xl border border-blue-100 bg-blue-50/70 px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+            <span className="text-xs font-semibold text-[#0F2B6B]">
+              {searchCopy.verifiedDirectLabel.replace(
+                '{date}',
+                verifiedDirectLink.verifiedDate
+              )}
+            </span>
+            <a
+              href={verifiedDirectLink.url}
+              target="_blank"
+              rel="sponsored noopener noreferrer"
+              onClick={() =>
+                onPrimaryClick?.(
+                  verifiedDirectLink.url,
+                  verifiedDirectLink.partnerId
+                )
+              }
+              className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-1.5 rounded-lg border border-[#0F2B6B] bg-white px-3.5 py-2 text-xs font-bold text-[#0F2B6B] transition-colors hover:bg-[#0F2B6B] hover:text-white"
+            >
+              <span>
+                {searchCopy.verifiedDirectButton.replace(
+                  '{partner}',
+                  verifiedDirectLink.partnerName
+                )}
+              </span>
+              <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
+        )}
+
+        {/* Visible Affiliate Disclosure & Report a Wrong Link */}
+        <div className="mt-4 flex flex-col gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+          <p className="flex items-start gap-2 text-[11px] leading-relaxed text-slate-600">
+            <Info
+              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-slate-500"
+              aria-hidden="true"
+            />
+            <span>{searchCopy.affiliateDisclosure}</span>
+          </p>
+          <a
+            href={reportHref}
+            className="inline-flex shrink-0 items-center gap-1.5 self-start whitespace-nowrap text-[11px] font-bold text-[#0F2B6B] underline decoration-slate-300 underline-offset-2 transition-colors hover:text-[#FF5A1F] hover:decoration-[#FF5A1F]"
+          >
+            <Flag className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span>{searchCopy.reportWrongLink}</span>
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -26,6 +26,8 @@ export interface TicketJsonEntry {
   preferredPartnerId?: string;
   unavailableReason?: string;
   widgetStatus?: 'ok' | 'broken' | 'unknown';
+  verifiedOn?: string;
+  hiddenPartners?: string[];
   blockedSince?: string;
   image?: string;
   insiderTips?: Array<{ label: string; text: string }>;
@@ -523,6 +525,13 @@ export function createCityAttractions(
         : {}),
       ...(ticketEntry?.widgetStatus
         ? { widgetStatus: ticketEntry.widgetStatus }
+        : {}),
+      ...(ticketEntry?.verifiedOn?.trim()
+        ? { verifiedOn: ticketEntry.verifiedOn.trim() }
+        : {}),
+      ...(Array.isArray(ticketEntry?.hiddenPartners) &&
+      ticketEntry.hiddenPartners.length > 0
+        ? { hiddenPartners: ticketEntry.hiddenPartners }
         : {}),
       ...(ticketEntry?.image?.trim() ? { image: ticketEntry.image.trim() } : {}),
       ...(ticketEntry?.insiderTips?.length

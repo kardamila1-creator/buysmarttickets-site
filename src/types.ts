@@ -69,6 +69,7 @@ export interface TicketOffer {
   url?: string;
   directProductUrl?: string;
   urlStatus?: 'active' | 'expired' | 'unavailable';
+  verifiedOn?: string;
   skipTheLine: boolean;
   instantMobile: boolean;
   freeCancellation: boolean;
@@ -120,6 +121,8 @@ export interface AttractionItem {
   preferredPartnerId?: string;
   unavailableReason?: string;
   widgetStatus?: 'ok' | 'broken' | 'unknown';
+  verifiedOn?: string;
+  hiddenPartners?: string[];
   image?: string;
   insiderTips?: AttractionInsiderTip[];
   selfGuidedDuration?: string;
