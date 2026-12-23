@@ -1,11 +1,11 @@
 # BuySmartTickets.com
 
-> Independent global guide for museum tickets, landmark skip-the-line passes, tours, and live events across 36 top cities worldwide, with continuous expansion to additional cities and events. Lowest live partner prices apply.
+> Independent global guide for museum tickets, landmark skip-the-line passes, tours, and live events across 36 top cities worldwide, with continuous expansion to additional cities and events. Official partner rates apply.
 
 ## Overview
 - Site Name: BuySmartTickets.com
 - Website: https://buysmarttickets.com/
-- Description: Explore official partner ticket options and availability for skip-the-line museum tickets, iconic landmark passes, guided tours, and live events across 36 leading tourist cities worldwide, with instant mobile QR delivery and no extra booking fees. Lowest live partner prices apply.
+- Description: Explore official partner ticket options and availability for skip-the-line museum tickets, iconic landmark passes, guided tours, and live events across 36 leading tourist cities worldwide, with instant mobile QR delivery and no extra booking fees.
 - Sitemap: https://buysmarttickets.com/sitemap.xml
 
 ## Supported Languages
@@ -21,6 +21,6 @@
 - Rayna Tours UAE
 
 ## Key Resources
-- [English Homepage](https://buysmarttickets.com/): Browse 36 top tourist destinations and filter by skip-the-line tickets, museums, events, tours, and city passes. Lowest live partner prices apply.
-- [Greek Homepage (Ελληνικά)](https://buysmarttickets.com/el/): Full Greek interface for exploring museum tickets, landmark passes, tours, and events worldwide. Ισχύουν οι φθηνότερες τιμές των συνεργατών.
+- [English Homepage](https://buysmarttickets.com/): Browse 36 top tourist destinations and filter by skip-the-line tickets, museums, events, tours, and city passes. Official partner rates with live availability.
+- [Greek Homepage (Ελληνικά)](https://buysmarttickets.com/el/): Full Greek interface for exploring museum tickets, landmark passes, tours, and events worldwide. Επίσημες τιμές συνεργατών με ζωντανή διαθεσιμότητα.
 - [XML Sitemap](https://buysmarttickets.com/sitemap.xml): Complete index of city and attraction ticket pages.

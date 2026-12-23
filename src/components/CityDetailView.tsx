@@ -24,9 +24,10 @@ import {
 import { CITIES } from '../data/cities';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import {
-  PARIS_STARTING_PRICE_LABELS,
-  formatParisStartingPrice,
-} from '../data/parisCuratedData';
+  formatStartingPrice,
+  getAttractionMinPrice,
+  getStartingPriceDisclaimer,
+} from '../utils/pricing';
 import {
   AttractionBookingGuide,
   AttractionCardBanner,
@@ -863,19 +864,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             attraction={attraction}
             locale={locale}
             intlLocale={intlLocale}
-            lowestPricesNote={ui.hero.lowestVerified}
-            canonicalEnglishTitle={canonicalEnglishTitle}
-            canonicalCityName={canonicalCityName}
-            directProductUrl={
-              canonicalAttraction?.directProductUrl ||
-              attraction.directProductUrl
-            }
-            verifiedOn={
-              canonicalAttraction?.verifiedOn || attraction.verifiedOn
-            }
-            hiddenPartners={
-              canonicalAttraction?.hiddenPartners || attraction.hiddenPartners
-            }
+            partnerCurrency={partnerCurrency}
+            primaryUrl={winner.affiliateDeepLink}
+            primaryPartnerId={winner.partner.id}
+            primaryPartnerName={winner.partner.name}
             hasDubaiRaynaPromo={hasDubaiRaynaPromo}
             onPrimaryClick={(_url, selectedPartnerId) => {
               const targetEval =
@@ -1043,9 +1035,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       </p>
                     </div>
                     <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-                      <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
-                        {ui.hero.lowestVerified}
-                      </span>
+                      {(() => {
+                        const relMinPrice = getAttractionMinPrice(rel);
+                        if (relMinPrice !== null) {
+                          return (
+                            <span className="text-xs font-extrabold text-[#0F2B6B] leading-tight">
+                              {formatStartingPrice(locale, relMinPrice, partnerCurrency)}
+                            </span>
+                          );
+                        }
+                        return (
+                          <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
+                            {ui.hero.lowestVerified}
+                          </span>
+                        );
+                      })()}
                       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B]">
                         <span>
                           <SafeParenText text={ui.cityDetail.selectTicketsBtn} />
@@ -1157,9 +1161,26 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
         >
           <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-1.5 overflow-visible sm:flex-row sm:justify-between sm:gap-3">
-            <span className="text-center text-[11px] font-bold text-emerald-700 leading-tight sm:text-left sm:text-xs">
-              {ui.hero.lowestVerified}
-            </span>
+            {(() => {
+              const stickyMinPrice = getAttractionMinPrice(attraction);
+              if (stickyMinPrice !== null) {
+                return (
+                  <div className="flex flex-col items-center sm:items-start">
+                    <span className="font-display text-sm font-extrabold text-[#0F2B6B] leading-tight sm:text-base">
+                      {formatStartingPrice(locale, stickyMinPrice, partnerCurrency)}
+                    </span>
+                    <span className="text-[10px] font-medium text-slate-500 leading-tight">
+                      {ui.hero.lowestVerified}
+                    </span>
+                  </div>
+                );
+              }
+              return (
+                <span className="text-center text-[11px] font-bold text-emerald-700 leading-tight sm:text-left sm:text-xs">
+                  {ui.hero.lowestVerified}
+                </span>
+              );
+            })()}
             <button
               type="button"
               onClick={() => {
@@ -1472,34 +1493,21 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       )}
                     </div>
 
-                    {/* Card Footer: Paris indicative 2026 starting price or global lowest partner note + Action CTA */}
+                    {/* Card Footer: Indicative 2026 starting price + short disclaimer across all 36 cities */}
                     <div className="mt-4 flex flex-col items-stretch gap-2.5 border-t border-slate-100 pt-4">
                       {(() => {
-                        if (city.id === 'paris') {
-                          const finitePrices = (attraction.offers || [])
-                            .map((o) => o.priceEur)
-                            .filter(
-                              (p) =>
-                                typeof p === 'number' &&
-                                Number.isFinite(p) &&
-                                p > 0
-                            );
-                          if (finitePrices.length > 0) {
-                            const minPrice = Math.min(...finitePrices);
-                            const priceCopy =
-                              PARIS_STARTING_PRICE_LABELS[locale] ??
-                              PARIS_STARTING_PRICE_LABELS.en;
-                            return (
-                              <div className="flex flex-col gap-0.5">
-                                <span className="text-sm font-extrabold text-[#0F2B6B] leading-tight">
-                                  {formatParisStartingPrice(locale, minPrice)}
-                                </span>
-                                <span className="text-[11px] font-medium text-slate-500 leading-tight">
-                                  {priceCopy.disclaimer}
-                                </span>
-                              </div>
-                            );
-                          }
+                        const minPrice = getAttractionMinPrice(attraction);
+                        if (minPrice !== null) {
+                          return (
+                            <div className="flex flex-col gap-0.5">
+                              <span className="text-sm font-extrabold text-[#0F2B6B] leading-tight">
+                                {formatStartingPrice(locale, minPrice, partnerCurrency)}
+                              </span>
+                              <span className="text-[11px] font-medium text-slate-500 leading-tight">
+                                {getStartingPriceDisclaimer(locale)}
+                              </span>
+                            </div>
+                          );
                         }
                         return (
                           <span className="text-[11px] font-semibold text-emerald-700 leading-tight">

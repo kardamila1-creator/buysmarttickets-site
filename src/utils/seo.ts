@@ -388,7 +388,7 @@ export function buildAttractionFaqItems(params: {
       },
       {
         question: `Ποιες επιλογές εισιτηρίων υπάρχουν για το ${name};`,
-        answer: `Ισχύουν οι φθηνότερες τιμές των συνεργατών. Μπορείτε να επιλέξετε είσοδο χωρίς αναμονή, ηχητική ξενάγηση ή ζωντανή ξενάγηση από εξουσιοδοτημένους συνεργάτες με άμεση επιβεβαίωση.`,
+        answer: `Επίσημες τιμές συνεργατών με ζωντανή διαθεσιμότητα. Μπορείτε να επιλέξετε είσοδο χωρίς αναμονή, ηχητική ξενάγηση ή ζωντανή ξενάγηση από εξουσιοδοτημένους συνεργάτες με άμεση επιβεβαίωση.`,
       },
     ];
   }
@@ -413,7 +413,7 @@ export function buildAttractionFaqItems(params: {
       },
       {
         question: `¿Qué tipos de entrada hay para ${name}?`,
-        answer: `Se aplican los precios en vivo más bajos de los socios. Puedes elegir entre acceso estándar sin colas, audioguía digital o visita guiada en vivo con confirmación inmediata.`,
+        answer: `Tarifas oficiales de socios con disponibilidad en vivo. Puedes elegir entre acceso estándar sin colas, audioguía digital o visita guiada en vivo con confirmación inmediata.`,
       },
     ];
   }
@@ -438,7 +438,7 @@ export function buildAttractionFaqItems(params: {
       },
       {
         question: `Welche Ticketoptionen gibt es für ${name}?`,
-        answer: `Es gelten die günstigsten Live-Partnerpreise. Wählen Sie zwischen Standard-Einlass ohne Anstehen, Audioguide-Paketen und geführten Touren mit sofortiger Bestätigung.`,
+        answer: `Offizielle Partnertarife mit Live-Verfügbarkeit. Wählen Sie zwischen Standard-Einlass ohne Anstehen, Audioguide-Paketen und geführten Touren mit sofortiger Bestätigung.`,
       },
     ];
   }
@@ -463,7 +463,7 @@ export function buildAttractionFaqItems(params: {
       },
       {
         question: `Quelles options de billets sont disponibles pour ${name} ?`,
-        answer: `Les meilleurs tarifs partenaires en direct s’appliquent. Choisissez entre accès coupe-file standard, audioguide ou visite guidée avec confirmation immédiate.`,
+        answer: `Tarifs partenaires officiels avec disponibilités en direct. Choisissez entre accès coupe-file standard, audioguide ou visite guidée avec confirmation immédiate.`,
       },
     ];
   }
@@ -488,7 +488,7 @@ export function buildAttractionFaqItems(params: {
       },
       {
         question: `Quali opzioni di biglietto sono disponibili per ${name}?`,
-        answer: `Si applicano i prezzi live più bassi dei partner. Scegli tra ingresso salta la fila, audioguida o tour guidato con conferma immediata.`,
+        answer: `Tariffe ufficiali dei partner con disponibilità in tempo reale. Scegli tra ingresso salta la fila, audioguida o tour guidato con conferma immediata.`,
       },
     ];
   }
@@ -513,7 +513,7 @@ export function buildAttractionFaqItems(params: {
     },
     {
       question: `What ticket options are available for ${name}?`,
-      answer: `Lowest live partner prices apply. Choose between Standard / Skip-the-Line entry, Digital Audio Guide bundles, and Live Guided Tours from authorized partners with instant confirmation.`,
+      answer: `Official partner rates with live availability. Choose between Standard / Skip-the-Line entry, Digital Audio Guide bundles, and Live Guided Tours from authorized partners with instant confirmation.`,
     },
   ];
 }
@@ -539,7 +539,7 @@ export function buildCityFaqItems(params: {
       },
       {
         question: `Πώς καθορίζονται οι τιμές για τα εισιτήρια σε ${city.name};`,
-        answer: `Ισχύουν οι φθηνότερες τιμές των συνεργατών. Μπορείτε να δείτε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων απευθείας στις σελίδες των επίσημων συνεργατών.`,
+        answer: `Οι ενδεικτικές τιμές εκκίνησης βασίζονται σε επίσημες τιμές συνεργατών. Μπορείτε να δείτε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων απευθείας στις σελίδες των επίσημων συνεργατών.`,
       },
       {
         question: `Γίνονται δεκτά τα ψηφιακά εισιτήρια QR σε ${city.name};`,
@@ -560,7 +560,7 @@ export function buildCityFaqItems(params: {
       },
       {
         question: `¿Cómo se determinan los precios en ${city.name}?`,
-        answer: `Se aplican los precios en vivo más bajos de los socios en ${city.attractions.length} monumentos, museos, tours y pases combinados en ${city.name}, confirmados directamente en el sitio de cada socio.`,
+        answer: `Las tarifas orientativas reflejan precios oficiales de socios en ${city.attractions.length} monumentos, museos, tours y pases combinados en ${city.name}, confirmados directamente en el sitio de cada socio.`,
       },
       {
         question: `¿Se aceptan entradas QR en el móvil en ${city.name}?`,
@@ -581,7 +581,7 @@ export function buildCityFaqItems(params: {
       },
       {
         question: `Wie gelten die Preise für Sehenswürdigkeiten in ${city.name}?`,
-        answer: `Es gelten die günstigsten Live-Partnerpreise für ${city.attractions.length} kuratierte Museen, Touren und City-Pässe in ${city.name}, direkt beim jeweiligen Partner bestätigt.`,
+        answer: `Die Richtpreise basieren auf offiziellen Partnertarifen für ${city.attractions.length} kuratierte Museen, Touren und City-Pässe in ${city.name}, direkt beim jeweiligen Partner bestätigt.`,
       },
       {
         question: `Werden mobile QR-Tickets in ${city.name} akzeptiert?`,
@@ -602,7 +602,7 @@ export function buildCityFaqItems(params: {
       },
       {
         question: `Comment fonctionnent les tarifs des attractions à ${city.name} ?`,
-        answer: `Les meilleurs tarifs partenaires en direct s’appliquent sur ${city.attractions.length} monuments, musées, visites et pass à ${city.name}, confirmés directement chez le partenaire.`,
+        answer: `Les tarifs indicatifs reposent sur les tarifs partenaires officiels pour ${city.attractions.length} monuments, musées, visites et pass à ${city.name}, confirmés directement chez le partenaire.`,
       },
       {
         question: `Les billets QR sur mobile sont-ils acceptés à ${city.name} ?`,
@@ -623,7 +623,7 @@ export function buildCityFaqItems(params: {
       },
       {
         question: `Come funzionano i prezzi per le attrazioni a ${city.name}?`,
-        answer: `Si applicano i prezzi live più bassi dei partner su ${city.attractions.length} monumenti, musei, tour e pass cittadini a ${city.name}, confermati direttamente sul sito del partner.`,
+        answer: `I prezzi indicativi riflettono le tariffe ufficiali dei partner su ${city.attractions.length} monumenti, musei, tour e pass cittadini a ${city.name}, confermati direttamente sul sito del partner.`,
       },
       {
         question: `I biglietti QR su smartphone sono accettati a ${city.name}?`,
@@ -643,7 +643,7 @@ export function buildCityFaqItems(params: {
     },
     {
       question: `How does pricing work for ${city.name} attraction tickets?`,
-      answer: `Lowest live partner prices apply across ${city.attractions.length} curated landmarks, museums, tours, and multi-attraction city passes in ${city.name}, confirmed directly on each official partner site.`,
+      answer: `Indicative starting prices reflect official partner rates across ${city.attractions.length} curated landmarks, museums, tours, and multi-attraction city passes in ${city.name}, confirmed directly on each official partner site.`,
     },
     {
       question: `Are mobile QR tickets accepted across ${city.name} attractions?`,

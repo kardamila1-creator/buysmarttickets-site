@@ -38,11 +38,11 @@ export const IT_UI: LocaleUi = {
     topWorldCities: '36 Mete Top nel Mondo',
     includesAttractions:
       'Include le attrazioni, i musei e gli eventi più celebri di ogni città',
-    lowestVerified: 'Si applicano i prezzi live più bassi dei partner',
+    lowestVerified: 'Tariffe Ufficiali dei Partner',
     headline:
       'Biglietti Salta la Fila per Musei & Pass Attrazioni nel Mondo con Ingresso Immediato.',
     subheadline:
-      'Scegli prima la tua città di destinazione. Esplora la nostra selezione verificata di biglietti salta la fila per musei, monumenti iconici, eventi dal vivo e pass cittadini — con Ingresso Rapido, Audioguida o Tour Guidato. Si applicano i prezzi live più bassi dei partner.',
+      'Scegli prima la tua città di destinazione. Esplora la nostra selezione verificata di biglietti salta la fila per musei, monumenti iconici, eventi dal vivo e pass cittadini — con Ingresso Rapido, Audioguida o Tour Guidato a tariffe ufficiali dei partner.',
     searchPlaceholder:
       'Cerca città o attrazione (es. Roma, Parigi, Colosseo, Acropoli)...',
     searchAriaLabel: 'Cerca città o attrazione di destinazione',
@@ -80,20 +80,20 @@ export const IT_UI: LocaleUi = {
     regionAll: 'Tutte',
     regionEurope: 'Europa',
     regionGlobal: 'Mondo',
-    fromPricePrefix: 'Si applicano i prezzi live più bassi dei partner',
+    fromPricePrefix: 'Da',
     seeTicketsCta: 'Vedi Biglietti & Orari',
     showLess: 'Mostra meno',
     showAllDestinations: 'Mostra tutte le destinazioni ({count})',
   },
   popular: {
-    trustPartnerTickets: 'Si applicano i prezzi live più bassi dei partner',
+    trustPartnerTickets: 'Biglietti Partner Ufficiali',
     trustInstantMobile: 'Consegna Mobile Istantanea',
     trustFreeCancellation: 'Cancellazione Gratuita',
     kicker: 'Monumenti Iconici nel Mondo · Ingresso Mobile Prioritario',
     heading: 'Attrazioni Più Popolari',
     subheading:
       'Accedi direttamente ai biglietti salta la fila per i monumenti e i siti più visitati al mondo.',
-    fromPerAdult: 'Si applicano i prezzi live più bassi dei partner',
+    fromPerAdult: 'Da · per adulto',
     bookTickets: 'Prenota Biglietti',
   },
   howItWorks: {
@@ -107,7 +107,7 @@ export const IT_UI: LocaleUi = {
       'Confronta visita autonoma o guidata, scopri consigli pratici e scegli il formato di ingresso prima di passare ai nostri partner autorizzati.',
     step3Title: 'Verifica Disponibilità & Prenota Biglietti QR',
     step3Body:
-      'Si applicano i prezzi live più bassi dei partner direttamente sul sito del partner autorizzato per ricevere subito il tuo QR mobile.',
+      'Prosegui direttamente sul sito del partner autorizzato per verificare la disponibilità live e ricevere subito il tuo QR mobile.',
   },
   footer: {
     affiliateDisclosureStrong: 'Informativa di Affiliazione:',
@@ -120,7 +120,7 @@ export const IT_UI: LocaleUi = {
     respondWithin: '— Rispondiamo entro 24 ore.',
     voucherNote:
       'Per modifiche o cancellazioni di biglietti già acquistati, contatta il fornitore indicato sul tuo voucher di conferma.',
-    lowestPriceFirst: 'Si applicano i prezzi live più bassi dei partner',
+    lowestPriceFirst: 'Tariffe Ufficiali dei Partner',
     instantMobileEntry: 'Ingresso Mobile Immediato',
     legalNavAriaLabel: 'Informative legali e conformità',
     legalDisclaimerLink: 'Note Legali',
@@ -148,13 +148,13 @@ export const IT_UI: LocaleUi = {
     heroHeading:
       '{city} Biglietti Salta la Fila Musei & Pass Attrazioni',
     bulletOptions: 'Scegli Standard, Audioguida o Tour Guidato',
-    bulletLowestPrice: 'Si applicano i prezzi live più bassi dei partner',
+    bulletLowestPrice: 'Tariffe ufficiali dei partner con ingresso immediato',
     bulletInstantQr: 'Biglietti QR mobili istantanei',
     availableTicketTypesIn: 'Tipologie di biglietto disponibili a {city}:',
     curatedHeading:
       '{city}: Opzioni Biglietti · Partner Ufficiali',
     curatedBodyPrefix:
-      'Clicca su qualsiasi esperienza qui sotto per confrontare le opzioni di visita e verificare la disponibilità live. Si applicano i prezzi live più bassi dei partner.',
+      'Clicca su qualsiasi esperienza qui sotto per confrontare le opzioni di visita, i prezzi indicativi e la disponibilità live.',
     affiliateDisclosureStrong: 'Informativa Affiliazione:',
     curatedBodyDisclosure:
       'Potremmo ricevere una commissione dalle prenotazioni effettuate tramite i link partner in uscita senza costi extra per te.',
@@ -339,7 +339,7 @@ export const IT_UI: LocaleUi = {
     adultSingular: 'Adulto',
     adultPlural: 'Adulti',
     orderSummaryHeading: 'Riepilogo Ordine',
-    lowestVerifiedPrice: 'Si applicano i prezzi live più bassi dei partner',
+    lowestVerifiedPrice: 'Tariffa Ufficiale Partner:',
     ticketTypeLabel: 'Tipo di Biglietto',
     visitDateAndEntryLabel: 'Data & Ingresso',
     dateAndTimeLabel: 'Data & Ora',
@@ -348,12 +348,12 @@ export const IT_UI: LocaleUi = {
     noAvailabilityShort: 'Esaurito',
     adultsLabel: 'Adulti',
     totalPriceLabel: 'Totale',
-    chargedInPartnerCurrency: 'Si applicano i prezzi live più bassi dei partner',
+    chargedInPartnerCurrency: '{currency} · Addebito nella valuta del partner',
     estimateInLabel: '',
     convertCurrencyAria: '',
     approxPrefix: '',
     currencyDisclaimer:
-      'Si applicano i prezzi live più bassi dei partner · Condizioni finali e disponibilità confermate dal partner.',
+      'Prezzo indicativo 2026 · Tariffe live e condizioni finali confermate sul sito del partner.',
     directPartnerCheckout: 'Checkout Diretto Partner:',
     paymentMethods: {
       card: 'Carta',
@@ -365,9 +365,9 @@ export const IT_UI: LocaleUi = {
     selectTomorrowToBook: 'Seleziona Domani ({date}) per prenotare',
     selectNextDayToBook: 'Seleziona giorno seguente per prenotare',
     continueToPayment: 'Continua al Checkout Ufficiale del Partner →',
-    priceFromLabel: 'Si applicano i prezzi live più bassi dei partner',
+    priceFromLabel: 'Da',
     finalPricePartnerNote:
-      'Si applicano i prezzi live più bassi dei partner direttamente al checkout del partner.',
+      'I prezzi finali vengono confermati direttamente al checkout del partner.',
     yourTicketHeading: 'IL TUO BIGLIETTO',
     yourTicketGuide:
       'Il tuo biglietto selezionato appare PER PRIMO in alto nella pagina del partner — con data e partecipanti già impostati.',
@@ -451,7 +451,7 @@ export const IT_UI: LocaleUi = {
       },
       {
         question: 'Come funzionano prezzi e disponibilità?',
-        answer: 'Si applicano i prezzi live più bassi dei partner direttamente sui siti dei nostri partner autorizzati, dove puoi controllare disponibilità in tempo reale e ingresso mobile immediato.',
+        answer: 'I prezzi indicativi riflettono le tariffe ufficiali dei nostri partner autorizzati, dove puoi controllare disponibilità in tempo reale e ingresso mobile immediato.',
       },
       {
         question: 'Come scelgo tra Salta la Fila, Audioguida o Tour Guidato?',
@@ -558,7 +558,7 @@ export const IT_UI: LocaleUi = {
       heading: 'Termini d’Uso, Prezzi & Cancellazioni',
       p1Strong: '1. Precisione di Prezzi & Disponibilità:',
       p1Body:
-        'BuySmartTickets.com non mostra prezzi fissi dei biglietti su questo sito. Si applicano i prezzi live più bassi dei partner e tutti i prezzi finali, la disponibilità effettiva e le fasce orarie sono determinati dinamicamente dal fornitore ufficiale al momento del checkout prima del pagamento.',
+        'I prezzi indicati su BuySmartTickets.com sono orientativi per il 2026. Tutti i prezzi finali, la disponibilità effettiva e le fasce orarie sono determinati dinamicamente dal fornitore ufficiale al momento del checkout prima del pagamento.',
       p2Strong: '2. Cancellazioni & Rimborsi:',
       p2Body:
         'Termini di cancellazione (es. cancellazione gratuita entro 24h) e regole di modifica sono stabiliti da ciascun operatore ed esposti chiaramente prima del pagamento.',
