@@ -249,7 +249,6 @@ function buildPartnerDeepLink(
     optionTierLabel?: string;
     visitDate?: string;
     guests?: number;
-    selectedCurrency?: string;
     partnerCurrency: PartnerCurrency;
     locale: string;
     trackingCode: string;
@@ -264,7 +263,6 @@ function buildPartnerDeepLink(
     optionTierLabel,
     visitDate,
     guests,
-    selectedCurrency,
     partnerCurrency,
     locale,
     trackingCode,
@@ -300,7 +298,6 @@ function buildPartnerDeepLink(
     optionTierLabel,
     selectedDate: visitDate,
     guests,
-    selectedCurrency: selectedCurrency || partnerCurrency,
     language: locale,
     trackingIdOverride: !isBstFallbackCode(trackingCode)
       ? trackingCode
@@ -380,7 +377,6 @@ export function evaluateOffers(
   locale = 'en',
   itemTitle?: string,
   cityName?: string,
-  selectedCurrency?: string,
   optionTierLabel?: string
 ): EvaluatedOffer[] {
   const safeOffers = Array.isArray(offers) ? offers : [];
@@ -449,7 +445,6 @@ export function evaluateOffers(
           optionTierLabel,
           selectedDate: visitDate,
           guests,
-          selectedCurrency: selectedCurrency || partnerCurrency,
           language: locale,
           trackingIdOverride: !isBstFallbackCode(
             activeRoutingConfig.trackingCodes[fallbackPartner.id]
@@ -587,7 +582,6 @@ export function evaluateOffers(
           optionTierLabel,
           visitDate,
           guests,
-          selectedCurrency,
           partnerCurrency,
           locale,
           trackingCode,

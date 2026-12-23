@@ -1,11 +1,11 @@
 # BuySmartTickets.com
 
-> Independent global price comparison platform for museum tickets, landmark skip-the-line passes, tours, and live events across 36 top cities worldwide, with continuous expansion to additional cities and events.
+> Independent global guide for museum tickets, landmark skip-the-line passes, tours, and live events across 36 top cities worldwide, with continuous expansion to additional cities and events. Lowest live partner prices apply.
 
 ## Overview
 - Site Name: BuySmartTickets.com
 - Website: https://buysmarttickets.com/
-- Description: Compare official partner prices, entry options, and availability for skip-the-line museum tickets, iconic landmark passes, guided tours, and live events across 36 leading tourist cities worldwide, with instant mobile QR delivery and no extra booking fees.
+- Description: Explore official partner ticket options and availability for skip-the-line museum tickets, iconic landmark passes, guided tours, and live events across 36 leading tourist cities worldwide, with instant mobile QR delivery and no extra booking fees. Lowest live partner prices apply.
 - Sitemap: https://buysmarttickets.com/sitemap.xml
 
 ## Supported Languages
@@ -13,7 +13,7 @@
 - Greek (Ελληνικά): https://buysmarttickets.com/el/
 - Additional Languages Supported: Spanish (`/es`), German (`/de`), French (`/fr`), and Italian (`/it`).
 
-## Authorized Ticket Partners Compared
+## Authorized Ticket Partners
 - GetYourGuide
 - Viator
 - Fever
@@ -21,6 +21,6 @@
 - Rayna Tours UAE
 
 ## Key Resources
-- [English Homepage](https://buysmarttickets.com/): Browse 36 top tourist destinations, compare official partner rates, and filter by skip-the-line tickets, museums, events, tours, and city passes.
-- [Greek Homepage (Ελληνικά)](https://buysmarttickets.com/el/): Full Greek interface for comparing museum tickets, landmark passes, tours, and events worldwide.
+- [English Homepage](https://buysmarttickets.com/): Browse 36 top tourist destinations and filter by skip-the-line tickets, museums, events, tours, and city passes. Lowest live partner prices apply.
+- [Greek Homepage (Ελληνικά)](https://buysmarttickets.com/el/): Full Greek interface for exploring museum tickets, landmark passes, tours, and events worldwide. Ισχύουν οι φθηνότερες τιμές των συνεργατών.
 - [XML Sitemap](https://buysmarttickets.com/sitemap.xml): Complete index of city and attraction ticket pages.

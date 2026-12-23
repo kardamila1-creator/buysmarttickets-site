@@ -357,9 +357,8 @@ export function buildAttractionFaqItems(params: {
   locale: LocaleCode;
   city: CityData;
   attraction: AttractionItem;
-  formattedStartingPrice: string;
 }): FaqItem[] {
-  const { locale, city, attraction, formattedStartingPrice } = params;
+  const { locale, city, attraction } = params;
   const name = stripTrailingAttractionModifiers(attraction.title);
   const cityName = city.name;
   const isFlexible = attraction.entryMode === 'flexible';
@@ -388,8 +387,8 @@ export function buildAttractionFaqItems(params: {
           : `Οι όροι ακύρωσης και επαναπρογραμματισμού καθορίζονται από τον επίσημο πάροχο του ${name} και προβάλλονται αναλυτικά πριν την ολοκλήρωση πληρωμής.`,
       },
       {
-        question: `Ποιες επιλογές εισιτηρίων και τιμές υπάρχουν για το ${name};`,
-        answer: `Οι τιμές ξεκινούν από ${formattedStartingPrice} ανά ενήλικα. Μπορείτε να συγκρίνετε επιλογές Εισόδου Χωρίς Αναμονή, Ηχητικής Ξενάγησης ή Ζωντανής Ξενάγησης από εξουσιοδοτημένους συνεργάτες με άμεση επιβεβαίωση.`,
+        question: `Ποιες επιλογές εισιτηρίων υπάρχουν για το ${name};`,
+        answer: `Ισχύουν οι φθηνότερες τιμές των συνεργατών. Μπορείτε να επιλέξετε είσοδο χωρίς αναμονή, ηχητική ξενάγηση ή ζωντανή ξενάγηση από εξουσιοδοτημένους συνεργάτες με άμεση επιβεβαίωση.`,
       },
     ];
   }
@@ -413,8 +412,8 @@ export function buildAttractionFaqItems(params: {
           : `Las normas de cancelación se indican claramente antes del pago en el checkout del proveedor autorizado.`,
       },
       {
-        question: `¿Qué tipos de entrada y precios hay para ${name}?`,
-        answer: `Desde ${formattedStartingPrice} por adulto, puedes elegir entre acceso estándar sin colas, audioguía digital o visita guiada en vivo con confirmación inmediata.`,
+        question: `¿Qué tipos de entrada hay para ${name}?`,
+        answer: `Se aplican los precios en vivo más bajos de los socios. Puedes elegir entre acceso estándar sin colas, audioguía digital o visita guiada en vivo con confirmación inmediata.`,
       },
     ];
   }
@@ -438,8 +437,8 @@ export function buildAttractionFaqItems(params: {
           : `Die jeweiligen Stornierungs- und Umbuchungsbedingungen werden Ihnen vor dem Bezahlvorgang beim autorisierten Ticketpartner transparent angezeigt.`,
       },
       {
-        question: `Welche Ticketoptionen und Preise gibt es für ${name}?`,
-        answer: `Tickets starten ab ${formattedStartingPrice} pro Erwachsenem. Vergleichen Sie Standard-Einlass, Audioguide-Pakete und geführte Touren mit sofortiger Bestätigung.`,
+        question: `Welche Ticketoptionen gibt es für ${name}?`,
+        answer: `Es gelten die günstigsten Live-Partnerpreise. Wählen Sie zwischen Standard-Einlass ohne Anstehen, Audioguide-Paketen und geführten Touren mit sofortiger Bestätigung.`,
       },
     ];
   }
@@ -463,8 +462,8 @@ export function buildAttractionFaqItems(params: {
           : `Les modalités d’annulation sont détaillées clairement avant le paiement sur la page du partenaire agréé.`,
       },
       {
-        question: `Quelles options et tarifs sont disponibles pour ${name} ?`,
-        answer: `À partir de ${formattedStartingPrice} par adulte, comparez l’accès coupe-file standard, l’audioguide ou la visite guidée avec confirmation immédiate.`,
+        question: `Quelles options de billets sont disponibles pour ${name} ?`,
+        answer: `Les meilleurs tarifs partenaires en direct s’appliquent. Choisissez entre accès coupe-file standard, audioguide ou visite guidée avec confirmation immédiate.`,
       },
     ];
   }
@@ -488,8 +487,8 @@ export function buildAttractionFaqItems(params: {
           : `Le condizioni di cancellazione e modifica vengono mostrate chiaramente prima del pagamento nella pagina ufficiale del partner.`,
       },
       {
-        question: `Quali opzioni e prezzi sono disponibili per ${name}?`,
-        answer: `Da ${formattedStartingPrice} per adulto, confronta ingresso salta la fila, audioguida o tour guidato con conferma immediata.`,
+        question: `Quali opzioni di biglietto sono disponibili per ${name}?`,
+        answer: `Si applicano i prezzi live più bassi dei partner. Scegli tra ingresso salta la fila, audioguida o tour guidato con conferma immediata.`,
       },
     ];
   }
@@ -513,8 +512,8 @@ export function buildAttractionFaqItems(params: {
         : `Cancellation and rescheduling rules depend on the selected ${name} ticket tier and are displayed transparently on the official partner checkout page prior to payment.`,
     },
     {
-      question: `What ticket options and prices are available for ${name}?`,
-      answer: `Tickets start from ${formattedStartingPrice} per adult. You can compare Standard / Skip-the-Line entry, Digital Audio Guide bundles, and Live Guided Tours from authorized partners with instant confirmation.`,
+      question: `What ticket options are available for ${name}?`,
+      answer: `Lowest live partner prices apply. Choose between Standard / Skip-the-Line entry, Digital Audio Guide bundles, and Live Guided Tours from authorized partners with instant confirmation.`,
     },
   ];
 }
@@ -522,9 +521,8 @@ export function buildAttractionFaqItems(params: {
 export function buildCityFaqItems(params: {
   locale: LocaleCode;
   city: CityData;
-  formattedStartingPrice: string;
 }): FaqItem[] {
-  const { locale, city, formattedStartingPrice } = params;
+  const { locale, city } = params;
   const top1 = stripTrailingAttractionModifiers(
     city.attractions[0]?.title || city.landmark
   );
@@ -540,8 +538,8 @@ export function buildCityFaqItems(params: {
         answer: `Κλείνοντας εισιτήρια με προκαθορισμένη ώρα ή προτεραιότητα online για μνημεία όπως ${top1}, παρακάμπτετε τα εκδοτήρια και εισέρχεστε με άμεσο κωδικό QR στο κινητό.`,
       },
       {
-        question: `Πόσο κοστίζουν τα εισιτήρια αξιοθέατων σε ${city.name};`,
-        answer: `Τα εισιτήρια σε ${city.name} ξεκινούν από ${formattedStartingPrice} ανά ενήλικα. Μπορείτε να συγκρίνετε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων στις επίσημες τιμές συνεργατών.`,
+        question: `Πώς καθορίζονται οι τιμές για τα εισιτήρια σε ${city.name};`,
+        answer: `Ισχύουν οι φθηνότερες τιμές των συνεργατών. Μπορείτε να δείτε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων απευθείας στις σελίδες των επίσημων συνεργατών.`,
       },
       {
         question: `Γίνονται δεκτά τα ψηφιακά εισιτήρια QR σε ${city.name};`,
@@ -561,8 +559,8 @@ export function buildCityFaqItems(params: {
         answer: `Al reservar entradas con hora programada o acceso prioritario online para monumentos como ${top1}, evitas las taquillas y entras directamente con tu código QR en el móvil.`,
       },
       {
-        question: `¿Cuánto cuestan las entradas en ${city.name}?`,
-        answer: `Las experiencias en ${city.name} comienzan desde ${formattedStartingPrice} por adulto entre ${city.attractions.length} monumentos, museos, tours y pases combinados a tarifas oficiales.`,
+        question: `¿Cómo se determinan los precios en ${city.name}?`,
+        answer: `Se aplican los precios en vivo más bajos de los socios en ${city.attractions.length} monumentos, museos, tours y pases combinados en ${city.name}, confirmados directamente en el sitio de cada socio.`,
       },
       {
         question: `¿Se aceptan entradas QR en el móvil en ${city.name}?`,
@@ -582,8 +580,8 @@ export function buildCityFaqItems(params: {
         answer: `Wählen Sie oben eine Sehenswürdigkeit wie ${top1}, legen Sie Besuchsdatum und Zeitfenster fest und buchen Sie direkt beim Partner mit sofortigem QR-Ticket.`,
       },
       {
-        question: `Wie viel kosten Sehenswürdigkeiten-Tickets in ${city.name}?`,
-        answer: `Erlebnisse in ${city.name} starten ab ${formattedStartingPrice} pro Erwachsenem über ${city.attractions.length} kuratierte Museen, Touren und City-Pässe zu offiziellen Tarifen.`,
+        question: `Wie gelten die Preise für Sehenswürdigkeiten in ${city.name}?`,
+        answer: `Es gelten die günstigsten Live-Partnerpreise für ${city.attractions.length} kuratierte Museen, Touren und City-Pässe in ${city.name}, direkt beim jeweiligen Partner bestätigt.`,
       },
       {
         question: `Werden mobile QR-Tickets in ${city.name} akzeptiert?`,
@@ -603,8 +601,8 @@ export function buildCityFaqItems(params: {
         answer: `Sélectionnez un monument ci-dessus comme ${top1}, choisissez votre date et créneau horaire, puis réservez directement auprès d’un partenaire agréé avec billet QR immédiat.`,
       },
       {
-        question: `Combien coûtent les billets d’attractions à ${city.name} ?`,
-        answer: `Les expériences à ${city.name} démarrent à ${formattedStartingPrice} par adulte parmi ${city.attractions.length} monuments, musées, visites et pass officiels.`,
+        question: `Comment fonctionnent les tarifs des attractions à ${city.name} ?`,
+        answer: `Les meilleurs tarifs partenaires en direct s’appliquent sur ${city.attractions.length} monuments, musées, visites et pass à ${city.name}, confirmés directement chez le partenaire.`,
       },
       {
         question: `Les billets QR sur mobile sont-ils acceptés à ${city.name} ?`,
@@ -624,8 +622,8 @@ export function buildCityFaqItems(params: {
         answer: `Seleziona un’attrazione sopra come ${top1}, scegli data e fascia oraria e prenota direttamente con i partner ufficiali ricevendo subito il biglietto QR.`,
       },
       {
-        question: `Quanto costano i biglietti per le attrazioni a ${city.name}?`,
-        answer: `Le esperienze a ${city.name} partono da ${formattedStartingPrice} per adulto tra ${city.attractions.length} monumenti, musei, tour e pass cittadini a tariffe ufficiali.`,
+        question: `Come funzionano i prezzi per le attrazioni a ${city.name}?`,
+        answer: `Si applicano i prezzi live più bassi dei partner su ${city.attractions.length} monumenti, musei, tour e pass cittadini a ${city.name}, confermati direttamente sul sito del partner.`,
       },
       {
         question: `I biglietti QR su smartphone sono accettati a ${city.name}?`,
@@ -644,8 +642,8 @@ export function buildCityFaqItems(params: {
       answer: `Select any landmark above — such as ${topMention} — pick your visit date and entry time, and book directly with authorized partners to bypass the main ticket-buying lines with instant QR confirmation.`,
     },
     {
-      question: `How much do ${city.name} attraction tickets cost?`,
-      answer: `${city.name} experiences start from ${formattedStartingPrice} per adult across ${city.attractions.length} curated landmarks, museums, tours, and multi-attraction city passes at official partner rates.`,
+      question: `How does pricing work for ${city.name} attraction tickets?`,
+      answer: `Lowest live partner prices apply across ${city.attractions.length} curated landmarks, museums, tours, and multi-attraction city passes in ${city.name}, confirmed directly on each official partner site.`,
     },
     {
       question: `Are mobile QR tickets accepted across ${city.name} attractions?`,

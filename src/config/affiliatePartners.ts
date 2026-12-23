@@ -25,7 +25,6 @@ export interface PartnerParamMapping {
   date?: string;
   dateTo?: string;
   adults?: string;
-  currency?: string;
   language?: string;
   promoCode?: string;
 }
@@ -95,7 +94,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'date_from',
       dateTo: 'date_to',
       adults: 'adults',
-      currency: 'currency',
       language: 'lc',
     },
   },
@@ -125,7 +123,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'startDate',
       dateTo: 'endDate',
       adults: 'adults',
-      currency: 'currency',
       language: 'locale',
     },
   },
@@ -152,7 +149,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'date',
       dateTo: 'date_to',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
     },
   },
@@ -183,7 +179,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'date',
       dateTo: 'date_to',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
     },
   },
@@ -204,7 +199,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'date',
       dateTo: 'date_to',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
     },
   },
@@ -225,7 +219,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'date',
       dateTo: 'date_to',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
     },
   },
@@ -246,7 +239,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       date: 'date',
       dateTo: 'date_to',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
     },
   },
@@ -275,7 +267,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       query: 'q',
       date: 'date',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
     },
     isGlobalFallback: false,
@@ -483,7 +474,6 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
       query: 'q',
       date: 'date',
       adults: 'adults',
-      currency: 'currency',
       language: 'lang',
       promoCode: 'promo',
     },
@@ -802,6 +792,8 @@ const REDUNDANT_DIRECT_QUERY_KEYS = new Set([
   'gclid',
   'cmp',
   'ranking_uuid',
+  'currency',
+  'curr',
 ]);
 
 function isRedundantQueryKey(key: string): boolean {
@@ -1367,7 +1359,7 @@ export function compareCustomerFirstProfitSecond(
  * - Step 4: Breaks commission ties descending by `cookieDays`.
  * - Step 5: Always preserves valid `directProductUrl` as Priority 1, deduplicates/strips
  *   redundant query params, and injects affiliate `trackingParams` (plus optional checkout
- *   date/adults/currency/language context) via `new URL()` & `searchParams.set()`.
+ *   date/adults/language context) via `new URL()` & `searchParams.set()`.
  * - Fallback: When `validOptions.length === 0`, dynamically picks the top active partner
  *   (highest `commissionRate`, then longest `cookieDays`) and builds a monetized search URL
  *   using `itemTitle` and `cityName`.
@@ -1375,7 +1367,6 @@ export function compareCustomerFirstProfitSecond(
 export interface BookingCheckoutContext {
   selectedDate?: string;
   guests?: number;
-  selectedCurrency?: string;
   language?: string;
   trackingIdOverride?: string;
   trackingParamOverride?: string;
@@ -1420,10 +1411,6 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
     if (typeof context?.guests === 'number' && Number.isFinite(context.guests) && context.guests >= 1) {
       const adultsKey = partner.paramMapping?.adults || 'adults';
       merged[adultsKey] = String(Math.min(Math.round(context.guests), 50));
-    }
-    if (context?.selectedCurrency && /^[A-Z]{3}$/i.test(context.selectedCurrency.trim())) {
-      const currencyKey = partner.paramMapping?.currency || 'currency';
-      merged[currencyKey] = context.selectedCurrency.trim().toUpperCase();
     }
     if (context?.language && context.language.trim()) {
       const baseLang = context.language.trim().split(/[-_]/)[0]?.toLowerCase() || '';

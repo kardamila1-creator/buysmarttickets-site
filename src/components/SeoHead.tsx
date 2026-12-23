@@ -9,11 +9,6 @@ import {
   type LocaleUi,
 } from '../i18n/types';
 import type { AttractionItem, CityData } from '../types';
-import { formatPartnerAmount, getPartnerCurrency } from '../utils/currency';
-import {
-  getAttractionLowestOffer,
-  getCityLowestStartingPrice,
-} from '../utils/routing';
 import {
   buildAttractionFaqItems,
   buildCityFaqItems,
@@ -36,50 +31,6 @@ interface SeoHeadProps {
 const DEFAULT_OG_IMAGE_PATH =
   '/src/assets/images/hero_europe_travel_1796381221040.jpg';
 
-// ============================================================================
-// Merchant Listing Structured Data Configuration (Adjust values as needed)
-// ============================================================================
-// Shipping destination countries (ISO 3166-1 alpha-2 codes: CY, GR, etc.)
-const SHIPPING_COUNTRIES = ['CY', 'GR'];
-const SHIPPING_CURRENCY = 'EUR';
-// Placeholder shipping cost & delivery times (replace 0 with exact values if physical shipping applies)
-const SHIPPING_RATE_VALUE = 0;
-const HANDLING_TIME_MIN_DAYS = 0;
-const HANDLING_TIME_MAX_DAYS = 0;
-const TRANSIT_TIME_MIN_DAYS = 0;
-const TRANSIT_TIME_MAX_DAYS = 0;
-
-// Merchant return policy settings (adjust return days/method/fees to match your exact policy)
-const RETURN_POLICY_COUNTRIES = SHIPPING_COUNTRIES;
-const RETURN_POLICY_CATEGORY =
-  'https://schema.org/MerchantReturnFiniteReturnWindow';
-const RETURN_POLICY_DAYS = 14;
-const RETURN_METHOD = 'https://schema.org/ReturnByMail';
-const RETURN_FEES = 'https://schema.org/ReturnFeesCustomerResponsibility';
-
-// Fallback ISO 8601 date when a product has no explicit start/update date field
-const FALLBACK_OFFER_VALID_FROM = new Date().toISOString().split('T')[0];
-
-type AttractionWithOptionalDates = AttractionItem & {
-  validFrom?: string;
-  saleStartDate?: string;
-  updatedAt?: string;
-  createdAt?: string;
-};
-
-function resolveOfferValidFrom(attraction: AttractionItem): string {
-  const withDates = attraction as AttractionWithOptionalDates;
-  const candidate =
-    withDates.validFrom ||
-    withDates.saleStartDate ||
-    withDates.updatedAt ||
-    withDates.createdAt;
-  if (typeof candidate === 'string' && candidate.trim()) {
-    return candidate.trim();
-  }
-  return FALLBACK_OFFER_VALID_FROM;
-}
-
 function resolveImageUrl(imagePath?: string): string {
   const path = imagePath || DEFAULT_OG_IMAGE_PATH;
   return new URL(path, CANONICAL_ORIGIN).href;
@@ -99,52 +50,6 @@ function getAttractionRatingMetrics(
   return { ratingValue, reviewCount };
 }
 
-function computeDynamicPriceRange(cities: CityData[]): string | undefined {
-  let min = Number.POSITIVE_INFINITY;
-  let max = 0;
-
-  for (const city of cities) {
-    if (city.region !== 'Europe') continue;
-    for (const attraction of city.attractions) {
-      for (const offer of attraction.offers) {
-        if (typeof offer.priceEur === 'number' && Number.isFinite(offer.priceEur)) {
-          if (offer.priceEur < min) min = offer.priceEur;
-          if (offer.priceEur > max) max = offer.priceEur;
-        }
-      }
-    }
-  }
-
-  if (!Number.isFinite(min) || max <= 0) return undefined;
-  return `€${Math.floor(min)} - €${Math.ceil(max)}`;
-}
-
-function resolveOfferPriceEur(
-  city: CityData,
-  attraction: AttractionItem,
-  partnerCurrency: ReturnType<typeof getPartnerCurrency>,
-  locale: LocaleCode
-): number | null {
-  const bestOffer = getAttractionLowestOffer(
-    city,
-    attraction,
-    partnerCurrency,
-    locale
-  );
-  if (
-    bestOffer &&
-    typeof bestOffer.offer.priceEur === 'number' &&
-    Number.isFinite(bestOffer.offer.priceEur)
-  ) {
-    return Number(bestOffer.offer.priceEur.toFixed(2));
-  }
-  const finitePrices = attraction.offers
-    .map((o) => o.priceEur)
-    .filter((p): p is number => typeof p === 'number' && Number.isFinite(p));
-  if (finitePrices.length === 0) return null;
-  return Number(Math.min(...finitePrices).toFixed(2));
-}
-
 function buildAttractionCtrTitle(
   locale: LocaleCode,
   rawAttractionTitle: string,
@@ -159,18 +64,18 @@ function buildAttractionCtrTitle(
 
   switch (locale) {
     case 'el':
-      return `${nameWithCity} Εισιτήρια (${year}) – Τιμές & Άμεση Είσοδος | BuySmartTickets`;
+      return `${nameWithCity} Εισιτήρια (${year}) – Άμεση Είσοδος | BuySmartTickets`;
     case 'es':
-      return `Entradas ${nameWithCity} (${year}) – Precios Oficiales y Acceso | BuySmartTickets`;
+      return `Entradas ${nameWithCity} (${year}) – Acceso Instantáneo | BuySmartTickets`;
     case 'de':
-      return `${nameWithCity} Tickets (${year}) – Offizielle Preise & Einlass | BuySmartTickets`;
+      return `${nameWithCity} Tickets (${year}) – Sofortiger Einlass | BuySmartTickets`;
     case 'fr':
-      return `Billets ${nameWithCity} (${year}) – Tarifs Officiels & Accès | BuySmartTickets`;
+      return `Billets ${nameWithCity} (${year}) – Accès Instantané | BuySmartTickets`;
     case 'it':
-      return `Biglietti ${nameWithCity} (${year}) – Prezzi Ufficiali e Ingresso | BuySmartTickets`;
+      return `Biglietti ${nameWithCity} (${year}) – Ingresso Istantaneo | BuySmartTickets`;
     case 'en':
     default:
-      return `${nameWithCity} Tickets (${year}) – Official Prices & Instant Entry | BuySmartTickets`;
+      return `${nameWithCity} Tickets (${year}) – Instant Mobile Entry | BuySmartTickets`;
   }
 }
 
@@ -178,38 +83,24 @@ function buildAttractionCtrDescription(
   locale: LocaleCode,
   rawAttractionTitle: string,
   cityName: string,
-  formattedPrice: string | null,
   year: string
 ): string {
   const cleanName = stripTrailingAttractionModifiers(rawAttractionTitle);
-  const hasPrice = Boolean(formattedPrice);
 
   switch (locale) {
     case 'el':
-      return hasPrice
-        ? `Κλείστε εισιτήρια για ${cleanName} (${cityName}, ${year}). Από ${formattedPrice} με άμεσο εισιτήριο στο κινητό, είσοδο χωρίς ουρά & ευέλικτη ακύρωση.`
-        : `Κλείστε εισιτήρια για ${cleanName} (${cityName}, ${year}) με άμεσο εισιτήριο στο κινητό, είσοδο χωρίς ουρά & ευέλικτη ακύρωση.`;
+      return `Κλείστε εισιτήρια για ${cleanName} (${cityName}, ${year}) με άμεσο εισιτήριο στο κινητό, είσοδο χωρίς ουρά & ευέλικτη ακύρωση. Ισχύουν οι φθηνότερες τιμές των συνεργατών.`;
     case 'es':
-      return hasPrice
-        ? `Reserva entradas para ${cleanName} en ${cityName} (${year}). Desde ${formattedPrice} con entrada móvil instantánea, acceso sin colas y cancelación flexible.`
-        : `Reserva entradas para ${cleanName} en ${cityName} (${year}) con entrada móvil instantánea, acceso sin colas y cancelación flexible.`;
+      return `Reserva entradas para ${cleanName} en ${cityName} (${year}) con entrada móvil instantánea, acceso sin colas y cancelación flexible. Se aplican los precios en vivo más bajos de los socios.`;
     case 'de':
-      return hasPrice
-        ? `Buchen Sie ${cleanName} Tickets in ${cityName} (${year}). Ab ${formattedPrice} mit sofortigem Mobile Ticket, Einlass ohne Anstehen & flexibler Stornierung.`
-        : `Buchen Sie ${cleanName} Tickets in ${cityName} (${year}) mit sofortigem Mobile Ticket, Einlass ohne Anstehen & flexibler Stornierung.`;
+      return `Buchen Sie ${cleanName} Tickets in ${cityName} (${year}) mit sofortigem Mobile Ticket, Einlass ohne Anstehen & flexibler Stornierung. Es gelten die günstigsten Live-Partnerpreise.`;
     case 'fr':
-      return hasPrice
-        ? `Réservez vos billets ${cleanName} à ${cityName} (${year}). Dès ${formattedPrice} avec billet mobile instantané, accès coupe-file et annulation flexible.`
-        : `Réservez vos billets ${cleanName} à ${cityName} (${year}) avec billet mobile instantané, accès coupe-file et annulation flexible.`;
+      return `Réservez vos billets ${cleanName} à ${cityName} (${year}) avec billet mobile instantané, accès coupe-file et annulation flexible. Les meilleurs tarifs partenaires en direct s’appliquent.`;
     case 'it':
-      return hasPrice
-        ? `Prenota biglietti per ${cleanName} a ${cityName} (${year}). Da ${formattedPrice} con biglietto mobile istantaneo, ingresso salta la fila e cancellazione flessibile.`
-        : `Prenota biglietti per ${cleanName} a ${cityName} (${year}) con biglietto mobile istantaneo, ingresso salta la fila e cancellazione flessibile.`;
+      return `Prenota biglietti per ${cleanName} a ${cityName} (${year}) con biglietto mobile istantaneo, ingresso salta la fila e cancellazione flessibile. Si applicano i prezzi live più bassi dei partner.`;
     case 'en':
     default:
-      return hasPrice
-        ? `Book ${cleanName} tickets in ${cityName} (${year}). From ${formattedPrice} with Instant Mobile Ticket, skip-the-line entry & flexible cancellation.`
-        : `Book ${cleanName} tickets in ${cityName} (${year}) with Instant Mobile Ticket, skip-the-line entry & flexible cancellation.`;
+      return `Book ${cleanName} tickets in ${cityName} (${year}) with Instant Mobile Ticket, skip-the-line entry & flexible cancellation. Lowest live partner prices apply.`;
   }
 }
 
@@ -274,26 +165,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     }
 
     const year = String(getCurrentSeoYear());
-    const partnerCurrency = getPartnerCurrency(activeCity.region);
-    const bestOffer = getAttractionLowestOffer(
-      activeCity,
-      activeAttraction,
-      partnerCurrency,
-      locale
-    );
-    const resolvedPrice =
-      bestOffer?.offer.priceEur ??
-      resolveOfferPriceEur(activeCity, activeAttraction, partnerCurrency, locale);
-    const formattedPrice =
-      typeof resolvedPrice === 'number' &&
-      Number.isFinite(resolvedPrice) &&
-      resolvedPrice > 0
-        ? formatPartnerAmount(
-            resolvedPrice,
-            partnerCurrency,
-            Number.isInteger(resolvedPrice) ? 0 : 2
-          )
-        : null;
 
     return {
       pageTitle: buildAttractionCtrTitle(
@@ -306,7 +177,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         locale,
         activeAttraction.title,
         activeCity.name,
-        formattedPrice,
         year
       ),
     };
@@ -348,100 +218,18 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       })),
     });
 
-    const dynamicPriceRange = computeDynamicPriceRange(cities);
     let routeSpecificNodes: Record<string, unknown>[] = [];
 
     if (activeCity && activeAttraction) {
-      const partnerCurrency = getPartnerCurrency(activeCity.region);
-      const bestOffer = getAttractionLowestOffer(
-        activeCity,
-        activeAttraction,
-        partnerCurrency,
-        locale
-      );
-      const resolvedPriceEur = resolveOfferPriceEur(
-        activeCity,
-        activeAttraction,
-        partnerCurrency,
-        locale
-      );
-      const startingDisplayPrice =
-        bestOffer?.offer.priceEur ?? resolvedPriceEur ?? 0;
-      const formattedStartingPrice = formatPartnerAmount(
-        startingDisplayPrice,
-        partnerCurrency,
-        Number.isInteger(startingDisplayPrice) ? 0 : 2
-      );
       const faqSchemaNode = buildFaqNode(
         buildAttractionFaqItems({
           locale,
           city: activeCity,
           attraction: activeAttraction,
-          formattedStartingPrice,
         })
       );
-      const offerValidFrom = resolveOfferValidFrom(activeAttraction);
       const isTour = activeAttraction.category === 'Events & Tours';
       const cityUrl = buildCanonicalUrl(locale, activeCity.id);
-
-      const baseOfferSchema =
-        resolvedPriceEur !== null
-          ? {
-              '@type': 'Offer',
-              priceCurrency: 'EUR',
-              price: String(resolvedPriceEur),
-              validFrom: offerValidFrom,
-              priceValidUntil: '2027-12-31',
-              availability: 'https://schema.org/InStock',
-              url: pageUrl,
-              seller: {
-                '@type': 'Organization',
-                name: 'BuySmartTickets',
-                url: baseUrl,
-              },
-            }
-          : undefined;
-
-      const productOfferSchema = baseOfferSchema
-        ? {
-            ...baseOfferSchema,
-            shippingDetails: {
-              '@type': 'OfferShippingDetails',
-              shippingRate: {
-                '@type': 'MonetaryAmount',
-                value: SHIPPING_RATE_VALUE,
-                currency: SHIPPING_CURRENCY,
-              },
-              shippingDestination: {
-                '@type': 'DefinedRegion',
-                addressCountry: SHIPPING_COUNTRIES,
-              },
-              deliveryTime: {
-                '@type': 'ShippingDeliveryTime',
-                handlingTime: {
-                  '@type': 'QuantitativeValue',
-                  minValue: HANDLING_TIME_MIN_DAYS,
-                  maxValue: HANDLING_TIME_MAX_DAYS,
-                  unitCode: 'DAY',
-                },
-                transitTime: {
-                  '@type': 'QuantitativeValue',
-                  minValue: TRANSIT_TIME_MIN_DAYS,
-                  maxValue: TRANSIT_TIME_MAX_DAYS,
-                  unitCode: 'DAY',
-                },
-              },
-            },
-            hasMerchantReturnPolicy: {
-              '@type': 'MerchantReturnPolicy',
-              applicableCountry: RETURN_POLICY_COUNTRIES,
-              returnPolicyCategory: RETURN_POLICY_CATEGORY,
-              merchantReturnDays: RETURN_POLICY_DAYS,
-              returnMethod: RETURN_METHOD,
-              returnFees: RETURN_FEES,
-            },
-          }
-        : undefined;
 
       const attractionNode = isTour
         ? {
@@ -466,7 +254,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               name: 'BuySmartTickets',
               url: baseUrl,
             },
-            ...(baseOfferSchema ? { offers: baseOfferSchema } : {}),
           }
         : {
             '@type': 'TouristAttraction',
@@ -486,7 +273,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: activeCity.name,
               addressCountry: activeCity.country,
             },
-            ...(baseOfferSchema ? { offers: baseOfferSchema } : {}),
           };
 
       const { ratingValue, reviewCount } =
@@ -534,7 +320,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             city: activeCity.name,
           }),
         },
-        ...(productOfferSchema ? { offers: productOfferSchema } : {}),
       };
 
       const breadcrumbNode = {
@@ -568,51 +353,21 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         faqSchemaNode,
       ];
     } else if (activeCity) {
-      const partnerCurrency = getPartnerCurrency(activeCity.region);
       const cityImageUrl = resolveImageUrl(activeCity.image);
-      const cityStartingPrice = getCityLowestStartingPrice(
-        activeCity,
-        partnerCurrency
-      );
-      const formattedCityPrice = formatPartnerAmount(
-        cityStartingPrice,
-        partnerCurrency,
-        Number.isInteger(cityStartingPrice) ? 0 : 2
-      );
       const faqSchemaNode = buildFaqNode(
         buildCityFaqItems({
           locale,
           city: activeCity,
-          formattedStartingPrice: formattedCityPrice,
         })
       );
 
       const schemaItems = activeCity.attractions.map((attraction, idx) => {
-        const resolvedPriceEur = resolveOfferPriceEur(
-          activeCity,
-          attraction,
-          partnerCurrency,
-          locale
-        );
         const attractionUrl = buildCanonicalUrl(
           locale,
           activeCity.id,
           attraction.id
         );
         const isTour = attraction.category === 'Events & Tours';
-
-        const itemOffer =
-          resolvedPriceEur !== null
-            ? {
-                offers: {
-                  '@type': 'Offer',
-                  priceCurrency: 'EUR',
-                  price: String(resolvedPriceEur),
-                  availability: 'https://schema.org/InStock',
-                  url: attractionUrl,
-                },
-              }
-            : {};
 
         if (isTour) {
           return {
@@ -640,7 +395,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
                 name: 'BuySmartTickets',
                 url: baseUrl,
               },
-              ...itemOffer,
             },
           };
         }
@@ -666,7 +420,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: activeCity.name,
               addressCountry: activeCity.country,
             },
-            ...itemOffer,
           },
         };
       });
@@ -706,10 +459,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     } else {
       const schemaItems = cities.slice(0, 12).map((city, idx) => {
         const primaryAttr = city.attractions[0];
-        const partnerCurrency = getPartnerCurrency(city.region);
-        const resolvedPriceEur = primaryAttr
-          ? resolveOfferPriceEur(city, primaryAttr, partnerCurrency, locale)
-          : null;
         const attractionUrl = primaryAttr
           ? buildCanonicalUrl(locale, city.id, primaryAttr.id)
           : buildCanonicalUrl(locale, city.id);
@@ -729,17 +478,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: city.name,
               addressCountry: city.country,
             },
-            ...(resolvedPriceEur !== null
-              ? {
-                  offers: {
-                    '@type': 'Offer',
-                    priceCurrency: 'EUR',
-                    price: String(resolvedPriceEur),
-                    availability: 'https://schema.org/InStock',
-                    url: attractionUrl,
-                  },
-                }
-              : {}),
           },
         };
       });
@@ -776,7 +514,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           url: baseUrl,
           inLanguage: locale,
           description: resolvedHomeDescription,
-          ...(dynamicPriceRange ? { priceRange: dynamicPriceRange } : {}),
         },
         {
           '@type': 'WebPage',

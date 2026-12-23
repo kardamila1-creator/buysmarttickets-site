@@ -38,11 +38,11 @@ export const DE_UI: LocaleUi = {
     topWorldCities: '36 Top-Reiseziele weltweit',
     includesAttractions:
       'Inklusive der berühmtesten Sehenswürdigkeiten, Museen & Events jeder Stadt',
-    lowestVerified: 'Offizielle Partnertarife',
+    lowestVerified: 'Es gelten die günstigsten Live-Partnerpreise',
     headline:
       'Museumstickets Ohne Anstehen & weltweite Attraktionspässe mit Sofort-Einlass.',
     subheadline:
-      'Wählen Sie zuerst Ihr Reiseziel. Entdecken Sie unsere sorgfältig geprüfte Auswahl an Museumstickets ohne Anstehen, Top-Wahrzeichen, Events und weltweiten Pässen — als Schnelleinlass, Audioguide oder geführte Tour zu offiziellen Partnertarifen.',
+      'Wählen Sie zuerst Ihr Reiseziel. Entdecken Sie unsere sorgfältig geprüfte Auswahl an Museumstickets ohne Anstehen, Top-Wahrzeichen, Events und weltweiten Pässen — als Schnelleinlass, Audioguide oder geführte Tour. Es gelten die günstigsten Live-Partnerpreise.',
     searchPlaceholder:
       'Stadt oder Sehenswürdigkeit suchen (z. B. Rom, Paris, Kolosseum, Akropolis)...',
     searchAriaLabel: 'Zielstadt oder Sehenswürdigkeit suchen',
@@ -80,34 +80,34 @@ export const DE_UI: LocaleUi = {
     regionAll: 'Alle',
     regionEurope: 'Europa',
     regionGlobal: 'Weltweit',
-    fromPricePrefix: 'Richtpreis ab',
+    fromPricePrefix: 'Es gelten die günstigsten Live-Partnerpreise',
     seeTicketsCta: 'Tickets & Verfügbarkeit',
     showLess: 'Weniger anzeigen',
     showAllDestinations: 'Alle Reiseziele anzeigen ({count})',
   },
   popular: {
-    trustPartnerTickets: 'Offizielle Partnertickets',
+    trustPartnerTickets: 'Es gelten die günstigsten Live-Partnerpreise',
     trustInstantMobile: 'Sofortige mobile Zustellung',
     trustFreeCancellation: 'Kostenlose Stornierung',
     kicker: 'Ikonische Wahrzeichen weltweit · Mobiler Prioritätseinlass',
     heading: 'Beliebteste Sehenswürdigkeiten',
     subheading:
       'Direkt zu Tickets ohne Anstehen für die meistbesuchten Monumente und Wahrzeichen der Welt.',
-    fromPerAdult: 'Richtpreis ab · pro Erwachsenen',
+    fromPerAdult: 'Es gelten die günstigsten Live-Partnerpreise',
     bookTickets: 'Tickets buchen',
   },
   howItWorks: {
-    kicker: 'Ihre Wahl, offizielle Tarife',
+    kicker: 'Ihre Wahl, offizielle Partner',
     heading: 'So funktioniert BuySmartTickets für Reisende',
     step1Title: 'Stadt auswählen',
     step1Body:
       'Suchen oder wählen Sie eine unserer 36 Top-Reisestädte weltweit mit ihren bekanntesten Wahrzeichen, Museen, Touren und Pässen.',
-    step2Title: 'Besuchstipps & Richtpreise prüfen',
+    step2Title: 'Besuchstipps & Ticketoptionen prüfen',
     step2Body:
-      'Vergleichen Sie Besuchsdauer mit oder ohne Guide, lesen Sie Insider-Tipps und prüfen Sie Richtpreise in Ihrer Währung per Live-EZB-Kurs.',
-    step3Title: 'Live-Preise ansehen & Sofort-QR buchen',
+      'Vergleichen Sie Besuchsdauer mit oder ohne Guide, lesen Sie Insider-Tipps und wählen Sie das passende Einlassformat vor dem Wechsel zum Partner.',
+    step3Title: 'Verfügbarkeit prüfen & Sofort-QR buchen',
     step3Body:
-      'Prüfen Sie aktuelle offizielle Preise und Verfügbarkeiten direkt beim autorisierten Partner für sofortige mobile QR-Tickets.',
+      'Es gelten die günstigsten Live-Partnerpreise direkt beim autorisierten Partner für sofortige mobile QR-Tickets.',
   },
   footer: {
     affiliateDisclosureStrong: 'Affiliate-Hinweis:',
@@ -120,7 +120,7 @@ export const DE_UI: LocaleUi = {
     respondWithin: '— Antwort innerhalb von 24 Stunden.',
     voucherNote:
       'Für Änderungen oder Stornierungen bestehender Tickets wenden Sie sich bitte direkt an den auf Ihrem Bestätigungsvoucher genannten Anbieter.',
-    lowestPriceFirst: 'Offizielle Partnertarife',
+    lowestPriceFirst: 'Es gelten die günstigsten Live-Partnerpreise',
     instantMobileEntry: 'Sofortiges Mobile-Ticket',
     legalNavAriaLabel: 'Rechtliche Hinweise und Richtlinien',
     legalDisclaimerLink: 'Rechtlicher Hinweis',
@@ -148,13 +148,13 @@ export const DE_UI: LocaleUi = {
     heroHeading:
       '{city} Museumstickets Ohne Anstehen & Attraktionspässe',
     bulletOptions: 'Wählen Sie Standard, Audioguide oder geführte Tour',
-    bulletLowestPrice: 'Offizielle Partnertarife mit Sofort-Einlass',
+    bulletLowestPrice: 'Es gelten die günstigsten Live-Partnerpreise',
     bulletInstantQr: 'Sofortige mobile QR-Tickets',
     availableTicketTypesIn: 'Verfügbare Ticketarten in {city}:',
     curatedHeading:
-      '{city} Ticket-Optionen & offizielle Partnerpreise',
+      '{city} Ticket-Optionen · Offizielle Partner',
     curatedBodyPrefix:
-      'Klicken Sie auf ein Erlebnis unten, um Besuchstag, Einlasszeit, Ticketoption und Anzahl der Erwachsenen auszuwählen.',
+      'Klicken Sie auf ein Erlebnis unten, um Besuchsoptionen und Live-Verfügbarkeit zu prüfen. Es gelten die günstigsten Live-Partnerpreise.',
     affiliateDisclosureStrong: 'Affiliate-Hinweis:',
     curatedBodyDisclosure:
       'Bei qualifizierten Buchungen über unsere ausgehenden Partnerlinks erhalten wir ggf. eine Provision ohne Aufpreis für Sie.',
@@ -167,7 +167,7 @@ export const DE_UI: LocaleUi = {
     standardAdultTicket: 'Standardticket Erwachsene',
     perAdultUnit: '/ Erw.',
     selectTicketsBtn: 'Tickets wählen',
-    ticketOptionsHeading: 'Ticket-Optionen & Preise',
+    ticketOptionsHeading: 'Ticket-Optionen & Partnerlinks',
     whyBookHeading: 'Warum {attraction} Tickets ohne Anstehen buchen?',
     whyBookCityHeading: 'Warum {city} Tickets ohne Anstehen buchen?',
     whyBookPoints: [
@@ -333,13 +333,13 @@ export const DE_UI: LocaleUi = {
     step2Heading: 'SCHRITT 2 • TICKETART WÄHLEN',
     perAdultShort: '/ Erw.',
     numberOfAdultsHeading: 'Anzahl Erwachsene',
-    adultsSubtitle: 'Standardticket Erwachsene · {entryType} in {currency}',
+    adultsSubtitle: 'Standardticket Erwachsene · {entryType}',
     decreaseAdultsAria: 'Anzahl Erwachsene für {title} verringern',
     increaseAdultsAria: 'Anzahl Erwachsene für {title} erhöhen',
     adultSingular: 'Erwachsener',
     adultPlural: 'Erwachsene',
     orderSummaryHeading: 'Bestellübersicht',
-    lowestVerifiedPrice: 'Offizieller Partnertarif:',
+    lowestVerifiedPrice: 'Es gelten die günstigsten Live-Partnerpreise',
     ticketTypeLabel: 'Ticketart',
     visitDateAndEntryLabel: 'Besuchsdatum & Einlass',
     dateAndTimeLabel: 'Datum & Uhrzeit',
@@ -347,13 +347,13 @@ export const DE_UI: LocaleUi = {
     noSlotsLeftTodayShort: 'Heute keine Plätze frei',
     noAvailabilityShort: 'Keine Verfügbarkeit',
     adultsLabel: 'Erwachsene',
-    totalPriceLabel: 'Gesamtpreis',
-    chargedInPartnerCurrency: '{currency} · Abrechnung in Partnerwährung',
-    estimateInLabel: 'Schätzung in:',
-    convertCurrencyAria: 'Gesamtpreis für {title} umrechnen',
-    approxPrefix: 'Ca.',
+    totalPriceLabel: 'Gesamt',
+    chargedInPartnerCurrency: 'Es gelten die günstigsten Live-Partnerpreise',
+    estimateInLabel: '',
+    convertCurrencyAria: '',
+    approxPrefix: '',
     currencyDisclaimer:
-      'Richtpreis (EZB-Kurs) · Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
+      'Es gelten die günstigsten Live-Partnerpreise · Endgültige Bedingungen und Verfügbarkeit beim Partner bestätigt.',
     directPartnerCheckout: 'Direkter Partner-Checkout:',
     paymentMethods: {
       card: 'Karte',
@@ -365,9 +365,9 @@ export const DE_UI: LocaleUi = {
     selectTomorrowToBook: 'Morgen ({date}) wählen zum Buchen',
     selectNextDayToBook: 'Nächsten Tag wählen zum Buchen',
     continueToPayment: 'Weiter zum Offiziellen Partner-Checkout →',
-    priceFromLabel: 'Richtpreis ab',
+    priceFromLabel: 'Es gelten die günstigsten Live-Partnerpreise',
     finalPricePartnerNote:
-      'Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
+      'Es gelten die günstigsten Live-Partnerpreise direkt beim Partner-Checkout.',
     yourTicketHeading: 'IHR TICKET',
     yourTicketGuide:
       'Ihr ausgewähltes Ticket erscheint auf der Partnerseite GANZ OBEN – Datum & Personen sind bereits vorausgefüllt.',
@@ -443,15 +443,15 @@ export const DE_UI: LocaleUi = {
     items: [
       {
         question: 'Gelten diese Tickets für Standard-Erwachsene? Gibt es ermäßigte Tarife?',
-        answer: 'Alle online gezeigten Tarife sind verifizierte Standard-Erwachsenentickets mit Sofortbestätigung. Falls ein Museum ermäßigte Tickets für Studierende oder Menschen mit Behinderung anbietet, erfordern diese an der Kasse bzw. beim Einlass einen gültigen amtlichen Ausweis oder Studierenden-/Schwerbehindertenausweis.',
+        answer: 'Unsere Partnerlinks decken verifizierte Standard-Erwachsenentickets mit Sofortbestätigung ab. Falls ein Museum ermäßigte Tickets für Studierende oder Menschen mit Behinderung anbietet, erfordern diese an der Kasse bzw. beim Einlass einen gültigen amtlichen Ausweis oder Studierenden-/Schwerbehindertenausweis.',
       },
       {
         question: 'Erhalte ich meine Tickets sofort aufs Handy?',
         answer: 'Ja. Unmittelbar nach Abschluss Ihrer Buchung auf der geprüften Partnerseite erhalten Sie ein digitales QR-Ticket per E-Mail und auf dem Smartphone. In den meisten Museen wird dieses direkt am Einlass gescannt, ohne Papierausdruck.',
       },
       {
-        question: 'Warum zeigt BuySmartTickets bei jedem Erlebnis nur einen Preis?',
-        answer: 'Wir prüfen die Angebote autorisierter Ticketanbieter im Voraus und präsentieren Ihnen direkt den passenden offiziellen Partnertarif — ohne dass Sie durch unübersichtliche Doppellistings suchen müssen.',
+        question: 'Wie funktionieren Preise und Verfügbarkeit?',
+        answer: 'Es gelten die günstigsten Live-Partnerpreise direkt auf den Websites unserer autorisierten Ticketpartner, wo Sie Echtzeit-Verfügbarkeit und mobilen Soforteinlass prüfen können.',
       },
       {
         question: 'Wie wähle ich zwischen Schnelleinlass, Audioguide oder Führung?',
@@ -552,13 +552,13 @@ export const DE_UI: LocaleUi = {
       p3Or: 'oder',
       p3Essential: 'Nur notwendige',
       p3End:
-        'über die Cookie-Einstellungen im Footer wählen. Notwendige Cookies bewahren Datum, Währungsschätzung und Partnerzuordnung.',
+        'über die Cookie-Einstellungen im Footer wählen. Notwendige Cookies bewahren Sprache, Datum und Partnerzuordnung.',
     },
     terms: {
       heading: 'Nutzungsbedingungen, Preise & Stornierungen',
       p1Strong: '1. Preis- & Verfügbarkeitsgenauigkeit:',
       p1Body:
-        'Angezeigte Ticketpreise spiegeln indikative offizielle Partnertarife zum Zeitpunkt unserer jüngsten Aktualisierung wider. Endgültige Ticketpreise und Verfügbarkeiten, Zeitfenster und exakte Währungsumrechnungen werden dynamisch vom offiziellen Ticketanbieter beim Checkout vor der Zahlung festgelegt.',
+        'BuySmartTickets.com zeigt keine festen Ticketpreise auf dieser Website an. Es gelten die günstigsten Live-Partnerpreise; alle endgültigen Ticketpreise, Verfügbarkeiten und Zeitfenster werden dynamisch vom offiziellen Ticketanbieter beim Checkout vor der Zahlung festgelegt.',
       p2Strong: '2. Stornierungen & Erstattungen:',
       p2Body:
         'Stornofristen (z. B. kostenlose Stornierung bis 24 Stunden vorher) und Umbuchungsregeln werden vom jeweiligen Betreiber festgelegt und vor der Zahlung klar im Partner-Checkout angezeigt.',

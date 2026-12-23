@@ -14,11 +14,6 @@ import {
 import type { LocaleCode } from '../i18n/types';
 import type { AttractionCategory, AttractionInsiderTip, AttractionItem } from '../types';
 import {
-  type DisplayCurrency,
-  type ExchangeRates,
-  type PartnerCurrency,
-} from '../utils/currency';
-import {
   getAffiliatePartnerConfig,
   isAffiliatePartnerActive,
 } from '../config/affiliatePartners';
@@ -45,8 +40,6 @@ interface GuideCopy {
   passGuidedLabel: string;
   passGuidedCopy: string;
   insiderTipsHeading: string;
-  indicativeFromPrefix: string;
-  indicativeDisclaimer: string;
   primaryBadge: string;
   primaryCta: string;
   stickyCta: string;
@@ -100,9 +93,6 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Pair key entries with commentary or guided tours for deeper context.',
     insiderTipsHeading: 'Pocket Insider Tips',
-    indicativeFromPrefix: 'Indicative from',
-    indicativeDisclaimer:
-      "Indicative price (ECB rate) · Final rate confirmed on partner checkout by date, availability & option.",
     primaryBadge: 'Official Partner',
     primaryCta: 'View Live Rates & Availability →',
     stickyCta: 'Search Tickets →',
@@ -217,9 +207,6 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Συνδυάστε βασικές εισόδους με ξενάγηση για πιο ολοκληρωμένη εικόνα.',
     insiderTipsHeading: 'Χρήσιμα Tips για την Επίσκεψη',
-    indicativeFromPrefix: 'Ενδεικτικά από',
-    indicativeDisclaimer:
-      'Ενδεικτική τιμή (ισοτιμία ΕΚΤ) · Η τελική τιμή επιβεβαιώνεται στον συνεργάτη ανάλογα με ημερομηνία, διαθεσιμότητα & πακέτο.',
     primaryBadge: 'Επίσημος Συνεργάτης',
     primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
     stickyCta: 'Αναζήτηση Εισιτηρίων →',
@@ -334,9 +321,6 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Suma entradas clave con explicaciones guiadas para aprovechar mejor la visita.',
     insiderTipsHeading: 'Consejos de Bolsillo',
-    indicativeFromPrefix: 'Orientativo desde',
-    indicativeDisclaimer:
-      'Precio orientativo (tasa BCE) · Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
     primaryBadge: 'Socio Oficial',
     primaryCta: 'Ver Precios y Disponibilidad en Vivo →',
     stickyCta: 'Buscar Entradas →',
@@ -451,9 +435,6 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Kombiniere wichtige Eintritte mit einer Führung für mehr Tiefgang.',
     insiderTipsHeading: 'Praktische Insider-Tipps',
-    indicativeFromPrefix: 'Richtpreis ab',
-    indicativeDisclaimer:
-      'Richtpreis (EZB-Kurs) · Endpreis wird beim Partner je nach Datum, Verfügbarkeit & Option bestätigt.',
     primaryBadge: 'Offizieller Partner',
     primaryCta: 'Live-Preise & Verfügbarkeit prüfen →',
     stickyCta: 'Tickets suchen →',
@@ -568,9 +549,6 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Associez vos entrées principales à une visite commentée plus complète.',
     insiderTipsHeading: 'Astuces de Visite',
-    indicativeFromPrefix: 'Indicatif dès',
-    indicativeDisclaimer:
-      "Prix indicatif (taux BCE) · Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
     primaryBadge: 'Partenaire Officiel',
     primaryCta: 'Voir Tarifs & Disponibilités en Direct →',
     stickyCta: 'Rechercher des Billets →',
@@ -685,9 +663,6 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Abbina gli ingressi principali a un tour guidato per vivere di più.',
     insiderTipsHeading: 'Consigli Furbi',
-    indicativeFromPrefix: 'Indicativo da',
-    indicativeDisclaimer:
-      'Prezzo indicativo (tasso BCE) · Tariffa finale confermata dal partner in base a data, disponibilità e opzione.',
     primaryBadge: 'Partner Ufficiale',
     primaryCta: 'Verifica Prezzi e Disponibilità Live →',
     stickyCta: 'Cerca Biglietti →',
@@ -1046,14 +1021,6 @@ export function getGuideCopy(locale: LocaleCode): GuideCopy {
   return GUIDE_COPY[locale] ?? GUIDE_COPY.en;
 }
 
-export function getIndicativeFromPrefix(locale: LocaleCode): string {
-  return getGuideCopy(locale).indicativeFromPrefix;
-}
-
-export function getIndicativeDisclaimer(locale: LocaleCode): string {
-  return getGuideCopy(locale).indicativeDisclaimer;
-}
-
 export function getStickyLiveRatesCta(locale: LocaleCode): string {
   return getGuideCopy(locale).stickyCta;
 }
@@ -1223,23 +1190,14 @@ export const AttractionCardBanner: React.FC<{
   );
 };
 
-interface IndicativePriceDisplayProps {
-  priceAmount: number;
-  partnerCurrency: PartnerCurrency;
-  displayCurrency: DisplayCurrency;
-  exchangeRates: ExchangeRates;
-  locale: LocaleCode;
-  intlLocale: string;
-  variant?: 'card' | 'hero' | 'booking';
-}
-
-/**
- * Indicative prices are intentionally hidden because automated partner price
- * updates are disabled. Component signature is kept for safe backwards
- * compatibility.
- */
-export const IndicativePriceDisplay: React.FC<IndicativePriceDisplayProps> = () =>
-  null;
+const LOWEST_LIVE_PRICES_NOTE: Record<LocaleCode, string> = {
+  en: 'Lowest live partner prices apply',
+  el: 'Ισχύουν οι φθηνότερες τιμές των συνεργατών',
+  es: 'Se aplican los precios en vivo más bajos de los socios',
+  de: 'Es gelten die günstigsten Live-Partnerpreise',
+  fr: 'Les meilleurs tarifs partenaires en direct s’appliquent',
+  it: 'Si applicano i prezzi live più bassi dei partner',
+};
 
 interface SearchUiCopy {
   searchHeading: string;
@@ -1331,10 +1289,7 @@ interface AttractionBookingGuideProps {
   attraction: AttractionItem;
   locale: LocaleCode;
   intlLocale: string;
-  displayCurrency: DisplayCurrency;
-  partnerCurrency: PartnerCurrency;
-  exchangeRates: ExchangeRates;
-  startingPrice: number;
+  lowestPricesNote?: string;
   canonicalEnglishTitle: string;
   canonicalCityName: string;
   directProductUrl?: string;
@@ -1348,6 +1303,7 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
   cityId,
   attraction,
   locale,
+  lowestPricesNote,
   canonicalEnglishTitle,
   canonicalCityName,
   directProductUrl,
@@ -1544,14 +1500,19 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
 
       {/* Primary Affiliate Search Buttons */}
       <div className="mt-5 border-t border-slate-100 pt-5">
-        <div className="mb-3">
-          <h4 className="flex items-center gap-2 text-sm font-extrabold text-[#0B132B]">
-            <Search className="h-4 w-4 shrink-0 text-[#FF5A1F]" aria-hidden="true" />
-            <span>{searchCopy.searchHeading}</span>
-          </h4>
-          <p className="mt-1 text-xs leading-relaxed text-slate-600">
-            {searchCopy.searchSubtitle}
-          </p>
+        <div className="mb-3 flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h4 className="flex items-center gap-2 text-sm font-extrabold text-[#0B132B]">
+              <Search className="h-4 w-4 shrink-0 text-[#FF5A1F]" aria-hidden="true" />
+              <span>{searchCopy.searchHeading}</span>
+            </h4>
+            <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              {searchCopy.searchSubtitle}
+            </p>
+          </div>
+          <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
+            <span>{lowestPricesNote || LOWEST_LIVE_PRICES_NOTE[locale] || LOWEST_LIVE_PRICES_NOTE.en}</span>
+          </span>
         </div>
 
         {searchButtons.length === 0 ? (

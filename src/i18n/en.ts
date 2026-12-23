@@ -39,11 +39,11 @@ export const EN_UI: LocaleUi = {
     topWorldCities: '36 Top World Cities',
     includesAttractions:
       'Includes Every City’s Most Famous Attractions, Museums & Events',
-    lowestVerified: 'Official Partner Rates',
+    lowestVerified: 'Lowest live partner prices apply',
     headline:
       'Skip-the-Line Museum Tickets & Worldwide Attraction Passes with Instant Entry.',
     subheadline:
-      'Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at official partner rates.',
+      'Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options. Lowest live partner prices apply.',
     searchPlaceholder:
       'Search city or attraction (e.g. Rome, Paris, Colosseum, Acropolis)...',
     searchAriaLabel: 'Search destination city or attraction',
@@ -81,34 +81,34 @@ export const EN_UI: LocaleUi = {
     regionAll: 'All',
     regionEurope: 'Europe',
     regionGlobal: 'Global',
-    fromPricePrefix: 'Indicative from',
+    fromPricePrefix: 'Lowest live partner prices apply',
     seeTicketsCta: 'See Tickets & Availability',
     showLess: 'Show Less',
     showAllDestinations: 'Show All Destinations ({count})',
   },
   popular: {
-    trustPartnerTickets: 'Official Partner Tickets',
+    trustPartnerTickets: 'Lowest live partner prices apply',
     trustInstantMobile: 'Instant Mobile Delivery',
     trustFreeCancellation: 'Free Cancellation',
     kicker: 'Iconic Worldwide Landmarks · Priority Mobile Entry',
     heading: 'Most Popular Attractions',
     subheading:
       'Jump straight to skip-the-line tickets for the world’s most visited monuments and landmarks.',
-    fromPerAdult: 'Indicative from · per adult',
+    fromPerAdult: 'Lowest live partner prices apply',
     bookTickets: 'Book Tickets',
   },
   howItWorks: {
-    kicker: 'Your Choice, Official Rates',
+    kicker: 'Your Choice, Official Partners',
     heading: 'How BuySmartTickets Works for Travelers',
     step1Title: 'Pick Your City',
     step1Body:
       'Search or select any of our 36 top tourist cities worldwide to browse must-see landmarks, museums, tours, and passes.',
-    step2Title: 'Check Visit Tips & Indicative Starting Rates',
+    step2Title: 'Check Visit Tips & Ticket Options',
     step2Body:
-      'Compare Self-Guided vs. Live Guided visit times, read practical insider tips, and preview indicative starting prices in your currency via live ECB rates.',
-    step3Title: 'View Exact Live Rates & Book Instant QR Tickets',
+      'Compare Self-Guided vs. Live Guided visit times, read practical insider tips, and review entry formats before heading to our authorized partners.',
+    step3Title: 'Check Live Availability & Book Instant QR Tickets',
     step3Body:
-      'Check real-time official prices and availability directly on our authorized partner widget or checkout for instant mobile QR delivery.',
+      'Lowest live partner prices apply directly on our authorized partner sites for instant mobile QR delivery.',
   },
   footer: {
     affiliateDisclosureStrong: 'Affiliate Disclosure:',
@@ -121,7 +121,7 @@ export const EN_UI: LocaleUi = {
     respondWithin: '— We respond within 24 hours.',
     voucherNote:
       'For existing ticket modifications or cancellations, please contact the booking provider listed on your confirmation voucher.',
-    lowestPriceFirst: 'Official Partner Rates',
+    lowestPriceFirst: 'Lowest live partner prices apply',
     instantMobileEntry: 'Instant Mobile Entry',
     legalNavAriaLabel: 'Legal and compliance policies',
     legalDisclaimerLink: 'Legal Disclaimer',
@@ -149,13 +149,13 @@ export const EN_UI: LocaleUi = {
     heroHeading:
       '{city} Skip-the-Line Museum Tickets & Attraction Passes',
     bulletOptions: 'Choose Standard, Audio Guide, or Guided Tour',
-    bulletLowestPrice: 'Official partner rates with instant entry',
+    bulletLowestPrice: 'Lowest live partner prices apply',
     bulletInstantQr: 'Instant mobile QR tickets',
     availableTicketTypesIn: 'Available ticket types in {city}:',
     curatedHeading:
-      '{city} Ticket Options & Prices · Official Partner Rates',
+      '{city} Ticket Options · Official Partners',
     curatedBodyPrefix:
-      'Click any experience below to select your visit date, entry time, ticket option, and number of adults.',
+      'Click any experience below to compare visit options and check live availability with our authorized partners. Lowest live partner prices apply.',
     affiliateDisclosureStrong: 'Affiliate Disclosure:',
     curatedBodyDisclosure:
       'We may earn a commission from qualifying bookings made through our outgoing partner links at no extra cost to you.',
@@ -168,7 +168,7 @@ export const EN_UI: LocaleUi = {
     standardAdultTicket: 'Standard Adult Ticket',
     perAdultUnit: '/ adult',
     selectTicketsBtn: 'Select Tickets',
-    ticketOptionsHeading: 'Ticket Options & Prices',
+    ticketOptionsHeading: 'Ticket Options & Partner Links',
     whyBookHeading: 'Why Book Skip-the-Line {attraction} Tickets',
     whyBookCityHeading: 'Why Book {city} Skip-the-Line Tickets',
     whyBookPoints: [
@@ -258,13 +258,13 @@ export const EN_UI: LocaleUi = {
     step2Heading: 'STEP 2 • CHOOSE TICKET TYPE',
     perAdultShort: '/ adult',
     numberOfAdultsHeading: 'Number of Adults',
-    adultsSubtitle: 'Standard Adult Ticket · {entryType} in {currency}',
+    adultsSubtitle: 'Standard Adult Ticket · {entryType}',
     decreaseAdultsAria: 'Decrease adults for {title}',
     increaseAdultsAria: 'Increase adults for {title}',
     adultSingular: 'Adult',
     adultPlural: 'Adults',
     orderSummaryHeading: 'Order Summary',
-    lowestVerifiedPrice: 'Official Partner Rate:',
+    lowestVerifiedPrice: 'Lowest live partner prices apply',
     ticketTypeLabel: 'Ticket Type',
     visitDateAndEntryLabel: 'Visit Date & Entry',
     dateAndTimeLabel: 'Date & Time',
@@ -272,13 +272,13 @@ export const EN_UI: LocaleUi = {
     noSlotsLeftTodayShort: 'No slots left today',
     noAvailabilityShort: 'No availability',
     adultsLabel: 'Adults',
-    totalPriceLabel: 'Total Price',
-    chargedInPartnerCurrency: '{currency} · Charged in Partner Currency',
-    estimateInLabel: 'Estimate in:',
-    convertCurrencyAria: 'Convert total price currency for {title}',
-    approxPrefix: 'Approx.',
+    totalPriceLabel: 'Total',
+    chargedInPartnerCurrency: 'Lowest live partner prices apply',
+    estimateInLabel: '',
+    convertCurrencyAria: '',
+    approxPrefix: '',
     currencyDisclaimer:
-      'Indicative price (ECB rate) · Final rate confirmed on partner checkout by date, availability & option.',
+      'Lowest live partner prices apply · Final terms and availability confirmed on partner checkout.',
     directPartnerCheckout: 'Direct Partner Checkout:',
     paymentMethods: {
       card: 'Card',
@@ -290,9 +290,9 @@ export const EN_UI: LocaleUi = {
     selectTomorrowToBook: 'Select Tomorrow ({date}) to Book',
     selectNextDayToBook: 'Select Next Day to Book',
     continueToPayment: 'Continue to Official Partner Checkout →',
-    priceFromLabel: 'Indicative from',
+    priceFromLabel: 'Lowest live partner prices apply',
     finalPricePartnerNote:
-      'Final rate confirmed on partner checkout by date, availability & option.',
+      'Lowest live partner prices apply directly on partner checkout by date, availability & option.',
     yourTicketHeading: 'YOUR TICKET',
     yourTicketGuide:
       'Your selected ticket appears FIRST at the top of the partner page — with your date & guests already filled in.',
@@ -455,13 +455,13 @@ export const EN_UI: LocaleUi = {
       p3Or: 'or',
       p3Essential: 'Essential Only',
       p3End:
-        'at any time via Cookie Settings in the footer. Essential cookies preserve your selected date, currency estimate, and partner attribution.',
+        'at any time via Cookie Settings in the footer. Essential cookies preserve your selected language, date, and partner attribution.',
     },
     terms: {
       heading: 'Terms of Use, Pricing & Cancellations',
       p1Strong: '1. Price & Availability Accuracy:',
       p1Body:
-        'Displayed ticket prices reflect indicative official partner rates at the time of our latest update. Final ticket prices and availability, timed entry slots, and exact currency conversions are determined dynamically by the official ticket provider at checkout prior to payment.',
+        'BuySmartTickets.com does not display fixed ticket prices on this site. Lowest live partner prices apply, and all final ticket prices, availability, and timed entry slots are determined dynamically by the official ticket provider at checkout prior to payment.',
       p2Strong: '2. Cancellations & Refunds:',
       p2Body:
         'Cancellation windows (such as 24-hour free cancellation) and rescheduling rules are set by each attraction operator and displayed clearly before you pay on the partner checkout page.',

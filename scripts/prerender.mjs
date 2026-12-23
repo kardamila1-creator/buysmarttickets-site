@@ -213,14 +213,6 @@ async function waitForRouteDom(page, route) {
         if (!product || product.sku !== expectedAttractionId || product.url !== expectedCanonical) {
           return false;
         }
-        if (
-          !product.offers ||
-          !product.offers.validFrom ||
-          !product.offers.hasMerchantReturnPolicy ||
-          !product.offers.shippingDetails
-        ) {
-          return false;
-        }
       }
 
       const rootEl = document.querySelector('#root');

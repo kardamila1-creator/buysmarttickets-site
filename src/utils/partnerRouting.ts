@@ -30,8 +30,6 @@ export interface PartnerCheckoutParams {
   selectedDate?: string;
   /** Selected number of adult guests (>= 1). */
   guests?: number;
-  /** Active currency code (e.g. 'EUR', 'USD', 'GBP'). */
-  selectedCurrency?: string;
   /** Active locale code from i18n (e.g. 'en', 'el', 'es', 'de', 'fr', 'it', or any future locale). */
   language?: string;
   /** Optional explicit promo code (defaults to partner.defaultPromoCode if configured). */
@@ -49,7 +47,6 @@ const DEFAULT_PARAM_MAPPING: Required<PartnerParamMapping> = {
   date: 'date',
   dateTo: 'date_to',
   adults: 'adults',
-  currency: 'currency',
   language: 'lang',
   promoCode: 'promo',
 };
@@ -64,7 +61,6 @@ const SUPPORTED_LANGUAGE_MAP: Record<string, string> = {
 };
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
-const CURRENCY_CODE_PATTERN = /^[A-Z]{3}$/;
 const LOCALE_CODE_PATTERN = /^[a-z]{2}(?:-[a-zA-Z]{2,4})?$/;
 const GYG_CITY_ONLY_PATH_PATTERN = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?[a-z0-9-]+-l\d+$/i;
 const GYG_CATEGORY_PATH_PATTERN = /(?:^|\/)[a-z0-9-]+-tc\d+$/i;
@@ -80,11 +76,6 @@ function sanitizeGuests(value?: number): string {
   const rounded = Math.round(value);
   if (rounded < 1) return '';
   return String(Math.min(rounded, 50));
-}
-
-function sanitizeCurrency(value?: string): string {
-  const upper = value?.trim().toUpperCase() || '';
-  return CURRENCY_CODE_PATTERN.test(upper) ? upper : '';
 }
 
 function sanitizeLanguage(value?: string): string {
@@ -568,7 +559,6 @@ function buildGetYourGuideResilienceEntries(
   const { trackingParamKey, trackingId } = resolveGetYourGuideTracking(params);
   const safeDate = sanitizeDate(params.selectedDate);
   const safeGuests = sanitizeGuests(params.guests);
-  const safeCurrency = sanitizeCurrency(params.selectedCurrency);
   const safeLang = resolveGetYourGuideLanguage(params.language);
   const canonicalQuery = buildCanonicalAttractionCityQuery(
     params.canonicalEnglishTitle,
@@ -587,9 +577,6 @@ function buildGetYourGuideResilienceEntries(
   }
   if (safeGuests) {
     entries.push(['adults', safeGuests]);
-  }
-  if (safeCurrency) {
-    entries.push(['currency', safeCurrency]);
   }
   if (safeLang) {
     entries.push(['lc', safeLang]);
@@ -625,7 +612,6 @@ function resolveParamMapping(
     date: partner.paramMapping?.date || DEFAULT_PARAM_MAPPING.date,
     dateTo: partner.paramMapping?.dateTo,
     adults: partner.paramMapping?.adults || DEFAULT_PARAM_MAPPING.adults,
-    currency: partner.paramMapping?.currency || DEFAULT_PARAM_MAPPING.currency,
     language: partner.paramMapping?.language || DEFAULT_PARAM_MAPPING.language,
     promoCode:
       partner.paramMapping?.promoCode || DEFAULT_PARAM_MAPPING.promoCode,
@@ -668,11 +654,6 @@ function buildPartnerDirectEnrichmentEntries(
     entries.set(mapping.adults, safeGuests);
   }
 
-  const safeCurrency = sanitizeCurrency(params.selectedCurrency);
-  if (safeCurrency && mapping.currency) {
-    entries.set(mapping.currency, safeCurrency);
-  }
-
   const safeLang =
     partner.id === 'getyourguide'
       ? resolveGetYourGuideLanguage(params.language)
@@ -710,14 +691,14 @@ function applyPartnerCheckoutParams(
  *   - Non-generic external URLs (official museum sites, Tiqets, Klook, Rayna Tours,
  *     etc.) open directly as-is.
  *   - Valid full GetYourGuide product URLs receive dynamic tracking, date, adults,
- *     currency, and `lc` parameters while stripping any `et` or `q` search params.
+ *     and `lc` parameters while stripping any `et`, `q`, or currency params.
  *   - Broken/generic city or category URLs (e.g. bare `-l<id>` or `-tc<id>`) are
  *     rejected and self-heal into the targeted search fallback URL.
  *
  * Rule 2 (Direct relative GetYourGuide path): If `directProductUrl` starts with `/`
  * (and is not generic/category):
  *   - Builds `https://getyourguide.com${directProductUrl}` and attaches `partner_id`,
- *     `date_from`, `date_to`, `adults`, `currency`, and `lc` while stripping `et`/`q`.
+ *     `date_from`, `date_to`, `adults`, and `lc` while stripping `et`, `q`, or currency params.
  *
  * Rule 3 (Smart fallback): When `directProductUrl` is missing, cleared, or invalid,
  * never redirects to a random city or homepage — builds a targeted search URL for
@@ -743,6 +724,8 @@ export function buildPartnerCheckoutUrl(
     'utm_campaign',
     'utm_term',
     'utm_content',
+    'currency',
+    'curr',
   ];
 
   // Priority 0: If monitor marked ticket as unavailable across all active partners, do not produce a buy URL

@@ -21,7 +21,6 @@ import {
   Users,
   X,
 } from 'lucide-react';
-import { resolveBestBookingOption } from '../config/affiliatePartners';
 import { CITIES } from '../data/cities';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import {
@@ -43,31 +42,12 @@ import type {
 import { recordFunnelEvent } from '../utils/analytics';
 import { trackGa4AffiliateCheckoutClick } from '../utils/ga4';
 import {
-  CURRENCY_OPTIONS,
-  type DisplayCurrency,
-  type ExchangeRates,
-  fetchDailyExchangeRates,
-  formatApproxConverted,
-  formatDisplayPrice,
-  formatPartnerAmount,
-  getCachedOrDefaultExchangeRates,
   getPartnerCurrency,
-  readSavedDisplayCurrency,
   toEurForAnalytics,
-  writeSavedDisplayCurrency,
 } from '../utils/currency';
 import {
-  buildGetYourGuideFallbackUrl,
-  buildPartnerCheckoutUrl,
-  isGenericCityOrHomepageUrl,
-} from '../utils/partnerRouting';
-import {
   evaluateOffers,
-  getAttractionLowestOffer,
   getAttractionOptions,
-  getCityLowestStartingPrice,
-  getPublicRoutingConfig,
-  isSearchFallbackUrl,
 } from '../utils/routing';
 import {
   buildAttractionFaqItems,
@@ -102,9 +82,6 @@ interface CityDetailViewProps {
   rawAttractionsById?: Record<string, { title: string; subtitle: string }>;
   selectedDate: string;
   focusAttractionId?: string | null;
-  displayCurrency?: DisplayCurrency;
-  exchangeRates?: ExchangeRates;
-  onChangeDisplayCurrency?: (currency: DisplayCurrency) => void;
   onBack: () => void;
   onSelectCity?: (cityId: string) => void;
   onAttractionChange?: (attractionId: string | null) => void;
@@ -347,9 +324,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   rawAttractionsById,
   selectedDate,
   focusAttractionId,
-  displayCurrency: controlledDisplayCurrency,
-  exchangeRates: controlledExchangeRates,
-  onChangeDisplayCurrency,
   onBack,
   onSelectCity,
   onAttractionChange,
@@ -375,7 +349,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   const [redirectPending, setRedirectPending] = useState<{
     partnerName: string;
     url: string;
-    price: string;
     secondsLeft: number;
     ready: boolean;
   } | null>(null);
@@ -383,33 +356,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
   const [now, setNow] = useState<Date>(() => new Date());
 
   const partnerCurrency = getPartnerCurrency(city.region);
-  const [localDisplayCurrency, setLocalDisplayCurrency] =
-    useState<DisplayCurrency>(() => readSavedDisplayCurrency('EUR'));
-  const [localExchangeRates, setLocalExchangeRates] = useState<ExchangeRates>(
-    () => getCachedOrDefaultExchangeRates()
-  );
-
-  const displayCurrency = controlledDisplayCurrency ?? localDisplayCurrency;
-  const exchangeRates = controlledExchangeRates ?? localExchangeRates;
-
-  const handleDisplayCurrencyChange = (nextCurrency: DisplayCurrency) => {
-    setLocalDisplayCurrency(nextCurrency);
-    writeSavedDisplayCurrency(nextCurrency);
-    onChangeDisplayCurrency?.(nextCurrency);
-  };
-
-  useEffect(() => {
-    if (controlledExchangeRates) return;
-    let active = true;
-    fetchDailyExchangeRates().then((nextRates) => {
-      if (active) {
-        setLocalExchangeRates(nextRates);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [controlledExchangeRates]);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
@@ -598,23 +544,13 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     });
   };
 
-  const cityStartingPrice = useMemo(
-    () => getCityLowestStartingPrice(city, partnerCurrency),
-    [city, partnerCurrency]
-  );
-
   const cityFaqItems = useMemo(
     () =>
       buildCityFaqItems({
         locale,
         city,
-        formattedStartingPrice: formatPartnerAmount(
-          cityStartingPrice,
-          partnerCurrency,
-          Number.isInteger(cityStartingPrice) ? 0 : 2
-        ),
       }),
-    [locale, city, cityStartingPrice, partnerCurrency]
+    [locale, city]
   );
 
   const otherPopularCities = useMemo(() => {
@@ -697,84 +633,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       locale,
       canonicalEnglishTitle,
       canonicalCityName,
-      displayCurrency,
       canonicalOptionLabel
     );
     const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (!winner) return null;
 
-    const resolvedModalBooking = resolveBestBookingOption(
-      evaluated.map((item) => ({
-        partnerId: item.partner.id,
-        price: item.offer.priceEur,
-        url: item.affiliateDeepLink,
-      })),
-      canonicalEnglishTitle,
-      canonicalCityName
-    );
-
-    const lowestAdultEval = getAttractionLowestOffer(
-      city,
-      attraction,
-      partnerCurrency,
-      locale
-    );
-    const startingPerAdult = lowestAdultEval?.offer.priceEur ?? winner.offer.priceEur;
-    const formattedStartingPrice = formatDisplayPrice(
-      startingPerAdult,
-      partnerCurrency,
-      displayCurrency,
-      exchangeRates,
-      intlLocale,
-      displayCurrency === partnerCurrency && Number.isInteger(startingPerAdult)
-        ? 0
-        : undefined
-    );
     const hasDubaiRaynaPromo = hasRaynaDubaiPromo(city.id, attraction);
-    const isUnavailableAttraction = attraction.urlStatus === 'unavailable';
-    const isExclusiveRaynaDubai =
-      city.id === 'dubai' &&
-      attraction.offers.length > 0 &&
-      attraction.offers.every((offer) => offer.partnerId === 'raynatours');
-    const replacedAwayFromGyg = Boolean(
-      attraction.preferredPartnerId &&
-        attraction.preferredPartnerId !== 'getyourguide' &&
-        attraction.offers.some(
-          (o) =>
-            o.partnerId === 'getyourguide' &&
-            (o.urlStatus === 'expired' || o.urlStatus === 'unavailable')
-        )
-    );
-    const showGetYourGuideWidget =
-      !isExclusiveRaynaDubai &&
-      !isUnavailableAttraction &&
-      attraction.widgetStatus !== 'broken' &&
-      !replacedAwayFromGyg;
-
-    const totalNumeric = Number(
-      (winner.offer.priceEur * cardGuestCount).toFixed(2)
-    );
-    const formattedTotalPrice = formatPartnerAmount(
-      totalNumeric,
-      partnerCurrency
-    );
-    const priceFromLabel =
-      ui.modal.priceFromLabel || EN_UI.modal.priceFromLabel || 'From';
-    const finalPricePartnerNote =
-      ui.modal.finalPricePartnerNote ||
-      EN_UI.modal.finalPricePartnerNote ||
-      'Final price is confirmed on the official partner checkout based on your selected date & availability.';
-    const hasDiscount = Boolean(
-      winner.offer.originalPriceEur &&
-        winner.offer.originalPriceEur > winner.offer.priceEur
-    );
-    const originalTotal =
-      hasDiscount && winner.offer.originalPriceEur
-        ? formatPartnerAmount(
-            winner.offer.originalPriceEur * cardGuestCount,
-            partnerCurrency
-          )
-        : null;
     const supportsConcessionNotice =
       attraction.category === 'Skip-the-Line' ||
       attraction.category === 'Museums';
@@ -801,7 +665,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       locale,
       city,
       attraction,
-      formattedStartingPrice,
     });
     const relatedAttractions = [
       ...city.attractions.filter(
@@ -934,6 +797,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={ui.modal.trustFreeCancellation} />
                   </span>
+                  <span className="flex items-center gap-1.5 text-amber-200">
+                    <ShieldCheck className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
+                    <SafeParenText text={ui.hero.lowestVerified} />
+                  </span>
                 </div>
               </div>
 
@@ -964,13 +831,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           aria-labelledby="attraction-ticket-options-heading"
           className="mx-auto max-w-7xl scroll-mt-32 px-4 py-6 sm:px-6 lg:px-8 lg:py-9"
         >
-          <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
-            <h2
-              id="attraction-ticket-options-heading"
-              className="font-display text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl lg:text-3xl"
-            >
-              <SafeParenText text={ui.cityDetail.ticketOptionsHeading} />
-            </h2>
+          <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between">
+            <div>
+              <h2
+                id="attraction-ticket-options-heading"
+                className="font-display text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl lg:text-3xl"
+              >
+                <SafeParenText text={ui.cityDetail.ticketOptionsHeading} />
+              </h2>
+              <p className="mt-1 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 sm:text-sm">
+                <ShieldCheck className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <span>{ui.hero.lowestVerified}</span>
+              </p>
+            </div>
             {supportsConcessionNotice && (
               <p className="flex items-start gap-1.5 text-xs leading-relaxed text-slate-500 max-w-2xl">
                 <Info className="mt-0.5 h-3.5 w-3.5 text-amber-600 shrink-0" aria-hidden="true" />
@@ -986,10 +859,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             attraction={attraction}
             locale={locale}
             intlLocale={intlLocale}
-            displayCurrency={displayCurrency}
-            partnerCurrency={partnerCurrency}
-            exchangeRates={exchangeRates}
-            startingPrice={startingPerAdult}
+            lowestPricesNote={ui.hero.lowestVerified}
             canonicalEnglishTitle={canonicalEnglishTitle}
             canonicalCityName={canonicalCityName}
             directProductUrl={
@@ -1141,13 +1011,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedAttractions.map((rel) => {
-                const relLowest = getAttractionLowestOffer(
-                  city,
-                  rel,
-                  partnerCurrency,
-                  locale
-                );
-                const relPrice = relLowest?.offer.priceEur ?? 0;
                 const relHref = buildLocalizedPath(locale, city.id, rel.id);
                 return (
                   <a
@@ -1175,7 +1038,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                         <SafeParenText text={rel.description} />
                       </p>
                     </div>
-                    <div className="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                      <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
+                        {ui.hero.lowestVerified}
+                      </span>
                       <span className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B]">
                         <span>
                           <SafeParenText text={ui.cityDetail.selectTicketsBtn} />
@@ -1286,7 +1152,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           aria-label={ui.popular.bookTickets}
           className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
         >
-          <div className="mx-auto flex w-full max-w-7xl items-center justify-center gap-3 overflow-visible">
+          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-1.5 overflow-visible sm:flex-row sm:justify-between sm:gap-3">
+            <span className="text-center text-[11px] font-bold text-emerald-700 leading-tight sm:text-left sm:text-xs">
+              {ui.hero.lowestVerified}
+            </span>
             <button
               type="button"
               onClick={() => {
@@ -1294,7 +1163,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   .getElementById('ticket-options')
                   ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }}
-              className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:w-auto"
+              className="inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:w-auto"
             >
               <span>{getStickyLiveRatesCta(locale)}</span>
             </button>
@@ -1523,23 +1392,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         ) : (
           <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {filteredAttractions.map((attraction) => {
-              const lowestEval = getAttractionLowestOffer(
-                city,
-                attraction,
-                partnerCurrency,
-                locale
-              );
-              const canonicalCardCityName =
-                CITIES.find((c) => c.id === city.id)?.name || city.name;
-              const canonicalCardTitle =
-                rawAttractionsById?.[attraction.id]?.title || attraction.title;
-              const resolvedCardOption = resolveBestBookingOption(
-                attraction.offers,
-                canonicalCardTitle,
-                canonicalCardCityName
-              );
-              const adultPrice =
-                lowestEval?.offer.priceEur ?? resolvedCardOption?.price ?? 0;
               const isFlexible = attraction.entryMode === 'flexible';
               const attractionHref = buildLocalizedPath(
                 locale,
@@ -1616,15 +1468,18 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       )}
                     </div>
 
-                    {/* Card Footer: Action CTA (indicative prices hidden) */}
-                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-4 sm:flex-row sm:items-center sm:justify-end">
+                    {/* Card Footer: Lowest partner prices note + Action CTA (no prices displayed) */}
+                    <div className="mt-4 flex flex-col items-stretch gap-2.5 border-t border-slate-100 pt-4">
+                      <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
+                        {ui.hero.lowestVerified}
+                      </span>
                       <a
                         href={attractionHref}
                         onClick={(e) => {
                           e.preventDefault();
                           openAttractionModal(attraction.id);
                         }}
-                        className="inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-normal wrap-break-word sm:w-auto"
+                        className="inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#0F2B6B] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-xs transition-colors hover:bg-[#0066FF] whitespace-normal wrap-break-word"
                       >
                         <span>
                           <SafeParenText text={ui.cityDetail.selectTicketsBtn} />

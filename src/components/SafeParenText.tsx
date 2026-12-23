@@ -5,8 +5,8 @@ const MAX_NOWRAP_PAREN_LEN = 28;
 
 /**
  * Renders text with standard word-boundary wrapping while keeping parenthetical
- * qualifiers, counts, prices, and short tokens (e.g., "(Adult)", "(Skip-the-Line)",
- * "(€29)", "(36)", "(24h)") intact on a single line so "(" and ")" never split
+ * qualifiers, counts, and short tokens (e.g., "(Adult)", "(Skip-the-Line)",
+ * "(36)", "(24h)") intact on a single line so "(" and ")" never split
  * across line wraps on narrow mobile screens.
  */
 export function formatSafeParens(text: string): React.ReactNode {

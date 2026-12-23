@@ -38,11 +38,11 @@ export const FR_UI: LocaleUi = {
     topWorldCities: '36 Destinations Phares',
     includesAttractions:
       'Inclut les musées, monuments et événements incontournables de chaque ville',
-    lowestVerified: 'Tarifs Partenaires Officiels',
+    lowestVerified: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     headline:
       'Billets Coupe-File Musées & Pass Attractions Mondiaux avec Entrée Immédiate.',
     subheadline:
-      'Choisissez d’abord votre ville de destination. Parcourez notre sélection rigoureuse de billets coupe-file pour musées, monuments phares, spectacles et pass urbains — en Accès Rapide, Audioguide ou Visite Guidée aux tarifs partenaires officiels.',
+      'Choisissez d’abord votre ville de destination. Parcourez notre sélection rigoureuse de billets coupe-file pour musées, monuments phares, spectacles et pass urbains — en Accès Rapide, Audioguide ou Visite Guidée. Les meilleurs tarifs partenaires en direct s’appliquent.',
     searchPlaceholder:
       'Rechercher une ville ou un site (ex. Rome, Paris, Colisée, Acropole)...',
     searchAriaLabel: 'Rechercher une ville ou une attraction',
@@ -80,34 +80,34 @@ export const FR_UI: LocaleUi = {
     regionAll: 'Toutes',
     regionEurope: 'Europe',
     regionGlobal: 'Monde',
-    fromPricePrefix: 'Indicatif dès',
+    fromPricePrefix: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     seeTicketsCta: 'Voir Billets & Disponibilités',
     showLess: 'Afficher moins',
     showAllDestinations: 'Voir toutes les destinations ({count})',
   },
   popular: {
-    trustPartnerTickets: 'Billets Partenaires Officiels',
+    trustPartnerTickets: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     trustInstantMobile: 'Envoi Mobile Instantané',
     trustFreeCancellation: 'Annulation Gratuite',
     kicker: 'Sites Emblématiques Mondiaux · Entrée Mobile Prioritaire',
     heading: 'Attractions les Plus Populaires',
     subheading:
       'Accédez directement aux billets coupe-file pour les monuments et sites les plus visités au monde.',
-    fromPerAdult: 'Indicatif dès · par adulte',
+    fromPerAdult: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     bookTickets: 'Réserver',
   },
   howItWorks: {
-    kicker: 'Votre Choix, Tarifs Officiels',
+    kicker: 'Votre Choix, Partenaires Officiels',
     heading: 'Comment BuySmartTickets Fonctionne pour les Voyageurs',
     step1Title: 'Choisissez Votre Ville',
     step1Body:
       'Recherchez ou sélectionnez l’une de nos 36 grandes villes touristiques pour découvrir monuments, musées, visites et pass.',
-    step2Title: 'Consultez Conseils & Tarifs Indicatifs',
+    step2Title: 'Consultez Conseils & Options de Billet',
     step2Body:
-      'Comparez visite libre ou guidée, lisez nos astuces pratiques et estimez les tarifs indicatifs dans votre devise grâce aux taux BCE en direct.',
-    step3Title: 'Voir les Tarifs Live & Réserver en QR',
+      'Comparez visite libre ou guidée, lisez nos astuces pratiques et consultez les formats d’entrée avant de rejoindre nos partenaires agréés.',
+    step3Title: 'Vérifier les Disponibilités & Réserver en QR',
     step3Body:
-      'Vérifiez les prix et disponibilités officiels en temps réel chez notre partenaire agréé pour recevoir vos billets QR immédiatement.',
+      'Les meilleurs tarifs partenaires en direct s’appliquent directement chez notre partenaire agréé pour recevoir vos billets QR immédiatement.',
   },
   footer: {
     affiliateDisclosureStrong: 'Transparence d’affiliation :',
@@ -120,7 +120,7 @@ export const FR_UI: LocaleUi = {
     respondWithin: '— Réponse sous 24 heures.',
     voucherNote:
       'Pour modifier ou annuler un billet existant, veuillez contacter le prestataire indiqué sur votre bon de confirmation.',
-    lowestPriceFirst: 'Tarifs Partenaires Officiels',
+    lowestPriceFirst: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     instantMobileEntry: 'Entrée Mobile Immédiate',
     legalNavAriaLabel: 'Politiques légales et conformité',
     legalDisclaimerLink: 'Mentions Légales',
@@ -148,13 +148,13 @@ export const FR_UI: LocaleUi = {
     heroHeading:
       '{city} Billets Coupe-File Musées & Pass Attractions',
     bulletOptions: 'Choisissez Standard, Audioguide ou Visite Guidée',
-    bulletLowestPrice: 'Tarifs partenaires officiels avec entrée immédiate',
+    bulletLowestPrice: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     bulletInstantQr: 'Billets QR mobiles instantanés',
     availableTicketTypesIn: 'Types de billets disponibles à {city} :',
     curatedHeading:
-      '{city} : Formules de Billets & Tarifs Officiels',
+      '{city} : Formules de Billets · Partenaires Officiels',
     curatedBodyPrefix:
-      'Cliquez sur une expérience ci-dessous pour choisir votre date, créneau horaire, formule et nombre d’adultes.',
+      'Cliquez sur une expérience ci-dessous pour comparer les options de visite et vérifier les disponibilités en direct. Les meilleurs tarifs partenaires en direct s’appliquent.',
     affiliateDisclosureStrong: 'Transparence d’affiliation :',
     curatedBodyDisclosure:
       'Nous pouvons percevoir une commission sur les réservations effectuées via nos liens partenaires sans coût supplémentaire.',
@@ -167,7 +167,7 @@ export const FR_UI: LocaleUi = {
     standardAdultTicket: 'Billet Adulte Standard',
     perAdultUnit: '/ adulte',
     selectTicketsBtn: 'Choisir Billets',
-    ticketOptionsHeading: 'Options de Billets & Tarifs',
+    ticketOptionsHeading: 'Options de Billets & Partenaires',
     whyBookHeading: 'Pourquoi réserver vos billets {attraction} coupe-file',
     whyBookCityHeading: 'Pourquoi réserver vos billets coupe-file à {city}',
     whyBookPoints: [
@@ -333,13 +333,13 @@ export const FR_UI: LocaleUi = {
     step2Heading: 'ÉTAPE 2 • CHOISIR LE TYPE DE BILLET',
     perAdultShort: '/ adulte',
     numberOfAdultsHeading: 'Nombre d’Adultes',
-    adultsSubtitle: 'Billet Adulte Standard · {entryType} en {currency}',
+    adultsSubtitle: 'Billet Adulte Standard · {entryType}',
     decreaseAdultsAria: 'Diminuer le nombre d’adultes pour {title}',
     increaseAdultsAria: 'Augmenter le nombre d’adultes pour {title}',
     adultSingular: 'Adulte',
     adultPlural: 'Adultes',
     orderSummaryHeading: 'Récapitulatif',
-    lowestVerifiedPrice: 'Tarif Partenaire Officiel :',
+    lowestVerifiedPrice: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     ticketTypeLabel: 'Type de billet',
     visitDateAndEntryLabel: 'Date & Entrée',
     dateAndTimeLabel: 'Date & Heure',
@@ -347,13 +347,13 @@ export const FR_UI: LocaleUi = {
     noSlotsLeftTodayShort: 'Plus de créneaux ce jour',
     noAvailabilityShort: 'Complet',
     adultsLabel: 'Adultes',
-    totalPriceLabel: 'Prix Total',
-    chargedInPartnerCurrency: '{currency} · Facturé dans la devise du partenaire',
-    estimateInLabel: 'Estimation en :',
-    convertCurrencyAria: 'Convertir le total pour {title}',
-    approxPrefix: 'Env.',
+    totalPriceLabel: 'Total',
+    chargedInPartnerCurrency: 'Les meilleurs tarifs partenaires en direct s’appliquent',
+    estimateInLabel: '',
+    convertCurrencyAria: '',
+    approxPrefix: '',
     currencyDisclaimer:
-      "Prix indicatif (taux BCE) · Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
+      'Les meilleurs tarifs partenaires en direct s’appliquent · Conditions finales et disponibilités confirmées chez le partenaire.',
     directPartnerCheckout: 'Paiement Partenaire Direct :',
     paymentMethods: {
       card: 'Carte',
@@ -365,9 +365,9 @@ export const FR_UI: LocaleUi = {
     selectTomorrowToBook: 'Choisir demain ({date}) pour réserver',
     selectNextDayToBook: 'Choisir le jour suivant pour réserver',
     continueToPayment: 'Continuer vers le Paiement Partenaire Officiel →',
-    priceFromLabel: 'Indicatif dès',
+    priceFromLabel: 'Les meilleurs tarifs partenaires en direct s’appliquent',
     finalPricePartnerNote:
-      "Tarif final confirmé chez le partenaire selon la date, la disponibilité et l'option.",
+      'Les meilleurs tarifs partenaires en direct s’appliquent directement chez le partenaire.',
     yourTicketHeading: 'VOTRE BILLET',
     yourTicketGuide:
       'Votre billet sélectionné apparaît EN PREMIER en haut de la page partenaire — avec date et participants déjà remplis.',
@@ -443,15 +443,15 @@ export const FR_UI: LocaleUi = {
     items: [
       {
         question: 'Ces billets sont-ils des tarifs adultes standard ? Proposez-vous des tarifs réduits ?',
-        answer: 'Tous les tarifs affichés en ligne concernent des billets Adulte Standard vérifiés avec confirmation immédiate. Lorsqu’un monument propose des réductions étudiants ou personnes en situation de handicap, une pièce d’identité officielle ou carte dédiée est demandée au guichet d’entrée.',
+        answer: 'Nos liens partenaires couvrent des billets Adulte Standard vérifiés avec confirmation immédiate. Lorsqu’un monument propose des réductions étudiants ou personnes en situation de handicap, une pièce d’identité officielle ou carte dédiée est demandée au guichet d’entrée.',
       },
       {
         question: 'Vais-je recevoir mes billets immédiatement sur mon téléphone ?',
         answer: 'Oui. Dès votre réservation finalisée sur la page officielle du partenaire, vous recevez un billet QR numérique par e-mail et sur mobile. La majorité des sites le scannent directement à l’entrée sans impression papier.',
       },
       {
-        question: 'Pourquoi BuySmartTickets affiche-t-il une seule option par expérience ?',
-        answer: 'Nous évaluons en amont les partenaires agréés afin de vous présenter des tarifs partenaires officiels vérifiés avec entrée mobile immédiate, vous évitant d’analyser des dizaines d’offres en double.',
+        question: 'Comment fonctionnent les tarifs et les disponibilités ?',
+        answer: 'Les meilleurs tarifs partenaires en direct s’appliquent directement sur les sites de nos partenaires agréés, où vous vérifiez la disponibilité en temps réel et l’entrée mobile instantanée.',
       },
       {
         question: 'Comment choisir entre Coupe-File, Audioguide ou Visite Guidée ?',
@@ -552,13 +552,13 @@ export const FR_UI: LocaleUi = {
       p3Or: 'ou',
       p3Essential: 'Essentiels Uniquement',
       p3End:
-        'via Paramètres des Cookies en bas de page. Les cookies essentiels préservent votre date, l’estimation en devise et l’attribution partenaire.',
+        'via Paramètres des Cookies en bas de page. Les cookies essentiels préservent votre langue, votre date et l’attribution partenaire.',
     },
     terms: {
       heading: 'Conditions d’Utilisation, Tarifs & Annulations',
       p1Strong: '1. Exactitude des Prix & Disponibilités :',
       p1Body:
-        'Les tarifs affichés reflètent des tarifs partenaires officiels indicatifs au moment de notre dernière mise à jour. Les prix finaux des billets, la disponibilité, les créneaux exacts et le taux de change définitif sont déterminés dynamiquement par le fournisseur officiel lors du paiement.',
+        'BuySmartTickets.com n’affiche pas de prix fixes sur ce site. Les meilleurs tarifs partenaires en direct s’appliquent et tous les prix finaux, disponibilités et créneaux exacts sont déterminés dynamiquement par le fournisseur officiel lors du paiement.',
       p2Strong: '2. Annulations & Remboursements :',
       p2Body:
         'Les délais d’annulation (ex. annulation gratuite sous 24h) et conditions de modification sont fixés par chaque opérateur et affichés clairement avant règlement.',

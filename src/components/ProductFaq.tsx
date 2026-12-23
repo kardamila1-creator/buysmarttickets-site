@@ -10,7 +10,7 @@ export const faqData: FaqItem[] = [
   {
     question: 'Are these standard adult tickets? Are reduced concessions offered?',
     answer:
-      'All online prices cover verified Standard Adult Tickets with instant confirmation. Where a museum or monument offers reduced student or disability concessions, valid photo ID or an official concession card is required at the venue entrance.',
+      'Our partner links cover verified Standard Adult Tickets with instant confirmation. Where a museum or monument offers reduced student or disability concessions, valid photo ID or an official concession card is required at the venue entrance.',
   },
   {
     question: 'Will I receive my tickets immediately on my smartphone?',
@@ -18,9 +18,9 @@ export const faqData: FaqItem[] = [
       'Yes. Immediately after completing your booking on the official partner checkout, your digital QR ticket is sent to your email and phone so you can scan directly at the entrance without printing.',
   },
   {
-    question: 'Why does BuySmartTickets show one curated rate per experience?',
+    question: 'How do pricing and availability work?',
     answer:
-      'We vet authorized ticketing partners in advance to display verified official partner rates with instant mobile entry, saving you from sifting through duplicate third-party listings.',
+      'Lowest live partner prices apply directly on our authorized ticketing partners’ sites, where you can check real-time availability and instant mobile entry options.',
   },
   {
     question: 'How do I choose between Skip-the-Line, Audio Guide, or Guided Tour?',

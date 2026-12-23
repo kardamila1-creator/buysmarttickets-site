@@ -38,11 +38,11 @@ export const ES_UI: LocaleUi = {
     topWorldCities: '36 Grandes Ciudades del Mundo',
     includesAttractions:
       'Incluye los Monumentos, Museos y Eventos Más Famosos de Cada Ciudad',
-    lowestVerified: 'Tarifas Oficiales de Socios',
+    lowestVerified: 'Se aplican los precios en vivo más bajos de los socios',
     headline:
       'Entradas Sin Colas a Museos y Pases Turísticos Mundiales con Entrada Instantánea.',
     subheadline:
-      'Elige primero tu ciudad de destino. Explora nuestra selección curada de entradas sin colas para museos, grandes monumentos, eventos y pases urbanos — con Acceso Rápido, Audioguía o Visita Guiada con tarifas oficiales de socios.',
+      'Elige primero tu ciudad de destino. Explora nuestra selección curada de entradas sin colas para museos, grandes monumentos, eventos y pases urbanos — con Acceso Rápido, Audioguía o Visita Guiada. Se aplican los precios en vivo más bajos de los socios.',
     searchPlaceholder:
       'Busca ciudad o atracción (ej. Roma, París, Coliseo, Acrópolis)...',
     searchAriaLabel: 'Buscar ciudad de destino o atracción',
@@ -80,34 +80,34 @@ export const ES_UI: LocaleUi = {
     regionAll: 'Todas',
     regionEurope: 'Europa',
     regionGlobal: 'Mundial',
-    fromPricePrefix: 'Orientativo desde',
+    fromPricePrefix: 'Se aplican los precios en vivo más bajos de los socios',
     seeTicketsCta: 'Ver Entradas y Disponibilidad',
     showLess: 'Mostrar Menos',
     showAllDestinations: 'Ver Todos los Destinos ({count})',
   },
   popular: {
-    trustPartnerTickets: 'Entradas de Socios Oficiales',
+    trustPartnerTickets: 'Se aplican los precios en vivo más bajos de los socios',
     trustInstantMobile: 'Entrega Móvil Instantánea',
     trustFreeCancellation: 'Cancelación Gratuita',
     kicker: 'Monumentos Icónicos Mundiales · Acceso Móvil Prioritario',
     heading: 'Atracciones Más Populares',
     subheading:
       'Accede directamente a entradas sin colas para los monumentos y museos más visitados del mundo.',
-    fromPerAdult: 'Orientativo desde · por adulto',
+    fromPerAdult: 'Se aplican los precios en vivo más bajos de los socios',
     bookTickets: 'Reservar Entradas',
   },
   howItWorks: {
-    kicker: 'Tu Elección, Tarifas Oficiales',
+    kicker: 'Tu Elección, Socios Oficiales',
     heading: 'Cómo Funciona BuySmartTickets para Viajeros',
     step1Title: 'Elige tu Ciudad',
     step1Body:
       'Busca o selecciona cualquiera de nuestras 36 ciudades mundiales para explorar sus monumentos, museos, tours y pases.',
-    step2Title: 'Consulta Consejos y Precios Orientativos',
+    step2Title: 'Consulta Consejos y Opciones de Entrada',
     step2Body:
-      'Compara visita libre o guiada, lee consejos prácticos y consulta precios iniciales orientativos en tu moneda con tipos BCE en vivo.',
-    step3Title: 'Mira Precios en Vivo y Reserva con QR Instantáneo',
+      'Compara visita libre o guiada, lee consejos prácticos y revisa el formato de acceso antes de ir a nuestros socios autorizados.',
+    step3Title: 'Consulta Disponibilidad y Reserva con QR Instantáneo',
     step3Body:
-      'Comprueba los precios y la disponibilidad oficiales en directo en nuestro socio autorizado para recibir tu QR móvil al instante.',
+      'Se aplican los precios en vivo más bajos de los socios directamente en el sitio del socio autorizado para recibir tu QR móvil al instante.',
   },
   footer: {
     affiliateDisclosureStrong: 'Divulgación de Afiliados:',
@@ -120,7 +120,7 @@ export const ES_UI: LocaleUi = {
     respondWithin: '— Respondemos en menos de 24 horas.',
     voucherNote:
       'Para modificaciones o cancelaciones de entradas existentes, contacta con el proveedor indicado en tu bono de confirmación.',
-    lowestPriceFirst: 'Tarifas Oficiales de Socios',
+    lowestPriceFirst: 'Se aplican los precios en vivo más bajos de los socios',
     instantMobileEntry: 'Entrada Móvil Instantánea',
     legalNavAriaLabel: 'Políticas legales y cumplimiento',
     legalDisclaimerLink: 'Aviso Legal',
@@ -148,13 +148,13 @@ export const ES_UI: LocaleUi = {
     heroHeading:
       '{city}: Entradas Sin Colas a Museos y Pases Turísticos',
     bulletOptions: 'Elige Estándar, Audioguía o Visita Guiada',
-    bulletLowestPrice: 'Tarifas oficiales de socios con entrada instantánea',
+    bulletLowestPrice: 'Se aplican los precios en vivo más bajos de los socios',
     bulletInstantQr: 'Entradas QR móviles al instante',
     availableTicketTypesIn: 'Tipos de entrada disponibles en {city}:',
     curatedHeading:
-      '{city}: Opciones de Entradas y Precios Oficiales',
+      '{city}: Opciones de Entradas · Socios Oficiales',
     curatedBodyPrefix:
-      'Haz clic en cualquier experiencia abajo para elegir fecha, hora de entrada, opción de billete y adultos.',
+      'Haz clic en cualquier experiencia abajo para ver opciones de visita y consultar disponibilidad en vivo. Se aplican los precios en vivo más bajos de los socios.',
     affiliateDisclosureStrong: 'Divulgación de Afiliados:',
     curatedBodyDisclosure:
       'Podemos recibir una comisión por reservas cualificadas mediante nuestros enlaces salientes sin coste adicional para ti.',
@@ -167,7 +167,7 @@ export const ES_UI: LocaleUi = {
     standardAdultTicket: 'Entrada Estándar Adulto',
     perAdultUnit: '/ adulto',
     selectTicketsBtn: 'Elegir Entradas',
-    ticketOptionsHeading: 'Opciones de Entradas y Precios',
+    ticketOptionsHeading: 'Opciones de Entradas y Socios',
     whyBookHeading: 'Por qué reservar entradas sin colas para {attraction}',
     whyBookCityHeading: 'Por qué reservar entradas sin colas en {city}',
     whyBookPoints: [
@@ -334,13 +334,13 @@ export const ES_UI: LocaleUi = {
     step2Heading: 'PASO 2 • ELIGE TIPO DE ENTRADA',
     perAdultShort: '/ adulto',
     numberOfAdultsHeading: 'Número de Adultos',
-    adultsSubtitle: 'Entrada Estándar Adulto · {entryType} en {currency}',
+    adultsSubtitle: 'Entrada Estándar Adulto · {entryType}',
     decreaseAdultsAria: 'Reducir adultos para {title}',
     increaseAdultsAria: 'Aumentar adultos para {title}',
     adultSingular: 'Adulto',
     adultPlural: 'Adultos',
     orderSummaryHeading: 'Resumen del Pedido',
-    lowestVerifiedPrice: 'Tarifa Oficial de Socio:',
+    lowestVerifiedPrice: 'Se aplican los precios en vivo más bajos de los socios',
     ticketTypeLabel: 'Tipo de Entrada',
     visitDateAndEntryLabel: 'Fecha y Acceso',
     dateAndTimeLabel: 'Fecha y Hora',
@@ -348,13 +348,13 @@ export const ES_UI: LocaleUi = {
     noSlotsLeftTodayShort: 'Sin horarios hoy',
     noAvailabilityShort: 'Sin disponibilidad',
     adultsLabel: 'Adultos',
-    totalPriceLabel: 'Precio Total',
-    chargedInPartnerCurrency: '{currency} · Cobrado en moneda del socio',
-    estimateInLabel: 'Estimación en:',
-    convertCurrencyAria: 'Cambiar moneda estimada para {title}',
-    approxPrefix: 'Aprox.',
+    totalPriceLabel: 'Total',
+    chargedInPartnerCurrency: 'Se aplican los precios en vivo más bajos de los socios',
+    estimateInLabel: '',
+    convertCurrencyAria: '',
+    approxPrefix: '',
     currencyDisclaimer:
-      'Precio orientativo (tasa BCE) · Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
+      'Se aplican los precios en vivo más bajos de los socios · Condiciones finales y disponibilidad confirmadas en el socio.',
     directPartnerCheckout: 'Pago Directo en Socio Oficial:',
     paymentMethods: {
       card: 'Tarjeta',
@@ -366,9 +366,9 @@ export const ES_UI: LocaleUi = {
     selectTomorrowToBook: 'Elegir Mañana ({date}) para Reservar',
     selectNextDayToBook: 'Elegir Día Siguiente para Reservar',
     continueToPayment: 'Continuar al Pago Oficial del Socio →',
-    priceFromLabel: 'Orientativo desde',
+    priceFromLabel: 'Se aplican los precios en vivo más bajos de los socios',
     finalPricePartnerNote:
-      'Tarifa final confirmada en el socio según fecha, disponibilidad y opción.',
+      'Se aplican los precios en vivo más bajos de los socios directamente en el pago del socio.',
     yourTicketHeading: 'TU ENTRADA',
     yourTicketGuide:
       'Tu entrada seleccionada aparece PRIMERA en la parte superior de la página del socio — con fecha y personas ya listas.',
@@ -445,15 +445,15 @@ export const ES_UI: LocaleUi = {
     items: [
       {
         question: '¿Estas entradas son tarifa Estándar Adulto? ¿Hay tarifas reducidas?',
-        answer: 'Todos los precios mostrados online cubren Entradas Estándar de Adulto verificadas con confirmación inmediata. Cuando un monumento ofrece tarifas reducidas para estudiantes o personas con discapacidad, es obligatorio presentar identificación o carné oficial vigente en el acceso.',
+        answer: 'Nuestros enlaces de socios cubren Entradas Estándar de Adulto verificadas con confirmación inmediata. Cuando un monumento ofrece tarifas reducidas para estudiantes o personas con discapacidad, es obligatorio presentar identificación o carné oficial vigente en el acceso.',
       },
       {
         question: '¿Recibiré mis entradas inmediatamente en mi teléfono?',
         answer: 'Sí. Justo tras completar tu compra en el checkout oficial del socio, recibirás tu entrada QR digital por correo electrónico y en tu móvil para escanearla directamente en la entrada sin imprimir.',
       },
       {
-        question: '¿Por qué BuySmartTickets muestra una tarifa seleccionada por atracción?',
-        answer: 'Evaluamos con antelación a socios oficiales autorizados para ofrecerte tarifas verificadas de socios con entrada móvil instantánea, evitando que pierdas tiempo comparando anuncios duplicados.',
+        question: '¿Cómo funcionan los precios y la disponibilidad?',
+        answer: 'Se aplican los precios en vivo más bajos de los socios directamente en los sitios de nuestros socios autorizados, donde puedes consultar la disponibilidad real y el acceso móvil instantáneo.',
       },
       {
         question: '¿Cómo elijo entre Sin Colas, Audioguía o Tour Guiado?',
@@ -559,7 +559,7 @@ export const ES_UI: LocaleUi = {
       heading: 'Condiciones de Uso, Precios y Cancelaciones',
       p1Strong: '1. Exactitud de Precios y Disponibilidad:',
       p1Body:
-        'Los precios mostrados reflejan tarifas oficiales orientativas de socios en el momento de nuestra última actualización. Los precios finales de las entradas y la disponibilidad, franjas horarias y conversiones exactas se determinan dinámicamente por el proveedor oficial de entradas en el checkout antes de pagar.',
+        'BuySmartTickets.com no muestra precios fijos de entradas en este sitio. Se aplican los precios en vivo más bajos de los socios y todos los precios finales, la disponibilidad y las franjas horarias se determinan dinámicamente por el proveedor oficial en el checkout antes de pagar.',
       p2Strong: '2. Cancelaciones y Reembolsos:',
       p2Body:
         'Los plazos de cancelación (como cancelación gratuita 24h) los fija cada operador y aparecen claramente en la pantalla de pago del socio.',

@@ -71,7 +71,6 @@ export interface GetYourGuideWidgetProps {
   canonicalEnglishTitle?: string;
   canonicalEnglishCity?: string;
   locale?: LocaleCode | (string & {});
-  currency?: string;
   partnerId?: string;
   numberOfItems?: number;
   hidden?: boolean;

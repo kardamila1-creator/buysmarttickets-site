@@ -41,20 +41,6 @@ import {
   type StoredConsentState,
 } from './utils/analytics';
 import { initGa4, trackGa4PageView } from './utils/ga4';
-import {
-  type DisplayCurrency,
-  type ExchangeRates,
-  fetchDailyExchangeRates,
-  getCachedOrDefaultExchangeRates,
-  getPartnerCurrency,
-  readSavedDisplayCurrency,
-  writeSavedDisplayCurrency,
-} from './utils/currency';
-import { resolveBestBookingOption } from './config/affiliatePartners';
-import {
-  getAttractionLowestOffer,
-  getCityLowestStartingPrice,
-} from './utils/routing';
 
 function normalizeQuery(str: string): string {
   return str
@@ -203,17 +189,6 @@ export function App() {
     () => initialRouteRef.current!.isOwner
   );
   const [routingConfigLoaded, setRoutingConfigLoaded] = useState(false);
-  const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>(() =>
-    readSavedDisplayCurrency('EUR')
-  );
-  const [exchangeRates, setExchangeRates] = useState<ExchangeRates>(() =>
-    getCachedOrDefaultExchangeRates()
-  );
-
-  const handleDisplayCurrencyChange = (nextCurrency: DisplayCurrency) => {
-    setDisplayCurrency(nextCurrency);
-    writeSavedDisplayCurrency(nextCurrency);
-  };
 
   const searchContainerRef = useRef<HTMLDivElement>(null);
   const entryLoggedRef = useRef(false);
@@ -221,17 +196,8 @@ export function App() {
   const lastGaPageViewKeyRef = useRef<string | null>(null);
 
   useEffect(() => {
-    let active = true;
     initGa4(cookiePrefs.analytics);
     void loadPublicRoutingConfig().then(() => setRoutingConfigLoaded(true));
-    void fetchDailyExchangeRates().then((nextRates) => {
-      if (active) {
-        setExchangeRates(nextRates);
-      }
-    });
-    return () => {
-      active = false;
-    };
   }, []);
 
   useEffect(() => {
@@ -591,33 +557,12 @@ export function App() {
         (a) => a.id === `${ref.cityId}-${ref.slug}` || a.id.endsWith(ref.slug)
       );
       if (!attraction) return null;
-      const partnerCurrency = getPartnerCurrency(city.region);
-      const rawCity = CITIES.find((c) => c.id === ref.cityId);
-      const rawAttraction = rawCity?.attractions.find(
-        (a) => a.id === attraction.id
-      );
-      const canonicalCityName = rawCity?.name || city.name;
-      const canonicalEnglishTitle = rawAttraction?.title || attraction.title;
-      const best = getAttractionLowestOffer(
-        city,
-        attraction,
-        partnerCurrency,
-        locale
-      );
-      const resolvedOption = resolveBestBookingOption(
-        attraction.offers,
-        canonicalEnglishTitle,
-        canonicalCityName
-      );
-      const startingPrice = best?.offer.priceEur ?? resolvedOption?.price ?? 0;
       const displayName =
         locale === 'en' ? ref.shortName : attraction.title;
       return {
         city,
         attraction,
         shortName: displayName,
-        startingPrice,
-        partnerCurrency,
       };
     }).filter((item): item is NonNullable<typeof item> => item !== null);
   }, [routingConfigLoaded, localizedCities, locale]);
@@ -651,9 +596,6 @@ export function App() {
         labels={ui.header}
         selectedCityId={selectedCityId}
         focusAttractionId={focusAttractionId}
-        displayCurrency={displayCurrency}
-        currencyAriaLabel={ui.modal.estimateInLabel}
-        onChangeDisplayCurrency={handleDisplayCurrencyChange}
         onChangeLocale={handleChangeLocale}
         onNavigateHome={navigateHome}
         onScrollToSection={scrollToSection}
@@ -667,9 +609,6 @@ export function App() {
           rawAttractionsById={rawAttractionsById}
           selectedDate={selectedDate}
           focusAttractionId={focusAttractionId}
-          displayCurrency={displayCurrency}
-          exchangeRates={exchangeRates}
-          onChangeDisplayCurrency={handleDisplayCurrencyChange}
           onBack={navigateHome}
           onSelectCity={(cityId) => openCity(cityId)}
           onAttractionChange={handleAttractionRouteChange}
@@ -946,11 +885,6 @@ export function App() {
             <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
               {displayedCities.map((city, idx) => {
                 const isHighlighted = highlightedCityId === city.id;
-                const partnerCurrency = getPartnerCurrency(city.region);
-                const lowestStartingPrice = getCityLowestStartingPrice(
-                  city,
-                  partnerCurrency
-                );
 
                 return (
                   <article
@@ -998,8 +932,11 @@ export function App() {
                           <SafeParenText text={city.tagline} />
                         </p>
 
-                        <div className="mt-3 flex items-center justify-end gap-2 border-t border-slate-100 pt-3">
-                          <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-normal wrap-break-word">
+                        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
+                          <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
+                            {ui.hero.lowestVerified}
+                          </span>
+                          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B] whitespace-normal wrap-break-word">
                             <span>
                               <SafeParenText text={ui.citiesGrid.seeTicketsCta} />
                             </span>
@@ -1086,7 +1023,7 @@ export function App() {
             </div>
 
             <div className="mt-7 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 sm:gap-6">
-              {popularAttractions.map(({ city, attraction, shortName, startingPrice, partnerCurrency }) => (
+              {popularAttractions.map(({ city, attraction, shortName }) => (
                 <article
                   key={attraction.id}
                   className="group flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg"
@@ -1143,14 +1080,17 @@ export function App() {
                       )}
                     </div>
 
-                    <div className="mt-4 flex flex-col items-stretch gap-3 border-t border-slate-100 pt-3 sm:flex-row sm:items-center sm:justify-end">
+                    <div className="mt-4 flex flex-col items-stretch gap-2.5 border-t border-slate-100 pt-3">
+                      <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
+                        {ui.hero.lowestVerified}
+                      </span>
                       <a
                         href={buildLocalizedPath(locale, city.id, attraction.id)}
                         onClick={(e) => {
                           e.preventDefault();
                           openCity(city.id, attraction.id);
                         }}
-                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-center text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-normal wrap-break-word sm:w-auto"
+                        className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg bg-[#FF5A1F] px-3.5 py-2 text-center text-xs font-bold text-white shadow-xs transition-colors hover:bg-[#E04812] whitespace-normal wrap-break-word"
                       >
                         <SafeParenText text={ui.popular.bookTickets} />
                       </a>
