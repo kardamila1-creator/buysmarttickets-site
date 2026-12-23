@@ -23,6 +23,11 @@ import {
   normalizePartnerTemplateId,
 } from '../config/partnerSearchTemplates';
 import { isSearchFallbackUrl } from '../utils/routing';
+import {
+  PARIS_INSIDER_TIPS,
+  PARIS_STARTING_PRICE_LABELS,
+  formatParisStartingPrice,
+} from '../data/parisCuratedData';
 import { RaynaPromoPill } from './RaynaPromoPill';
 
 interface GuideCopy {
@@ -1106,7 +1111,8 @@ function resolveInsiderTips(
   if (attraction.insiderTips && attraction.insiderTips.length > 0) {
     return attraction.insiderTips.slice(0, 3);
   }
-  const curated = CURATED_INSIDER_TIPS[attraction.id];
+  const curated =
+    CURATED_INSIDER_TIPS[attraction.id] || PARIS_INSIDER_TIPS[attraction.id];
   if (curated) {
     return curated[locale] ?? curated.en;
   }
@@ -1510,9 +1516,34 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
               {searchCopy.searchSubtitle}
             </p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
-            <span>{lowestPricesNote || LOWEST_LIVE_PRICES_NOTE[locale] || LOWEST_LIVE_PRICES_NOTE.en}</span>
-          </span>
+          {(() => {
+            if (cityId === 'paris') {
+              const finitePrices = (attraction.offers || [])
+                .map((o) => o.priceEur)
+                .filter((p) => typeof p === 'number' && Number.isFinite(p) && p > 0);
+              if (finitePrices.length > 0) {
+                const minPrice = Math.min(...finitePrices);
+                const priceCopy =
+                  PARIS_STARTING_PRICE_LABELS[locale] ??
+                  PARIS_STARTING_PRICE_LABELS.en;
+                return (
+                  <div className="flex shrink-0 flex-col items-start gap-0.5 self-start sm:items-end">
+                    <span className="inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-800">
+                      <span>{formatParisStartingPrice(locale, minPrice)}</span>
+                    </span>
+                    <span className="text-[11px] font-medium text-slate-500">
+                      {priceCopy.disclaimer}
+                    </span>
+                  </div>
+                );
+              }
+            }
+            return (
+              <span className="inline-flex shrink-0 items-center gap-1.5 self-start rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-bold text-emerald-800">
+                <span>{lowestPricesNote || LOWEST_LIVE_PRICES_NOTE[locale] || LOWEST_LIVE_PRICES_NOTE.en}</span>
+              </span>
+            );
+          })()}
         </div>
 
         {searchButtons.length === 0 ? (

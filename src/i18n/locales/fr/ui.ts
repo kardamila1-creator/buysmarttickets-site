@@ -659,9 +659,9 @@ export const FR_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'France',
     landmark: 'Tour Eiffel & Louvre',
     tagline:
-      'Évitez les files au Louvre, au sommet de la Tour Eiffel, au Musée d’Orsay et au Château de Versailles, ou combinez 50+ sites avec le Paris Museum & City Pass.',
+      'Évitez les files à la Tour Eiffel, au Louvre, au Château de Versailles, au Musée d’Orsay et aux Catacombes, ou réservez une balade à Montmartre et une croisière sur la Seine.',
     cityPageIntro:
-      'Combinez entrées horodatées, vitraux de la Sainte-Chapelle, croisières nocturnes sur la Seine et billets Disneyland Paris livrés instantanément sur mobile.',
+      'Des vitraux de la Sainte-Chapelle à Disneyland Paris et au Moulin Rouge, jusqu’aux excursions à Giverny, dans la vallée de la Loire, en Champagne et au Mont-Saint-Michel : 16 expériences parisiennes sélectionnées.',
   },
   rome: {
     name: 'Rome',

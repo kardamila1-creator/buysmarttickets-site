@@ -243,83 +243,83 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Musée du Louvre – Entrée Coupe-File Horodatée',
-    'Accès réservé Pyramide vers Joconde & Victoire de Samothrace',
-    'Entrez dans le musée le plus visité au monde à votre créneau choisi sans attendre dans la file générale',
+    'Accès réservé Pyramide vers Joconde, Vénus et Victoire de Samothrace',
+    'Évitez la file générale à votre créneau réservé et découvrez 35 000+ chefs-d’œuvre, de la Joconde à la Victoire de Samothrace et à la galerie d’Apollon.',
   ],
   'paris-eiffel-tower-summit': [
-    'Tour Eiffel Ascenseur 2e Étage & Sommet – Accompagné',
-    'Accès ascenseur avec hôte au-delà des files de caisse',
-    'Retrouvez votre hôte près du Champ-de-Mars et montez directement au 2e étage puis au sommet à 276 m',
+    'Tour Eiffel – Billets 2e Étage & Sommet',
+    'Accès horodaté par ascenseur ou escalier avec vue panoramique',
+    'Montez sur la Dame de Fer en évitant les files de caisse jusqu’au 2e étage et en option au sommet à 276 m dominant la Seine, le Trocadéro et le Champ-de-Mars.',
   ],
   'paris-versailles-palace': [
-    'Château de Versailles & Jardins – Passeport Complet',
-    'Galerie des Glaces, Grands Appartements & Jardins Musicaux',
-    'Explorez le château de Louis XIV, le Domaine de Marie-Antoinette et les jardins à fontaines avec horaire dédié',
+    'Château de Versailles & Jardins – Accès Complet',
+    'Galerie des Glaces, Grands Appartements, Trianon & Jardins',
+    'Entrez dans le palais doré de Louis XIV, admirez la Galerie des Glaces et explorez le Domaine de Marie-Antoinette ainsi que les jardins à fontaines.',
   ],
   'paris-musee-dorsay': [
     'Musée d’Orsay – Entrée Réservée Impressionnistes',
-    'Monet, Van Gogh, Degas & Renoir dans l’ancienne gare',
-    'Passez par l’accès dédié pour admirer La Nuit étoilée sur le Rhône, les Nymphéas et les horloges monumentales',
+    'Monet, Van Gogh, Degas & Renoir dans l’ancienne gare Beaux-Arts',
+    'Passez par la porte réservée pour découvrir la plus belle collection impressionniste au monde, La Nuit étoilée sur le Rhône et la terrasse des horloges.',
   ],
   'paris-arc-de-triomphe': [
     'Arc de Triomphe – Billet Terrasse Panoramique',
     'Coupe-file caisses jusqu’au toit sur les Champs-Élysées',
-    'Grimpez au-dessus des douze grandes avenues parisiennes pour des photos inégalées face à la Tour Eiffel',
+    'Grimpez 284 marches au-dessus du Tombeau du Soldat inconnu pour une vue à 360° sur les douze avenues rayonnant jusqu’à la Tour Eiffel.',
   ],
   'paris-sainte-chapelle': [
-    'Sainte-Chapelle – Billet Horodaté Vitraux Gothiques',
-    'Verrières gothiques de 15 mètres sur l’Île de la Cité',
-    'Entrez dans l’un des joyaux du gothique rayonnant à horaire réservé juste à côté de Notre-Dame',
+    'Sainte-Chapelle & Conciergerie – Billet Horodaté',
+    'Verrières gothiques de 15 m & palais royal sur l’Île de la Cité',
+    'Admirez les 1 113 scènes lumineuses du XIIIe siècle à la Sainte-Chapelle avec option combinée vers la Conciergerie voisine où fut détenue Marie-Antoinette.',
   ],
   'paris-seine-evening-cruise': [
-    'Croisière Illuminée en Soirée sur la Seine',
-    'Bateau vitré panoramique devant Tour Eiffel & Notre-Dame',
-    'Embarquez au pied de la Tour Eiffel pour 70 minutes de croisière commentée au fil des monuments éclairés',
+    'Croisière Promenade & Illuminée sur la Seine',
+    'Bateau vitré panoramique devant Tour Eiffel, Louvre & Notre-Dame',
+    'Glissez au cœur de Paris lors d’une croisière d’une heure avec audioguide multilingue au départ de la Tour Eiffel ou du Pont Neuf au crépuscule.',
   ],
   'paris-paris-catacombs': [
-    'Catacombes de Paris – Coupe-File + Audioguide',
+    'Catacombes de Paris – Billet Horodaté + Audioguide',
     'Descendez 20 mètres sous terre dans les ossuaires historiques',
-    'Entrée horodatée à jauge limitée dans les galeries calcaires souterraines de Paris avec audioguide inclus',
+    'Parcourez 1,5 km de galeries calcaires souterraines avec accès horodaté à jauge limitée et audioguide inclus.',
   ],
   'paris-disneyland-paris': [
-    'Disneyland Paris – Billet Daté 1 Jour / 2 Parcs',
-    'Parc Disneyland & Parc Walt Disney Studios',
-    'Scannez votre billet mobile aux tourniquets vers le Château de la Belle au Bois Dormant et Avengers Campus',
+    'Disneyland Paris – Billet Daté 1 Jour / Multi-Parcs',
+    'Parc Disneyland & Walt Disney Studios avec entrée mobile directe',
+    'Scannez votre billet daté aux tourniquets vers le Château de la Belle au Bois Dormant, Hyperspace Mountain, World of Frozen et Avengers Campus.',
   ],
   'paris-moulin-rouge-show': [
     'Moulin Rouge – Spectacle « Féerie » + Champagne',
-    'Célèbre revue parisienne en soirée à Montmartre',
-    'Profitez du mythique cabaret fondé en 1889 accompagné d’une demi-bouteille de Champagne frais par personne',
+    'Légendaire revue parisienne à Montmartre depuis 1889',
+    'Vibrez devant le célèbre French cancan et la revue Féerie dans le mythique cabaret Belle Époque, avec une demi-bouteille de Champagne frais par personne.',
   ],
-  'paris-paris-museum-pass': [
-    'Paris Museum & City Pass 2 Jours',
-    'Louvre, Orsay, Versailles, Arc de Triomphe & Croisière Seine',
-    'Regroupez l’entrée prioritaire à plus de 50 musées et monuments parisiens sur un seul pass numérique',
+  'paris-montmartre-sacre-coeur': [
+    'Montmartre & Sacré-Cœur – Visite Guidée à Pied',
+    'Ruelles bohèmes, Place du Tertre & panoramas de la basilique',
+    'Flânez sur la butte Montmartre avec un guide local devant le Mur des Je t’aime, le Moulin de la Galette et les adresses de Picasso jusqu’au Sacré-Cœur.',
   ],
-  'paris-musee-rodin': [
-    'Musée Rodin & Jardin de Sculptures – Prioritaire',
-    'Le Penseur, Le Baiser & roseraie de l’Hôtel Biron',
-    'Promenez-vous dans des jardins soignés jalonnés de bronzes majeurs d’Auguste Rodin et Camille Claudel',
+  'paris-giverny-monet-day-trip': [
+    'Giverny & Jardins de Monet – Excursion depuis Paris',
+    'Étang aux nymphéas, pont japonais & maison de Monet en Normandie',
+    'Rejoignez Giverny confortablement depuis Paris pour visiter la maison-atelier de Monet et le jardin fleuri du Clos Normand (avril à octobre).',
   ],
-  'paris-centre-pompidou-pass': [
-    'Centre Pompidou – Art Moderne & Contemporain',
-    'Picasso, Matisse, Kandinsky & toit panoramique',
-    'Empruntez les célèbres chenilles vitrées vers les maîtres modernes et une vue superbe sur Montmartre',
+  'paris-loire-valley-castles': [
+    'Châteaux de la Loire – Excursion depuis Paris',
+    'Chambord, Chenonceau & Amboise en option avec dégustation de vin',
+    'Évadez-vous dans le berceau de la Renaissance lors d’une journée guidée à Chambord et Chenonceau avec récits royaux et dégustation de vins de Loire.',
   ],
-  'paris-musee-orangerie': [
-    'Musée de l’Orangerie (Nymphéas de Monet) – Billet',
-    'Deux salles ovales baignées de lumière aux Tuileries',
-    'Contemplez au calme les toiles monumentales des Nymphéas de Claude Monet ainsi que Cézanne et Modigliani',
+  'paris-champagne-day-trip': [
+    'Champagne & Dégustation en Cave – Excursion depuis Paris',
+    'Cathédrale de Reims, maisons d’Épernay & petit groupe',
+    'Partez à l’est de Paris dans les vignobles UNESCO de Champagne pour des visites guidées de caves célèbres et domaines familiaux avec dégustations.',
   ],
-  'paris-palais-garnier-opera': [
-    'Opéra Garnier (Palais Garnier) – Coupe-File',
-    'Plafond de Chagall, Grand Escalier & foyer doré',
-    'Explorez le somptueux opéra Beaux-Arts du XIXe siècle qui inspira Le Fantôme de l’Opéra',
+  'paris-mont-saint-michel': [
+    'Mont-Saint-Michel – Excursion Journée depuis Paris',
+    'Abbaye insulaire en Normandie avec autocar A/R & billet inclus',
+    'Traversez la campagne française jusqu’au Mont-Saint-Michel (UNESCO) pour gravir les remparts, visiter l’abbaye gothique et explorer le village médiéval.',
   ],
-  'paris-pantheon-paris': [
-    'Panthéon de Paris – Entrée Rapide',
-    'Pendule de Foucault & tombeaux de Voltaire, Hugo et Curie',
-    'Admirez les colonnades néoclassiques au Quartier Latin avec accès optionnel à la colonnade du dôme',
+  'paris-hop-on-hop-off': [
+    'Bus Touristique Hop-On Hop-Off Paris (24h/48h)',
+    'Bus panoramique reliant Tour Eiffel, Louvre, Arc de Triomphe & Notre-Dame',
+    'Découvrez Paris à votre rythme en bus à impériale avec pass flexible 24h ou 48h, audioguide multilingue et option croisière sur la Seine.',
   ],
 
   // Rome

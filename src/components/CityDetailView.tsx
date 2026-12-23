@@ -24,6 +24,10 @@ import {
 import { CITIES } from '../data/cities';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
 import {
+  PARIS_STARTING_PRICE_LABELS,
+  formatParisStartingPrice,
+} from '../data/parisCuratedData';
+import {
   AttractionBookingGuide,
   AttractionCardBanner,
   getNextDestinationHeading,
@@ -1468,11 +1472,41 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                       )}
                     </div>
 
-                    {/* Card Footer: Lowest partner prices note + Action CTA (no prices displayed) */}
+                    {/* Card Footer: Paris indicative 2026 starting price or global lowest partner note + Action CTA */}
                     <div className="mt-4 flex flex-col items-stretch gap-2.5 border-t border-slate-100 pt-4">
-                      <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
-                        {ui.hero.lowestVerified}
-                      </span>
+                      {(() => {
+                        if (city.id === 'paris') {
+                          const finitePrices = (attraction.offers || [])
+                            .map((o) => o.priceEur)
+                            .filter(
+                              (p) =>
+                                typeof p === 'number' &&
+                                Number.isFinite(p) &&
+                                p > 0
+                            );
+                          if (finitePrices.length > 0) {
+                            const minPrice = Math.min(...finitePrices);
+                            const priceCopy =
+                              PARIS_STARTING_PRICE_LABELS[locale] ??
+                              PARIS_STARTING_PRICE_LABELS.en;
+                            return (
+                              <div className="flex flex-col gap-0.5">
+                                <span className="text-sm font-extrabold text-[#0F2B6B] leading-tight">
+                                  {formatParisStartingPrice(locale, minPrice)}
+                                </span>
+                                <span className="text-[11px] font-medium text-slate-500 leading-tight">
+                                  {priceCopy.disclaimer}
+                                </span>
+                              </div>
+                            );
+                          }
+                        }
+                        return (
+                          <span className="text-[11px] font-semibold text-emerald-700 leading-tight">
+                            {ui.hero.lowestVerified}
+                          </span>
+                        );
+                      })()}
                       <a
                         href={attractionHref}
                         onClick={(e) => {

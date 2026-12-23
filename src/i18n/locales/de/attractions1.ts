@@ -243,83 +243,83 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Louvre – Zeitfenster-Ticket Ohne Anstehen',
-    'Reservierter Pyramideneinlass zu Mona Lisa & Nike',
-    'Betreten Sie das meistbesuchte Museum der Welt zu Ihrer gewählten Zeit ohne Warten an der Kasse',
+    'Reservierter Pyramideneinlass zu Mona Lisa, Venus & Nike',
+    'Überspringen Sie die Kassenwarteschlange zu Ihrem Zeitfenster und entdecken Sie 35.000+ Meisterwerke von der Mona Lisa bis zur Apollongalerie.',
   ],
   'paris-eiffel-tower-summit': [
-    'Eiffelturm Aufzug 2. Etage & Spitze – Begleitet',
-    'Geführter Aufzugszugang vorbei an den Bodenwarteschlangen',
-    'Treffen Sie Ihren Host am Champ de Mars und fahren Sie hinauf auf die 2. Etage und die Spitze auf 276 m',
+    'Eiffelturm – Tickets 2. Etage & Spitze',
+    'Zeitfenster per Aufzug oder Treppe mit Panoramablick über Paris',
+    'Erklimmen Sie den Eiffelturm vorbei an den Bodenwarteschlangen bis zur 2. Etage und optional bis zur 276 m hohen Spitze über Seine und Champ de Mars.',
   ],
   'paris-versailles-palace': [
     'Schloss Versailles & Gärten – Vollzugangs-Ticket',
-    'Spiegelsaal, Königsgemächer & Wasserspiele in den Gärten',
-    'Entdecken Sie den glanzvollen Palast Ludwigs XIV., das Gut Marie Antoinettes und die weitläufigen Parkanlagen',
+    'Spiegelsaal, Königsgemächer, Trianon & Gartenanlagen',
+    'Betreten Sie den prachtvollen Palast Ludwigs XIV., schlendern Sie durch den Spiegelsaal und erkunden Sie Marie Antoinettes Trianon sowie die Wasserspiele.',
   ],
   'paris-musee-dorsay': [
     'Musée d’Orsay – Reservierter Einlass Impressionismus',
     'Monet, Van Gogh, Degas & Renoir im Beaux-Arts-Bahnhof',
-    'Nutzen Sie den reservierten Eingang für Sternennacht über der Rhône, Seerosen und die berühmten Bahnhofsuhren',
+    'Nutzen Sie den reservierten Eingang zur weltweit bedeutendsten Impressionismus-Sammlung samt Van Goghs Sternennacht und den berühmten Bahnhofsuhren.',
   ],
   'paris-arc-de-triomphe': [
     'Arc de Triomphe – Dachterrassen-Panoramaticket',
     'Ohne Kassenwartezeit auf die Terrasse über den Champs-Élysées',
-    'Steigen Sie über zwölf Pariser Prachtboulevards für unvergleichliche Sonnenuntergangsfotos vom Eiffelturm',
+    'Steigen Sie 284 Stufen über das Grabmal des Unbekannten Soldaten für 360°-Ausblicke über zwölf Pariser Boulevards bis zum Eiffelturm.',
   ],
   'paris-sainte-chapelle': [
-    'Sainte-Chapelle – Zeitfenster-Ticket Glasfenster',
-    '15 Meter hohe gotische Buntglasfenster auf der Île de la Cité',
-    'Betreten Sie eines der Juwelen französischer Gotik mit festem Zeitfenster direkt neben Notre-Dame',
+    'Sainte-Chapelle & Conciergerie – Zeitfenster-Ticket',
+    '15 Meter hohe gotische Glasfenster & Königspalast auf der Île de la Cité',
+    'Bestaunen Sie 1.113 leuchtende Glasmalereien aus dem 13. Jahrhundert in der Sainte-Chapelle mit optionalem Kombiticket für die benachbarte Conciergerie.',
   ],
   'paris-seine-evening-cruise': [
-    'Abendliche Seine-Schifffahrt im Lichtermeer',
-    'Panoramaboot aus Glas vorbei an Eiffelturm & Notre-Dame',
-    'Starten Sie am Eiffelturm-Anleger zu einer 70-minütigen Fahrt mit Audiokommentar entlang beleuchteter Wahrzeichen',
+    'Seine-Rundfahrt & Abendliche Lichterfahrt',
+    'Panoramaboot vorbei an Eiffelturm, Louvre & Notre-Dame',
+    'Gleiten Sie auf einer 1-stündigen Seine-Fahrt mit Audiokommentar durch das Herz von Paris ab Eiffelturm oder Pont Neuf, wenn die Monumente aufleuchten.',
   ],
   'paris-paris-catacombs': [
-    'Katakomben von Paris – Ohne Anstehen + Audioguide',
+    'Katakomben von Paris – Zeitfenster + Audioguide',
     '20 Meter hinab in die historischen Kalksteinstollen',
-    'Limitierter Zeitfenster-Einlass in das unterirdische Ossuarium von Paris inklusive Audiotour',
+    'Erkunden Sie 1,5 km unterirdische Gänge mit den Gebeinen von sechs Millionen Parisern bei limitiertem Zeitfenster-Einlass inklusive Audioguide.',
   ],
   'paris-disneyland-paris': [
-    'Disneyland Paris – Datierbares 1-Tag- / 2-Parks-Ticket',
-    'Disneyland Park & Walt Disney Studios Freizeitpark',
-    'Scannen Sie Ihr Smartphone-Ticket direkt am Drehkreuz für Dornröschenschloss und Avengers Campus',
+    'Disneyland Paris – Datiertes 1-Tag- / Multi-Park-Ticket',
+    'Disneyland Park & Walt Disney Studios mit direktem Smartphone-Einlass',
+    'Scannen Sie Ihr digitales Ticket am Drehkreuz für magische Stunden rund um Dornröschenschloss, Hyperspace Mountain, World of Frozen und Avengers Campus.',
   ],
   'paris-moulin-rouge-show': [
-    'Moulin Rouge „Féerie“ Revue-Show + Champagner',
-    'Weltberühmte Abendvorstellung am Montmartre',
-    'Erleben Sie die legendäre Pariser Kabarettshow von 1889 inklusive einer halben Flasche Champagner pro Gast',
+    'Moulin Rouge – „Féerie“ Revue-Show + Champagner',
+    'Legendäre Abendrevue am Montmartre seit 1889',
+    'Erleben Sie den weltberühmten Cancan und die schillernde Bühnenshow Féerie im berühmtesten Pariser Belle-Époque-Kabarett inklusive halber Flasche Champagner.',
   ],
-  'paris-paris-museum-pass': [
-    'Paris Museum & City Pass 2 Tage',
-    'Louvre, Orsay, Versailles, Arc de Triomphe & Seine-Fahrt',
-    'Kombinieren Sie Prioritätseinlass zu über 50 Pariser Museen und Monumenten in einem einzigen digitalen Pass',
+  'paris-montmartre-sacre-coeur': [
+    'Montmartre & Sacré-Cœur – Geführter Rundgang',
+    'Künstlerviertel, Place du Tertre & Basilika-Panorama',
+    'Spazieren Sie mit lokalem Guide durch die Kopfsteinpflastergassen vorbei an der Liebesmauer, Moulin de la Galette und Picassos Orten bis zur Sacré-Cœur.',
   ],
-  'paris-musee-rodin': [
-    'Musée Rodin & Skulpturengarten – Prioritätseinlass',
-    'Der Denker, Der Kuss & Rosengärten des Hôtel Biron',
-    'Flanieren Sie durch sonnige Gartenwege voller Bronzemeisterwerke von Auguste Rodin und Camille Claudel',
+  'paris-giverny-monet-day-trip': [
+    'Giverny & Monets Gärten – Tagesausflug ab Paris',
+    'Seerosenteich, japanische Brücke & Wohnhaus in der Normandie',
+    'Fahren Sie bequem ab Zentrum Paris nach Giverny zu Claude Monets Atelierhaus und den farbenprächtigen Gärten Clos Normand (saisonal April–Oktober).',
   ],
-  'paris-centre-pompidou-pass': [
-    'Centre Pompidou – Moderne & Zeitgenössische Kunst',
-    'Picasso, Matisse, Kandinsky & Panoramadach',
-    'Fahren Sie in der gläsernen Rolltreppenröhre hinauf zu Klassikern der Moderne und dem Montmartre-Blick',
+  'paris-loire-valley-castles': [
+    'Schlösser der Loire – Tagesausflug ab Paris',
+    'Chambord, Chenonceau & optional Amboise mit Weinprobe',
+    'Entdecken Sie das Renaissance-Herz Frankreichs auf einer geführten Tagestour zu den Schlössern Chambord und Chenonceau samt Geschichten und Loire-Weinoption.',
   ],
-  'paris-musee-orangerie': [
-    'Musée de l’Orangerie (Monets Seerosen) – Ticket',
-    'Zwei ovale Säle mitten im Jardin des Tuileries',
-    'Genießen Sie in Ruhe Claude Monets monumentale Nymphéas-Wandgemälde sowie Werke von Cézanne und Modigliani',
+  'paris-champagne-day-trip': [
+    'Champagne & Kellerbesichtigung – Tagesausflug ab Paris',
+    'Kathedrale von Reims, Épernay & Verkostungen in Kleingruppe',
+    'Reisen Sie östlich von Paris in die UNESCO-Weinberge der Champagne zu renommierten Kellern und Familienweingütern mit mehreren Champagner-Proben.',
   ],
-  'paris-palais-garnier-opera': [
-    'Opéra Garnier (Palais Garnier) – Ohne Anstehen',
-    'Chagall-Decke, Prunktreppe & goldenes Foyer',
-    'Erkunden Sie das prachtvolle Pariser Opernhaus des 19. Jahrhunderts, Schauplatz vom Phantom der Oper',
+  'paris-mont-saint-michel': [
+    'Mont Saint-Michel – Tagestour ab Paris',
+    'Gezeiteninsel mit Abtei in der Normandie samt Bus & Eintritt',
+    'Durchqueren Sie die französische Landschaft zum UNESCO-Welterbe Mont Saint-Michel für die gotische Abtei über der Bucht und freie Zeit im Mittelalterdorf.',
   ],
-  'paris-pantheon-paris': [
-    'Panthéon Paris – Schnelleinlass',
-    'Foucaultsches Pendel & Gräber von Voltaire, Hugo & Curie',
-    'Bewundern Sie neoklassizistische Kolonnaden im Quartier Latin sowie optional die Kuppelaussicht',
+  'paris-hop-on-hop-off': [
+    'Paris Hop-On Hop-Off Sightseeing-Bus (24h/48h)',
+    'Offener Bus zwischen Eiffelturm, Louvre, Arc de Triomphe & Notre-Dame',
+    'Erleben Sie Paris flexibel vom offenen Oberdeck mit 24- oder 48-Stunden-Pass, mehrsprachigem Audiokommentar und optionalem Seine-Bootskombi.',
   ],
 
   // Rome

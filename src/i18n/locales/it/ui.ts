@@ -659,9 +659,9 @@ export const IT_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'Francia',
     landmark: 'Torre Eiffel & Louvre',
     tagline:
-      'Salta le code al Louvre, cima della Torre Eiffel, Musée d’Orsay e Reggia di Versailles, o raggruppa 50+ monumenti con il Paris Museum & City Pass.',
+      'Salta le code a Torre Eiffel, Museo del Louvre, Reggia di Versailles, Museo d’Orsay e Catacombe, oppure scegli tour di Montmartre e crociere sulla Senna.',
     cityPageIntro:
-      'Combina ingressi orari ai musei, vetrate della Sainte-Chapelle, crociere serali sulla Senna e biglietti Disneyland Paris con consegna mobile immediata.',
+      'Dalle vetrate della Sainte-Chapelle, Disneyland Paris e Moulin Rouge fino alle gite a Giverny, Valle della Loira, Champagne e Mont Saint-Michel: confronta 16 esperienze selezionate a Parigi.',
   },
   rome: {
     name: 'Roma',

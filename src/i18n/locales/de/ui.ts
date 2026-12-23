@@ -659,9 +659,9 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'Frankreich',
     landmark: 'Eiffelturm & Louvre',
     tagline:
-      'Warteschlangen an Louvre, Eiffelturm-Spitze, Musée d’Orsay und Schloss Versailles überspringen oder 50+ Monumente im Paris Museum & City Pass kombinieren.',
+      'Warteschlangen an Eiffelturm, Louvre, Schloss Versailles, Musée d’Orsay und Katakomben überspringen oder Montmartre-Führungen und Seine-Schifffahrten buchen.',
     cityPageIntro:
-      'Verbinden Sie Zeitfenster-Museen, die Glasfenster der Sainte-Chapelle, abendliche Seine-Fahrten und Disneyland Paris Tickets mit sofortiger Zustellung aufs Smartphone.',
+      'Von den Glasfenstern der Sainte-Chapelle über Disneyland Paris und Moulin Rouge bis zu Tagesausflügen nach Giverny, ins Loiretal, in die Champagne und zum Mont Saint-Michel — 16 kuratierte Paris-Erlebnisse.',
   },
   rome: {
     name: 'Rom',
