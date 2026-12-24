@@ -1,9 +1,19 @@
 name: Daily Catalog & Affiliate Audit
 
-# Runs daily at 04:00 AM Asia/Nicosia (EET = UTC+2 -> 02:00 UTC, EEST = UTC+3 -> 01:00 UTC).
-# Dual cron fires at both UTC hours; the guard step proceeds only when Nicosia local hour is 04.
-# Audits all 36 cities, 6 locales, prices, unique .webp image paths, and affiliate compliance
-# without scraping external partner sites or modifying repository files.
+# Runs daily at strictly 04:00 AM Cyprus time (Asia/Nicosia):
+#   - Winter (EET  = UTC+2): 02:00 UTC
+#   - Summer (EEST = UTC+3): 01:00 UTC
+# Dual cron fires at both UTC hours; the Asia/Nicosia guard step ensures the
+# full audit & email report execute ONLY once per day when Nicosia hour is 04
+# (plus manual workflow_dispatch runs).
+#
+# Required GitHub Repository Secrets for daily email delivery:
+#   - MAIL_TO       : Recipient email address
+#   - MAIL_SERVER   : SMTP hostname (e.g. smtp.gmail.com)
+#   - MAIL_PORT     : SMTP port (optional, defaults to 465)
+#   - MAIL_USERNAME : SMTP login username
+#   - MAIL_PASSWORD : SMTP password / app password
+#   - MAIL_FROM     : Sender address (optional, defaults to MAIL_USERNAME)
 on:
   schedule:
     - cron: '0 1 * * *'
@@ -17,15 +27,18 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Check Asia/Nicosia schedule window
+      - name: Check Asia/Nicosia 04:00 schedule window
         id: check_time
         run: |
-          NICOSIA_HOUR=$(TZ=Asia/Nicosia date +%H)
-          echo "Current Asia/Nicosia hour: ${NICOSIA_HOUR}:00"
+          NICOSIA_HOUR=$(TZ='Asia/Nicosia' date +%H)
+          REPORT_DATE=$(TZ='Asia/Nicosia' date +%Y-%m-%d)
+          echo "Current Asia/Nicosia time: ${REPORT_DATE} ${NICOSIA_HOUR}:00"
+          echo "report_date=${REPORT_DATE}" >> "$GITHUB_OUTPUT"
           if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$NICOSIA_HOUR" = "04" ]; then
             echo "should_run=true" >> "$GITHUB_OUTPUT"
           else
             echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping run outside 04:xx Asia/Nicosia window."
           fi
 
       - name: Checkout repository
@@ -42,10 +55,76 @@ jobs:
         if: steps.check_time.outputs.should_run == 'true'
         run: npm ci
 
-      - name: Run catalog & affiliate audit
+      - name: Run exhaustive catalog & affiliate audit
+        id: run_audit
         if: steps.check_time.outputs.should_run == 'true'
+        env:
+          REPORT_DATE: ${{ steps.check_time.outputs.report_date }}
         run: node scripts/audit-catalog.mjs
 
       - name: TypeScript typecheck
-        if: steps.check_time.outputs.should_run == 'true'
+        id: typecheck
+        if: always() && steps.check_time.outputs.should_run == 'true'
         run: npx tsc --noEmit
+
+      - name: Prepare daily audit email report
+        id: load_report
+        if: always() && steps.check_time.outputs.should_run == 'true'
+        env:
+          REPORT_DATE: ${{ steps.check_time.outputs.report_date }}
+          AUDIT_OUTCOME: ${{ steps.run_audit.outcome }}
+          TSC_OUTCOME: ${{ steps.typecheck.outcome }}
+        run: |
+          if [ ! -f audit-report.txt ]; then
+            {
+              echo "BuySmartTickets Daily Audit failed before generating audit-report.txt."
+              echo "Date: ${REPORT_DATE} (Asia/Nicosia)"
+              echo "Audit step outcome: ${AUDIT_OUTCOME}"
+              echo "TypeScript step outcome: ${TSC_OUTCOME}"
+            } > audit-report.txt
+          fi
+
+          if [ "$TSC_OUTCOME" != "success" ]; then
+            {
+              echo ""
+              echo "TYPESCRIPT CHECK: FAILED (outcome=${TSC_OUTCOME})"
+            } >> audit-report.txt
+          fi
+
+          if [ -f audit-subject.txt ]; then
+            SUBJECT=$(head -n 1 audit-subject.txt)
+          else
+            SUBJECT="[BuySmartTickets Daily Audit - ${REPORT_DATE}] ALERT: Audit Execution Failed"
+          fi
+
+          if [ "$TSC_OUTCOME" != "success" ] && echo "$SUBJECT" | grep -q "PASS: 0 Issues"; then
+            SUBJECT="[BuySmartTickets Daily Audit - ${REPORT_DATE}] ALERT: TypeScript Check Failed"
+          fi
+
+          echo "subject=${SUBJECT}" >> "$GITHUB_OUTPUT"
+          cat audit-report.txt >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload audit report artifacts
+        if: always() && steps.check_time.outputs.should_run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-qa-audit-${{ steps.check_time.outputs.report_date }}
+          path: |
+            audit-report.txt
+            audit-report.json
+            audit-subject.txt
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Send daily QA report email (always)
+        if: always() && steps.check_time.outputs.should_run == 'true'
+        uses: dawidd6/action-send-mail@v3
+        with:
+          server_address: ${{ secrets.MAIL_SERVER }}
+          server_port: ${{ secrets.MAIL_PORT || '465' }}
+          username: ${{ secrets.MAIL_USERNAME }}
+          password: ${{ secrets.MAIL_PASSWORD }}
+          subject: ${{ steps.load_report.outputs.subject }}
+          to: ${{ secrets.MAIL_TO }}
+          from: ${{ secrets.MAIL_FROM || secrets.MAIL_USERNAME }}
+          body: file://audit-report.txt

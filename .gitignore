@@ -6,3 +6,6 @@ coverage/
 *.log
 .env*
 !.env.example
+audit-report.txt
+audit-report.json
+audit-subject.txt

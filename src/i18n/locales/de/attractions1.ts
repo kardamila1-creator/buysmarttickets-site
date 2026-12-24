@@ -243,8 +243,8 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Louvre – Zeitfenster-Ticket Ohne Anstehen',
-    'Reservierter Pyramideneinlass zu Mona Lisa, Venus & Nike',
-    'Überspringen Sie die Kassenwarteschlange zu Ihrem Zeitfenster und entdecken Sie 35.000+ Meisterwerke von der Mona Lisa bis zur Apollongalerie.',
+    'Reservierter Pyramideneinlass zu Mona Lisa, Venus & Nike · Dienstags geschlossen',
+    'Überspringen Sie die Kassenwarteschlange zu Ihrem Zeitfenster und entdecken Sie 35.000+ Meisterwerke von der Mona Lisa bis zur Apollongalerie. Dienstags geschlossen.',
   ],
   'paris-eiffel-tower-summit': [
     'Eiffelturm – Tickets 2. Etage & Spitze',
@@ -253,13 +253,13 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-versailles-palace': [
     'Schloss Versailles & Gärten – Vollzugangs-Ticket',
-    'Spiegelsaal, Königsgemächer, Trianon & Gartenanlagen',
-    'Betreten Sie den prachtvollen Palast Ludwigs XIV., schlendern Sie durch den Spiegelsaal und erkunden Sie Marie Antoinettes Trianon sowie die Wasserspiele.',
+    'Spiegelsaal, Königsgemächer, Trianon & Gartenanlagen · Montags geschlossen',
+    'Betreten Sie den prachtvollen Palast Ludwigs XIV., schlendern Sie durch den Spiegelsaal und erkunden Sie Marie Antoinettes Trianon sowie die Wasserspiele. Montags geschlossen.',
   ],
   'paris-musee-dorsay': [
     'Musée d’Orsay – Reservierter Einlass Impressionismus',
-    'Monet, Van Gogh, Degas & Renoir im Beaux-Arts-Bahnhof',
-    'Nutzen Sie den reservierten Eingang zur weltweit bedeutendsten Impressionismus-Sammlung samt Van Goghs Sternennacht und den berühmten Bahnhofsuhren.',
+    'Monet, Van Gogh, Degas & Renoir im Beaux-Arts-Bahnhof · Montags geschlossen',
+    'Nutzen Sie den reservierten Eingang zur weltweit bedeutendsten Impressionismus-Sammlung samt Van Goghs Sternennacht und den berühmten Bahnhofsuhren. Montags geschlossen.',
   ],
   'paris-arc-de-triomphe': [
     'Arc de Triomphe – Dachterrassen-Panoramaticket',
@@ -278,8 +278,8 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-paris-catacombs': [
     'Katakomben von Paris – Zeitfenster + Audioguide',
-    '20 Meter hinab in die historischen Kalksteinstollen',
-    'Erkunden Sie 1,5 km unterirdische Gänge mit den Gebeinen von sechs Millionen Parisern bei limitiertem Zeitfenster-Einlass inklusive Audioguide.',
+    '20 Meter hinab in die historischen Kalksteinstollen · Montags geschlossen',
+    'Erkunden Sie 1,5 km unterirdische Gänge mit den Gebeinen von sechs Millionen Parisern bei limitiertem Zeitfenster-Einlass inklusive Audioguide. Montags geschlossen.',
   ],
   'paris-disneyland-paris': [
     'Disneyland Paris – Datiertes 1-Tag- / Multi-Park-Ticket',

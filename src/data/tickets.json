@@ -2844,7 +2844,7 @@
       "slug": "louvre-priority",
       "currency": "EUR",
       "lowestPrice": 22,
-      "originalPrice": 32,
+      "originalPrice": 28,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2862,8 +2862,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 22,
-          "originalPriceEur": 32,
-          "url": "https://www.getyourguide.com/s/?q=Louvre%20Museum%20Timed%20Skip-the-Line%20Entry%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 28,
+          "url": "https://www.getyourguide.com/s/?q=Louvre%20Museum%20Paris%20Timed%20Entry%20Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2872,43 +2872,45 @@
         {
           "partnerId": "viator",
           "priceEur": 24,
-          "originalPriceEur": 32,
-          "url": "https://www.viator.com/searchResults/all?text=Louvre%20Museum%20Timed%20Skip-the-Line%20Entry%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 28,
+          "url": "https://www.viator.com/searchResults/all?text=Louvre+Museum+Paris+Timed+Entry+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 26,
-          "originalPriceEur": 32,
-          "url": "https://www.klook.com/search/result/?query=Louvre%20Museum%20Timed%20Skip-the-Line%20Entry%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 25,
-          "originalPriceEur": 32,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DLouvre%2520Museum%2520Timed%2520Skip-the-Line%2520Entry%2520Paris",
+          "originalPriceEur": 30,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DLouvre%2BMuseum%2BParis%2BTimed%2BEntry%2BTicket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 26,
+          "originalPriceEur": 31,
+          "url": "https://www.klook.com/search/result/?query=Louvre%20Museum%20Paris%20Timed%20Entry%20Ticket&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_louvre_priority_1797943741871.webp"
+      "image": "/src/assets/images/ticket_paris_louvre_priority_1797943741871.webp",
+      "searchQuery": "Louvre Museum Paris Timed Entry Ticket",
+      "closedNotice": "Closed on Tuesdays"
     },
     "paris-eiffel-tower-summit": {
       "cityId": "paris",
       "slug": "eiffel-tower-summit",
       "currency": "EUR",
-      "lowestPrice": 24,
-      "originalPrice": 37,
+      "lowestPrice": 36,
+      "originalPrice": 44,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2922,9 +2924,9 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 24,
-          "originalPriceEur": 37,
-          "url": "https://www.getyourguide.com/s/?q=Eiffel%20Tower%202nd%20Floor%20%26%20Summit%20Access%20Tickets%20Paris&partner_id=JZDJSIG",
+          "priceEur": 36,
+          "originalPriceEur": 44,
+          "url": "https://www.getyourguide.com/s/?q=Eiffel%20Tower%202nd%20Floor%20Summit%20Elevator%20Ticket%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2932,44 +2934,45 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 26,
-          "originalPriceEur": 37,
-          "url": "https://www.viator.com/searchResults/all?text=Eiffel%20Tower%202nd%20Floor%20%26%20Summit%20Access%20Tickets%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 38,
+          "originalPriceEur": 45,
+          "url": "https://www.viator.com/searchResults/all?text=Eiffel+Tower+2nd+Floor+Summit+Elevator+Ticket+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 28,
-          "originalPriceEur": 37,
-          "url": "https://www.klook.com/search/result/?query=Eiffel%20Tower%202nd%20Floor%20%26%20Summit%20Access%20Tickets%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
-          "priceEur": 27,
-          "originalPriceEur": 37,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DEiffel%2520Tower%25202nd%2520Floor%2520%2526%2520Summit%2520Access%2520Tickets%2520Paris",
+          "priceEur": 39,
+          "originalPriceEur": 46,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DEiffel%2BTower%2B2nd%2BFloor%2BSummit%2BElevator%2BTicket%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 40,
+          "originalPriceEur": 47,
+          "url": "https://www.klook.com/search/result/?query=Eiffel%20Tower%202nd%20Floor%20Summit%20Elevator%20Ticket%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_eiffel_tower_summit_1797943744038.webp"
+      "image": "/src/assets/images/ticket_paris_eiffel_tower_summit_1797943744038.webp",
+      "searchQuery": "Eiffel Tower 2nd Floor Summit Elevator Ticket Paris"
     },
     "paris-versailles-palace": {
       "cityId": "paris",
       "slug": "versailles-palace",
       "currency": "EUR",
-      "lowestPrice": 22,
-      "originalPrice": 37,
+      "lowestPrice": 21,
+      "originalPrice": 27,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2986,9 +2989,9 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 22,
-          "originalPriceEur": 37,
-          "url": "https://www.getyourguide.com/s/?q=Palace%20of%20Versailles%20%26%20Gardens%20Full-Access%20Ticket%20Paris&partner_id=JZDJSIG",
+          "priceEur": 21,
+          "originalPriceEur": 27,
+          "url": "https://www.getyourguide.com/s/?q=Palace%20of%20Versailles%20Gardens%20Ticket%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2996,44 +2999,46 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 24,
-          "originalPriceEur": 37,
-          "url": "https://www.viator.com/searchResults/all?text=Palace%20of%20Versailles%20%26%20Gardens%20Full-Access%20Ticket%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 23,
+          "originalPriceEur": 27,
+          "url": "https://www.viator.com/searchResults/all?text=Palace+of+Versailles+Gardens+Ticket+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 26,
-          "originalPriceEur": 37,
-          "url": "https://www.klook.com/search/result/?query=Palace%20of%20Versailles%20%26%20Gardens%20Full-Access%20Ticket%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
-          "priceEur": 25,
-          "originalPriceEur": 37,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DPalace%2520of%2520Versailles%2520%2526%2520Gardens%2520Full-Access%2520Ticket%2520Paris",
+          "priceEur": 24,
+          "originalPriceEur": 28,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DPalace%2Bof%2BVersailles%2BGardens%2BTicket%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 25,
+          "originalPriceEur": 30,
+          "url": "https://www.klook.com/search/result/?query=Palace%20of%20Versailles%20Gardens%20Ticket%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_versailles_palace_1797943742770.webp"
+      "image": "/src/assets/images/ticket_paris_versailles_palace_1797943742770.webp",
+      "searchQuery": "Palace of Versailles Gardens Ticket Paris",
+      "closedNotice": "Closed on Mondays"
     },
     "paris-musee-dorsay": {
       "cityId": "paris",
       "slug": "musee-dorsay",
       "currency": "EUR",
       "lowestPrice": 16,
-      "originalPrice": 20,
+      "originalPrice": 21,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -3051,8 +3056,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 16,
-          "originalPriceEur": 20,
-          "url": "https://www.getyourguide.com/s/?q=Mus%C3%A9e%20d%E2%80%99Orsay%20Reserved%20Impressionist%20Entry%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 21,
+          "url": "https://www.getyourguide.com/s/?q=Musee%20d'Orsay%20Paris%20Entrance%20Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3061,43 +3066,45 @@
         {
           "partnerId": "viator",
           "priceEur": 18,
-          "originalPriceEur": 20,
-          "url": "https://www.viator.com/searchResults/all?text=Mus%C3%A9e%20d%E2%80%99Orsay%20Reserved%20Impressionist%20Entry%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 21,
+          "url": "https://www.viator.com/searchResults/all?text=Musee+d'Orsay+Paris+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 20,
-          "originalPriceEur": 20,
-          "url": "https://www.klook.com/search/result/?query=Mus%C3%A9e%20d%E2%80%99Orsay%20Reserved%20Impressionist%20Entry%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 19,
-          "originalPriceEur": 20,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMus%25C3%25A9e%2520d%25E2%2580%2599Orsay%2520Reserved%2520Impressionist%2520Entry%2520Paris",
+          "originalPriceEur": 22,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMusee%2Bd'Orsay%2BParis%2BEntrance%2BTicket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 20,
+          "originalPriceEur": 24,
+          "url": "https://www.klook.com/search/result/?query=Musee%20d'Orsay%20Paris%20Entrance%20Ticket&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_musee_dorsay_1797943745089.webp"
+      "image": "/src/assets/images/ticket_paris_musee_dorsay_1797943745089.webp",
+      "searchQuery": "Musee d'Orsay Paris Entrance Ticket",
+      "closedNotice": "Closed on Mondays"
     },
     "paris-arc-de-triomphe": {
       "cityId": "paris",
       "slug": "arc-de-triomphe",
       "currency": "EUR",
-      "lowestPrice": 18,
-      "originalPrice": 22,
+      "lowestPrice": 16,
+      "originalPrice": 21,
       "entryMode": "timed",
       "timeSlots": [
         "10:00",
@@ -3111,9 +3118,9 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 18,
-          "originalPriceEur": 22,
-          "url": "https://www.getyourguide.com/s/?q=Arc%20de%20Triomphe%20Rooftop%20Panoramic%20Ticket%20Paris&partner_id=JZDJSIG",
+          "priceEur": 16,
+          "originalPriceEur": 21,
+          "url": "https://www.getyourguide.com/s/?q=Arc%20de%20Triomphe%20Rooftop%20Ticket%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3121,44 +3128,45 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 20,
-          "originalPriceEur": 22,
-          "url": "https://www.viator.com/searchResults/all?text=Arc%20de%20Triomphe%20Rooftop%20Panoramic%20Ticket%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 18,
+          "originalPriceEur": 21,
+          "url": "https://www.viator.com/searchResults/all?text=Arc+de+Triomphe+Rooftop+Ticket+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 22,
-          "originalPriceEur": 22,
-          "url": "https://www.klook.com/search/result/?query=Arc%20de%20Triomphe%20Rooftop%20Panoramic%20Ticket%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
-          "priceEur": 21,
+          "priceEur": 19,
           "originalPriceEur": 22,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DArc%2520de%2520Triomphe%2520Rooftop%2520Panoramic%2520Ticket%2520Paris",
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DArc%2Bde%2BTriomphe%2BRooftop%2BTicket%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 20,
+          "originalPriceEur": 24,
+          "url": "https://www.klook.com/search/result/?query=Arc%20de%20Triomphe%20Rooftop%20Ticket%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_arc_de_triomphe_1797943742977.webp"
+      "image": "/src/assets/images/ticket_paris_arc_de_triomphe_1797943742977.webp",
+      "searchQuery": "Arc de Triomphe Rooftop Ticket Paris"
     },
     "paris-sainte-chapelle": {
       "cityId": "paris",
       "slug": "sainte-chapelle",
       "currency": "EUR",
-      "lowestPrice": 16,
-      "originalPrice": 30,
+      "lowestPrice": 13,
+      "originalPrice": 17,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -3172,9 +3180,9 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 16,
-          "originalPriceEur": 30,
-          "url": "https://www.getyourguide.com/s/?q=Sainte-Chapelle%20%26%20Conciergerie%20Timed%20Ticket%20Paris&partner_id=JZDJSIG",
+          "priceEur": 13,
+          "originalPriceEur": 17,
+          "url": "https://www.getyourguide.com/s/?q=Sainte%20Chapelle%20Paris%20Entrance%20Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3182,44 +3190,45 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 18,
-          "originalPriceEur": 30,
-          "url": "https://www.viator.com/searchResults/all?text=Sainte-Chapelle%20%26%20Conciergerie%20Timed%20Ticket%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 15,
+          "originalPriceEur": 18,
+          "url": "https://www.viator.com/searchResults/all?text=Sainte+Chapelle+Paris+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 20,
-          "originalPriceEur": 30,
-          "url": "https://www.klook.com/search/result/?query=Sainte-Chapelle%20%26%20Conciergerie%20Timed%20Ticket%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
-          "priceEur": 19,
-          "originalPriceEur": 30,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DSainte-Chapelle%2520%2526%2520Conciergerie%2520Timed%2520Ticket%2520Paris",
+          "priceEur": 16,
+          "originalPriceEur": 19,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DSainte%2BChapelle%2BParis%2BEntrance%2BTicket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 17,
+          "originalPriceEur": 20,
+          "url": "https://www.klook.com/search/result/?query=Sainte%20Chapelle%20Paris%20Entrance%20Ticket&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_sainte_chapelle_1797943743233.webp"
+      "image": "/src/assets/images/ticket_paris_sainte_chapelle_1797943743233.webp",
+      "searchQuery": "Sainte Chapelle Paris Entrance Ticket"
     },
     "paris-seine-evening-cruise": {
       "cityId": "paris",
       "slug": "seine-evening-cruise",
       "currency": "EUR",
-      "lowestPrice": 15,
-      "originalPrice": 20,
+      "lowestPrice": 17,
+      "originalPrice": 22,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "22:00",
@@ -3231,9 +3240,9 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 15,
-          "originalPriceEur": 20,
-          "url": "https://www.getyourguide.com/s/?q=Seine%20River%20Sightseeing%20%26%20Evening%20Cruise%20Paris&partner_id=JZDJSIG",
+          "priceEur": 17,
+          "originalPriceEur": 22,
+          "url": "https://www.getyourguide.com/s/?q=Seine%20River%20Sightseeing%20Cruise%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3241,44 +3250,45 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 17,
-          "originalPriceEur": 20,
-          "url": "https://www.viator.com/searchResults/all?text=Seine%20River%20Sightseeing%20%26%20Evening%20Cruise%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 19,
+          "originalPriceEur": 22,
+          "url": "https://www.viator.com/searchResults/all?text=Seine+River+Sightseeing+Cruise+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 19,
-          "originalPriceEur": 20,
-          "url": "https://www.klook.com/search/result/?query=Seine%20River%20Sightseeing%20%26%20Evening%20Cruise%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
-          "priceEur": 18,
-          "originalPriceEur": 20,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DSeine%2520River%2520Sightseeing%2520%2526%2520Evening%2520Cruise%2520Paris",
+          "priceEur": 20,
+          "originalPriceEur": 24,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DSeine%2BRiver%2BSightseeing%2BCruise%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 21,
+          "originalPriceEur": 25,
+          "url": "https://www.klook.com/search/result/?query=Seine%20River%20Sightseeing%20Cruise%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_seine_evening_cruise_1797945002780.webp"
+      "image": "/src/assets/images/ticket_paris_seine_evening_cruise_1797945002780.webp",
+      "searchQuery": "Seine River Sightseeing Cruise Paris"
     },
     "paris-paris-catacombs": {
       "cityId": "paris",
       "slug": "paris-catacombs",
       "currency": "EUR",
-      "lowestPrice": 31,
-      "originalPrice": 39,
+      "lowestPrice": 29,
+      "originalPrice": 35,
       "entryMode": "timed",
       "timeSlots": [
         "09:45",
@@ -3295,8 +3305,8 @@
       "offers": [
         {
           "partnerId": "tiqets",
-          "priceEur": 31,
-          "originalPriceEur": 39,
+          "priceEur": 29,
+          "originalPriceEur": 35,
           "url": "https://www.tiqets.com/en/search/?q=Paris%20Catacombs%20Skip%20the%20Line%20Ticket%20Audio%20Guide",
           "skipTheLine": true,
           "instantMobile": true,
@@ -3305,9 +3315,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 33,
-          "originalPriceEur": 39,
-          "url": "https://www.viator.com/searchResults/all?text=Paris%20Catacombs%20Skip%20the%20Line%20Ticket%20Audio%20Guide&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 31,
+          "originalPriceEur": 37,
+          "url": "https://www.viator.com/searchResults/all?text=Paris+Catacombs+Skip+the+Line+Ticket+Audio+Guide&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3321,14 +3331,15 @@
         "tiqets",
         "viator"
       ],
-      "searchQuery": "Paris Catacombs Skip the Line Ticket Audio Guide"
+      "searchQuery": "Paris Catacombs Skip the Line Ticket Audio Guide",
+      "closedNotice": "Closed on Mondays"
     },
     "paris-disneyland-paris": {
       "cityId": "paris",
       "slug": "disneyland-paris",
       "currency": "EUR",
-      "lowestPrice": 67,
-      "originalPrice": 105,
+      "lowestPrice": 65,
+      "originalPrice": 79,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "22:00",
@@ -3340,9 +3351,9 @@
       "offers": [
         {
           "partnerId": "getyourguide",
-          "priceEur": 67,
-          "originalPriceEur": 105,
-          "url": "https://www.getyourguide.com/s/?q=Disneyland%20Paris%201-Day%20%2F%20Multi-Park%20Dated%20Ticket&partner_id=JZDJSIG",
+          "priceEur": 65,
+          "originalPriceEur": 79,
+          "url": "https://www.getyourguide.com/s/?q=Disneyland%20Paris%201%20Day%20Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3350,9 +3361,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 69,
-          "originalPriceEur": 105,
-          "url": "https://www.viator.com/searchResults/all?text=Disneyland%20Paris%201-Day%20%2F%20Multi-Park%20Dated%20Ticket&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 67,
+          "originalPriceEur": 79,
+          "url": "https://www.viator.com/searchResults/all?text=Disneyland+Paris+1+Day+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3360,34 +3371,30 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 71,
-          "originalPriceEur": 105,
-          "url": "https://www.klook.com/search/result/?query=Disneyland%20Paris%201-Day%20%2F%20Multi-Park%20Dated%20Ticket&aid=148136",
+          "priceEur": 69,
+          "originalPriceEur": 81,
+          "url": "https://www.klook.com/search/result/?query=Disneyland%20Paris%201%20Day%20Ticket&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
-        },
-        {
-          "partnerId": "fever",
-          "priceEur": 70,
-          "originalPriceEur": 105,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DDisneyland%2520Paris%25201-Day%2520%252F%2520Multi-Park%2520Dated%2520Ticket",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_disneyland_paris_1797945007082.webp"
+      "image": "/src/assets/images/ticket_paris_disneyland_paris_1797945007082.webp",
+      "searchQuery": "Disneyland Paris 1 Day Ticket",
+      "allowedPartners": [
+        "gyg",
+        "viator",
+        "klook"
+      ]
     },
     "paris-moulin-rouge-show": {
       "cityId": "paris",
       "slug": "moulin-rouge-show",
       "currency": "EUR",
       "lowestPrice": 111,
-      "originalPrice": 165,
+      "originalPrice": 129,
       "entryMode": "timed",
       "timeSlots": [
         "19:00",
@@ -3400,8 +3407,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 111,
-          "originalPriceEur": 165,
-          "url": "https://www.getyourguide.com/s/?q=Moulin%20Rouge%20F%C3%A9erie%20Cabaret%20Show%20%2B%20Champagne%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 131,
+          "url": "https://www.getyourguide.com/s/?q=Moulin%20Rouge%20Cabaret%20Show%20Ticket%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3410,43 +3417,44 @@
         {
           "partnerId": "viator",
           "priceEur": 113,
-          "originalPriceEur": 165,
-          "url": "https://www.viator.com/searchResults/all?text=Moulin%20Rouge%20F%C3%A9erie%20Cabaret%20Show%20%2B%20Champagne%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 133,
+          "url": "https://www.viator.com/searchResults/all?text=Moulin+Rouge+Cabaret+Show+Ticket+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 115,
-          "originalPriceEur": 165,
-          "url": "https://www.klook.com/search/result/?query=Moulin%20Rouge%20F%C3%A9erie%20Cabaret%20Show%20%2B%20Champagne%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 114,
-          "originalPriceEur": 165,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMoulin%2520Rouge%2520F%25C3%25A9erie%2520Cabaret%2520Show%2520%252B%2520Champagne%2520Paris",
+          "originalPriceEur": 135,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMoulin%2BRouge%2BCabaret%2BShow%2BTicket%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 115,
+          "originalPriceEur": 136,
+          "url": "https://www.klook.com/search/result/?query=Moulin%20Rouge%20Cabaret%20Show%20Ticket%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_moulin_rouge_show_1797945005080.webp"
+      "image": "/src/assets/images/ticket_paris_moulin_rouge_show_1797945005080.webp",
+      "searchQuery": "Moulin Rouge Cabaret Show Ticket Paris"
     },
     "paris-montmartre-sacre-coeur": {
       "cityId": "paris",
       "slug": "montmartre-sacre-coeur",
       "currency": "EUR",
       "lowestPrice": 20,
-      "originalPrice": 35,
+      "originalPrice": 26,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -3460,8 +3468,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 20,
-          "originalPriceEur": 35,
-          "url": "https://www.getyourguide.com/s/?q=Montmartre%20%26%20Sacr%C3%A9-C%C5%93ur%20Guided%20Walking%20Tour%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 26,
+          "url": "https://www.getyourguide.com/s/?q=Montmartre%20Sacre%20Coeur%20Guided%20Walking%20Tour%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3470,42 +3478,43 @@
         {
           "partnerId": "viator",
           "priceEur": 22,
-          "originalPriceEur": 35,
-          "url": "https://www.viator.com/searchResults/all?text=Montmartre%20%26%20Sacr%C3%A9-C%C5%93ur%20Guided%20Walking%20Tour%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 26,
+          "url": "https://www.viator.com/searchResults/all?text=Montmartre+Sacre+Coeur+Guided+Walking+Tour+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 24,
-          "originalPriceEur": 35,
-          "url": "https://www.klook.com/search/result/?query=Montmartre%20%26%20Sacr%C3%A9-C%C5%93ur%20Guided%20Walking%20Tour%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 23,
-          "originalPriceEur": 35,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMontmartre%2520%2526%2520Sacr%25C3%25A9-C%25C5%2593ur%2520Guided%2520Walking%2520Tour%2520Paris",
+          "originalPriceEur": 27,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMontmartre%2BSacre%2BCoeur%2BGuided%2BWalking%2BTour%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 24,
+          "originalPriceEur": 28,
+          "url": "https://www.klook.com/search/result/?query=Montmartre%20Sacre%20Coeur%20Guided%20Walking%20Tour%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "searchQuery": "Montmartre Sacre Coeur Guided Walking Tour Paris"
     },
     "paris-giverny-monet-day-trip": {
       "cityId": "paris",
       "slug": "giverny-monet-day-trip",
       "currency": "EUR",
       "lowestPrice": 69,
-      "originalPrice": 90,
+      "originalPrice": 82,
       "entryMode": "timed",
       "timeSlots": [
         "08:15",
@@ -3518,8 +3527,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 69,
-          "originalPriceEur": 90,
-          "url": "https://www.getyourguide.com/s/?q=Giverny%20%26%20Monet%E2%80%99s%20Gardens%20Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 82,
+          "url": "https://www.getyourguide.com/s/?q=Giverny%20Monet%20Gardens%20Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3528,42 +3537,43 @@
         {
           "partnerId": "viator",
           "priceEur": 71,
-          "originalPriceEur": 90,
-          "url": "https://www.viator.com/searchResults/all?text=Giverny%20%26%20Monet%E2%80%99s%20Gardens%20Day%20Trip%20from%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 84,
+          "url": "https://www.viator.com/searchResults/all?text=Giverny+Monet+Gardens+Day+Trip+from+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 73,
-          "originalPriceEur": 90,
-          "url": "https://www.klook.com/search/result/?query=Giverny%20%26%20Monet%E2%80%99s%20Gardens%20Day%20Trip%20from%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 72,
-          "originalPriceEur": 90,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DGiverny%2520%2526%2520Monet%25E2%2580%2599s%2520Gardens%2520Day%2520Trip%2520from%2520Paris",
+          "originalPriceEur": 85,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DGiverny%2BMonet%2BGardens%2BDay%2BTrip%2Bfrom%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 73,
+          "originalPriceEur": 86,
+          "url": "https://www.klook.com/search/result/?query=Giverny%20Monet%20Gardens%20Day%20Trip%20from%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "searchQuery": "Giverny Monet Gardens Day Trip from Paris"
     },
     "paris-loire-valley-castles": {
       "cityId": "paris",
       "slug": "loire-valley-castles",
       "currency": "EUR",
       "lowestPrice": 115,
-      "originalPrice": 145,
+      "originalPrice": 135,
       "entryMode": "timed",
       "timeSlots": [
         "07:00",
@@ -3575,7 +3585,7 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 115,
-          "originalPriceEur": 145,
+          "originalPriceEur": 136,
           "url": "https://www.getyourguide.com/s/?q=Loire%20Valley%20Castles%20Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
@@ -3585,42 +3595,43 @@
         {
           "partnerId": "viator",
           "priceEur": 117,
-          "originalPriceEur": 145,
-          "url": "https://www.viator.com/searchResults/all?text=Loire%20Valley%20Castles%20Day%20Trip%20from%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 138,
+          "url": "https://www.viator.com/searchResults/all?text=Loire+Valley+Castles+Day+Trip+from+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
+          "partnerId": "fever",
+          "priceEur": 118,
+          "originalPriceEur": 139,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DLoire%2BValley%2BCastles%2BDay%2BTrip%2Bfrom%2BParis",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "klook",
           "priceEur": 119,
-          "originalPriceEur": 145,
+          "originalPriceEur": 140,
           "url": "https://www.klook.com/search/result/?query=Loire%20Valley%20Castles%20Day%20Trip%20from%20Paris&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
-        },
-        {
-          "partnerId": "fever",
-          "priceEur": 118,
-          "originalPriceEur": 145,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DLoire%2520Valley%2520Castles%2520Day%2520Trip%2520from%2520Paris",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "searchQuery": "Loire Valley Castles Day Trip from Paris"
     },
     "paris-champagne-day-trip": {
       "cityId": "paris",
       "slug": "champagne-day-trip",
       "currency": "EUR",
       "lowestPrice": 205,
-      "originalPrice": 260,
+      "originalPrice": 235,
       "entryMode": "timed",
       "timeSlots": [
         "07:30",
@@ -3632,8 +3643,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 205,
-          "originalPriceEur": 260,
-          "url": "https://www.getyourguide.com/s/?q=Champagne%20Region%20%26%20Cellar%20Tasting%20Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 242,
+          "url": "https://www.getyourguide.com/s/?q=Champagne%20Region%20Tasting%20Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3642,42 +3653,43 @@
         {
           "partnerId": "viator",
           "priceEur": 207,
-          "originalPriceEur": 260,
-          "url": "https://www.viator.com/searchResults/all?text=Champagne%20Region%20%26%20Cellar%20Tasting%20Day%20Trip%20from%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 244,
+          "url": "https://www.viator.com/searchResults/all?text=Champagne+Region+Tasting+Day+Trip+from+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 209,
-          "originalPriceEur": 260,
-          "url": "https://www.klook.com/search/result/?query=Champagne%20Region%20%26%20Cellar%20Tasting%20Day%20Trip%20from%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 208,
-          "originalPriceEur": 260,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DChampagne%2520Region%2520%2526%2520Cellar%2520Tasting%2520Day%2520Trip%2520from%2520Paris",
+          "originalPriceEur": 245,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DChampagne%2BRegion%2BTasting%2BDay%2BTrip%2Bfrom%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 209,
+          "originalPriceEur": 247,
+          "url": "https://www.klook.com/search/result/?query=Champagne%20Region%20Tasting%20Day%20Trip%20from%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "searchQuery": "Champagne Region Tasting Day Trip from Paris"
     },
     "paris-mont-saint-michel": {
       "cityId": "paris",
       "slug": "mont-saint-michel",
       "currency": "EUR",
       "lowestPrice": 125,
-      "originalPrice": 145,
+      "originalPrice": 149,
       "entryMode": "timed",
       "timeSlots": [
         "07:00",
@@ -3689,8 +3701,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 125,
-          "originalPriceEur": 145,
-          "url": "https://www.getyourguide.com/s/?q=Mont%20Saint-Michel%20Full-Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
+          "originalPriceEur": 149,
+          "url": "https://www.getyourguide.com/s/?q=Mont%20Saint%20Michel%20Day%20Trip%20from%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3699,42 +3711,43 @@
         {
           "partnerId": "viator",
           "priceEur": 127,
-          "originalPriceEur": 145,
-          "url": "https://www.viator.com/searchResults/all?text=Mont%20Saint-Michel%20Full-Day%20Trip%20from%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 150,
+          "url": "https://www.viator.com/searchResults/all?text=Mont+Saint+Michel+Day+Trip+from+Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 129,
-          "originalPriceEur": 145,
-          "url": "https://www.klook.com/search/result/?query=Mont%20Saint-Michel%20Full-Day%20Trip%20from%20Paris&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 128,
-          "originalPriceEur": 145,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMont%2520Saint-Michel%2520Full-Day%2520Trip%2520from%2520Paris",
+          "originalPriceEur": 151,
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMont%2BSaint%2BMichel%2BDay%2BTrip%2Bfrom%2BParis",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 129,
+          "originalPriceEur": 152,
+          "url": "https://www.klook.com/search/result/?query=Mont%20Saint%20Michel%20Day%20Trip%20from%20Paris&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "searchQuery": "Mont Saint Michel Day Trip from Paris"
     },
     "paris-hop-on-hop-off": {
       "cityId": "paris",
       "slug": "hop-on-hop-off",
       "currency": "EUR",
       "lowestPrice": 35,
-      "originalPrice": 45,
+      "originalPrice": 42,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "20:00",
@@ -3747,8 +3760,8 @@
         {
           "partnerId": "getyourguide",
           "priceEur": 35,
-          "originalPriceEur": 45,
-          "url": "https://www.getyourguide.com/s/?q=Paris%20Hop-On%20Hop-Off%20Sightseeing%20Bus%20(24h%2F48h)&partner_id=JZDJSIG",
+          "originalPriceEur": 42,
+          "url": "https://www.getyourguide.com/s/?q=Paris%20Hop%20On%20Hop%20Off%20Sightseeing%20Bus%20Pass&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3757,35 +3770,36 @@
         {
           "partnerId": "viator",
           "priceEur": 37,
-          "originalPriceEur": 45,
-          "url": "https://www.viator.com/searchResults/all?text=Paris%20Hop-On%20Hop-Off%20Sightseeing%20Bus%20(24h%2F48h)&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 44,
+          "url": "https://www.viator.com/searchResults/all?text=Paris+Hop+On+Hop+Off+Sightseeing+Bus+Pass&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 39,
-          "originalPriceEur": 45,
-          "url": "https://www.klook.com/search/result/?query=Paris%20Hop-On%20Hop-Off%20Sightseeing%20Bus%20(24h%2F48h)&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
           "partnerId": "fever",
           "priceEur": 38,
           "originalPriceEur": 45,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DParis%2520Hop-On%2520Hop-Off%2520Sightseeing%2520Bus%2520(24h%252F48h)",
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DParis%2BHop%2BOn%2BHop%2BOff%2BSightseeing%2BBus%2BPass",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 39,
+          "originalPriceEur": 46,
+          "url": "https://www.klook.com/search/result/?query=Paris%20Hop%20On%20Hop%20Off%20Sightseeing%20Bus%20Pass&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "searchQuery": "Paris Hop On Hop Off Sightseeing Bus Pass"
     },
     "rome-colosseum-arena": {
       "cityId": "rome",

@@ -243,8 +243,8 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Musée du Louvre – Entrée Coupe-File Horodatée',
-    'Accès réservé Pyramide vers Joconde, Vénus et Victoire de Samothrace',
-    'Évitez la file générale à votre créneau réservé et découvrez 35 000+ chefs-d’œuvre, de la Joconde à la Victoire de Samothrace et à la galerie d’Apollon.',
+    'Accès réservé Pyramide vers Joconde, Vénus et Victoire de Samothrace · Fermé le mardi',
+    'Évitez la file générale à votre créneau réservé et découvrez 35 000+ chefs-d’œuvre, de la Joconde à la Victoire de Samothrace et à la galerie d’Apollon. Fermé le mardi.',
   ],
   'paris-eiffel-tower-summit': [
     'Tour Eiffel – Billets 2e Étage & Sommet',
@@ -253,13 +253,13 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-versailles-palace': [
     'Château de Versailles & Jardins – Accès Complet',
-    'Galerie des Glaces, Grands Appartements, Trianon & Jardins',
-    'Entrez dans le palais doré de Louis XIV, admirez la Galerie des Glaces et explorez le Domaine de Marie-Antoinette ainsi que les jardins à fontaines.',
+    'Galerie des Glaces, Grands Appartements, Trianon & Jardins · Fermé le lundi',
+    'Entrez dans le palais doré de Louis XIV, admirez la Galerie des Glaces et explorez le Domaine de Marie-Antoinette ainsi que les jardins à fontaines. Fermé le lundi.',
   ],
   'paris-musee-dorsay': [
     'Musée d’Orsay – Entrée Réservée Impressionnistes',
-    'Monet, Van Gogh, Degas & Renoir dans l’ancienne gare Beaux-Arts',
-    'Passez par la porte réservée pour découvrir la plus belle collection impressionniste au monde, La Nuit étoilée sur le Rhône et la terrasse des horloges.',
+    'Monet, Van Gogh, Degas & Renoir dans l’ancienne gare Beaux-Arts · Fermé le lundi',
+    'Passez par la porte réservée pour découvrir la plus belle collection impressionniste au monde, La Nuit étoilée sur le Rhône et la terrasse des horloges. Fermé le lundi.',
   ],
   'paris-arc-de-triomphe': [
     'Arc de Triomphe – Billet Terrasse Panoramique',
@@ -278,8 +278,8 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-paris-catacombs': [
     'Catacombes de Paris – Billet Horodaté + Audioguide',
-    'Descendez 20 mètres sous terre dans les ossuaires historiques',
-    'Parcourez 1,5 km de galeries calcaires souterraines avec accès horodaté à jauge limitée et audioguide inclus.',
+    'Descendez 20 mètres sous terre dans les ossuaires historiques · Fermé le lundi',
+    'Parcourez 1,5 km de galeries calcaires souterraines avec accès horodaté à jauge limitée et audioguide inclus. Fermé le lundi.',
   ],
   'paris-disneyland-paris': [
     'Disneyland Paris – Billet Daté 1 Jour / Multi-Parcs',

@@ -243,8 +243,8 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // paris
   'paris-louvre-priority': [
     'Museo del Louvre: Ingresso Salta la Fila a Orario',
-    'Accesso riservato alla Piramide per Monna Lisa, Venere e Nike',
-    'Salta la coda ordinaria nella tua fascia oraria ed esplora oltre 35.000 capolavori tra cui la Monna Lisa, la Vittoria di Samotracia e la Galleria di Apollo.',
+    'Accesso riservato alla Piramide per Monna Lisa, Venere e Nike · Chiuso il martedì',
+    'Salta la coda ordinaria nella tua fascia oraria ed esplora oltre 35.000 capolavori tra cui la Monna Lisa, la Vittoria di Samotracia e la Galleria di Apollo. Chiuso il martedì.',
   ],
   'paris-eiffel-tower-summit': [
     'Torre Eiffel: Biglietti 2° Piano e Cima',
@@ -253,13 +253,13 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-versailles-palace': [
     'Reggia di Versailles e Giardini: Pass Completo',
-    'Galleria degli Specchi, Appartamenti Reali, Trianon e Giardini',
-    'Entra nel palazzo dorato di Luigi XIV, attraversa la Galleria degli Specchi ed esplora la Tenuta di Maria Antonietta e i giardini con fontane.',
+    'Galleria degli Specchi, Appartamenti Reali, Trianon e Giardini · Chiuso il lunedì',
+    'Entra nel palazzo dorato di Luigi XIV, attraversa la Galleria degli Specchi ed esplora la Tenuta di Maria Antonietta e i giardini con fontane. Chiuso il lunedì.',
   ],
   'paris-musee-dorsay': [
     'Museo d’Orsay: Ingresso Riservato Impressionisti',
-    'Monet, Van Gogh, Degas e Renoir nell’antica stazione Beaux-Arts',
-    'Entra dal varco riservato per ammirare la più ricca collezione impressionista al mondo, la Notte stellata sul Rodano e la terrazza dell’orologio.',
+    'Monet, Van Gogh, Degas e Renoir nell’antica stazione Beaux-Arts · Chiuso il lunedì',
+    'Entra dal varco riservato per ammirare la più ricca collezione impressionista al mondo, la Notte stellata sul Rodano e la terrazza dell’orologio. Chiuso il lunedì.',
   ],
   'paris-arc-de-triomphe': [
     'Arco di Trionfo: Terrazza Panoramica',
@@ -278,8 +278,8 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-paris-catacombs': [
     'Catacombe di Parigi: Ingresso a Orario + Audioguida',
-    'Scendi a 20 metri negli storici ossari sotterranei',
-    'Esplora 1,5 km di gallerie sotterranee con i resti di sei milioni di parigini, ingresso a capienza limitata e audioguida inclusa.',
+    'Scendi a 20 metri negli storici ossari sotterranei · Chiuso il lunedì',
+    'Esplora 1,5 km di gallerie sotterranee con i resti di sei milioni di parigini, ingresso a capienza limitata e audioguida inclusa. Chiuso il lunedì.',
   ],
   'paris-disneyland-paris': [
     'Disneyland Paris: Biglietto Datato 1 Giorno / Multi-Parco',

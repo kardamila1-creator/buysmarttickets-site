@@ -112,32 +112,32 @@ export const PARIS_INSIDER_TIPS: Record<
     en: [
       { label: 'Best Time:', text: 'Visit mid-week (Wed–Fri) with the 09:00 palace slot and head straight to the Hall of Mirrors first.' },
       { label: 'Getting There:', text: 'Take RER C train directly to Versailles Château Rive Gauche (~40 mins from central Paris), a 10-min walk.' },
-      { label: '2026 Pricing:', text: 'Full Passport runs €22–€32 (EEA) and €27–€37 (non-EEA) by season; closed Mondays. Wear comfy shoes.' },
+      { label: '2026 Pricing:', text: 'Standard palace entry starts from €21; full Passport runs €22–€37 by season/residency. Closed Mondays.' },
     ],
     el: [
       { label: 'Ιδανική Ώρα:', text: 'Επιλέξτε Τετάρτη–Παρασκευή στις 09:00 και πηγαίνετε πρώτα στην Αίθουσα των Καθρεπτών.' },
       { label: 'Πρόσβαση:', text: 'Πάρτε το RER C έως Versailles Château Rive Gauche (~40 λεπτά από το κέντρο), 10 λεπτά περπάτημα.' },
-      { label: 'Τιμές 2026:', text: 'Πλήρες Passport: €22–€32 (ΕΕ/ΕΟΧ) και €27–€37 (εκτός ΕΕ) ανά εποχή· κλειστά Δευτέρα.' },
+      { label: 'Τιμές 2026:', text: 'Η απλή είσοδος ξεκινά από €21· πλήρες Passport €22–€37 ανά εποχή/κατοικία. Κλειστό κάθε Δευτέρα.' },
     ],
     es: [
       { label: 'Mejor Hora:', text: 'Ve de miércoles a viernes a las 09:00 y dirígete primero a la Galería de los Espejos.' },
       { label: 'Cómo Llegar:', text: 'Toma el tren RER C hasta Versailles Château Rive Gauche (~40 min desde el centro) y camina 10 min.' },
-      { label: 'Tarifas 2026:', text: 'Passport completo: €22–€32 (UE/EEE) y €27–€37 (no EEE) según temporada; cerrado los lunes.' },
+      { label: 'Tarifas 2026:', text: 'La entrada básica empieza en €21; Passport completo €22–€37 según temporada. Cerrado los lunes.' },
     ],
     de: [
       { label: 'Beste Zeit:', text: 'Mittwoch bis Freitag um 09:00 Uhr starten und direkt zuerst den Spiegelsaal besichtigen.' },
       { label: 'Anreise:', text: 'Mit der RER C bis Versailles Château Rive Gauche (~40 Min.), dann ca. 10 Min. zu Fuß.' },
-      { label: 'Preise 2026:', text: 'Komplett-Passport €22–€32 (EU/EWR) bzw. €27–€37 (Nicht-EWR) je Saison; montags geschlossen.' },
+      { label: 'Preise 2026:', text: 'Standard-Palasteintritt ab €21; Komplett-Passport €22–€37 je Saison. Montags geschlossen.' },
     ],
     fr: [
       { label: 'Meilleur Horaire :', text: 'Venez du mercredi au vendredi à 09:00 et filez dès l’ouverture vers la Galerie des Glaces.' },
       { label: 'Accès :', text: 'Prenez le RER C jusqu’à Versailles Château Rive Gauche (~40 min depuis Paris), puis 10 min à pied.' },
-      { label: 'Tarifs 2026 :', text: 'Billet Passeport : 22–32 € (UE/EEE) et 27–37 € (hors EEE) selon la saison ; fermé le lundi.' },
+      { label: 'Tarifs 2026 :', text: 'Entrée Palais dès 21 € ; Billet Passeport complet 22–37 € selon la saison. Fermé le lundi.' },
     ],
     it: [
       { label: 'Orario Migliore:', text: 'Vai da mercoledì a venerdì alle 09:00 e raggiungi subito la Galleria degli Specchi.' },
       { label: 'Come Arrivare:', text: 'Prendi la RER C fino a Versailles Château Rive Gauche (~40 min dal centro), poi 10 min a piedi.' },
-      { label: 'Prezzi 2026:', text: 'Pass completo: €22–€32 (UE/SEE) e €27–€37 (extra-SEE) in base alla stagione; chiuso il lunedì.' },
+      { label: 'Prezzi 2026:', text: 'Ingresso Palazzo da €21; pass completo €22–€37 in base alla stagione. Chiuso il lunedì.' },
     ],
   },
   'paris-musee-dorsay': {
@@ -207,33 +207,33 @@ export const PARIS_INSIDER_TIPS: Record<
   'paris-sainte-chapelle': {
     en: [
       { label: 'Best Time:', text: 'Visit on a sunny morning or late afternoon when sunlight floods the upper chapel’s 15-meter stained glass.' },
-      { label: 'Combo Tip:', text: 'Paired Conciergerie entry adds only ~€7–€8 (2026: €16–€22 single, €23–€30 combined depending on EEA residency).' },
-      { label: 'Good to Know:', text: 'Airport-style security inside the Palais de Justice complex can take 15–25 minutes even with timed tickets.' },
+      { label: 'Combo Tip:', text: 'Standard single entry starts from €13; adding the neighboring Conciergerie combo runs ~€20–€28.' },
+      { label: 'Good to Know:', text: 'Arrive 30 minutes early—airport-style Palais de Justice security can take 15–25 minutes even with timed tickets.' },
     ],
     el: [
       { label: 'Ιδανική Ώρα:', text: 'Επισκεφτείτε ένα ηλιόλουστο πρωί ή απόγευμα ώστε ο ήλιος να αναδεικνύει τα βιτρό ύψους 15 μ.' },
-      { label: 'Συνδυαστικό:', text: 'Το κοινό εισιτήριο με Conciergerie κοστίζει €23–€30 (απλό €16 ΕΕ / €22 εκτός ΕΕ το 2026).' },
-      { label: 'Να Ξέρετε:', text: 'Ο έλεγχος ασφαλείας στο Palais de Justice μπορεί να διαρκέσει 15–25 λεπτά ακόμα και με κράτηση.' },
+      { label: 'Συνδυαστικό:', text: 'Το απλό εισιτήριο ξεκινά από €13· το συνδυαστικό με τη Conciergerie κοστίζει ~€20–€28.' },
+      { label: 'Να Ξέρετε:', text: 'Φτάστε 30 λεπτά νωρίτερα — ο έλεγχος ασφαλείας στο Palais de Justice διαρκεί συχνά 15–25 λεπτά.' },
     ],
     es: [
       { label: 'Mejor Hora:', text: 'Ve en una mañana soleada o al final de la tarde para ver brillar las vidrieras de 15 metros.' },
-      { label: 'Tarifa Combinada:', text: 'El combo con Conciergerie cuesta €23–€30 (individual €16 UE / €22 no UE en 2026).' },
-      { label: 'Ten en Cuenta:', text: 'El control de seguridad del Palacio de Justicia puede llevar 15–25 minutos incluso con hora.' },
+      { label: 'Tarifa Combinada:', text: 'La entrada individual empieza en €13; el combo con la vecina Conciergerie ronda los €20–€28.' },
+      { label: 'Ten en Cuenta:', text: 'Llega 30 minutos antes: el control de seguridad del Palacio de Justicia puede llevar 15–25 minutos.' },
     ],
     de: [
       { label: 'Beste Zeit:', text: 'Bei Sonnenschein am Vormittag oder späten Nachmittag leuchten die 15 m hohen Glasfenster am schönsten.' },
-      { label: 'Kombi-Tipp:', text: 'Das Kombiticket mit der Conciergerie kostet €23–€30 (Einzelticket €16 EU / €22 Nicht-EU 2026).' },
-      { label: 'Gut zu Wissen:', text: 'Die Sicherheitskontrolle im Justizpalast dauert trotz Zeitfenster oft 15–25 Minuten.' },
+      { label: 'Kombi-Tipp:', text: 'Der Einzeleintritt startet ab €13; das Kombiticket mit der Conciergerie liegt bei ca. €20–€28.' },
+      { label: 'Gut zu Wissen:', text: '30 Minuten vorab kommen — die Sicherheitskontrolle im Justizpalast dauert oft 15–25 Minuten.' },
     ],
     fr: [
       { label: 'Meilleur Horaire :', text: 'Choisissez un matin ou une fin d’après-midi ensoleillés pour voir flamboyer les vitraux de 15 m.' },
-      { label: 'Billet Jumelé :', text: 'Le duo avec la Conciergerie coûte 23–30 € (billet seul 16 € UE / 22 € hors UE en 2026).' },
-      { label: 'Bon à Savoir :', text: 'Le contrôle sécurité du Palais de Justice prend souvent 15 à 25 minutes même avec créneau.' },
+      { label: 'Billet Jumelé :', text: 'Le billet simple commence à 13 € ; le duo avec la Conciergerie coûte env. 20–28 €.' },
+      { label: 'Bon à Savoir :', text: 'Arrivez 30 minutes en avance : le contrôle sécurité du Palais de Justice prend souvent 15 à 25 minutes.' },
     ],
     it: [
       { label: 'Orario Migliore:', text: 'Scegli una mattina o un pomeriggio di sole per ammirare la luce attraverso le vetrate alte 15 m.' },
-      { label: 'Combo Utile:', text: 'Il biglietto combinato con la Conciergerie costa €23–€30 (singolo €16 UE / €22 extra-UE nel 2026).' },
-      { label: 'Buono a Sapersi:', text: 'I controlli di sicurezza al Palazzo di Giustizia possono richiedere 15–25 minuti anche con orario.' },
+      { label: 'Combo Utile:', text: 'L’ingresso singolo parte da €13; il combinato con la Conciergerie costa circa €20–€28.' },
+      { label: 'Buono a Sapersi:', text: 'Arriva 30 minuti prima: i controlli al Palazzo di Giustizia richiedono spesso 15–25 minuti.' },
     ],
   },
   'paris-seine-evening-cruise': {
@@ -302,32 +302,32 @@ export const PARIS_INSIDER_TIPS: Record<
   },
   'paris-disneyland-paris': {
     en: [
-      { label: 'Best Time:', text: 'Mid-week non-holiday dates offer the lowest dated ticket prices (from ~€67) and shorter ride waits.' },
+      { label: 'Best Time:', text: 'Mid-week non-holiday dates offer the lowest dated ticket prices (from ~€65) and shorter ride waits.' },
       { label: 'Getting There:', text: 'Take RER A eastbound to Marne-la-Vallée / Chessy (~40 mins)—the station drops you steps from the gates.' },
       { label: 'Good to Know:', text: 'Download the official Disneyland Paris app to check live queue times, mobile food orders, and nighttime show hours.' },
     ],
     el: [
-      { label: 'Ιδανική Ώρα:', text: 'Καθημερινές εκτός αργιών έχουν τις χαμηλότερες τιμές (από ~€67) και μικρότερες ουρές στα παιχνίδια.' },
+      { label: 'Ιδανική Ώρα:', text: 'Καθημερινές εκτός αργιών έχουν τις χαμηλότερες τιμές (από ~€65) και μικρότερες ουρές στα παιχνίδια.' },
       { label: 'Πρόσβαση:', text: 'Πάρτε το RER A έως Marne-la-Vallée / Chessy (~40 λεπτά) — ο σταθμός είναι ακριβώς μπροστά στην είσοδο.' },
       { label: 'Να Ξέρετε:', text: 'Κατεβάστε το επίσημο app της Disneyland Paris για live αναμονές και ώρες του βραδινού σόου.' },
     ],
     es: [
-      { label: 'Mejor Hora:', text: 'Entre semana y fuera de festivos encuentras las tarifas más bajas (desde ~€67) y menos filas.' },
+      { label: 'Mejor Hora:', text: 'Entre semana y fuera de festivos encuentras las tarifas más bajas (desde ~€65) y menos filas.' },
       { label: 'Cómo Llegar:', text: 'Toma el RER A hasta Marne-la-Vallée / Chessy (~40 min); la estación está frente a las puertas.' },
       { label: 'Ten en Cuenta:', text: 'Descarga la app oficial de Disneyland Paris para ver tiempos de espera en directo y horarios del show nocturno.' },
     ],
     de: [
-      { label: 'Beste Zeit:', text: 'Unter der Woche außerhalb der Ferien gibt es die günstigsten Preise (ab ~€67) und kürzere Wartezeiten.' },
+      { label: 'Beste Zeit:', text: 'Unter der Woche außerhalb der Ferien gibt es die günstigsten Preise (ab ~€65) und kürzere Wartezeiten.' },
       { label: 'Anreise:', text: 'Mit der RER A bis Marne-la-Vallée / Chessy (~40 Min.) direkt vor den Parkeingang.' },
       { label: 'Gut zu Wissen:', text: 'Die offizielle Disneyland-App zeigt Live-Wartezeiten, Mobile-Order-Restaurants und Abendshow-Zeiten.' },
     ],
     fr: [
-      { label: 'Meilleur Horaire :', text: 'En semaine hors vacances, les billets datés sont moins chers (dès ~67 €) et les files plus courtes.' },
+      { label: 'Meilleur Horaire :', text: 'En semaine hors vacances, les billets datés sont moins chers (dès ~65 €) et les files plus courtes.' },
       { label: 'Accès :', text: 'Prenez le RER A jusqu’à Marne-la-Vallée / Chessy (~40 min), juste devant l’entrée des parcs.' },
       { label: 'Bon à Savoir :', text: 'Téléchargez l’application officielle pour suivre les temps d’attente et les horaires du spectacle nocturne.' },
     ],
     it: [
-      { label: 'Orario Migliore:', text: 'Nei giorni feriali fuori dalle festività trovi i prezzi più bassi (da ~€67) e code più brevi.' },
+      { label: 'Orario Migliore:', text: 'Nei giorni feriali fuori dalle festività trovi i prezzi più bassi (da ~€65) e code più brevi.' },
       { label: 'Come Arrivare:', text: 'Prendi la RER A fino a Marne-la-Vallée / Chessy (~40 min): la stazione è davanti ai cancelli.' },
       { label: 'Buono a Sapersi:', text: 'Scarica l’app ufficiale di Disneyland Paris per tempi di attesa in tempo reale e orari degli spettacoli.' },
     ],

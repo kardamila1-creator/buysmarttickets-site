@@ -244,8 +244,8 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   // Paris
   'paris-louvre-priority': [
     'Museo del Louvre – Entrada Sin Colas con Hora',
-    'Acceso reservado por la Pirámide a Mona Lisa, Venus y Victoria Alada',
-    'Salta la fila general en tu turno reservado y explora más de 35.000 obras maestras, desde la Mona Lisa hasta la Victoria de Samotracia y la Galería de Apolo.',
+    'Acceso reservado por la Pirámide a Mona Lisa, Venus y Victoria Alada · Cerrado los martes',
+    'Salta la fila general en tu turno reservado y explora más de 35.000 obras maestras, desde la Mona Lisa hasta la Victoria de Samotracia y la Galería de Apolo. Cerrado los martes.',
   ],
   'paris-eiffel-tower-summit': [
     'Torre Eiffel – Entradas a la 2ª Planta y Cima',
@@ -254,13 +254,13 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-versailles-palace': [
     'Palacio de Versalles y Jardines – Acceso Completo',
-    'Galería de los Espejos, Aposentos Reales, Trianón y Jardines',
-    'Entra en el dorado palacio de Luis XIV, recorre la Galería de los Espejos y pasea por el dominio de María Antonieta y los jardines con fuentes musicales.',
+    'Galería de los Espejos, Aposentos Reales, Trianón y Jardines · Cerrado los lunes',
+    'Entra en el dorado palacio de Luis XIV, recorre la Galería de los Espejos y pasea por el dominio de María Antonieta y los jardines con fuentes musicales. Cerrado los lunes.',
   ],
   'paris-musee-dorsay': [
     'Museo de Orsay – Entrada Reservada Impresionistas',
-    'Monet, Van Gogh, Degas y Renoir en antigua estación Beaux-Arts',
-    'Accede por la puerta reservada para descubrir la mejor colección impresionista del mundo, Noche Estrellada sobre el Ródano y la famosa terraza del reloj.',
+    'Monet, Van Gogh, Degas y Renoir en antigua estación Beaux-Arts · Cerrado los lunes',
+    'Accede por la puerta reservada para descubrir la mejor colección impresionista del mundo, Noche Estrellada sobre el Ródano y la famosa terraza del reloj. Cerrado los lunes.',
   ],
   'paris-arc-de-triomphe': [
     'Arco de Triunfo – Entrada a la Azotea Panorámica',
@@ -279,8 +279,8 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'paris-paris-catacombs': [
     'Catacumbas de París – Entrada con Hora + Audioguía',
-    'Desciende 20 metros a los osarios subterráneos históricos',
-    'Recorre 1,5 km de túneles subterráneos con los restos de seis millones de parisinos, con aforo limitado por turno y audioguía incluida.',
+    'Desciende 20 metros a los osarios subterráneos históricos · Cerrado los lunes',
+    'Recorre 1,5 km de túneles subterráneos con los restos de seis millones de parisinos, con aforo limitado por turno y audioguía incluida. Cerrado los lunes.',
   ],
   'paris-disneyland-paris': [
     'Disneyland París – Entrada con Fecha 1 Día / Varios Parques',

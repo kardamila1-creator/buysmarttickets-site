@@ -153,6 +153,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Travel comfortably from central Paris to Giverny to tour Monet’s preserved studio home and wander the famed water gardens and flower-filled Clos Normand (seasonal April–October).',
       category: 'Events & Tours',
       duration: '5 hours',
+      searchQuery: 'Giverny Monet Gardens Day Trip from Paris',
     },
     {
       slug: 'loire-valley-castles',
@@ -161,6 +162,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Escape to France’s Renaissance heartland on a full-day guided coach tour visiting Château de Chambord and Château de Chenonceau, complete with stories of kings and Loire wine options.',
       category: 'Events & Tours',
       duration: '12 hours',
+      searchQuery: 'Loire Valley Castles Day Trip from Paris',
     },
     {
       slug: 'champagne-day-trip',
@@ -169,6 +171,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Journey east from Paris into UNESCO-listed Champagne vineyards for guided visits to renowned cellars and family estates, paired with multiple tastings of vintage cuvées.',
       category: 'Events & Tours',
       duration: '10 hours',
+      searchQuery: 'Champagne Region Tasting Day Trip from Paris',
     },
     {
       slug: 'mont-saint-michel',
@@ -177,6 +180,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Cross the French countryside to UNESCO-listed Mont Saint-Michel to climb cobbled ramparts, tour the soaring Gothic abbey above the bay, and enjoy free time in the medieval village.',
       category: 'Events & Tours',
       duration: '14 hours',
+      searchQuery: 'Mont Saint Michel Day Trip from Paris',
     },
     {
       slug: 'hop-on-hop-off',
@@ -185,6 +189,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Explore central Paris at your own pace from an open-top sightseeing bus with flexible 24- or 48-hour passes, audio commentary in multiple languages, and optional Seine cruise bundles.',
       category: 'City Passes',
       duration: '24 hours',
+      searchQuery: 'Paris Hop On Hop Off Sightseeing Bus Pass',
     },
   ],
 
