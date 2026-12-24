@@ -335,13 +335,13 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-borghese-gallery': [
     'Galleria Borghese: Ingresso Riservato a Orario',
-    'Sculture di Bernini e dipinti di Caravaggio a Villa Borghese',
-    'Turno prenotato obbligatorio di 2 ore per ammirare Apollo e Dafne, il David di Bernini e Paolina Borghese.',
+    'Sculture di Bernini e dipinti di Caravaggio · Chiuso il lunedì',
+    'Turno prenotato obbligatorio di 2 ore per ammirare Apollo e Dafne, il David di Bernini e Paolina Borghese. Chiuso il lunedì.',
   ],
   'rome-pantheon-rome': [
     'Pantheon Roma: Biglietto Rapido + Audioguida',
-    'Entra sotto la cupola in calcestruzzo di 2.000 anni fa',
-    'Evita la coda alle casse in Piazza della Rotonda e ascolta la storia architettonica del celebre oculo.',
+    'Cupola in calcestruzzo di 2.000 anni fa · Audioguida inclusa',
+    'Evita la coda alle casse in Piazza della Rotonda e ascolta la storia architettonica del celebre oculo. Audioguida inclusa.',
   ],
   'rome-castel-sant-angelo': [
     'Castel Sant’Angelo: Salta la Fila + Terrazza',
@@ -355,8 +355,8 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-roman-catacombs': [
     'Via Appia Antica e Catacombe Cristiane: Tour',
-    'Gallerie sotterranee con navetta A/R da Roma centro',
-    'Percorri l’antica Via Appia e scendi con una guida esperta nei corridoi sotterranei del II secolo.',
+    'Gallerie sotterranee con navetta · Visita guidata obbligatoria',
+    'Percorri l’antica Via Appia e scendi nei corridoi sotterranei del II secolo. Per entrare nelle catacombe è richiesta la visita guidata.',
   ],
   'rome-pasta-making-class': [
     'Corso Autentico di Fettuccine e Tiramisù',
@@ -390,8 +390,8 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Domus Aurea di Nerone: Esperienza Archeologica VR',
-    'La reggia dorata sotterranea sotto Colle Oppio · Solo ven–dom',
-    'Entra nelle sale affrescate sepolte di Nerone con visori VR per vederle tornare agli antichi fasti. Aperta solo da venerdì a domenica.',
+    'La reggia dorata sotterranea sotto Colle Oppio · Aperta venerdì–domenica',
+    'Entra nelle sale affrescate sepolte di Nerone con visori VR per vederle tornare agli antichi fasti. Aperta solo venerdì–domenica.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galleria Doria Pamphilj: Bernini e Velázquez',

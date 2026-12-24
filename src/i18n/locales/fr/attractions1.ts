@@ -335,13 +335,13 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-borghese-gallery': [
     'Galerie Borghèse – Entrée Horodatée Réservée',
-    'Sculptures du Bernin & toiles du Caravage dans le parc',
-    'Créneau obligatoire de 2 heures réservé pour Apollon et Daphné, David du Bernin et Pauline Borghèse',
+    'Sculptures du Bernin & toiles du Caravage · Fermé le lundi',
+    'Créneau obligatoire de 2 heures réservé pour Apollon et Daphné, David du Bernin et Pauline Borghèse. Fermé le lundi.',
   ],
   'rome-pantheon-rome': [
     'Panthéon de Rome – Billet Coupe-File + Audioguide',
-    'Entrez sous la coupole en béton vieille de 2 000 ans',
-    'Évitez la queue à Piazza della Rotonda et découvrez l’histoire architecturale du célèbre oculus',
+    'Coupole antique de 2 000 ans · Audioguide inclus',
+    'Évitez la queue à Piazza della Rotonda et découvrez l’histoire architecturale du célèbre oculus. Audioguide inclus.',
   ],
   'rome-castel-sant-angelo': [
     'Château Saint-Ange – Coupe-File + Terrasse',
@@ -355,8 +355,8 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-roman-catacombs': [
     'Voie Appienne & Catacombes Chrétiennes – Visite Guidée',
-    'Galeries souterraines avec navette aller-retour Rome',
-    'Longez l’antique Via Appia Antica et descendez avec un guide expert dans des tunnels du IIe siècle',
+    'Galeries souterraines avec navette · Visite guidée obligatoire',
+    'Longez l’antique Via Appia Antica et descendez dans des tunnels du IIe siècle. Visite guidée obligatoire pour l’accès aux catacombes.',
   ],
   'rome-pasta-making-class': [
     'Cours Authentique de Fettuccine & Tiramisu à Rome',
@@ -390,8 +390,8 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Domus Aurea de Néron – Expérience Archéologique VR',
-    'Maison Dorée souterraine sous le Colle Oppio · Ouvert ven–dim',
-    'Entrez dans le palais enfoui de Néron équipé d’un casque VR recréant ses fresques et marbres d’origine. Ouvert du vendredi au dimanche uniquement.',
+    'Maison Dorée souterraine sous le Colle Oppio · Ouvert vendredi–dimanche',
+    'Entrez dans le palais enfoui de Néron équipé d’un casque VR recréant ses fresques et marbres d’origine. Ouvert vendredi–dimanche uniquement.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galerie Doria Pamphilj – Le Bernin & Velázquez',

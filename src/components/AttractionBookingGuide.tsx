@@ -1078,6 +1078,90 @@ const CURATED_INSIDER_TIPS: Record<string, Record<LocaleCode, AttractionInsiderT
       { label: 'Posizione:', text: 'Ingresso nel Parco del Colle Oppio, pochi minuti a piedi dal Colosseo.' },
     ],
   },
+  'rome-borghese-gallery': {
+    en: [
+      { label: 'Closed Days:', text: 'Closed on Mondays. Advance timed-slot booking is mandatory for every visitor.' },
+      { label: 'Duration:', text: 'Each entry grants a strict 2-hour visit window inside the gallery.' },
+      { label: 'Tip:', text: 'Check bags at the cloakroom at least 20 minutes before your entry time.' },
+    ],
+    el: [
+      { label: 'Κλειστά:', text: 'Κλειστό κάθε Δευτέρα. Η προκράτηση με καθορισμένη ώρα είναι υποχρεωτική.' },
+      { label: 'Διάρκεια:', text: 'Κάθε είσοδος δίνει αυστηρό χρονικό περιθώριο 2 ωρών εντός της γκαλερί.' },
+      { label: 'Συμβουλή:', text: 'Αφήστε τσάντες στη γκαρνταρόμπα τουλάχιστον 20 λεπτά πριν την είσοδό σας.' },
+    ],
+    es: [
+      { label: 'Cierre:', text: 'Cerrado los lunes. La reserva previa con franja horaria es obligatoria.' },
+      { label: 'Duración:', text: 'Cada entrada ofrece un turno estricto de 2 horas dentro de la galería.' },
+      { label: 'Consejo:', text: 'Deja bolsos en consigna al menos 20 minutos antes de tu hora de acceso.' },
+    ],
+    de: [
+      { label: 'Ruhetag:', text: 'Montags geschlossen. Eine vorherige Zeitfenster-Reservierung ist verpflichtend.' },
+      { label: 'Dauer:', text: 'Jeder Einlass gilt für ein festes 2-Stunden-Zeitfenster in der Galerie.' },
+      { label: 'Tipp:', text: 'Taschen mindestens 20 Minuten vor dem Einlass an der Garderobe abgeben.' },
+    ],
+    fr: [
+      { label: 'Fermeture :', text: 'Fermé le lundi. La réservation préalable d’un créneau horaire est obligatoire.' },
+      { label: 'Durée :', text: 'Chaque billet donne droit à une visite stricte de 2 heures dans la galerie.' },
+      { label: 'Conseil :', text: 'Déposez vos sacs au vestiaire au moins 20 minutes avant votre créneau.' },
+    ],
+    it: [
+      { label: 'Chiusura:', text: 'Chiuso il lunedì. La prenotazione anticipata con orario fisso è obbligatoria.' },
+      { label: 'Durata:', text: 'Ogni ingresso consente una visita di 2 ore esatte all’interno della galleria.' },
+      { label: 'Consiglio:', text: 'Deposita borse al guardaroba almeno 20 minuti prima del turno d’ingresso.' },
+    ],
+  },
+  'rome-pantheon-rome': {
+    en: [
+      { label: 'Audio Guide:', text: 'Includes Audio Guide commentary covering the 2,000-year-old concrete dome and oculus.' },
+      { label: 'Dress Code:', text: 'Shoulders and knees must be covered as the Pantheon is an active basilica.' },
+    ],
+    el: [
+      { label: 'Ηχητικός Οδηγός:', text: 'Περιλαμβάνει ηχητικό οδηγό για τον 2.000 ετών τρούλο και τον διάσημο οφθαλμό.' },
+      { label: 'Ενδυμασία:', text: 'Απαιτείται κάλυψη ώμων και γονάτων καθώς πρόκειται για ενεργή βασιλική.' },
+    ],
+    es: [
+      { label: 'Audioguía:', text: 'Incluye audioguía sobre la cúpula de hormigón de 2.000 años y su óculo.' },
+      { label: 'Vestimenta:', text: 'Hombros y rodillas cubiertos, ya que el Panteón es una basílica activa.' },
+    ],
+    de: [
+      { label: 'Audioguide:', text: 'Inklusive Audioguide zur 2.000 Jahre alten Betonkuppel und dem Oculus.' },
+      { label: 'Kleiderordnung:', text: 'Schultern und Knie bedecken, da das Pantheon eine aktive Kirche ist.' },
+    ],
+    fr: [
+      { label: 'Audioguide :', text: 'Inclut un audioguide consacré à la coupole antique de 2 000 ans et à son oculus.' },
+      { label: 'Tenue :', text: 'Épaules et genoux couverts requis dans ce lieu de culte actif.' },
+    ],
+    it: [
+      { label: 'Audioguida:', text: 'Include audioguida dedicata alla cupola in calcestruzzo di 2.000 anni fa e all’oculo.' },
+      { label: 'Abbigliamento:', text: 'Spalle e ginocchia coperte, poiché il Pantheon è una basilica attiva.' },
+    ],
+  },
+  'rome-roman-catacombs': {
+    en: [
+      { label: 'Access Rule:', text: 'Guided Tour Required — independent self-guided entry inside the catacombs is not permitted.' },
+      { label: 'What to Bring:', text: 'Bring a light layer and comfortable shoes; underground tunnels stay cool.' },
+    ],
+    el: [
+      { label: 'Κανόνας Εισόδου:', text: 'Απαιτείται υποχρεωτική ξενάγηση — δεν επιτρέπεται αυτόνομη είσοδος στις κατακόμβες.' },
+      { label: 'Τι να Φέρετε:', text: 'Ελαφρύ πανωφόρι και άνετα παπούτσια· οι υπόγειες στοές έχουν σταθερή δροσιά.' },
+    ],
+    es: [
+      { label: 'Regla de Acceso:', text: 'Visita guiada obligatoria: no se permite el acceso por libre a las catacumbas.' },
+      { label: 'Qué Llevar:', text: 'Ropa ligera de abrigo y calzado cómodo; los túneles subterráneos son frescos.' },
+    ],
+    de: [
+      { label: 'Zutrittsregel:', text: 'Führung verpflichtend — ein individueller Besuch ohne Guide ist nicht erlaubt.' },
+      { label: 'Mitbringen:', text: 'Leichte Jacke und bequeme Schuhe; in den Grabstollen ist es ganzjährig kühl.' },
+    ],
+    fr: [
+      { label: 'Règle d’Accès :', text: 'Visite guidée obligatoire — la visite libre des catacombes n’est pas autorisée.' },
+      { label: 'À Prévoir :', text: 'Vêtement léger et chaussures confortables ; les galeries souterraines sont fraîches.' },
+    ],
+    it: [
+      { label: 'Regola d’Accesso:', text: 'Visita guidata obbligatoria: non è consentito l’accesso autonomo alle catacombe.' },
+      { label: 'Cosa Portare:', text: 'Una giacca leggera e scarpe comode; i corridoi sotterranei sono freschi.' },
+    ],
+  },
 };
 
 export function getGuideCopy(locale: LocaleCode): GuideCopy {

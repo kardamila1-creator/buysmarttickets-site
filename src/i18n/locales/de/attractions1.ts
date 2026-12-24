@@ -335,13 +335,13 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-borghese-gallery': [
     'Galleria Borghese – Reserviertes Zeitfenster-Ticket',
-    'Bernini-Skulpturen & Caravaggio-Gemälde in der Villa Borghese',
-    'Reserviertes 2-Stunden-Zeitfenster für Apollo und Daphne, Berninis David und Canovas Pauline Bonaparte',
+    'Bernini-Skulpturen & Caravaggio · Montags geschlossen',
+    'Reserviertes 2-Stunden-Zeitfenster für Apollo und Daphne, Berninis David und Canovas Pauline Bonaparte. Montags geschlossen.',
   ],
   'rome-pantheon-rome': [
     'Pantheon Rom – Schnelleinlass + Audioguide',
-    'Betreten Sie die 2.000 Jahre alte Betonkuppel',
-    'Umgehen Sie die Kasse an der Piazza della Rotonda und hören Sie die Baugeschichte des berühmten Oculus',
+    '2.000 Jahre alte Betonkuppel · Inklusive Audioguide',
+    'Umgehen Sie die Kasse an der Piazza della Rotonda und hören Sie die Baugeschichte des berühmten Oculus. Inklusive Audioguide.',
   ],
   'rome-castel-sant-angelo': [
     'Engelsburg (Castel Sant’Angelo) – Ohne Anstehen + Terrasse',
@@ -355,8 +355,8 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-roman-catacombs': [
     'Via Appia & Christliche Katakomben – Geführte Tour',
-    'Unterirdische Grabstollen inklusive Shuttle ab Rom-Zentrum',
-    'Fahren Sie entlang der antiken Via Appia Antica und steigen Sie mit einem Guide in Tunnel aus dem 2. Jahrhundert',
+    'Unterirdische Grabstollen · Führung verpflichtend',
+    'Fahren Sie entlang der antiken Via Appia Antica und steigen Sie in Tunnel aus dem 2. Jahrhundert. Für die Katakomben ist eine Führung verpflichtend.',
   ],
   'rome-pasta-making-class': [
     'Authentischer Fettuccine- & Tiramisu-Kochkurs',
@@ -390,8 +390,8 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Neros Domus Aurea – Archäologisches VR-Erlebnis',
-    'Unterirdisches Goldenes Haus unter dem Colle Oppio · Nur Fr–So',
-    'Betreten Sie Kaiser Neros verschüttete Freskensäle mit VR-Brillen, die die einstige Marmorpracht zeigen. Nur Freitag bis Sonntag geöffnet.',
+    'Unterirdisches Goldenes Haus unter dem Colle Oppio · Geöffnet Freitag–Sonntag',
+    'Betreten Sie Kaiser Neros verschüttete Freskensäle mit VR-Brillen, die die einstige Marmorpracht zeigen. Nur Freitag–Sonntag geöffnet.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galleria Doria Pamphilj – Bernini & Velázquez',

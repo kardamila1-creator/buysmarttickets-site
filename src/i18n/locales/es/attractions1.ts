@@ -336,13 +336,13 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-borghese-gallery': [
     'Galería Borghese – Entrada con Hora Reservada',
-    'Esculturas de Bernini y lienzos de Caravaggio en Villa Borghese',
-    'Turno obligatorio de 2 horas para ver Apolo y Dafne, el David de Bernini y la Paulina Bonaparte de Canova',
+    'Esculturas de Bernini y lienzos de Caravaggio · Cerrado los lunes',
+    'Turno obligatorio de 2 horas para ver Apolo y Dafne, el David de Bernini y la Paulina Bonaparte de Canova. Cerrado los lunes.',
   ],
   'rome-pantheon-rome': [
     'Panteón de Roma – Sin Colas + Audioguía',
-    'Accede a la cúpula de hormigón sin armar de 2.000 años',
-    'Evita la cola de caja en Piazza della Rotonda y escucha la historia arquitectónica del famoso óculo',
+    'Cúpula de hormigón de 2.000 años · Incluye audioguía',
+    'Evita la cola de caja en Piazza della Rotonda y escucha la historia arquitectónica del famoso óculo. Incluye audioguía.',
   ],
   'rome-castel-sant-angelo': [
     'Castel Sant’Angelo – Sin Colas + Terraza',
@@ -356,8 +356,8 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-roman-catacombs': [
     'Vía Apia y Catacumbas Cristianas – Tour Guiado',
-    'Túneles subterráneos con traslado ida y vuelta desde Roma',
-    'Recorre la antigua Via Appia Antica y desciende con un guía experto a galerías del siglo II',
+    'Túneles subterráneos con traslado · Visita guiada obligatoria',
+    'Recorre la antigua Via Appia Antica y desciende a galerías del siglo II. Se requiere visita guiada obligatoria para entrar en las catacumbas.',
   ],
   'rome-pasta-making-class': [
     'Clase Auténtica de Fettuccine y Tiramisú con Vino',
@@ -391,8 +391,8 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Domus Aurea de Nerón – Experiencia Arqueológica VR',
-    'Palacio Dorado subterráneo bajo el monte Oppio · Solo vie–dom',
-    'Adéntrate en las salas sepultadas de Nerón con visores VR que recrean su antiguo esplendor de mármol. Abierto solo de viernes a domingo.',
+    'Palacio Dorado subterráneo bajo el monte Oppio · Abierto viernes–domingo',
+    'Adéntrate en las salas sepultadas de Nerón con visores VR que recrean su antiguo esplendor de mármol. Abierto solo viernes–domingo.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galería Doria Pamphilj + Bernini y Velázquez',

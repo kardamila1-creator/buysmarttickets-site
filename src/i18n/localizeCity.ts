@@ -86,6 +86,36 @@ const LOCALIZED_OPTION_TIERS: Partial<
   },
 };
 
+const CLOSED_NOTICE_LABELS: Partial<
+  Record<LocaleCode, Record<string, string>>
+> = {
+  el: {
+    'Closed on Mondays': 'Κλειστό κάθε Δευτέρα',
+    'Closed on Tuesdays': 'Κλειστό κάθε Τρίτη',
+    'Open Friday–Sunday': 'Ανοιχτό Παρασκευή–Κυριακή',
+  },
+  fr: {
+    'Closed on Mondays': 'Fermé le lundi',
+    'Closed on Tuesdays': 'Fermé le mardi',
+    'Open Friday–Sunday': 'Ouvert vendredi–dimanche',
+  },
+  de: {
+    'Closed on Mondays': 'Montags geschlossen',
+    'Closed on Tuesdays': 'Dienstags geschlossen',
+    'Open Friday–Sunday': 'Geöffnet Freitag–Sonntag',
+  },
+  es: {
+    'Closed on Mondays': 'Cerrado los lunes',
+    'Closed on Tuesdays': 'Cerrado los martes',
+    'Open Friday–Sunday': 'Abierto viernes–domingo',
+  },
+  it: {
+    'Closed on Mondays': 'Chiuso il lunedì',
+    'Closed on Tuesdays': 'Chiuso il martedì',
+    'Open Friday–Sunday': 'Aperta venerdì–domenica',
+  },
+};
+
 export function localizeCityData(
   city: CityData,
   lang: LocaleCode,
@@ -98,6 +128,7 @@ export function localizeCityData(
   const cityTrans = bundle.cities[city.id];
   const localizedCityName = cityTrans?.name || city.name;
   const tierTranslations = LOCALIZED_OPTION_TIERS[lang];
+  const closedNoticeTranslations = CLOSED_NOTICE_LABELS[lang];
 
   const localizedAttractions = city.attractions.map((attraction) => {
     const attrTrans = bundle.attractions[attraction.id];
@@ -122,6 +153,9 @@ export function localizeCityData(
         ? { ...opt, label: translated.label, summary: translated.summary }
         : opt;
     });
+    const localizedClosedNotice = attraction.closedNotice
+      ? closedNoticeTranslations?.[attraction.closedNotice] || attraction.closedNotice
+      : undefined;
 
     return {
       ...attraction,
@@ -133,6 +167,7 @@ export function localizeCityData(
       durationBadge: translatedBadge,
       suggestedDuration: `${bundle.ui.cityDetail.suggestedDurationPrefix} ${translatedDuration}`,
       entryType: translatedEntryType,
+      ...(localizedClosedNotice ? { closedNotice: localizedClosedNotice } : {}),
       ...(attraction.image && !attraction.imageAlt
         ? { imageAlt: `${title} – ${localizedCityName}` }
         : {}),
