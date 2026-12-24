@@ -625,8 +625,28 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     };
     const canonicalOptionLabel = getCanonicalOptionLabel(activeOption);
 
+    const normalizePartnerFilterId = (id: string) => {
+      const lower = id.trim().toLowerCase();
+      if (lower === 'gyg') return 'getyourguide';
+      if (lower === 'rayna') return 'raynatours';
+      return lower;
+    };
+    const allowedSet =
+      Array.isArray(attraction.allowedPartners) &&
+      attraction.allowedPartners.length > 0
+        ? new Set(attraction.allowedPartners.map(normalizePartnerFilterId))
+        : null;
+    const filteredOffers = attraction.offers.filter((offer) => {
+      const pid = normalizePartnerFilterId(offer.partnerId);
+      if (attraction.excludeGyg && pid === 'getyourguide') return false;
+      if (allowedSet && !allowedSet.has(pid)) return false;
+      return true;
+    });
+    const canonicalSearchQuery =
+      attraction.searchQuery?.trim() || canonicalEnglishTitle;
+
     const evaluated = evaluateOffers(
-      attraction.offers,
+      filteredOffers,
       city.id,
       attraction.id,
       activeOption,
@@ -636,10 +656,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       activeSlot,
       partnerCurrency,
       locale,
-      canonicalEnglishTitle,
+      canonicalSearchQuery,
       canonicalCityName,
       canonicalOptionLabel
-    );
+    ).filter((item) => {
+      const pid = normalizePartnerFilterId(item.partner.id);
+      if (attraction.excludeGyg && pid === 'getyourguide') return false;
+      if (allowedSet && !allowedSet.has(pid)) return false;
+      return true;
+    });
     const winner = evaluated.find((item) => item.isSmartPick) ?? evaluated[0];
     if (!winner) return null;
 
@@ -760,10 +785,15 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <span className="text-white/95 wrap-break-word">
                     <SafeParenText text={ui.cityDetail.categories[attraction.category]} />
                   </span>
-                  <span aria-hidden="true" className="text-white/40">·</span>
-                  <span className="text-emerald-200 wrap-break-word">
-                    <SafeParenText text={attraction.entryType} />
-                  </span>
+                  {ui.cityDetail.categories[attraction.category].toLowerCase() !==
+                    attraction.entryType.toLowerCase() && (
+                    <>
+                      <span aria-hidden="true" className="text-white/40">·</span>
+                      <span className="text-emerald-200 wrap-break-word">
+                        <SafeParenText text={attraction.entryType} />
+                      </span>
+                    </>
+                  )}
                   <span className="inline-flex items-center gap-1 rounded-md border border-white/25 bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
                     <Clock className="h-3.5 w-3.5 text-amber-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={attraction.suggestedDuration} />
@@ -779,6 +809,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
                 <OfficialPartnerHeroPill
                   label={ui.modal.officialBookingPartnerLabel}
+                  activePartnerId={winner.partner.id}
+                  activePartnerName={winner.partner.name}
+                  excludeGyg={attraction.excludeGyg}
+                  allowedPartners={attraction.allowedPartners}
                 />
 
                 <p className="mt-3 text-sm font-bold text-amber-200 wrap-break-word sm:text-base">
@@ -814,7 +848,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   {attraction.image ? (
                     <img
                       src={attraction.image}
-                      alt={attraction.title}
+                      alt={attraction.imageAlt || `${attraction.title} – ${city.name}`}
                       loading="eager"
                       decoding="async"
                       fetchPriority="high"

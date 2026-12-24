@@ -637,9 +637,9 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // Marrakech
   'marrakech-majorelle-ysl': [
-    'Jardín Majorelle + Museo Yves Saint Laurent',
-    'Jardín botánico azul cobalto y galerías de alta costura',
-    'Entrada horaria al oasis de bambú y cactus junto al Museo Bereber y la exposición YSL',
+    'Jardín Majorelle y Museo Bereber – Entrada con Hora',
+    'Jardín botánico azul cobalto, bambú y cactus',
+    'Entrada con hora al oasis de bambú y cactus del Jardín Majorelle con acceso incluido al Museo Bereber.',
   ],
   'marrakech-bahia-palace-medina': [
     'Palacio de la Bahía y Madraza Ben Youssef – Tour Guiado',
@@ -657,9 +657,9 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Relájate junto a serenas fuentes turquesas y sube a la torre sobre los tejados de la Medina',
   ],
   'marrakech-agafay-desert-dinner': [
-    'Desierto de Agafay: Quad al Atardecer, Camello y Cena',
-    'Campamento en el desierto rocoso a 40 min de Marrakech',
-    'Contempla la puesta de sol ante el Atlas nevado seguida de una cena bereber iluminada con faroles',
+    'Desierto de Agafay: Aventura en Quad al Atardecer',
+    'Pistas rocosas a 40 min de Marrakech frente al Atlas',
+    'Conduce un quad por las colinas pedregosas de Agafay al atardecer con vistas al Atlas, pausa para té de menta y traslados.',
   ],
   'marrakech-hot-air-balloon-marrakech': [
     'Vuelo en Globo Aerostático al Amanecer sobre Marrakech',
@@ -672,9 +672,9 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Explora las monumentales ruinas saadíes de Marrakech coronadas por nidos de cigüeñas blancas',
   ],
   'marrakech-ourika-atlas-day': [
-    'Excursión a Montañas del Atlas, Valle de Ourika y Cascadas',
-    'Aldeas bereberes, cooperativa de argán y Setti Fatma',
-    'Escapa del calor urbano por senderos junto a arroyos frescos de montaña y valles en terrazas',
+    'Valle de Ourika y Cascadas de Setti Fatma – Excursión',
+    'Frescor junto al río y ruta por las siete cascadas',
+    'Sigue el río Ourika desde Marrakech hasta Setti Fatma con una caminata guiada por las cascadas de montaña.',
   ],
   'marrakech-ouzoud-waterfalls': [
     'Excursión a las Cascadas de Ouzoud + Paseo en Barca',
@@ -692,9 +692,9 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Combina los grandes monumentos arquitectónicos de Marrakech y la ruta en bus de Palmeraie',
   ],
   'marrakech-musee-yves-saint-laurent': [
-    'Combo Museo Yves Saint Laurent y Jardín Majorelle',
-    'Jardines azul cobalto y legado de alta costura en Gueliz',
-    'Evita filas de taquilla con acceso doble pre-reservado a los cactus de Majorelle y la sala YSL',
+    'Museo Yves Saint Laurent – Galería de Moda y Alta Costura',
+    'Legado de alta costura y arquitectura de terracota en Gueliz',
+    'Acceso dedicado a la exposición permanente de moda YSL, el archivo de bocetos y el auditorio junto al Jardín Majorelle.',
   ],
   'marrakech-maison-de-la-photographie': [
     'Maison de la Photographie (Museo de la Fotografía)',
@@ -712,9 +712,9 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Vive una travesía en dromedario por dunas de piedra seguida de cena de tajín y música acústica',
   ],
   'marrakech-ourika-valley-atlas': [
-    'Excursión a las Montañas del Atlas, Tres Valles y Cascadas',
-    'Caminata por aldeas bereberes y almuerzo con té de menta',
-    'Asciende por verdes valles desde Marrakech hasta las cascadas de Setti Fatma y cooperativas locales',
+    'Tres Valles y Alto Atlas – Excursión Cultural Bereber',
+    'Valles de Ourika, Asni y Tahanaout con almuerzo en casa bereber',
+    'Recorre tres valles del Alto Atlas desde Marrakech con paradas en aldeas bereberes, cooperativa de argán y almuerzo panorámico.',
   ],
 
   // Kyoto
@@ -761,7 +761,7 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'kyoto-fushimi-inari-early': [
     'Paseo Matinal por Senderos Ocultos de Fushimi Inari',
     'Evita multitudes al mediodía entre miles de arcos torii',
-    'Sigue senderos secretos entre bosques de bambú por el monte Inari junto a un guía local',
+    'La entrada al santuario es gratuita. Este paseo guiado matinal recorre tranquilos senderos de bambú por el monte Inari.',
   ],
   'kyoto-nara-todaiji-day': [
     'Excursión de Medio Día al Gran Buda de Nara y Ciervos',

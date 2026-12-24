@@ -98,6 +98,10 @@ export function formatAttractionHeadlineName(
     return base;
   }
 
+  if (/\b(ticket|tickets|entradas?|billets?|bigliett[io])\b|εισιτήρι[οα]/i.test(base)) {
+    return base;
+  }
+
   if (locale === 'el') {
     if (/εισιτήρι/i.test(base)) return base;
     return `${ticketsSuffix} ${stripLeadingTicketWord(base)}`;
@@ -240,6 +244,49 @@ export function buildHighCtrTitle(params: {
   return formatTemplate(ui.seo.homeTitle, { year });
 }
 
+const GREEK_CITY_LOCATIVE: Record<string, string> = {
+  'Αθήνα': 'στην Αθήνα',
+  'Κωνσταντινούπολη': 'στην Κωνσταντινούπολη',
+  'Λονδίνο': 'στο Λονδίνο',
+  'Παρίσι': 'στο Παρίσι',
+  'Ρώμη': 'στη Ρώμη',
+  'Βαρκελώνη': 'στη Βαρκελώνη',
+  'Άμστερνταμ': 'στο Άμστερνταμ',
+  'Βενετία': 'στη Βενετία',
+  'Φλωρεντία': 'στη Φλωρεντία',
+  'Μαδρίτη': 'στη Μαδρίτη',
+  'Βιέννη': 'στη Βιέννη',
+  'Πράγα': 'στην Πράγα',
+  'Λισαβόνα': 'στη Λισαβόνα',
+  'Βερολίνο': 'στο Βερολίνο',
+  'Μόναχο': 'στο Μόναχο',
+  'Μιλάνο': 'στο Μιλάνο',
+  'Εδιμβούργο': 'στο Εδιμβούργο',
+  'Δουβλίνο': 'στο Δουβλίνο',
+  'Βουδαπέστη': 'στη Βουδαπέστη',
+  'Κρακοβία': 'στην Κρακοβία',
+  'Σαντορίνη': 'στη Σαντορίνη',
+  'Ντουμπρόβνικ': 'στο Ντουμπρόβνικ',
+  'Κοπεγχάγη': 'στην Κοπεγχάγη',
+  'Σεβίλλη': 'στη Σεβίλλη',
+  'Νέα Υόρκη': 'στη Νέα Υόρκη',
+  'Τόκιο': 'στο Τόκιο',
+  'Ντουμπάι': 'στο Ντουμπάι',
+  'Σιγκαπούρη': 'στη Σιγκαπούρη',
+  'Μπανγκόκ': 'στην Μπανγκόκ',
+  'Κάιρο': 'στο Κάιρο',
+  'Σίδνεϊ': 'στο Σίδνεϊ',
+  'Ρίο ντε Τζανέιρο': 'στο Ρίο ντε Τζανέιρο',
+  'Μαρακές': 'στο Μαρακές',
+  'Κιότο': 'στο Κιότο',
+  'Λος Άντζελες': 'στο Λος Άντζελες',
+  'Τορόντο': 'στο Τορόντο',
+};
+
+function formatGreekInCity(cityName: string): string {
+  return GREEK_CITY_LOCATIVE[cityName] || `σε ${cityName}`;
+}
+
 export function buildHighCtrDescription(params: {
   locale: LocaleCode;
   ui: LocaleUi;
@@ -261,9 +308,9 @@ export function buildHighCtrDescription(params: {
         `Book ${shortSeg} tickets (${year}) in ${cityName}. Skip the line & get instant mobile QR entry.`,
       ],
       el: [
-        `Κλείστε εισιτήρια ${coreName} online (${year}). Χωρίς ουρά, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR σε ${cityName}.`,
-        `Εισιτήρια ${shortSeg} (${year}) σε ${cityName}: χωρίς ουρά, επίσημες τιμές & άμεση είσοδος QR στο κινητό.`,
-        `Εισιτήρια ${shortSeg} (${year}) σε ${cityName}. Άμεση είσοδος QR χωρίς αναμονή στις επίσημες τιμές.`,
+        `Κλείστε εισιτήρια ${coreName} online (${year}). Χωρίς ουρά, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR ${formatGreekInCity(cityName)}.`,
+        `Εισιτήρια ${shortSeg} (${year}) ${formatGreekInCity(cityName)}: χωρίς ουρά, επίσημες τιμές & άμεση είσοδος QR στο κινητό.`,
+        `Εισιτήρια ${shortSeg} (${year}) ${formatGreekInCity(cityName)}. Άμεση είσοδος QR χωρίς αναμονή στις επίσημες τιμές.`,
       ],
       es: [
         `Reserva entradas para ${coreName} online (${year}). Evita colas, compara precios oficiales y accede con QR móvil en ${cityName}.`,
@@ -315,8 +362,8 @@ export function buildHighCtrDescription(params: {
         `Compare & book ${cityName} skip-the-line museum tickets and attraction passes (${year}) with instant mobile QR entry.`,
       ],
       el: [
-        `Κλείστε εισιτήρια σε ${cityName} online (${year}). Αποφύγετε ουρές σε ${twoSpots}, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR.`,
-        `Εισιτήρια χωρίς αναμονή σε ${cityName} (${year}): συγκρίνετε επίσημες τιμές για ${spot1} & αξιοθέατα με άμεσο QR στο κινητό.`,
+        `Κλείστε εισιτήρια ${formatGreekInCity(cityName)} online (${year}). Αποφύγετε ουρές σε ${twoSpots}, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR.`,
+        `Εισιτήρια χωρίς αναμονή ${formatGreekInCity(cityName)} (${year}): συγκρίνετε επίσημες τιμές για ${spot1} & αξιοθέατα με άμεσο QR στο κινητό.`,
       ],
       es: [
         `Reserva entradas en ${cityName} online (${year}). Evita colas en ${twoSpots}, compara precios oficiales y obtén acceso móvil QR.`,
@@ -378,7 +425,7 @@ export function buildAttractionFaqItems(params: {
       },
       {
         question: `Γίνονται δεκτά τα εισιτήρια από κινητό στο ${name};`,
-        answer: `Ναι. Όλα τα ψηφιακά εισιτήρια (QR/PDF) για το ${name} σε ${cityName} γίνονται δεκτά απευθείας από την οθόνη του κινητού σας — δεν χρειάζεται εκτύπωση. Η προτεινόμενη διάρκεια επίσκεψης είναι ${attraction.duration}.`,
+        answer: `Ναι. Όλα τα ψηφιακά εισιτήρια (QR/PDF) για το ${name} ${formatGreekInCity(cityName)} γίνονται δεκτά απευθείας από την οθόνη του κινητού σας — δεν χρειάζεται εκτύπωση. Η προτεινόμενη διάρκεια επίσκεψης είναι ${attraction.duration}.`,
       },
       {
         question: `Ποια είναι η πολιτική ακύρωσης για τα εισιτήρια ${name};`,
@@ -534,20 +581,20 @@ export function buildCityFaqItems(params: {
   if (locale === 'el') {
     return [
       {
-        question: `Πώς αποφεύγω τις ουρές στα κορυφαία αξιοθέατα σε ${city.name};`,
+        question: `Πώς αποφεύγω τις ουρές στα κορυφαία αξιοθέατα ${formatGreekInCity(city.name)};`,
         answer: `Κλείνοντας εισιτήρια με προκαθορισμένη ώρα ή προτεραιότητα online για μνημεία όπως ${top1}, παρακάμπτετε τα εκδοτήρια και εισέρχεστε με άμεσο κωδικό QR στο κινητό.`,
       },
       {
-        question: `Πώς καθορίζονται οι τιμές για τα εισιτήρια σε ${city.name};`,
+        question: `Πώς καθορίζονται οι τιμές για τα εισιτήρια ${formatGreekInCity(city.name)};`,
         answer: `Οι ενδεικτικές τιμές εκκίνησης βασίζονται σε επίσημες τιμές συνεργατών. Μπορείτε να δείτε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων απευθείας στις σελίδες των επίσημων συνεργατών.`,
       },
       {
-        question: `Γίνονται δεκτά τα ψηφιακά εισιτήρια QR σε ${city.name};`,
-        answer: `Ναι, τα περισσότερα μουσεία και αξιοθέατα σε ${city.name} δέχονται απευθείας το ψηφιακό QR εισιτήριο στην οθόνη του κινητού σας χωρίς εκτύπωση.`,
+        question: `Γίνονται δεκτά τα ψηφιακά εισιτήρια QR ${formatGreekInCity(city.name)};`,
+        answer: `Ναι, τα περισσότερα μουσεία και αξιοθέατα ${formatGreekInCity(city.name)} δέχονται απευθείας το ψηφιακό QR εισιτήριο στην οθόνη του κινητού σας χωρίς εκτύπωση.`,
       },
       {
-        question: `Ποια είναι η πολιτική ακύρωσης για κρατήσεις σε ${city.name};`,
-        answer: `Πολλά εισιτήρια σε ${city.name} προσφέρουν δωρεάν ακύρωση έως 24 ώρες πριν. Οι ακριβείς όροι εμφανίζονται καθαρά πριν την πληρωμή στη σελίδα του εξουσιοδοτημένου συνεργάτη.`,
+        question: `Ποια είναι η πολιτική ακύρωσης για κρατήσεις ${formatGreekInCity(city.name)};`,
+        answer: `Πολλά εισιτήρια ${formatGreekInCity(city.name)} προσφέρουν δωρεάν ακύρωση έως 24 ώρες πριν. Οι ακριβείς όροι εμφανίζονται καθαρά πριν την πληρωμή στη σελίδα του εξουσιοδοτημένου συνεργάτη.`,
       },
     ];
   }

@@ -1,19 +1,51 @@
-name: Partner Monitor (Disabled)
+name: Daily Catalog & Affiliate Audit
 
-# Automated partner checks, scraping, Playwright, and schedules have been removed.
-# This workflow no longer visits or checks any external partner website.
-# Keep this file only as a record or delete it when no longer needed.
+# Runs daily at 04:00 AM Asia/Nicosia (EET = UTC+2 -> 02:00 UTC, EEST = UTC+3 -> 01:00 UTC).
+# Dual cron fires at both UTC hours; the guard step proceeds only when Nicosia local hour is 04.
+# Audits all 36 cities, 6 locales, prices, unique .webp image paths, and affiliate compliance
+# without scraping external partner sites or modifying repository files.
 on:
+  schedule:
+    - cron: '0 1 * * *'
+    - cron: '0 2 * * *'
   workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  notice:
+  audit:
     runs-on: ubuntu-latest
     steps:
-      - name: Automated partner checks are disabled
+      - name: Check Asia/Nicosia schedule window
+        id: check_time
         run: |
-          echo "Automated partner monitoring and Playwright scraping are disabled."
-          echo "No external partner sites were visited or modified."
+          NICOSIA_HOUR=$(TZ=Asia/Nicosia date +%H)
+          echo "Current Asia/Nicosia hour: ${NICOSIA_HOUR}:00"
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$NICOSIA_HOUR" = "04" ]; then
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_time.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        if: steps.check_time.outputs.should_run == 'true'
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install dependencies
+        if: steps.check_time.outputs.should_run == 'true'
+        run: npm ci
+
+      - name: Run catalog & affiliate audit
+        if: steps.check_time.outputs.should_run == 'true'
+        run: node scripts/audit-catalog.mjs
+
+      - name: TypeScript typecheck
+        if: steps.check_time.outputs.should_run == 'true'
+        run: npx tsc --noEmit

@@ -160,7 +160,7 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'berlin-reichstag-glass-dome': [
     'Regierungsviertel & Reichstag Glaskuppel – Rundgang',
     'Geschichte am Brandenburger Tor + reservierter Kuppelbesuch',
-    'Entdecken Sie Berlins politisches Viertel mit Expertenführung vor dem Aufstieg in Fosters Glaskuppel',
+    'Der Eintritt in die Kuppel ist nach vorheriger Anmeldung kostenlos. Diese geführte Tour erläutert das Regierungsviertel und unterstützt beim Kuppelzugang.',
   ],
 
   // Munich

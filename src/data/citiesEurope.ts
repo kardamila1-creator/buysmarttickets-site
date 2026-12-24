@@ -76,10 +76,15 @@ export const EUROPE_CITIES: CityData[] = [
       {
         slug: 'benaki-museum',
         title: 'Benaki Museum of Greek Culture',
-        subtitle: 'Small Group Walking Tour (max 20) & Hop-On Hop-Off Museum Pass',
-        description: 'Explore 5,000 years of Greek culture at Koumpari 1 in Kolonaki. Book a budget-friendly Small Group Walking Tour (max 20 guests) covering Kolonaki & the Benaki area, or a 24-hour Athens Hop-On Hop-Off Pass stopping directly outside Benaki Museum.',
+        subtitle: '5,000 years of Greek art & history in Kolonaki (Closed Tuesdays)',
+        description: 'Explore 5,000 years of Greek culture at Koumpari 1 in Kolonaki, from Cycladic and classical antiquities to Byzantine icons and historic regional costumes. Closed on Tuesdays.',
         category: 'Museums',
         duration: '2 hours',
+        closedWeekdays: [2],
+        excludeGyg: true,
+        allowedPartners: ['viator', 'klook'],
+        searchQuery: 'Benaki Museum of Greek Culture Entrance Ticket Athens',
+        closedNotice: 'Closed on Tuesdays',
       },
       {
         slug: 'athens-food-walk',
@@ -96,6 +101,7 @@ export const EUROPE_CITIES: CityData[] = [
         description: 'Visit the Temple of Apollo, the ancient theater, and the bronze Charioteer on a day trip into the mountains.',
         category: 'Events & Tours',
         duration: '10 hours',
+        searchQuery: 'Delphi Day Trip from Athens',
       },
       {
         slug: 'athens-combo-pass',
@@ -509,9 +515,11 @@ export const EUROPE_CITIES: CityData[] = [
         slug: 'st-peters-dome',
         title: 'St. Peter’s Basilica Dome Climb & Guided Access',
         subtitle: 'Elevator + stairs to Rome’s highest rooftop panorama',
-        description: 'Ascend to the top of Michelangelo’s dome for sweeping views over St. Peter’s Square and the Vatican Gardens.',
+        description: 'Ascend to the top of Michelangelo’s dome for sweeping views over St. Peter’s Square and the Vatican Gardens. Basilica entry is free; paid tickets cover the dome climb and guided access.',
         category: 'Events & Tours',
         duration: '2 hours',
+        entryType: 'Guided Tour / Audio Guide',
+        freeGeneralAdmission: true,
       },
       {
         slug: 'omnia-rome-pass',

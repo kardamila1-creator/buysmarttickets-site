@@ -123,7 +123,13 @@ export interface AttractionItem {
   widgetStatus?: 'ok' | 'broken' | 'unknown';
   verifiedOn?: string;
   hiddenPartners?: string[];
+  excludeGyg?: boolean;
+  allowedPartners?: string[];
+  searchQuery?: string;
   image?: string;
+  imageAlt?: string;
+  closedNotice?: string;
+  freeGeneralAdmission?: boolean;
   insiderTips?: AttractionInsiderTip[];
   selfGuidedDuration?: string;
   guidedDuration?: string;

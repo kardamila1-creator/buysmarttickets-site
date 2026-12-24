@@ -160,7 +160,7 @@ export const ES_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'berlin-reichstag-glass-dome': [
     'Paseo por el Barrio del Gobierno y Cúpula del Reichstag',
     'Tour histórico en Brandeburgo + acceso reservado a la cúpula',
-    'Recorre el corazón político de Berlín con un guía antes de ascender a la cúpula acristalada de Foster',
+    'La entrada a la cúpula es gratuita con registro previo. Esta visita guiada recorre el barrio político e incluye asistencia para el acceso.',
   ],
 
   // Munich

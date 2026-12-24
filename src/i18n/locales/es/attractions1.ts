@@ -37,9 +37,9 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Pisa la pista histórica de 1896, cruza el túnel abovedado de los atletas y visita la galería de antorchas',
   ],
   'athens-benaki-museum': [
-    'Museo Benaki de Cultura Griega',
-    'Tour en grupo pequeño (máx. 20) y pase Hop-On Hop-Off',
-    'Descubre 5.000 años de cultura griega en Koumpari 1 (Kolonaki). Reserva un tour económico a pie en grupo reducido (máx. 20 personas) por Kolonaki y la zona Benaki, o el pase Athens Hop-On Hop-Off 24 h con parada justo frente al Museo Benaki',
+    'Museo Benaki de Cultura Griega – Entrada',
+    'Acceso a la colección permanente, Koumpari 1 · Cerrado los martes',
+    'Explora 5.000 años de cultura griega en la mansión neoclásica de Koumpari 1 en Kolonaki. Cerrado los martes.',
   ],
   'athens-athens-food-walk': [
     'Tour Gastronómico de Street Food y Mercado en Atenas',
@@ -218,7 +218,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-british-museum-highlights': [
     'Museo Británico – Visita Guiada Lo Más Destacado',
     'Piedra de Rosetta, Frisos del Partenón y Momias Egipcias',
-    'Recorre las extensas galerías de Bloomsbury sin esfuerzo en un tour de 2 horas con historiador',
+    'La entrada general es gratuita. Esta reserva incluye una visita guiada de 2 horas por las salas principales de Bloomsbury.',
   ],
   'london-buckingham-palace-state': [
     'Salones de Estado del Palacio de Buckingham – Entrada',
@@ -372,7 +372,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'rome-st-peters-dome': [
     'Subida a la Cúpula de San Pedro y Visita Guiada',
     'Ascensor + escaleras al mirador más alto de Roma',
-    'Asciende hasta lo alto de la cúpula de Miguel Ángel para contemplar la Plaza de San Pedro desde el cielo',
+    'La entrada a la basílica es gratuita. Esta reserva cubre la subida a la cúpula de Miguel Ángel y vistas panorámicas de la Plaza de San Pedro.',
   ],
   'rome-omnia-rome-pass': [
     'Tarjeta Turística Roma y Vaticano 72 Horas',
@@ -391,8 +391,8 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Domus Aurea de Nerón – Experiencia Arqueológica VR',
-    'Palacio Dorado subterráneo bajo el monte Oppio',
-    'Adéntrate en las salas sepultadas de Nerón con visores VR que recrean su antiguo esplendor de mármol',
+    'Palacio Dorado subterráneo bajo el monte Oppio · Solo vie–dom',
+    'Adéntrate en las salas sepultadas de Nerón con visores VR que recrean su antiguo esplendor de mármol. Abierto solo de viernes a domingo.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galería Doria Pamphilj + Bernini y Velázquez',
@@ -723,9 +723,9 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Contempla las puertas originales en bronce dorado del Baptisterio en luminosas salas modernas',
   ],
   'florence-chianti-sunset-tasting': [
-    'Campiña del Chianti Classico y Cata al Atardecer',
-    'Ruta vespertina entre viñedos con aceite toscano y vino',
-    'Sal de Florencia hacia colinas de cipreses, bodegas históricas y aperitivos toscanos maridados',
+    'Cena al Atardecer en Bodega Toscana y Sangiovese',
+    'Cena entre viñedos a la luz de las velas con maridaje',
+    'Disfruta de una cena toscana de varios platos en una bodega histórica del Chianti acompañada de vinos Sangiovese y aceite de oliva local.',
   ],
 
   // Madrid

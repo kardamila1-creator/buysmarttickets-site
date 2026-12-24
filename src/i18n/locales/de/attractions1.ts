@@ -36,9 +36,9 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Betreten Sie die historische Bahn von 1896, den Gewölbetunnel der Athleten und die Fackelsammlung',
   ],
   'athens-benaki-museum': [
-    'Benaki-Museum für Griechische Kultur',
-    'Kleingruppen-Rundgang (max. 20) & Hop-On Hop-Off Pass',
-    'Erleben Sie 5.000 Jahre griechische Kultur in der Koumpari 1 (Kolonaki). Buchen Sie einen günstigen Kleingruppen-Stadtrundgang (max. 20 Gäste) rund um Kolonaki & das Benaki-Museum oder den 24-Std.-Hop-On-Hop-Off-Pass mit Halt direkt vor dem Benaki-Museum',
+    'Benaki-Museum für Griechische Kultur – Eintrittsticket',
+    'Zugang zur Dauerausstellung, Koumpari 1 · Dienstags geschlossen',
+    'Entdecken Sie 5.000 Jahre griechische Kultur im neoklassizistischen Herrenhaus in der Koumpari 1 (Kolonaki). Dienstags geschlossen.',
   ],
   'athens-athens-food-walk': [
     'Athen Street-Food- & Marktrundgang mit Verkostung',
@@ -217,7 +217,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-british-museum-highlights': [
     'British Museum – Geführte Highlights-Tour',
     'Stein von Rosetta, Parthenon-Säle & ägyptische Mumien',
-    'Entdecken Sie die riesigen Säle in Bloomsbury mühelos auf einer kuratierten zweistündigen Historikerroute',
+    'Der allgemeine Eintritt ist kostenlos. Diese Buchung umfasst eine kuratierte zweistündige Führung durch die wichtigsten Säle in Bloomsbury.',
   ],
   'london-buckingham-palace-state': [
     'Buckingham Palace Prunkräume – Zeitfenster-Ticket',
@@ -371,7 +371,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'rome-st-peters-dome': [
     'Petersdom Kuppelaufstieg & geführter Zugang',
     'Aufzug + Stufen zum höchsten Panoramablick über Rom',
-    'Erklimmen Sie Michelangelos Kuppel für weite Ausblicke auf Petersplatz und Vatikanische Gärten',
+    'Der Eintritt in den Petersdom ist kostenlos. Diese Buchung gilt für den Aufstieg auf Michelangelos Kuppel samt Panoramablick über den Petersplatz.',
   ],
   'rome-omnia-rome-pass': [
     'Rom & Vatikan 72-Stunden City Card',
@@ -390,8 +390,8 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Neros Domus Aurea – Archäologisches VR-Erlebnis',
-    'Unterirdisches Goldenes Haus unter dem Colle Oppio',
-    'Betreten Sie Kaiser Neros verschüttete Freskensäle mit VR-Brillen, die die einstige Marmorpracht zeigen',
+    'Unterirdisches Goldenes Haus unter dem Colle Oppio · Nur Fr–So',
+    'Betreten Sie Kaiser Neros verschüttete Freskensäle mit VR-Brillen, die die einstige Marmorpracht zeigen. Nur Freitag bis Sonntag geöffnet.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galleria Doria Pamphilj – Bernini & Velázquez',
@@ -722,9 +722,9 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Sehen Sie die originalen vergoldeten Bronzetüren des Baptisteriums und hohe Fassadenstatuen in hellen Sälen',
   ],
   'florence-chianti-sunset-tasting': [
-    'Chianti Classico Landschaft & Weingut-Verkostung',
-    'Nachmittagsfahrt durch Weinberge mit Öl & Weinproben',
-    'Lassen Sie Florenz für Zypressenhügel, historische Weinkeller und toskanische Antipasti hinter sich',
+    'Toskanisches Kellerei-Abendessen bei Sonnenuntergang & Sangiovese',
+    'Dinner im Weinberg bei Kerzenschein mit Weinbegleitung',
+    'Genießen Sie ein mehrgängiges toskanisches Abendessen in einem historischen Chianti-Weinkeller mit Sangiovese-Jahrgängen und regionalem Olivenöl.',
   ],
 
   // Madrid

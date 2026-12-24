@@ -36,9 +36,9 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Foulez la piste historique de 1896, traversez le tunnel voûté des athlètes et visitez la galerie des flambeaux',
   ],
   'athens-benaki-museum': [
-    'Musée Benaki de la Culture Grecque',
-    'Visite en petit groupe (max. 20) & Pass Hop-On Hop-Off',
-    'Découvrez 5 000 ans de culture grecque au 1 rue Koumpari (Kolonaki). Réservez une visite guidée abordable en petit groupe (max. 20 participants) dans Kolonaki et le quartier Benaki, ou le pass Athens Hop-On Hop-Off 24 h avec arrêt juste devant le musée Benaki',
+    'Musée Benaki de la Culture Grecque – Billet d’Entrée',
+    'Accès à la collection permanente, rue Koumpari 1 · Fermé le mardi',
+    'Parcourez 5 000 ans d’histoire grecque dans l’hôtel particulier néoclassique du 1 rue Koumpari à Kolonaki. Fermé le mardi.',
   ],
   'athens-athens-food-walk': [
     'Balade Gastronomique & Marché d’Athènes',
@@ -217,7 +217,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'london-british-museum-highlights': [
     'British Museum – Visite Guidée des Chefs-d’Œuvre',
     'Pierre de Rosette, Frises du Parthénon & Momies',
-    'Parcourez sans stress les immenses salles de Bloomsbury grâce à un parcours guidé de 2 heures',
+    'L’entrée générale est gratuite. Cette réservation inclut une visite guidée de 2 heures à travers les salles majeures de Bloomsbury.',
   ],
   'london-buckingham-palace-state': [
     'Appartements d’État de Buckingham Palace – Créneau',
@@ -371,7 +371,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   'rome-st-peters-dome': [
     'Montée au Dôme de Saint-Pierre & Accès Guidé',
     'Ascenseur + marches vers le plus haut panorama de Rome',
-    'Hissez-vous au sommet de la coupole de Michel-Ange face à la place Saint-Pierre et aux jardins du Vatican',
+    'L’accès à la basilique est gratuit. Cette réservation couvre la montée au dôme de Michel-Ange et l’accompagnement jusqu’à la terrasse panoramique.',
   ],
   'rome-omnia-rome-pass': [
     'Rome & Vatican City Card 72 Heures',
@@ -390,8 +390,8 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-domus-aurea': [
     'Domus Aurea de Néron – Expérience Archéologique VR',
-    'Maison Dorée souterraine sous le parc du Colle Oppio',
-    'Entrez dans le palais enfoui de Néron équipé d’un casque VR recréant ses fresques et marbres d’origine',
+    'Maison Dorée souterraine sous le Colle Oppio · Ouvert ven–dim',
+    'Entrez dans le palais enfoui de Néron équipé d’un casque VR recréant ses fresques et marbres d’origine. Ouvert du vendredi au dimanche uniquement.',
   ],
   'rome-palazzo-doria-pamphilj': [
     'Galerie Doria Pamphilj – Le Bernin & Velázquez',
@@ -722,9 +722,9 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Contemplez les portes originales en bronze doré du Baptistère et les statues monumentales en salles claires',
   ],
   'florence-chianti-sunset-tasting': [
-    'Paysages du Chianti Classico & Dégustation en Domaine',
-    'Virée l’après-midi dans les vignobles avec huile et vin',
-    'Quittez Florence vers les collines de cyprès, caves historiques et antipasti toscans accordés',
+    'Dîner au Coucher du Soleil en Cave Toscane & Sangiovese',
+    'Dîner aux chandelles dans les vignes avec accords mets-vins',
+    'Savourez un dîner toscan en plusieurs services dans une cave historique du Chianti accompagné de cuvées Sangiovese et d’huile d’olive locale.',
   ],
 
   // Madrid

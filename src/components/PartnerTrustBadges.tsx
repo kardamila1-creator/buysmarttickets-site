@@ -211,27 +211,91 @@ export const PaymentMethodBadges: React.FC<{ ariaLabel?: string }> = ({
   </ul>
 );
 
+export const ViatorBadge: React.FC<{ size?: 'sm' | 'md' }> = ({
+  size = 'sm',
+}) => {
+  const sizeClasses =
+    size === 'md'
+      ? 'px-3 py-1 text-xs gap-1.5'
+      : 'px-2.5 py-0.5 text-[11px] gap-1.5';
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-full bg-[#007B83] font-extrabold tracking-tight text-white shadow-xs whitespace-nowrap shrink-0 ${sizeClasses}`}
+    >
+      <span>Viator</span>
+    </span>
+  );
+};
+
 interface OfficialPartnerHeroPillProps {
   label: string;
+  activePartnerId?: string;
+  activePartnerName?: string;
+  excludeGyg?: boolean;
+  allowedPartners?: string[];
+}
+
+function normalizeAllowedPartner(id: string): string {
+  const lower = id.trim().toLowerCase();
+  if (lower === 'gyg') return 'getyourguide';
+  if (lower === 'rayna') return 'raynatours';
+  return lower;
 }
 
 export const OfficialPartnerHeroPill: React.FC<OfficialPartnerHeroPillProps> = ({
   label,
-}) => (
-  <div className="mt-3 flex max-w-full flex-wrap items-center gap-2 self-start rounded-full border border-white/35 bg-white/95 px-3 py-1.5 text-xs font-bold text-[#0F2B6B] shadow-md backdrop-blur-sm">
-    <span className="inline-flex items-center gap-1.5 text-emerald-700">
-      <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
-      <span className="text-[#0B132B]">
-        <SafeParenText text={label} />
+  activePartnerId,
+  activePartnerName,
+  excludeGyg = false,
+  allowedPartners,
+}) => {
+  const allowedSet =
+    Array.isArray(allowedPartners) && allowedPartners.length > 0
+      ? new Set(allowedPartners.map(normalizeAllowedPartner))
+      : null;
+
+  const canShow = (id: string) => {
+    const norm = normalizeAllowedPartner(id);
+    if (excludeGyg && norm === 'getyourguide') return false;
+    if (allowedSet && !allowedSet.has(norm)) return false;
+    return true;
+  };
+
+  const renderBadge = (id: string) => {
+    const norm = normalizeAllowedPartner(id);
+    if (norm === 'getyourguide') return <GetYourGuideBadge key={norm} size="sm" />;
+    if (norm === 'tiqets') return <TiqetsBadge key={norm} size="sm" />;
+    if (norm === 'klook') return <KlookBadge key={norm} size="sm" />;
+    if (norm === 'viator') return <ViatorBadge key={norm} size="sm" />;
+    return (
+      <span
+        key={norm}
+        className="inline-flex items-center rounded-full bg-[#0F2B6B] px-2.5 py-0.5 text-[11px] font-extrabold tracking-tight text-white shadow-xs whitespace-nowrap shrink-0"
+      >
+        {activePartnerName || id}
       </span>
-    </span>
-    <span className="flex flex-wrap items-center gap-1.5">
-      <GetYourGuideBadge size="sm" />
-      <TiqetsBadge size="sm" />
-      <KlookBadge size="sm" />
-    </span>
-  </div>
-);
+    );
+  };
+
+  const badgeIds = activePartnerId && canShow(activePartnerId)
+    ? [normalizeAllowedPartner(activePartnerId)]
+    : ['getyourguide', 'viator', 'tiqets', 'klook'].filter(canShow);
+
+  return (
+    <div className="mt-3 flex max-w-full flex-wrap items-center gap-2 self-start rounded-full border border-white/35 bg-white/95 px-3 py-1.5 text-xs font-bold text-[#0F2B6B] shadow-md backdrop-blur-sm">
+      <span className="inline-flex items-center gap-1.5 text-emerald-700">
+        <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600" aria-hidden="true" />
+        <span className="text-[#0B132B]">
+          <SafeParenText text={label} />
+        </span>
+      </span>
+      <span className="flex flex-wrap items-center gap-1.5">
+        {badgeIds.map(renderBadge)}
+      </span>
+    </div>
+  );
+};
 
 interface OrderSummaryTrustCardProps {
   heading: string;

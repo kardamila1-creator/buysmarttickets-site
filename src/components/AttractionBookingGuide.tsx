@@ -1014,6 +1014,70 @@ const CURATED_INSIDER_TIPS: Record<string, Record<LocaleCode, AttractionInsiderT
       { label: 'Consiglio Foto:', text: 'Goditi i belvedere lungo la strada: la luce dorata sui pilastri di roccia è indimenticabile.' },
     ],
   },
+  'athens-benaki-museum': {
+    en: [
+      { label: 'Opening Days:', text: 'Closed on Tuesdays — plan your visit Wednesday through Monday.' },
+      { label: 'Location:', text: 'Set at Koumpari 1 in Kolonaki, a short walk from Syntagma Square and the National Garden.' },
+      { label: 'Good to Know:', text: 'Check the rooftop café terrace for panoramic views over the National Garden and Acropolis.' },
+    ],
+    el: [
+      { label: 'Ημέρες Λειτουργίας:', text: 'Κλειστό κάθε Τρίτη — προγραμματίστε την επίσκεψή σας Τετάρτη έως Δευτέρα.' },
+      { label: 'Τοποθεσία:', text: 'Στην οδό Κουμπάρη 1 στο Κολωνάκι, λίγα λεπτά με τα πόδια από το Σύνταγμα.' },
+      { label: 'Να Ξέρετε:', text: 'Μην παραλείψετε το café-εστιατόριο στην ταράτσα με θέα στον Εθνικό Κήπο.' },
+    ],
+    es: [
+      { label: 'Días de Apertura:', text: 'Cerrado los martes — planifica tu visita de miércoles a lunes.' },
+      { label: 'Ubicación:', text: 'En la calle Koumpari 1 (Kolonaki), a pocos minutos a pie de la plaza Syntagma.' },
+      { label: 'Ten en Cuenta:', text: 'Su cafetería en la azotea ofrece bonitas vistas al Jardín Nacional.' },
+    ],
+    de: [
+      { label: 'Öffnungstage:', text: 'Dienstags geschlossen — planen Sie Ihren Besuch von Mittwoch bis Montag.' },
+      { label: 'Lage:', text: 'In der Koumpari 1 im Viertel Kolonaki, nur wenige Gehminuten vom Syntagma-Platz.' },
+      { label: 'Gut zu Wissen:', text: 'Die Dachterrasse bietet einen schönen Blick über den Nationalgarten.' },
+    ],
+    fr: [
+      { label: 'Jours d’Ouverture :', text: 'Fermé le mardi — planifiez votre visite du mercredi au lundi.' },
+      { label: 'Adresse :', text: 'Situé au 1 rue Koumpari à Kolonaki, à quelques pas de la place Syntagma.' },
+      { label: 'Bon à Savoir :', text: 'Le café en terrasse offre une belle vue sur le Jardin national d’Athènes.' },
+    ],
+    it: [
+      { label: 'Giorni di Apertura:', text: 'Chiuso il martedì — programma la visita dal mercoledì al lunedì.' },
+      { label: 'Posizione:', text: 'In via Koumpari 1 a Kolonaki, a pochi minuti a piedi da piazza Syntagma.' },
+      { label: 'Buono a Sapersi:', text: 'La terrazza panoramica regala una splendida vista sul Giardino Nazionale.' },
+    ],
+  },
+  'rome-domus-aurea': {
+    en: [
+      { label: 'Opening Days:', text: 'Open Fridays–Sundays only with guided VR timed-entry slots.' },
+      { label: 'What to Wear:', text: 'Bring a light jacket — underground halls stay cool around 10°C year-round.' },
+      { label: 'Location:', text: 'Entrance inside Colle Oppio Park, just a short walk above the Colosseum.' },
+    ],
+    el: [
+      { label: 'Ημέρες Λειτουργίας:', text: 'Ανοιχτά μόνο Παρασκευή έως Κυριακή με προκαθορισμένες ξεναγήσεις VR.' },
+      { label: 'Τι να Φορέσετε:', text: 'Πάρτε ένα ελαφρύ μπουφάν — οι υπόγειες αίθουσες έχουν σταθερή δροσιά (~10°C).' },
+      { label: 'Τοποθεσία:', text: 'Είσοδος μέσα στο πάρκο Colle Oppio, λίγα λεπτά πάνω από το Κολοσσαίο.' },
+    ],
+    es: [
+      { label: 'Días de Apertura:', text: 'Abierto solo de viernes a domingo con visitas guiadas VR por franja horaria.' },
+      { label: 'Qué Llevar:', text: 'Trae una chaqueta ligera: el interior subterráneo ronda los 10°C todo el año.' },
+      { label: 'Ubicación:', text: 'Entrada en el parque Colle Oppio, a pocos minutos caminando del Coliseo.' },
+    ],
+    de: [
+      { label: 'Öffnungstage:', text: 'Nur Freitag bis Sonntag mit geführten VR-Zeitfenstern geöffnet.' },
+      { label: 'Kleidung:', text: 'Leichte Jacke mitnehmen — in den unterirdischen Sälen herrschen ganzjährig etwa 10°C.' },
+      { label: 'Lage:', text: 'Eingang im Park Colle Oppio, nur wenige Gehminuten oberhalb des Kolosseums.' },
+    ],
+    fr: [
+      { label: 'Jours d’Ouverture :', text: 'Ouvert uniquement du vendredi au dimanche avec créneaux guidés VR.' },
+      { label: 'Tenue Conseillée :', text: 'Prévoyez une veste légère : il fait environ 10°C toute l’année sous terre.' },
+      { label: 'Accès :', text: 'Entrée dans le parc du Colle Oppio, juste au-dessus du Colisée.' },
+    ],
+    it: [
+      { label: 'Giorni di Apertura:', text: 'Aperto solo dal venerdì alla domenica con turni guidati e visori VR.' },
+      { label: 'Cosa Portare:', text: 'Porta una giacca leggera: nelle sale sotterranee ci sono circa 10°C tutto l’anno.' },
+      { label: 'Posizione:', text: 'Ingresso nel Parco del Colle Oppio, pochi minuti a piedi dal Colosseo.' },
+    ],
+  },
 };
 
 export function getGuideCopy(locale: LocaleCode): GuideCopy {
@@ -1160,7 +1224,7 @@ export const AttractionCardBanner: React.FC<{
       >
         <img
           src={attraction.image}
-          alt={attraction.title}
+          alt={attraction.imageAlt || attraction.title}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"

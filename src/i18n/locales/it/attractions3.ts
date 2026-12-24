@@ -637,9 +637,9 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // marrakech
   'marrakech-majorelle-ysl': [
-    'Giardino Majorelle + Museo Yves Saint Laurent',
-    'Giardino botanico blu cobalto e gallerie haute couture',
-    'Ingresso a orario nell’oasi di bambù e cactus di Marrakech più il Museo Berbero e la mostra YSL.',
+    'Giardino Majorelle e Museo Berbero – Ingresso Orario',
+    'Giardino botanico blu cobalto, bambù e collezione di cactus',
+    'Ingresso orario nell’oasi di bambù e cactus del Giardino Majorelle con accesso incluso al Museo Berbero.',
   ],
   'marrakech-bahia-palace-medina': [
     'Palazzo Bahia e Madrasa Ben Youssef: Visita Guidata',
@@ -657,9 +657,9 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Rilassati accanto alle fontane turchesi e sali sulla torre panoramica affacciata sui tetti della Medina.',
   ],
   'marrakech-agafay-desert-dinner': [
-    'Deserto di Agafay: Quad al Tramonto, Cammello e Cena',
-    'Campo nel deserto roccioso a 40 minuti da Marrakech',
-    'Ammira il tramonto sulle vette innevate dell’Atlante seguito da una cena berbera illuminata da lanterne.',
+    'Quad nel Deserto di Agafay al Tramonto',
+    'Colline rocciose a 40 min da Marrakech di fronte all’Atlante',
+    'Guida un quad tra le colline pietrose di Agafay al tramonto con vista Atlante, pausa tè alla menta e trasferimenti.',
   ],
   'marrakech-hot-air-balloon-marrakech': [
     'Volo in Mongolfiera all’Alba su Marrakech e Atlante',
@@ -672,9 +672,9 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Esplora le monumentali rovine della dinastia saadiana sormontate dai nidi delle cicogne bianche.',
   ],
   'marrakech-ourika-atlas-day': [
-    'Monti dell’Atlante, Valle dell’Ourika e Cascate: Tour',
-    'Villaggi berberi, cooperativa dell’olio di argan e cascate',
-    'Fuggi dal caldo cittadino per una giornata rinfrescante tra torrenti montani e valli terrazzate.',
+    'Valle dell’Ourika e Cascate di Setti Fatma – Escursione',
+    'Frescura lungo il fiume e percorso delle sette cascate',
+    'Risali il fiume Ourika da Marrakech fino a Setti Fatma con un’escursione guidata alle cascate di montagna.',
   ],
   'marrakech-ouzoud-waterfalls': [
     'Cascate di Ouzoud: Escursione di 1 Giorno + Barca',
@@ -692,9 +692,9 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Unisci i monumenti architettonici imperdibili di Marrakech e la linea panoramica della Palmeraie.',
   ],
   'marrakech-musee-yves-saint-laurent': [
-    'Museo Yves Saint Laurent e Giardino Majorelle Combo',
-    'Giardini blu cobalto ed eredità di alta moda a Gueliz',
-    'Evita le file in biglietteria con doppio accesso prenotato ai giardini di cactus e allo spazio YSL.',
+    'Museo Yves Saint Laurent – Galleria di Moda e Haute Couture',
+    'Eredità di alta moda e architettura in terracotta a Gueliz',
+    'Ingresso dedicato alla mostra permanente di moda YSL, all’archivio dei bozzetti e all’auditorium accanto al Giardino Majorelle.',
   ],
   'marrakech-maison-de-la-photographie': [
     'Maison de la Photographie (Museo della Fotografia)',
@@ -707,14 +707,14 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Visita uno dei più raffinati palazzi restaurati dei pascià nel cuore della Medina.',
   ],
   'marrakech-agafay-sunset-camel': [
-    'Deserto di Agafay: Giro in Cammello al Tramonto + Cena',
+    'Giro in Cammello ad Agafay al Tramonto + Cena',
     'Campo illuminato da lanterne e vista Atlante a 40 min',
     'Attraversa le dune pietrose in dromedario prima di gustare tajine e musica acustica dal vivo.',
   ],
   'marrakech-ourika-valley-atlas': [
-    'Monti dell’Atlante, Tre Valli e Cascate: Tour 1 Giorno',
-    'Escursione tra villaggi berberi e pranzo in terrazza',
-    'Risali le verdi vallate montane da Marrakech fino alle cascate di Setti Fatma e alle cooperative locali.',
+    'Tre Valli e Alto Atlante – Giornata Culturale Berbera',
+    'Valli di Ourika, Asni e Tahanaout con pranzo in casa berbera',
+    'Attraversa tre valli dell’Alto Atlante da Marrakech con soste in villaggi berberi, cooperativa di argan e pranzo panoramico.',
   ],
 
   // kyoto
@@ -761,7 +761,7 @@ export const IT_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'kyoto-fushimi-inari-early': [
     'Fushimi Inari di Mattina Presto sui Sentieri Nascosti',
     'Evita la folla centrale tra migliaia di torii vermigli',
-    'Segui sentieri secondari nella foresta di bambù lungo il Monte Inari con una guida locale.',
+    'L’ingresso al santuario è gratuito. Questa passeggiata guidata mattutina segue tranquilli sentieri di bambù sul Monte Inari.',
   ],
   'kyoto-nara-todaiji-day': [
     'Nara Grande Buddha di Tōdai-ji e Parco dei Cervi',

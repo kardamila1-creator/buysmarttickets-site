@@ -160,7 +160,7 @@ export const IT_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'berlin-reichstag-glass-dome': [
     'Quartiere Governativo e Cupola di Vetro del Reichstag',
     'Tour alla Porta di Brandeburgo + accesso cupola prenotato',
-    'Percorri il quartiere politico di Berlino prima di salire nella luminosa cupola vetrata di Norman Foster.',
+    'L’ingresso alla cupola è gratuito con registrazione anticipata. Questo tour guidato esplora il quartiere politico e assiste per l’accesso.',
   ],
 
   // munich

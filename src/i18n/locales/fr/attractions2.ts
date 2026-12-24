@@ -160,7 +160,7 @@ export const FR_ATTRACTIONS_2: Record<string, [string, string, string]> = {
   'berlin-reichstag-glass-dome': [
     'Quartier du Gouvernement & Coupole du Reichstag',
     'Visite de Brandebourg + accès réservé à la coupole',
-    'Explorez le cœur politique de Berlin avec guide avant de monter dans la coupole de verre de Foster',
+    'L’accès à la coupole est gratuit sur inscription préalable. Cette visite guidée couvre le quartier politique et inclut l’accompagnement pour l’accès.',
   ],
 
   // Munich

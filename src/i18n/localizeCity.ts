@@ -25,63 +25,63 @@ const LOCALIZED_OPTION_TIERS: Partial<
   >
 > = {
   el: {
-    'benaki-small-group-tour': {
-      label: 'Ομαδική Ξενάγηση Πόλης & Περιοχής Μπενάκη (Έως 20 Άτομα)',
+    'benaki-standard-entry': {
+      label: 'Εισιτήριο Γενικής Εισόδου (Μόνιμη Συλλογή)',
       summary:
-        'Οικονομική ξενάγηση μικρού γκρουπ στο Κολωνάκι & γύρω από το Μουσείο Μπενάκη (Κουμπάρη 1)',
+        'Είσοδος σε 5.000 χρόνια ελληνικού πολιτισμού στην οδό Κουμπάρη 1, Κολωνάκι. Κλειστό κάθε Τρίτη.',
     },
-    'benaki-hop-on-hop-off': {
-      label: 'Athens Hop-On Hop-Off Pass (Στάση Μουσείο Μπενάκη)',
+    'benaki-entry-audio': {
+      label: 'Εισιτήριο Εισόδου + Πολύγλωσσος Ηχητικός Οδηγός',
       summary:
-        'Πάσο λεωφορείου 24 ωρών με απευθείας στάση έξω από το Μουσείο Μπενάκη (Κουμπάρη 1)',
+        'Εξερευνήστε τη μόνιμη συλλογή με τον δικό σας ρυθμό με ηχητική ξενάγηση. Κλειστό κάθε Τρίτη.',
     },
   },
   es: {
-    'benaki-small-group-tour': {
-      label: 'Tour en Grupo Pequeño por la Ciudad y Zona Benaki (Máx. 20 Personas)',
+    'benaki-standard-entry': {
+      label: 'Entrada General (Colección Permanente)',
       summary:
-        'Visita guiada económica en grupo reducido por Kolonaki y los alrededores del Museo Benaki (Koumpari 1)',
+        'Acceso a 5.000 años de cultura griega en Koumpari 1, Kolonaki. Cerrado los martes.',
     },
-    'benaki-hop-on-hop-off': {
-      label: 'Pase Athens Hop-On Hop-Off (Parada Directa Museo Benaki)',
+    'benaki-entry-audio': {
+      label: 'Entrada + Audioguía Multilingüe',
       summary:
-        'Pase de autobús 24 h con parada directa frente al Museo Benaki (Koumpari 1) y audioguía',
+        'Explora la colección permanente a tu ritmo con comentarios de audio. Cerrado los martes.',
     },
   },
   de: {
-    'benaki-small-group-tour': {
-      label: 'Kleingruppen-Stadtrundgang & Benaki-Viertel (Max. 20 Gäste)',
+    'benaki-standard-entry': {
+      label: 'Standard-Eintrittsticket (Dauerausstellung)',
       summary:
-        'Geführter Rundgang in kleiner Gruppe durch Kolonaki rund um das Benaki-Museum (Koumpari 1)',
+        'Zugang zu 5.000 Jahren griechischer Kultur in der Koumpari 1, Kolonaki. Dienstags geschlossen.',
     },
-    'benaki-hop-on-hop-off': {
-      label: 'Athens Hop-On Hop-Off Pass (Direkte Haltestelle Benaki-Museum)',
+    'benaki-entry-audio': {
+      label: 'Eintrittsticket + Mehrsprachiger Audioguide',
       summary:
-        '24-Stunden-Buspass mit direktem Halt vor dem Benaki-Museum (Koumpari 1) & Audiokommentar',
+        'Entdecken Sie die Dauerausstellung in eigenem Tempo mit Audiokommentar. Dienstags geschlossen.',
     },
   },
   fr: {
-    'benaki-small-group-tour': {
-      label: 'Visite à Pied en Petit Groupe — Quartier Benaki (Max. 20 Personnes)',
+    'benaki-standard-entry': {
+      label: 'Billet d’Entrée Générale (Collection Permanente)',
       summary:
-        'Visite guidée conviviale en petit groupe à Kolonaki autour du musée Benaki (Koumpari 1)',
+        'Accès à 5 000 ans de culture grecque au 1 rue Koumpari, Kolonaki. Fermé le mardi.',
     },
-    'benaki-hop-on-hop-off': {
-      label: 'Pass Athens Hop-On Hop-Off (Arrêt Direct Musée Benaki)',
+    'benaki-entry-audio': {
+      label: 'Billet d’Entrée + Audioguide Multilingue',
       summary:
-        'Pass bus 24 h avec arrêt juste devant le musée Benaki (Koumpari 1) et audioguide',
+        'Parcourez la collection permanente à votre rythme avec un commentaire audio. Fermé le mardi.',
     },
   },
   it: {
-    'benaki-small-group-tour': {
-      label: 'Tour a Piedi in Piccolo Gruppo — Area Benaki (Max 20 Ospiti)',
+    'benaki-standard-entry': {
+      label: 'Biglietto d’Ingresso Generale (Collezione Permanente)',
       summary:
-        'Visita guidata economica per piccoli gruppi a Kolonaki vicino al Museo Benaki (Koumpari 1)',
+        'Accesso a 5.000 anni di cultura greca in via Koumpari 1, Kolonaki. Chiuso il martedì.',
     },
-    'benaki-hop-on-hop-off': {
-      label: 'Pass Athens Hop-On Hop-Off (Fermata Diretta Museo Benaki)',
+    'benaki-entry-audio': {
+      label: 'Biglietto d’Ingresso + Audioguida Multilingue',
       summary:
-        'Pass bus 24 ore con fermata davanti al Museo Benaki (Koumpari 1) e audioguida',
+        'Esplora la collezione permanente al tuo ritmo con commento audio. Chiuso il martedì.',
     },
   },
 };
@@ -133,6 +133,9 @@ export function localizeCityData(
       durationBadge: translatedBadge,
       suggestedDuration: `${bundle.ui.cityDetail.suggestedDurationPrefix} ${translatedDuration}`,
       entryType: translatedEntryType,
+      ...(attraction.image && !attraction.imageAlt
+        ? { imageAlt: `${title} – ${localizedCityName}` }
+        : {}),
       ...(localizedOptions ? { options: localizedOptions } : {}),
     };
   });

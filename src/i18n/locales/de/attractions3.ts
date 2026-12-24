@@ -637,9 +637,9 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // Marrakech
   'marrakech-majorelle-ysl': [
-    'Jardin Majorelle & Yves-Saint-Laurent-Museum',
-    'Kobaltblauer Botanischer Garten & Couture-Galerien',
-    'Zeitfenster-Eintritt in Marrakeschs ruhige Bambus- und Kakteen-Oase samt Berbermuseum und YSL-Schau',
+    'Jardin Majorelle & Berbermuseum – Zeitfenster-Eintritt',
+    'Kobaltblauer Botanischer Garten, Bambus & Kakteensammlung',
+    'Zeitfenster-Eintritt in Marrakeschs ruhige Bambus- und Kakteen-Oase Jardin Majorelle inklusive Zugang zum Berbermuseum.',
   ],
   'marrakech-bahia-palace-medina': [
     'Bahia-Palast & Medersa Ben Youssef – Führung',
@@ -657,9 +657,9 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Entspannen Sie an stillen türkisfarbenen Brunnen und steigen Sie auf den Turm über den Dächern',
   ],
   'marrakech-agafay-desert-dinner': [
-    'Agafay-Wüste: Quad bei Sonnenuntergang, Kamel & Dinner',
-    'Steinwüsten-Camp 40 Minuten vor Marrakesch',
-    'Genießen Sie den Sonnenuntergang vor dem verschneiten Atlasgebirge gefolgt von einem Berber-Dinner',
+    'Agafay-Wüste: Quad-Abenteuer bei Sonnenuntergang',
+    'Felsige Wüstenpisten 40 Minuten vor Marrakesch',
+    'Fahren Sie mit dem Quad durch die Steinwüste von Agafay bei Sonnenuntergang mit Atlasblick, Minztee-Pause und Hoteltransfer.',
   ],
   'marrakech-hot-air-balloon-marrakech': [
     'Heißluftballonfahrt zum Sonnenaufgang über Marrakesch',
@@ -672,9 +672,9 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Erkunden Sie Marrakeschs monumentale Ruinen der Saadier-Dynastie mit ihren nistenden Weißstörchen',
   ],
   'marrakech-ourika-atlas-day': [
-    'Atlasgebirge, Ourika-Tal & Wasserfälle – Tagestour',
-    'Berberdörfer, Arganöl-Kooperative & Setti Fatma',
-    'Entfliehen Sie der Hitze entlang kühler Gebirgsbäche und grüner Terrassentäler',
+    'Ourika-Tal & Setti-Fatma-Wasserfälle – Ausflug',
+    'Erfrischung am Bergfluss & Wanderung zu den sieben Fällen',
+    'Folgen Sie dem Ourika-Fluss ab Marrakesch nach Setti Fatma zu einer geführten Wanderung bis zu den Wasserfällen im Atlas.',
   ],
   'marrakech-ouzoud-waterfalls': [
     'Ouzoud-Wasserfälle – Tagesausflug + Boot',
@@ -692,9 +692,9 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Kombinieren Sie Marrakeschs wichtigste Baudenkmäler und die Busroute zur Palmeraie auf einem Pass',
   ],
   'marrakech-musee-yves-saint-laurent': [
-    'Kombi Musée Yves Saint Laurent & Jardin Majorelle',
-    'Kobaltblaue Gärten & Modegeschichte in Gueliz',
-    'Ohne Wartezeit mit doppeltem Eintritt zu Majorelles Kakteengarten und dem YSL-Modemuseum',
+    'Musée Yves Saint Laurent – Mode- & Couture-Galerie',
+    'Haute-Couture-Erbe & Terrakotta-Architektur in Gueliz',
+    'Separater Eintritt in die ständige YSL-Modeausstellung, das Skizzenarchiv und das Auditorium direkt neben dem Jardin Majorelle.',
   ],
   'marrakech-maison-de-la-photographie': [
     'Maison de la Photographie (Fotomuseum) – Eintritt',
@@ -712,9 +712,9 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Reiten Sie auf Dromedaren durch Steinwüstendünen vor Tajine-Abendessen und Akustikmusik',
   ],
   'marrakech-ourika-valley-atlas': [
-    'Atlasgebirge, Drei Täler & Wasserfall-Tagestour',
-    'Geführte Wanderung durch Berberdörfer & Minztee-Lunch',
-    'Fahren Sie durch grüne Bergtäler ab Marrakesch bis zu den Setti-Fatma-Fällen und Kooperativen',
+    'Drei Täler & Hoher Atlas – Berber-Tagestour',
+    'Ourika-, Asni- & Tahanaout-Tal mit Mittagessen im Berberhaus',
+    'Erkunden Sie drei Täler des Hohen Atlas ab Marrakesch mit Stopps in Berberdörfern, einer Argan-Kooperative und Panoramamittagessen.',
   ],
 
   // Kyoto
@@ -761,7 +761,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'kyoto-fushimi-inari-early': [
     'Fushimi Inari Versteckte Pfade – Frühmorgen-Walk',
     'Vor den Mittagsmassen durch tausende rote Torii-Tore',
-    'Folgen Sie ruhigen Bambuspfaden den Berg Inari hinauf gemeinsam mit einem kundigen Ortsführer',
+    'Der Eintritt zum Schrein ist kostenlos. Diese frühe Führung führt über ruhige Bambuspfade auf den Berg Inari mit lokalem Guide.',
   ],
   'kyoto-nara-todaiji-day': [
     'Nara Todai-ji Großer Buddha & Hirschpark – Halbtagestour',

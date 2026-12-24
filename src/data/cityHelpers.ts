@@ -28,8 +28,14 @@ export interface TicketJsonEntry {
   widgetStatus?: 'ok' | 'broken' | 'unknown';
   verifiedOn?: string;
   hiddenPartners?: string[];
+  excludeGyg?: boolean;
+  allowedPartners?: string[];
+  searchQuery?: string;
   blockedSince?: string;
   image?: string;
+  imageAlt?: string;
+  closedNotice?: string;
+  freeGeneralAdmission?: boolean;
   insiderTips?: Array<{ label: string; text: string }>;
   selfGuidedDuration?: string;
   guidedDuration?: string;
@@ -114,6 +120,11 @@ export interface AttractionSeed {
   entryMode?: EntryMode;
   openingHours?: FlexibleOpeningHours;
   closedWeekdays?: number[];
+  excludeGyg?: boolean;
+  allowedPartners?: string[];
+  searchQuery?: string;
+  closedNotice?: string;
+  freeGeneralAdmission?: boolean;
   lowestPrice?: number;
   originalPrice?: number;
   partners?: [string, string, string, string];
@@ -325,6 +336,30 @@ const DURATION_DETAILS_MAP: Record<string, DurationDetails> = {
     rangePhrase: '11.5 to 12 hours',
     isPassValidity: false,
   },
+  '10–11 hrs': {
+    durationBadge: '10–11 hrs',
+    suggestedDuration: 'Suggested duration: 10 – 11 hours',
+    rangePhrase: '10 to 11 hours',
+    isPassValidity: false,
+  },
+  '13–14 hrs': {
+    durationBadge: '13–14 hrs',
+    suggestedDuration: 'Suggested duration: 13 – 14 hours',
+    rangePhrase: '13 to 14 hours',
+    isPassValidity: false,
+  },
+  '14 hours': {
+    durationBadge: '13.5–14 hrs',
+    suggestedDuration: 'Suggested duration: 13.5 – 14 hours',
+    rangePhrase: '13.5 to 14 hours',
+    isPassValidity: false,
+  },
+  '24–48 hrs': {
+    durationBadge: '24–48 hrs valid',
+    suggestedDuration: 'Suggested duration: 24 – 48 hours validity',
+    rangePhrase: '24 to 48 hours',
+    isPassValidity: true,
+  },
   'Half day': {
     durationBadge: 'Half day',
     suggestedDuration: 'Suggested duration: 4 – 5 hours (Half day)',
@@ -533,7 +568,26 @@ export function createCityAttractions(
       ticketEntry.hiddenPartners.length > 0
         ? { hiddenPartners: ticketEntry.hiddenPartners }
         : {}),
+      ...(ticketEntry?.excludeGyg ?? item.excludeGyg
+        ? { excludeGyg: true }
+        : {}),
+      ...(Array.isArray(ticketEntry?.allowedPartners ?? item.allowedPartners) &&
+      (ticketEntry?.allowedPartners ?? item.allowedPartners)!.length > 0
+        ? { allowedPartners: ticketEntry?.allowedPartners ?? item.allowedPartners }
+        : {}),
+      ...((ticketEntry?.searchQuery ?? item.searchQuery)?.trim()
+        ? { searchQuery: (ticketEntry?.searchQuery ?? item.searchQuery)!.trim() }
+        : {}),
       ...(ticketEntry?.image?.trim() ? { image: ticketEntry.image.trim() } : {}),
+      ...(ticketEntry?.imageAlt?.trim()
+        ? { imageAlt: ticketEntry.imageAlt.trim() }
+        : {}),
+      ...((ticketEntry?.closedNotice ?? item.closedNotice)?.trim()
+        ? { closedNotice: (ticketEntry?.closedNotice ?? item.closedNotice)!.trim() }
+        : {}),
+      ...(ticketEntry?.freeGeneralAdmission ?? item.freeGeneralAdmission
+        ? { freeGeneralAdmission: true }
+        : {}),
       ...(ticketEntry?.insiderTips?.length
         ? { insiderTips: ticketEntry.insiderTips }
         : {}),

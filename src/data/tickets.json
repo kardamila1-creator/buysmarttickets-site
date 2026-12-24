@@ -132,7 +132,7 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 29.5,
+          "priceEur": 26,
           "originalPriceEur": 32,
           "url": "https://www.getyourguide.com/athens-l91/skip-the-line-acropolis-museum-entry-ticket-t450179/?partner_id=JZDJSIG",
           "skipTheLine": true,
@@ -260,7 +260,7 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 23.5,
+          "priceEur": 20,
           "originalPriceEur": 25,
           "url": "https://www.getyourguide.com/athens-l91/athens-national-archaeological-museum-ticket-audio-guide-t402009/?partner_id=JZDJSIG",
           "skipTheLine": true,
@@ -460,7 +460,7 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 15.5,
+          "priceEur": 12,
           "originalPriceEur": 15,
           "url": "https://www.getyourguide.com/athens-l91/athens-private-tour-with-panathenaic-stadium-entry-t1133950/?partner_id=JZDJSIG",
           "skipTheLine": true,
@@ -501,77 +501,54 @@
       ],
       "options": [
         {
-          "id": "benaki-small-group-tour",
-          "label": "Small Group City & Museum Walking Tour (Max 20 Guests)",
-          "summary": "Budget-friendly guided Kolonaki & Benaki area walking tour with hidden gems & surprise stops (max 20 guests)",
-          "priceDeltaEur": 16,
+          "id": "benaki-standard-entry",
+          "label": "General Entrance Ticket (Permanent Collection)",
+          "summary": "Timed-free entry to 5,000 years of Greek culture at Koumpari 1, Kolonaki. Closed on Tuesdays.",
+          "priceDeltaEur": 0,
           "freeCancellation": true,
           "directProductUrl": ""
         },
         {
-          "id": "benaki-hop-on-hop-off",
-          "label": "Athens Hop-On Hop-Off Pass (Direct Benaki Museum Stop)",
-          "summary": "24-hour bus pass with direct stop right outside Benaki Museum (Koumpari 1) & multilingual audio commentary",
-          "priceDeltaEur": 0,
+          "id": "benaki-entry-audio",
+          "label": "Entrance Ticket + Multilingual Audio Guide",
+          "summary": "Explore the permanent collection at your own pace with curated audio commentary. Closed on Tuesdays.",
+          "priceDeltaEur": 5,
           "freeCancellation": true,
           "directProductUrl": ""
         }
       ],
       "offers": [
         {
-          "partnerId": "getyourguide",
+          "partnerId": "viator",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.getyourguide.com/s/?q=Benaki%20Museum%20of%20Greek%20Culture%20Athens&partner_id=JZDJSIG",
+          "url": "https://www.viator.com/searchResults/all?text=Benaki%20Museum%20of%20Greek%20Culture%20Entrance%20Ticket%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 12,
-          "originalPriceEur": 15,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "tiqets",
-          "priceEur": 12,
-          "originalPriceEur": 15,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "civitatis",
-          "priceEur": 14,
-          "originalPriceEur": 15,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
         },
         {
           "partnerId": "klook",
-          "priceEur": 17,
+          "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.klook.com/search/result/?query=Benaki+Museum+of+Greek+Culture+Athens&aid=148136",
-          "skipTheLine": false,
+          "url": "https://www.klook.com/search/result/?query=Benaki%20Museum%20of%20Greek%20Culture%20Entrance%20Ticket%20Athens&aid=148136",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_benaki_museum_1797941936881.webp",
-      "blockedSince": "2026-12-23T02:51:38.385Z"
+      "blockedSince": "2026-12-23T02:51:38.385Z",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "viator",
+        "klook"
+      ],
+      "searchQuery": "Benaki Museum of Greek Culture Entrance Ticket Athens",
+      "closedNotice": "Closed on Tuesdays"
     },
     "athens-athens-food-walk": {
       "cityId": "athens",
@@ -671,9 +648,9 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 29.5,
+          "priceEur": 26,
           "originalPriceEur": 31,
-          "url": "https://www.viator.com/searchResults/all?text=Delphi+Archaeological+Site+%26+Museum+Day+Trip+Athens&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Delphi%20Day%20Trip%20from%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -681,9 +658,9 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 32,
+          "priceEur": 26,
           "originalPriceEur": 31,
-          "url": "https://www.getyourguide.com/s/?q=Delphi+Archaeological+Site+%26+Museum+Day+Trip+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Delphi%20Day%20Trip%20from%20Athens&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -693,7 +670,8 @@
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_delphi_day_trip_1797939800891.webp",
-      "blockedSince": "2026-12-23T02:51:45.540Z"
+      "blockedSince": "2026-12-23T02:51:45.540Z",
+      "searchQuery": "Delphi Day Trip from Athens"
     },
     "athens-athens-combo-pass": {
       "cityId": "athens",
@@ -747,6 +725,24 @@
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 46,
+          "originalPriceEur": 58,
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 46,
+          "originalPriceEur": 58,
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
@@ -769,47 +765,32 @@
           "partnerId": "tiqets",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Museum%20of%20Cycladic%20Art%20Entrance%20Ticket%20Athens",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "cliomuse",
+          "partnerId": "viator",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "",
+          "url": "https://www.viator.com/searchResults/all?text=Museum%20of%20Cycladic%20Art%20Entrance%20Ticket%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 15.5,
-          "originalPriceEur": 15,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 18,
-          "originalPriceEur": 15,
-          "url": "https://www.getyourguide.com/s/?q=Museum+of+Cycladic+Art+Athens&partner_id=JZDJSIG",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
         }
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_cycladic_art_museum_1797942418662.webp",
-      "blockedSince": "2026-12-23T02:51:41.987Z"
+      "blockedSince": "2026-12-23T02:51:41.987Z",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Museum of Cycladic Art Entrance Ticket Athens"
     },
     "athens-epidaurus-mycenae-nafplio": {
       "cityId": "athens",
@@ -830,7 +811,7 @@
           "partnerId": "getyourguide",
           "priceEur": 46,
           "originalPriceEur": 56,
-          "url": "https://www.getyourguide.com/s/?q=Mycenae+Ancient+Theatre+of+Epidaurus+Nafplio+Day+Trip+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Mycenae%20Epidaurus%20Nafplio%20Day%20Trip%20from%20Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -840,26 +821,32 @@
           "partnerId": "viator",
           "priceEur": 49.5,
           "originalPriceEur": 56,
-          "url": "https://www.viator.com/searchResults/all?text=Mycenae+Ancient+Theatre+of+Epidaurus+Nafplio+Day+Trip+Athens&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Mycenae%20Epidaurus%20Nafplio%20Day%20Trip%20from%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
+          "partnerId": "tiqets",
           "priceEur": 52,
           "originalPriceEur": 56,
-          "url": "https://www.klook.com/search/result/?query=Mycenae+Epidaurus+Nafplio+Day+Trip+Athens&aid=148136",
-          "skipTheLine": false,
+          "url": "https://www.tiqets.com/en/search/?q=Mycenae%20Epidaurus%20Nafplio%20Day%20Trip%20from%20Athens",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_epidaurus_1797948390337.webp",
-      "blockedSince": "2026-12-23T02:51:49.198Z"
+      "blockedSince": "2026-12-23T02:51:49.198Z",
+      "allowedPartners": [
+        "gyg",
+        "viator",
+        "tiqets"
+      ],
+      "searchQuery": "Mycenae Epidaurus Nafplio Day Trip from Athens"
     },
     "athens-meteora-monasteries-day-trip": {
       "cityId": "athens",
@@ -880,7 +867,7 @@
           "partnerId": "getyourguide",
           "priceEur": 65,
           "originalPriceEur": 79,
-          "url": "https://www.getyourguide.com/s/?q=Meteora+Monasteries+Full-Day+Trip+Athens&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Meteora%20Monasteries%20Full-Day%20Trip%20from%20Athens&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -890,26 +877,32 @@
           "partnerId": "viator",
           "priceEur": 69,
           "originalPriceEur": 79,
-          "url": "https://www.viator.com/searchResults/all?text=Meteora+Monasteries+Full-Day+Trip+Athens&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Meteora%20Monasteries%20Full-Day%20Trip%20from%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
+          "partnerId": "tiqets",
           "priceEur": 72,
           "originalPriceEur": 79,
-          "url": "https://www.klook.com/search/result/?query=Meteora+Monasteries+Day+Trip+Athens&aid=148136",
-          "skipTheLine": false,
+          "url": "https://www.tiqets.com/en/search/?q=Meteora%20Monasteries%20Full-Day%20Trip%20from%20Athens",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_meteora_1797948391141.webp",
-      "blockedSince": "2026-12-23T02:51:57.145Z"
+      "blockedSince": "2026-12-23T02:51:57.145Z",
+      "allowedPartners": [
+        "gyg",
+        "viator",
+        "tiqets"
+      ],
+      "searchQuery": "Meteora Monasteries Full-Day Trip from Athens"
     },
     "athens-saronic-three-islands": {
       "cityId": "athens",
@@ -4683,49 +4676,41 @@
       ],
       "offers": [
         {
-          "partnerId": "weekenditaly",
+          "partnerId": "tiqets",
           "priceEur": 18,
           "originalPriceEur": 23,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Domus%20Aurea%20Rome%20Entrance%20Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 18,
-          "originalPriceEur": 23,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 18,
-          "originalPriceEur": 23,
-          "url": "https://www.getyourguide.com/s/?q=Nero%E2%80%99s%20Domus%20Aurea%20VR%20Archaeological%20Experience%20Rome&partner_id=JZDJSIG",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
           "priceEur": 18,
           "originalPriceEur": 23,
-          "url": "https://www.viator.com/searchResults/all?text=Nero%E2%80%99s%20Domus%20Aurea%20VR%20Archaeological%20Experience%20Rome&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
+          "url": "https://www.viator.com/searchResults/all?text=Domus%20Aurea%20Rome%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_rome_domus_aurea_1797943404339.webp"
+      "image": "/src/assets/images/ticket_rome_domus_aurea_1797943404339.webp",
+      "closedWeekdays": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Domus Aurea Rome Entrance Ticket",
+      "closedNotice": "Open Fridays–Sundays only"
     },
     "rome-palazzo-doria-pamphilj": {
       "cityId": "rome",

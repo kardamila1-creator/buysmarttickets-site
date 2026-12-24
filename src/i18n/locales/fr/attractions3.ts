@@ -637,9 +637,9 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
 
   // Marrakech
   'marrakech-majorelle-ysl': [
-    'Jardin Majorelle + Musée Yves Saint Laurent',
-    'Jardin botanique bleu cobalt & galeries haute couture',
-    'Entrée horodatée dans l’oasis de bambous et cactus incluant Musée Berbère et salle YSL',
+    'Jardin Majorelle & Musée Berbère – Entrée Horodatée',
+    'Jardin botanique bleu cobalt, bambous & collection de cactus',
+    'Entrée horodatée dans l’oasis de bambous et cactus du Jardin Majorelle incluant l’accès au Musée Berbère.',
   ],
   'marrakech-bahia-palace-medina': [
     'Palais de la Bahia & Medersa Ben Youssef – Guidé',
@@ -657,9 +657,9 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Détendez-vous près des bassins turquoise et montez à la tour dominant les toits de la Médina',
   ],
   'marrakech-agafay-desert-dinner': [
-    'Désert d’Agafay : Quad au Crépuscule, Chameau & Dîner',
-    'Campement minéral à 40 minutes de Marrakech',
-    'Admirez le coucher de soleil face à l’Atlas enneigé suivi d’un dîner berbère aux lanternes',
+    'Désert d’Agafay : Randonnée Quad au Coucher du Soleil',
+    'Pistes minérales à 40 minutes de Marrakech face à l’Atlas',
+    'Pilotez un quad à travers les collines rocailleuses d’Agafay au crépuscule avec pause thé à la menthe et transferts inclus.',
   ],
   'marrakech-hot-air-balloon-marrakech': [
     'Vol en Montgolfière à l’Aube sur Marrakech & l’Atlas',
@@ -672,9 +672,9 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Explorez les ruines monumentales saadiennes de Marrakech coiffées de nids de cigognes blanches',
   ],
   'marrakech-ourika-atlas-day': [
-    'Montagnes de l’Atlas, Vallée d’Ourika & Cascades',
-    'Villages berbères, coopérative d’argan & Setti Fatma',
-    'Échappez à la chaleur urbaine le long de torrents frais et vallées verdoyantes en terrasses',
+    'Vallée d’Ourika & Cascades de Setti Fatma – Excursion',
+    'Fraîcheur au bord de la rivière & randonnée des sept cascades',
+    'Remontez la rivière Ourika depuis Marrakech jusqu’à Setti Fatma avec une marche guidée vers les cascades de montagne.',
   ],
   'marrakech-ouzoud-waterfalls': [
     'Excursion aux Cascades d’Ouzoud + Promenade en Barque',
@@ -692,9 +692,9 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Regroupez les joyaux architecturaux de Marrakech et le circuit en bus vers la Palmeraie',
   ],
   'marrakech-musee-yves-saint-laurent': [
-    'Duo Musée Yves Saint Laurent & Jardin Majorelle',
-    'Jardins bleu cobalt & patrimoine couture à Guéliz',
-    'Évitez les files avec double accès pré-réservé aux cactus de Majorelle et à la maison YSL',
+    'Musée Yves Saint Laurent – Galeries Mode & Haute Couture',
+    'Patrimoine couture & architecture en terre cuite à Guéliz',
+    'Billet dédié à l’exposition permanente de mode YSL, aux archives de croquis et à l’auditorium voisin du Jardin Majorelle.',
   ],
   'marrakech-maison-de-la-photographie': [
     'Maison de la Photographie de Marrakech – Entrée',
@@ -712,9 +712,9 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Traversez les dunes pierreuses à dos de dromadaire puis savourez tajine et musique acoustique',
   ],
   'marrakech-ourika-valley-atlas': [
-    'Haut Atlas, Trois Vallées & Cascade – Journée',
-    'Randonnée guidée en village berbère & déjeuner terrasse',
-    'Montez les vallées verdoyantes depuis Marrakech jusqu’aux cascades de Setti Fatma et artisans locaux',
+    'Trois Vallées & Haut Atlas – Journée Culturelle Berbère',
+    'Vallées d’Ourika, Asni & Tahanaout avec déjeuner chez l’habitant',
+    'Traversez trois vallées de montagne du Haut Atlas avec arrêts en villages berbères, coopérative d’argan et déjeuner panoramique.',
   ],
 
   // Kyoto
@@ -761,7 +761,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'kyoto-fushimi-inari-early': [
     'Sentiers Secrets de Fushimi Inari – Marche Matinale',
     'Devancez la foule sous des milliers de torii vermillon',
-    'Suivez des sentiers paisibles de bambous sur le mont Inari accompagné d’un guide connaisseur',
+    'L’entrée du sanctuaire est gratuite. Cette balade guidée matinale emprunte des sentiers paisibles de bambous sur le mont Inari.',
   ],
   'kyoto-nara-todaiji-day': [
     'Grand Bouddha de Nara (Todai-ji) & Parc aux Cerfs',
