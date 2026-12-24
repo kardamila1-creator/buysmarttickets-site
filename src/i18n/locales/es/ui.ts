@@ -666,7 +666,7 @@ export const ES_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Consigue acceso rápido para el London Eye, la Torre de Londres, la Abadía de Westminster y cruceros por el Támesis o ahorra con el London Go City Pass.',
     cityPageIntro:
-      'Combina palacios reales, el mirador de The Shard a 310m y el Museo Británico con tours de Harry Potter y excursiones a Windsor con tarifas oficiales de socios.',
+      'Combina palacios reales como Hampton Court y Kensington con el mirador de The Shard a 310 m, el Museo Británico, los estudios de Harry Potter y excursiones a Windsor en 16 experiencias en Londres.',
   },
   paris: {
     name: 'París',

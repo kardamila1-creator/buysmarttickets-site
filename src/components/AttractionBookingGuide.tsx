@@ -20,6 +20,7 @@ import {
   getAttractionMinPrice,
   getStartingPriceDisclaimer,
 } from '../utils/pricing';
+import { LONDON_INSIDER_TIPS } from '../data/londonCuratedData';
 import { PARIS_INSIDER_TIPS } from '../data/parisCuratedData';
 import { CurrencyConverter } from './CurrencyConverter';
 import { RaynaPromoPill } from './RaynaPromoPill';
@@ -206,7 +207,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Συνδυάστε βασικές εισόδους με ξενάγηση για πιο ολοκληρωμένη εικόνα.',
     insiderTipsHeading: 'Χρήσιμα Tips για την Επίσκεψη',
-    primaryBadge: 'Επίσημος Συνεργάτης',
+    primaryBadge: 'Επίσημος συνεργάτης κρατήσεων',
     primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
     stickyCta: 'Δείτε Live Τιμές →',
     trustMobile: 'Άμεσο mobile QR',
@@ -548,7 +549,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
     passGuidedCopy:
       'Associez vos entrées principales à une visite commentée plus complète.',
     insiderTipsHeading: 'Astuces de Visite',
-    primaryBadge: 'Partenaire Officiel',
+    primaryBadge: 'Partenaire de réservation officiel',
     primaryCta: 'Voir Tarifs & Disponibilités en Direct →',
     stickyCta: 'Voir Tarifs en Direct →',
     trustMobile: 'QR mobile instantané',
@@ -1254,7 +1255,9 @@ function resolveInsiderTips(
     return attraction.insiderTips.slice(0, 3);
   }
   const curated =
-    CURATED_INSIDER_TIPS[attraction.id] || PARIS_INSIDER_TIPS[attraction.id];
+    CURATED_INSIDER_TIPS[attraction.id] ||
+    PARIS_INSIDER_TIPS[attraction.id] ||
+    LONDON_INSIDER_TIPS[attraction.id];
   if (curated) {
     return curated[locale] ?? curated.en;
   }

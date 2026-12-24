@@ -37,7 +37,7 @@ const ALL_LOCALES = ['en', ...NON_EN_LOCALES];
 
 // Cities locked to strict 16-card count & explicit searchQuery enforcement
 const STRICT_CARD_COUNT_CITIES = new Set(['athens', 'rome']);
-const STRICT_EXPLICIT_SQ_CITIES = new Set(['rome', 'paris']);
+const STRICT_EXPLICIT_SQ_CITIES = new Set(['rome', 'paris', 'london']);
 
 const ACTIVE_PARTNERS = new Set([
   'getyourguide',
@@ -88,6 +88,14 @@ const REQUIRED_IDS_BY_CITY = {
     'paris-paris-catacombs',
     'paris-disneyland-paris',
   ],
+  london: [
+    'london-tower-of-london',
+    'london-westminster-abbey',
+    'london-st-pauls-cathedral',
+    'london-churchill-war-rooms',
+    'london-british-museum-highlights',
+    'london-hampton-court-palace',
+  ],
 };
 
 const BOILERPLATE_PATTERNS = [
@@ -106,11 +114,13 @@ const BAD_PREPOSITION_PATTERNS = {
     { re: /\bσε\s+Αθήνα\b/, label: 'σε Αθήνα' },
     { re: /\bσε\s+Ρώμη\b/, label: 'σε Ρώμη' },
     { re: /\bσε\s+Παρίσι\b/, label: 'σε Παρίσι' },
+    { re: /\bσε\s+Λονδίνο\b/, label: 'σε Λονδίνο' },
   ],
   fr: [
     { re: /\ben\s+Athènes\b/i, label: 'en Athènes' },
     { re: /\ben\s+Rome\b/i, label: 'en Rome' },
     { re: /\ben\s+Paris\b/i, label: 'en Paris' },
+    { re: /\ben\s+Londres\b/i, label: 'en Londres' },
   ],
 };
 

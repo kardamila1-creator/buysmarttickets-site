@@ -92,26 +92,31 @@ const CLOSED_NOTICE_LABELS: Partial<
   el: {
     'Closed on Mondays': 'Κλειστό κάθε Δευτέρα',
     'Closed on Tuesdays': 'Κλειστό κάθε Τρίτη',
+    'Closed to visitors on Sundays': 'Κλειστό για επισκέψεις κάθε Κυριακή',
     'Open Friday–Sunday': 'Ανοιχτό Παρασκευή–Κυριακή',
   },
   fr: {
     'Closed on Mondays': 'Fermé le lundi',
     'Closed on Tuesdays': 'Fermé le mardi',
+    'Closed to visitors on Sundays': 'Fermé aux visiteurs le dimanche',
     'Open Friday–Sunday': 'Ouvert vendredi–dimanche',
   },
   de: {
     'Closed on Mondays': 'Montags geschlossen',
     'Closed on Tuesdays': 'Dienstags geschlossen',
+    'Closed to visitors on Sundays': 'Sonntags für Besucher geschlossen',
     'Open Friday–Sunday': 'Geöffnet Freitag–Sonntag',
   },
   es: {
     'Closed on Mondays': 'Cerrado los lunes',
     'Closed on Tuesdays': 'Cerrado los martes',
+    'Closed to visitors on Sundays': 'Cerrado a visitantes los domingos',
     'Open Friday–Sunday': 'Abierto viernes–domingo',
   },
   it: {
     'Closed on Mondays': 'Chiuso il lunedì',
     'Closed on Tuesdays': 'Chiuso il martedì',
+    'Closed to visitors on Sundays': 'Chiuso ai visitatori la domenica',
     'Open Friday–Sunday': 'Aperta venerdì–domenica',
   },
 };

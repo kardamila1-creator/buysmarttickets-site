@@ -1955,136 +1955,6 @@
       "cityId": "london",
       "slug": "london-eye-fast",
       "currency": "EUR",
-      "lowestPrice": 35,
-      "originalPrice": 44,
-      "entryMode": "timed",
-      "timeSlots": [
-        "09:00",
-        "10:30",
-        "12:30",
-        "14:30",
-        "16:30"
-      ],
-      "offers": [
-        {
-          "partnerId": "tiqets",
-          "priceEur": 35,
-          "originalPriceEur": 44,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 35,
-          "originalPriceEur": 44,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 38.5,
-          "originalPriceEur": 44,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 41,
-          "originalPriceEur": 44,
-          "url": "https://www.getyourguide.com/s/?q=London+Eye+Fast-Track+Boarding+Pass+London&partner_id=JZDJSIG",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        }
-      ],
-      "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_london_eye_fast_1797946904845.webp"
-    },
-    "london-tower-of-london": {
-      "cityId": "london",
-      "slug": "tower-of-london",
-      "currency": "EUR",
-      "lowestPrice": 44,
-      "originalPrice": 52,
-      "entryMode": "timed",
-      "timeSlots": [
-        "09:30",
-        "11:15",
-        "13:30",
-        "15:15",
-        "17:00"
-      ],
-      "offers": [
-        {
-          "partnerId": "visitbritain",
-          "priceEur": 44,
-          "originalPriceEur": 52,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 44,
-          "originalPriceEur": 52,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "viator",
-          "priceEur": 47.5,
-          "originalPriceEur": 52,
-          "url": "https://www.viator.com/searchResults/all?text=Tower+of+London+%26+Crown+Jewels&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "klook",
-          "priceEur": 50,
-          "originalPriceEur": 52,
-          "url": "https://www.klook.com/search/result/?query=Tower+of+London+%26+Crown+Jewels&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 44,
-          "originalPriceEur": 52,
-          "url": "https://www.getyourguide.com/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/?partner_id=JZDJSIG",
-          "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        }
-      ],
-      "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/",
-      "image": "/src/assets/images/ticket_london_tower_of_london_1797946907000.webp",
-      "blockedSince": "2026-12-23T02:46:15.728Z"
-    },
-    "london-westminster-abbey": {
-      "cityId": "london",
-      "slug": "westminster-abbey",
-      "currency": "EUR",
       "lowestPrice": 38,
       "originalPrice": 46,
       "entryMode": "timed",
@@ -2097,39 +1967,38 @@
       ],
       "offers": [
         {
-          "partnerId": "civitatis",
-          "priceEur": 38,
-          "originalPriceEur": 46,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 38,
-          "originalPriceEur": 46,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "getyourguide",
-          "priceEur": 41.5,
+          "priceEur": 38,
           "originalPriceEur": 46,
-          "url": "https://www.getyourguide.com/london-l57/westminster-abbey-entrance-ticket-t53827/?partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=London+Eye+Standard+Entrance+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "/london-l57/westminster-abbey-entrance-ticket-t53827/"
+          "availability": "Available"
         },
         {
-          "partnerId": "bigbus",
-          "priceEur": 44,
+          "partnerId": "viator",
+          "priceEur": 38,
+          "originalPriceEur": 46,
+          "url": "https://www.viator.com/searchResults/all?text=London+Eye+Standard+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 41,
+          "originalPriceEur": 46,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "headout",
+          "priceEur": 43,
           "originalPriceEur": 46,
           "url": "",
           "skipTheLine": false,
@@ -2138,16 +2007,16 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/london-l57/westminster-abbey-entrance-ticket-t53827/",
-      "image": "/src/assets/images/ticket_london_westminster_abbey_1797946904272.webp",
-      "blockedSince": "2026-12-23T02:46:19.854Z"
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_london_eye_fast_1797946904845.webp",
+      "searchQuery": "London Eye Standard Entrance Ticket"
     },
-    "london-the-shard-view": {
+    "london-tower-of-london": {
       "cityId": "london",
-      "slug": "the-shard-view",
+      "slug": "tower-of-london",
       "currency": "EUR",
-      "lowestPrice": 29,
-      "originalPrice": 36,
+      "lowestPrice": 41,
+      "originalPrice": 48,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2158,9 +2027,148 @@
       ],
       "offers": [
         {
+          "partnerId": "getyourguide",
+          "priceEur": 41,
+          "originalPriceEur": 48,
+          "url": "https://www.getyourguide.com/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/?partner_id=JZDJSIG",
+          "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 41,
+          "originalPriceEur": 48,
+          "url": "https://www.viator.com/searchResults/all?text=Tower+of+London+Crown+Jewels+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "visitbritain",
+          "priceEur": 44,
+          "originalPriceEur": 48,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 46,
+          "originalPriceEur": 48,
+          "url": "https://www.klook.com/search/result/?query=Tower%20of%20London%20Crown%20Jewels%20Entrance%20Ticket&aid=148136",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
+        }
+      ],
+      "directProductUrl": "/london-l57/tower-of-london-entrance-ticket-including-crown-jewels-t46524/",
+      "image": "/src/assets/images/ticket_london_tower_of_london_1797946907000.webp",
+      "blockedSince": "2026-12-23T02:46:15.728Z",
+      "searchQuery": "Tower of London Crown Jewels Entrance Ticket"
+    },
+    "london-westminster-abbey": {
+      "cityId": "london",
+      "slug": "westminster-abbey",
+      "currency": "EUR",
+      "lowestPrice": 35,
+      "originalPrice": 42,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:00",
+        "10:30",
+        "12:30",
+        "14:30",
+        "16:30"
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 35,
+          "originalPriceEur": 42,
+          "url": "https://www.getyourguide.com/london-l57/westminster-abbey-entrance-ticket-t53827/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast",
+          "directProductUrl": "/london-l57/westminster-abbey-entrance-ticket-t53827/"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 35,
+          "originalPriceEur": 42,
+          "url": "https://www.viator.com/searchResults/all?text=Westminster+Abbey+London+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "musement",
+          "priceEur": 38,
+          "originalPriceEur": 42,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "civitatis",
+          "priceEur": 40,
+          "originalPriceEur": 42,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "directProductUrl": "/london-l57/westminster-abbey-entrance-ticket-t53827/",
+      "image": "/src/assets/images/ticket_london_westminster_abbey_1797946904272.webp",
+      "blockedSince": "2026-12-23T02:46:19.854Z",
+      "searchQuery": "Westminster Abbey London Entrance Ticket",
+      "closedWeekdays": [
+        0
+      ],
+      "closedNotice": "Closed to visitors on Sundays"
+    },
+    "london-the-shard-view": {
+      "cityId": "london",
+      "slug": "the-shard-view",
+      "currency": "EUR",
+      "lowestPrice": 36,
+      "originalPrice": 43,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:30",
+        "11:15",
+        "13:30",
+        "15:15",
+        "17:00"
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 36,
+          "originalPriceEur": 43,
+          "url": "https://www.getyourguide.com/london-l57/the-view-from-the-shard-entrance-ticket-t51853/?partner_id=JZDJSIG",
+          "directProductUrl": "/london-l57/the-view-from-the-shard-entrance-ticket-t51853/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "tiqets",
-          "priceEur": 29,
-          "originalPriceEur": 36,
+          "priceEur": 36,
+          "originalPriceEur": 43,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2169,49 +2177,29 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 29,
-          "originalPriceEur": 36,
+          "priceEur": 39,
+          "originalPriceEur": 43,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 32.5,
-          "originalPriceEur": 36,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
         },
         {
           "partnerId": "klook",
-          "priceEur": 35,
-          "originalPriceEur": 36,
-          "url": "https://www.klook.com/search/result/?query=The+View+from+The+Shard+London&aid=148136",
+          "priceEur": 41,
+          "originalPriceEur": 43,
+          "url": "https://www.klook.com/search/result/?query=The%20View%20from%20The%20Shard%20London%20Entrance%20Ticket&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 29,
-          "originalPriceEur": 36,
-          "url": "https://www.getyourguide.com/london-l57/the-view-from-the-shard-entrance-ticket-t51853/?partner_id=JZDJSIG",
-          "directProductUrl": "/london-l57/the-view-from-the-shard-entrance-ticket-t51853/",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "/london-l57/the-view-from-the-shard-entrance-ticket-t51853/",
       "image": "/src/assets/images/ticket_london_the_shard_view_1797946906445.webp",
-      "blockedSince": "2026-12-23T02:46:23.111Z"
+      "blockedSince": "2026-12-23T02:46:23.111Z",
+      "searchQuery": "The View from The Shard London Entrance Ticket"
     },
     "london-tower-bridge": {
       "cityId": "london",
@@ -2229,29 +2217,29 @@
       ],
       "offers": [
         {
+          "partnerId": "getyourguide",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.getyourguide.com/s/?q=Tower+Bridge+London+Entrance+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.viator.com/searchResults/all?text=Tower+Bridge+London+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "tiqets",
-          "priceEur": 16,
-          "originalPriceEur": 20,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "visitbritain",
-          "priceEur": 16,
-          "originalPriceEur": 20,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 19.5,
-          "originalPriceEur": 20,
+          "priceEur": 19,
+          "originalPriceEur": 22,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2259,9 +2247,9 @@
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "civitatis",
-          "priceEur": 22,
-          "originalPriceEur": 20,
+          "partnerId": "visitbritain",
+          "priceEur": 21,
+          "originalPriceEur": 24,
           "url": "",
           "skipTheLine": false,
           "instantMobile": true,
@@ -2271,7 +2259,8 @@
       ],
       "directProductUrl": "/london-l57/tower-bridge-exhibition-entry-ticket-t66812/",
       "image": "/src/assets/images/ticket_london_tower_bridge_1797946907127.webp",
-      "blockedSince": "2026-12-23T02:46:26.790Z"
+      "blockedSince": "2026-12-23T02:46:26.790Z",
+      "searchQuery": "Tower Bridge London Entrance Ticket"
     },
     "london-st-pauls-cathedral": {
       "cityId": "london",
@@ -2289,28 +2278,8 @@
       ],
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 30,
-          "originalPriceEur": 36,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 30,
-          "originalPriceEur": 36,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "getyourguide",
-          "priceEur": 33.5,
+          "priceEur": 30,
           "originalPriceEur": 36,
           "url": "https://www.getyourguide.com/london-l57/st-pauls-cathedral-fast-track-entry-ticket-t46528/?partner_id=JZDJSIG",
           "skipTheLine": true,
@@ -2321,25 +2290,50 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 36,
+          "priceEur": 30,
           "originalPriceEur": 36,
-          "url": "https://www.viator.com/searchResults/all?text=St.+Paul%E2%80%99s+Cathedral+%26+Dome+Galleries+London&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=St+Paul's+Cathedral+London+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 33,
+          "originalPriceEur": 36,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "goldentours",
+          "priceEur": 35,
+          "originalPriceEur": 37,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "/london-l57/st-pauls-cathedral-fast-track-entry-ticket-t46528/",
       "image": "/src/assets/images/ticket_london_st_pauls_cathedral_1797946908381.webp",
-      "blockedSince": "2026-12-23T02:46:29.692Z"
+      "blockedSince": "2026-12-23T02:46:29.692Z",
+      "searchQuery": "St Paul's Cathedral London Entrance Ticket",
+      "closedWeekdays": [
+        0
+      ],
+      "closedNotice": "Closed to visitors on Sundays"
     },
     "london-thames-river-cruise": {
       "cityId": "london",
       "slug": "thames-river-cruise",
       "currency": "EUR",
       "lowestPrice": 18,
-      "originalPrice": 23,
+      "originalPrice": 24,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:30",
@@ -2348,29 +2342,19 @@
       "timeSlots": [],
       "offers": [
         {
-          "partnerId": "citypassus",
+          "partnerId": "getyourguide",
           "priceEur": 18,
-          "originalPriceEur": 23,
-          "url": "",
-          "skipTheLine": true,
+          "originalPriceEur": 24,
+          "url": "https://www.getyourguide.com/s/?q=Thames+River+Sightseeing+Cruise+London+Westminster+to+Greenwich&partner_id=JZDJSIG",
+          "skipTheLine": false,
           "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "bigbus",
-          "priceEur": 18,
-          "originalPriceEur": 23,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
+          "freeCancellation": false,
           "availability": "Available"
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 21.5,
-          "originalPriceEur": 23,
+          "priceEur": 18,
+          "originalPriceEur": 24,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2378,25 +2362,36 @@
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "getyourguide",
-          "priceEur": 24,
-          "originalPriceEur": 23,
-          "url": "https://www.getyourguide.com/s/?q=Thames+River+Sightseeing+Cruise+London&partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "partnerId": "bigbus",
+          "priceEur": 21,
+          "originalPriceEur": 24,
+          "url": "",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "citypassus",
+          "priceEur": 23,
+          "originalPriceEur": 25,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_thames_river_cruise_1797947389749.webp"
+      "image": "/src/assets/images/ticket_london_thames_river_cruise_1797947389749.webp",
+      "searchQuery": "Thames River Sightseeing Cruise London Westminster to Greenwich"
     },
     "london-kensington-palace": {
       "cityId": "london",
       "slug": "kensington-palace",
       "currency": "EUR",
-      "lowestPrice": 28,
-      "originalPrice": 33,
+      "lowestPrice": 24,
+      "originalPrice": 30,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2407,20 +2402,20 @@
       ],
       "offers": [
         {
-          "partnerId": "musement",
-          "priceEur": 28,
-          "originalPriceEur": 33,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 24,
+          "originalPriceEur": 30,
+          "url": "https://www.getyourguide.com/s/?q=Kensington+Palace+London+Entrance+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "visitbritain",
-          "priceEur": 28,
-          "originalPriceEur": 33,
-          "url": "",
+          "partnerId": "klook",
+          "priceEur": 24,
+          "originalPriceEur": 30,
+          "url": "https://www.klook.com/search/result/?query=Kensington%20Palace%20London%20Entrance%20Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2428,8 +2423,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 31.5,
-          "originalPriceEur": 33,
+          "priceEur": 27,
+          "originalPriceEur": 32,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2437,10 +2432,10 @@
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 34,
-          "originalPriceEur": 33,
-          "url": "https://www.klook.com/search/result/?query=Kensington+Palace+%26+Royal+Gardens+London&aid=148136",
+          "partnerId": "visitbritain",
+          "priceEur": 29,
+          "originalPriceEur": 34,
+          "url": "",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -2448,7 +2443,8 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_kensington_palace_1797947391575.webp"
+      "image": "/src/assets/images/ticket_london_kensington_palace_1797947391575.webp",
+      "searchQuery": "Kensington Palace London Entrance Ticket"
     },
     "london-harry-potter-warner": {
       "cityId": "london",
@@ -2469,17 +2465,7 @@
           "partnerId": "viator",
           "priceEur": 115,
           "originalPriceEur": 132,
-          "url": "https://www.viator.com/searchResults/all?text=Harry+Potter+Warner+Bros.+Studio+Tour+%2B+Coach+London&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 115,
-          "originalPriceEur": 132,
-          "url": "",
+          "url": "https://www.viator.com/searchResults/all?text=Warner+Bros+Studio+Tour+Harry+Potter+London+Transfer&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2487,7 +2473,7 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 118.5,
+          "priceEur": 115,
           "originalPriceEur": 132,
           "url": "https://www.getyourguide.com/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/?partner_id=JZDJSIG",
           "skipTheLine": true,
@@ -2497,8 +2483,18 @@
           "directProductUrl": "/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/"
         },
         {
+          "partnerId": "goldentours",
+          "priceEur": 118,
+          "originalPriceEur": 132,
+          "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "headout",
-          "priceEur": 121,
+          "priceEur": 120,
           "originalPriceEur": 132,
           "url": "",
           "skipTheLine": false,
@@ -2509,7 +2505,8 @@
       ],
       "directProductUrl": "/london-l57/from-london-harry-potter-warner-bros-studio-tour-t60880/",
       "image": "/src/assets/images/ticket_london_harry_potter_warner_1797947392055.webp",
-      "blockedSince": "2026-12-23T02:46:32.896Z"
+      "blockedSince": "2026-12-23T02:46:32.896Z",
+      "searchQuery": "Warner Bros Studio Tour Harry Potter London Transfer"
     },
     "london-london-explorer-pass": {
       "cityId": "london",
@@ -2528,15 +2525,25 @@
           "partnerId": "klook",
           "priceEur": 89,
           "originalPriceEur": 109,
-          "url": "https://www.klook.com/search/result/?query=London+Go+City+All-Inclusive+2-Day+Pass&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Go%20City%20London%20All-Inclusive%20Pass&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "gocity",
+          "partnerId": "viator",
           "priceEur": 89,
+          "originalPriceEur": 109,
+          "url": "https://www.viator.com/searchResults/all?text=Go+City+London+All-Inclusive+Pass&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "gocity",
+          "priceEur": 92,
           "originalPriceEur": 109,
           "url": "",
           "skipTheLine": true,
@@ -2546,27 +2553,18 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 92.5,
+          "priceEur": 94,
           "originalPriceEur": 109,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "viator",
-          "priceEur": 95,
-          "originalPriceEur": 109,
-          "url": "https://www.viator.com/searchResults/all?text=London+Go+City+All-Inclusive+2-Day+Pass&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_london_explorer_pass_1797947390853.webp"
+      "image": "/src/assets/images/ticket_london_london_explorer_pass_1797947390853.webp",
+      "searchQuery": "Go City London All-Inclusive Pass"
     },
     "london-british-museum-highlights": {
       "cityId": "london",
@@ -2587,7 +2585,7 @@
           "partnerId": "getyourguide",
           "priceEur": 32,
           "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/s/?q=British%20Museum%20London%20Guided%20Highlights%20Tour&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=British+Museum+London+Guided+Highlights+Tour&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2596,8 +2594,8 @@
         {
           "partnerId": "viator",
           "priceEur": 35,
-          "originalPriceEur": 39,
-          "url": "https://www.viator.com/searchResults/all?text=British%20Museum%20London%20Guided%20Highlights%20Tour&pid=P00337266&mcid=42383&medium=link",
+          "originalPriceEur": 41,
+          "url": "https://www.viator.com/searchResults/all?text=British+Museum+London+Guided+Highlights+Tour&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2606,7 +2604,8 @@
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_london_british_museum_highlights_1797947391569.webp",
-      "searchQuery": "British Museum London Guided Highlights Tour"
+      "searchQuery": "British Museum London Guided Highlights Tour",
+      "freeGeneralAdmission": true
     },
     "london-buckingham-palace-state": {
       "cityId": "london",
@@ -2624,6 +2623,16 @@
       ],
       "offers": [
         {
+          "partnerId": "getyourguide",
+          "priceEur": 38,
+          "originalPriceEur": 46,
+          "url": "https://www.getyourguide.com/s/?q=Buckingham+Palace+State+Rooms+London+Entrance+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
           "partnerId": "headout",
           "priceEur": 38,
           "originalPriceEur": 46,
@@ -2635,7 +2644,7 @@
         },
         {
           "partnerId": "visitbritain",
-          "priceEur": 38,
+          "priceEur": 41,
           "originalPriceEur": 46,
           "url": "",
           "skipTheLine": true,
@@ -2645,34 +2654,25 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 41.5,
+          "priceEur": 43,
           "originalPriceEur": 46,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 44,
-          "originalPriceEur": 46,
-          "url": "https://www.getyourguide.com/s/?q=Buckingham+Palace+State+Rooms+Timed+London&partner_id=JZDJSIG",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_buckingham_palace_state_1797947391884.webp"
+      "image": "/src/assets/images/ticket_london_buckingham_palace_state_1797947391884.webp",
+      "searchQuery": "Buckingham Palace State Rooms London Entrance Ticket"
     },
     "london-churchill-war-rooms": {
       "cityId": "london",
       "slug": "churchill-war-rooms",
       "currency": "EUR",
-      "lowestPrice": 35,
-      "originalPrice": 42,
+      "lowestPrice": 37,
+      "originalPrice": 44,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2684,9 +2684,9 @@
       "offers": [
         {
           "partnerId": "viator",
-          "priceEur": 35,
-          "originalPriceEur": 42,
-          "url": "https://www.viator.com/searchResults/all?text=Churchill%20War%20Rooms%20London%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 37,
+          "originalPriceEur": 44,
+          "url": "https://www.viator.com/searchResults/all?text=Churchill+War+Rooms+London+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2694,8 +2694,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 35,
-          "originalPriceEur": 42,
+          "priceEur": 37,
+          "originalPriceEur": 44,
           "url": "https://www.tiqets.com/en/search/?q=Churchill%20War%20Rooms%20London%20Entrance%20Ticket",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2715,8 +2715,8 @@
       "cityId": "london",
       "slug": "madame-tussauds-london",
       "currency": "EUR",
-      "lowestPrice": 34,
-      "originalPrice": 42,
+      "lowestPrice": 38,
+      "originalPrice": 46,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -2727,9 +2727,30 @@
       ],
       "offers": [
         {
+          "partnerId": "getyourguide",
+          "priceEur": 38,
+          "originalPriceEur": 46,
+          "url": "https://www.getyourguide.com/london-l57/madame-tussauds-london-entry-ticket-t46531/?partner_id=JZDJSIG",
+          "directProductUrl": "/london-l57/madame-tussauds-london-entry-ticket-t46531/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 38,
+          "originalPriceEur": 46,
+          "url": "https://www.klook.com/search/result/?query=Madame%20Tussauds%20London%20Entrance%20Ticket&aid=148136",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
           "partnerId": "tiqets",
-          "priceEur": 34,
-          "originalPriceEur": 42,
+          "priceEur": 41,
+          "originalPriceEur": 46,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2738,40 +2759,9 @@
         },
         {
           "partnerId": "headout",
-          "priceEur": 34,
-          "originalPriceEur": 42,
+          "priceEur": 43,
+          "originalPriceEur": 46,
           "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "klook",
-          "priceEur": 37.5,
-          "originalPriceEur": 42,
-          "url": "https://www.klook.com/search/result/?query=Madame+Tussauds+London&aid=148136",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 40,
-          "originalPriceEur": 42,
-          "url": "",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 34,
-          "originalPriceEur": 42,
-          "url": "https://www.getyourguide.com/london-l57/madame-tussauds-london-entry-ticket-t46531/?partner_id=JZDJSIG",
-          "directProductUrl": "/london-l57/madame-tussauds-london-entry-ticket-t46531/",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2779,14 +2769,15 @@
         }
       ],
       "directProductUrl": "/london-l57/madame-tussauds-london-entry-ticket-t46531/",
-      "blockedSince": "2026-12-23T02:46:36.680Z"
+      "blockedSince": "2026-12-23T02:46:36.680Z",
+      "searchQuery": "Madame Tussauds London Entrance Ticket"
     },
     "london-windsor-stonehenge-bath": {
       "cityId": "london",
       "slug": "windsor-stonehenge-bath",
       "currency": "EUR",
-      "lowestPrice": 79,
-      "originalPrice": 99,
+      "lowestPrice": 95,
+      "originalPrice": 115,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -2798,18 +2789,28 @@
       "offers": [
         {
           "partnerId": "viator",
-          "priceEur": 79,
-          "originalPriceEur": 99,
-          "url": "https://www.viator.com/searchResults/all?text=Windsor+Castle%2C+Stonehenge+%26+Bath+Full-Day+Tour+London&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 95,
+          "originalPriceEur": 115,
+          "url": "https://www.viator.com/searchResults/all?text=Stonehenge+Windsor+Castle+and+Bath+Day+Trip+from+London&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
+          "partnerId": "getyourguide",
+          "priceEur": 95,
+          "originalPriceEur": 115,
+          "url": "https://www.getyourguide.com/s/?q=Stonehenge+Windsor+Castle+and+Bath+Day+Trip+from+London&partner_id=JZDJSIG",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": false,
+          "availability": "Available"
+        },
+        {
           "partnerId": "goldentours",
-          "priceEur": 79,
-          "originalPriceEur": 99,
+          "priceEur": 98,
+          "originalPriceEur": 115,
           "url": "",
           "skipTheLine": true,
           "instantMobile": true,
@@ -2818,19 +2819,69 @@
         },
         {
           "partnerId": "civitatis",
-          "priceEur": 82.5,
-          "originalPriceEur": 99,
+          "priceEur": 100,
+          "originalPriceEur": 115,
           "url": "",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        }
+      ],
+      "directProductUrl": "",
+      "searchQuery": "Stonehenge Windsor Castle and Bath Day Trip from London"
+    },
+    "london-hampton-court-palace": {
+      "cityId": "london",
+      "slug": "hampton-court-palace",
+      "currency": "EUR",
+      "lowestPrice": 32,
+      "originalPrice": 38,
+      "entryMode": "timed",
+      "timeSlots": [
+        "10:00",
+        "11:30",
+        "13:00",
+        "14:30",
+        "15:30"
+      ],
+      "searchQuery": "Hampton Court Palace London Entrance Ticket",
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 32,
+          "originalPriceEur": 38,
+          "url": "https://www.getyourguide.com/s/?q=Hampton+Court+Palace+London+Entrance+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 32,
+          "originalPriceEur": 38,
+          "url": "https://www.viator.com/searchResults/all?text=Hampton+Court+Palace+London+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 35,
+          "originalPriceEur": 40,
+          "url": "https://www.klook.com/search/result/?query=Hampton%20Court%20Palace%20London%20Entrance%20Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "getyourguide",
-          "priceEur": 85,
-          "originalPriceEur": 99,
-          "url": "https://www.getyourguide.com/s/?q=Stonehenge+Windsor+Castle+%26+Bath+Day+Trip+London&partner_id=JZDJSIG",
+          "partnerId": "tiqets",
+          "priceEur": 37,
+          "originalPriceEur": 42,
+          "url": "",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,

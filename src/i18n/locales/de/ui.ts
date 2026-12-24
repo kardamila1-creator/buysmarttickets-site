@@ -665,7 +665,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Schnelleinlass-Tickets für London Eye, Tower of London, Westminster Abbey und Themse-Schifffahrten buchen oder mit dem London Go City Pass sparen.',
     cityPageIntro:
-      'Kombinieren Sie königliche Paläste, die 310 m hohe Aussichtsplattform von The Shard und British-Museum-Highlights mit Warner Bros. Studio Tours und Windsor-Ausflügen zu offiziellen Partnertarifen.',
+      'Kombinieren Sie königliche Paläste wie Hampton Court und Kensington Palace mit der 310 m hohen Plattform von The Shard, dem British Museum, den Harry-Potter-Studios und Windsor-Ausflügen in 16 Erlebnissen in London.',
   },
   paris: {
     name: 'Paris',

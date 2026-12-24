@@ -665,7 +665,7 @@ export const FR_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Accès prioritaire au London Eye, Tour de Londres, Abbaye de Westminster et croisières sur la Tamise, ou économisez avec le London Go City Pass.',
     cityPageIntro:
-      'Associez palais royaux, belvédère de The Shard à 310 m et British Museum aux visites des Studios Harry Potter et excursions à Windsor aux tarifs partenaires officiels.',
+      'Associez palais royaux comme Hampton Court et Kensington, le belvédère de The Shard à 310 m, le British Museum, les Studios Harry Potter et des excursions à Windsor à travers 16 expériences à Londres.',
   },
   paris: {
     name: 'Paris',

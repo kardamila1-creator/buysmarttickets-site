@@ -665,7 +665,7 @@ export const IT_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Assicurati l’accesso rapido per London Eye, Torre di Londra, Abbazia di Westminster e crociere sul Tamigi, o risparmia con il London Go City Pass.',
     cityPageIntro:
-      'Abbina palazzi reali, la vista a 310 m da The Shard e i tesori del British Museum ai tour degli Studios di Harry Potter ed escursioni a Windsor.',
+      'Abbina palazzi reali come Hampton Court e Kensington alla terrazza di The Shard a 310 m, al British Museum, agli Studios di Harry Potter e alle gite a Windsor in 16 esperienze a Londra.',
   },
   paris: {
     name: 'Parigi',
