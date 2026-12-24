@@ -691,9 +691,9 @@ export const ES_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'España',
     landmark: 'Sagrada Família y Park Güell',
     tagline:
-      'Reserva entrada con hora a la Sagrada Família, Park Güell y Casa Batlló o combina monumentos y metro con el Barcelona 3-Day City Pass.',
+      'Reserva entrada con hora para Sagrada Família, Park Güell, Casa Batlló y Sant Pau Modernista, o combina monumentos y metro con un pase de 3 días.',
     cityPageIntro:
-      'Explora obras maestras de Picasso, el teleférico de Montjuïc, excursiones a Montserrat y el Museo del FC Barcelona con acceso QR móvil.',
+      'Compara entradas 2026 en Barcelona para iconos de Gaudí, Museo Picasso, Fundació Joan Miró, teleférico de Montjuïc, Montserrat y el Museo del FC Barcelona.',
   },
   amsterdam: {
     name: 'Ámsterdam',

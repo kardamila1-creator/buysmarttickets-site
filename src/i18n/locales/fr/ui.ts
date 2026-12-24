@@ -690,9 +690,9 @@ export const FR_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'Espagne',
     landmark: 'Sagrada Família & Park Güell',
     tagline:
-      'Réservez votre créneau pour la Sagrada Família de Gaudí, Park Güell et Casa Batlló, ou regroupez sites et métro avec le Barcelona 3-Day City Pass.',
+      'Réservez votre créneau pour la Sagrada Família, Park Güell, Casa Batlló et Sant Pau Modernista, ou regroupez visites et métro avec un pass 3 jours.',
     cityPageIntro:
-      'Découvrez les œuvres de jeunesse de Picasso, le téléphérique de Montjuïc, l’abbaye de Montserrat et le Spotify Camp Nou avec accès QR mobile.',
+      'Comparez vos billets 2026 à Barcelone : chefs-d’œuvre de Gaudí, Musée Picasso, Fundació Joan Miró, téléphérique de Montjuïc, Montserrat et Musée FC Barcelone.',
   },
   amsterdam: {
     name: 'Amsterdam',

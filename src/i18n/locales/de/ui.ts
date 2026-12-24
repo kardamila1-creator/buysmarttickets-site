@@ -690,9 +690,9 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'Spanien',
     landmark: 'Sagrada Família & Park Güell',
     tagline:
-      'Zeitfenster für Gaudís Sagrada Família, Park Güell und Casa Batlló sichern oder Sehenswürdigkeiten und Metro mit dem Barcelona 3-Tage-City-Pass verbinden.',
+      'Sichere Zeitfenster für Sagrada Família, Park Güell, Casa Batlló und Sant Pau Modernista oder bündele Sehenswürdigkeiten und Metro mit dem 3-Tage-Pass.',
     cityPageIntro:
-      'Entdecken Sie Picassos Frühwerk, die Montjuïc-Seilbahn, Ausflüge zum Kloster Montserrat und das FC Barcelona Museum mit mobilem QR-Zugang.',
+      'Vergleiche 2026er Tickets in Barcelona für Gaudí-Bauten, Picasso-Museum, Fundació Joan Miró, Montjuïc-Seilbahn, Montserrat und das FC Barcelona Museum & Immersive Tour.',
   },
   amsterdam: {
     name: 'Amsterdam',

@@ -121,6 +121,31 @@ const CLOSED_NOTICE_LABELS: Partial<
   },
 };
 
+const LOCALIZED_IMAGE_ALTS: Partial<
+  Record<LocaleCode, Record<string, string>>
+> = {
+  el: {
+    'barcelona-sant-pau-modernista':
+      'Τα κόκκινα κεραμικά περίπτερα Art Nouveau, οι τρούλοι μωσαϊκού και οι κήποι με φοίνικες του Recinte Modernista de Sant Pau στη Βαρκελώνη',
+  },
+  fr: {
+    'barcelona-sant-pau-modernista':
+      'Pavillons Art Nouveau en brique rouge, coupoles en céramique et jardins bordés de palmiers du Recinte Modernista de Sant Pau à Barcelone',
+  },
+  de: {
+    'barcelona-sant-pau-modernista':
+      'Rote Backstein-Jugendstilpavillons, bunte Keramikkuppeln und Palmengärten des Recinte Modernista de Sant Pau in Barcelona',
+  },
+  es: {
+    'barcelona-sant-pau-modernista':
+      'Pabellones modernistas de ladrillo rojo, cúpulas de cerámica y jardines con palmeras del Recinte Modernista de Sant Pau en Barcelona',
+  },
+  it: {
+    'barcelona-sant-pau-modernista':
+      'Padiglioni Art Nouveau in mattoni rossi, cupole in ceramica e giardini di palme del Recinte Modernista de Sant Pau a Barcellona',
+  },
+};
+
 export function localizeCityData(
   city: CityData,
   lang: LocaleCode,
@@ -173,8 +198,12 @@ export function localizeCityData(
       suggestedDuration: `${bundle.ui.cityDetail.suggestedDurationPrefix} ${translatedDuration}`,
       entryType: translatedEntryType,
       ...(localizedClosedNotice ? { closedNotice: localizedClosedNotice } : {}),
-      ...(attraction.image && !attraction.imageAlt
-        ? { imageAlt: `${title} – ${localizedCityName}` }
+      ...(attraction.image
+        ? LOCALIZED_IMAGE_ALTS[lang]?.[attraction.id]
+          ? { imageAlt: LOCALIZED_IMAGE_ALTS[lang]![attraction.id] }
+          : !attraction.imageAlt
+            ? { imageAlt: `${title} – ${localizedCityName}` }
+            : {}
         : {}),
       ...(localizedOptions ? { options: localizedOptions } : {}),
     };

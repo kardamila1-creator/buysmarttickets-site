@@ -4641,57 +4641,47 @@
       "cityId": "barcelona",
       "slug": "sagrada-familia",
       "currency": "EUR",
-      "lowestPrice": 33,
-      "originalPrice": 40,
+      "lowestPrice": 34,
+      "originalPrice": 42,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
         "10:30",
-        "12:30",
-        "14:30",
-        "16:30"
+        "12:00",
+        "14:00",
+        "16:00"
       ],
+      "searchQuery": "Sagrada Familia Barcelona Fast Track Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 33,
-          "originalPriceEur": 40,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "spaintop",
-          "priceEur": 33,
-          "originalPriceEur": 40,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 36.5,
-          "originalPriceEur": 40,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 34,
+          "originalPriceEur": 42,
+          "url": "https://www.getyourguide.com/s/?q=Sagrada+Familia+Barcelona+Fast+Track+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "getyourguide",
-          "priceEur": 39,
-          "originalPriceEur": 40,
-          "url": "https://www.getyourguide.com/barcelona-l45/sagrada-familia-entry-ticket-with-audio-guide-t112945/?partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "partnerId": "viator",
+          "priceEur": 36,
+          "originalPriceEur": 42,
+          "url": "https://www.viator.com/searchResults/all?text=Sagrada+Familia+Barcelona+Fast+Track+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/barcelona-l45/sagrada-familia-entry-ticket-with-audio-guide-t112945/"
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 34,
+          "originalPriceEur": 42,
+          "url": "https://www.tiqets.com/en/search/?q=Sagrada+Familia+Barcelona+Fast+Track+Ticket",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "/barcelona-l45/sagrada-familia-entry-ticket-with-audio-guide-t112945/",
@@ -4701,55 +4691,46 @@
       "cityId": "barcelona",
       "slug": "park-guell",
       "currency": "EUR",
-      "lowestPrice": 14,
-      "originalPrice": 18,
+      "lowestPrice": 18,
+      "originalPrice": 22,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
-        "11:15",
-        "13:30",
-        "15:15",
+        "11:00",
+        "13:00",
+        "15:00",
         "17:00"
       ],
+      "searchQuery": "Park Guell Barcelona Admission Ticket",
       "offers": [
         {
-          "partnerId": "barcelonaturisme",
-          "priceEur": 14,
-          "originalPriceEur": 18,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 14,
-          "originalPriceEur": 18,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 17.5,
-          "originalPriceEur": 18,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 18,
+          "originalPriceEur": 22,
+          "url": "https://www.getyourguide.com/s/?q=Park+Guell+Barcelona+Admission+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "civitatis",
-          "priceEur": 20,
-          "originalPriceEur": 18,
-          "url": "",
-          "skipTheLine": false,
+          "partnerId": "viator",
+          "priceEur": 19,
+          "originalPriceEur": 22,
+          "url": "https://www.viator.com/searchResults/all?text=Park+Guell+Barcelona+Admission+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 18,
+          "originalPriceEur": 22,
+          "url": "https://www.tiqets.com/en/search/?q=Park+Guell+Barcelona+Admission+Ticket",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -4767,45 +4748,36 @@
         "09:00",
         "10:30",
         "12:30",
-        "14:30",
-        "16:30"
+        "15:00",
+        "17:30"
       ],
+      "searchQuery": "Casa Batllo Barcelona Entrance Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 35,
-          "originalPriceEur": 42,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "fever",
-          "priceEur": 35,
-          "originalPriceEur": 42,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "viator",
-          "priceEur": 38.5,
+          "priceEur": 35,
           "originalPriceEur": 42,
-          "url": "https://www.viator.com/searchResults/all?text=Casa+Batll%C3%B3+10D+Gaud%C3%AD+Dome+Experience+Barcelona&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Casa+Batllo+Barcelona+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 41,
+          "partnerId": "getyourguide",
+          "priceEur": 36,
           "originalPriceEur": 42,
-          "url": "https://www.klook.com/search/result/?query=Casa+Batll%C3%B3+10D+Gaud%C3%AD+Dome+Experience+Barcelona&aid=148136",
+          "url": "https://www.getyourguide.com/s/?q=Casa+Batllo+Barcelona+Entrance+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "klook",
+          "priceEur": 38,
+          "originalPriceEur": 42,
+          "url": "https://www.klook.com/search/result/?query=Casa+Batllo+Barcelona+Entrance+Ticket&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -4819,56 +4791,46 @@
       "cityId": "barcelona",
       "slug": "casa-mila",
       "currency": "EUR",
-      "lowestPrice": 28,
-      "originalPrice": 34,
+      "lowestPrice": 29,
+      "originalPrice": 35,
       "entryMode": "timed",
       "timeSlots": [
-        "09:30",
-        "11:15",
+        "09:00",
+        "11:00",
         "13:30",
-        "15:15",
-        "17:00"
+        "15:30",
+        "18:00"
       ],
+      "searchQuery": "Casa Mila La Pedrera Barcelona Entrance Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 28,
-          "originalPriceEur": 34,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "spaintop",
-          "priceEur": 28,
-          "originalPriceEur": 34,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "getyourguide",
-          "priceEur": 31.5,
-          "originalPriceEur": 34,
-          "url": "https://www.getyourguide.com/barcelona-l45/barcelona-la-pedrera-essential-skip-the-line-ticket-t54662/?partner_id=JZDJSIG",
+          "priceEur": 29,
+          "originalPriceEur": 35,
+          "url": "https://www.getyourguide.com/s/?q=Casa+Mila+La+Pedrera+Barcelona+Entrance+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": "/barcelona-l45/barcelona-la-pedrera-essential-skip-the-line-ticket-t54662/"
+          "availability": "Selling Fast"
         },
         {
-          "partnerId": "musement",
-          "priceEur": 34,
-          "originalPriceEur": 34,
-          "url": "",
-          "skipTheLine": false,
+          "partnerId": "viator",
+          "priceEur": 30,
+          "originalPriceEur": 35,
+          "url": "https://www.viator.com/searchResults/all?text=Casa+Mila+La+Pedrera+Barcelona+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 29,
+          "originalPriceEur": 35,
+          "url": "https://www.tiqets.com/en/search/?q=Casa+Mila+La+Pedrera+Barcelona+Entrance+Ticket",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -4879,60 +4841,49 @@
       "cityId": "barcelona",
       "slug": "picasso-museum",
       "currency": "EUR",
-      "lowestPrice": 15,
-      "originalPrice": 19,
+      "lowestPrice": 16,
+      "originalPrice": 20,
       "entryMode": "timed",
       "timeSlots": [
-        "09:00",
-        "10:30",
-        "12:30",
-        "14:30",
-        "16:30"
+        "10:00",
+        "11:30",
+        "13:00",
+        "15:00",
+        "17:00"
       ],
+      "searchQuery": "Picasso Museum Barcelona Entrance Ticket",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "closedWeekdays": [
+        1
+      ],
+      "closedNotice": "Closed on Mondays",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 15,
-          "originalPriceEur": 19,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "barcelonaturisme",
-          "priceEur": 15,
-          "originalPriceEur": 19,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "civitatis",
-          "priceEur": 18.5,
-          "originalPriceEur": 19,
-          "url": "",
+          "partnerId": "viator",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.viator.com/searchResults/all?text=Picasso+Museum+Barcelona+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 21,
-          "originalPriceEur": 19,
-          "url": "https://www.klook.com/search/result/?query=Picasso+Museum+Barcelona+Timed&aid=148136",
-          "skipTheLine": false,
+          "partnerId": "tiqets",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.tiqets.com/en/search/?q=Picasso+Museum+Barcelona+Entrance+Ticket",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "/barcelona-l45/barcelona-picasso-museum-guided-tour-with-skip-the-line-t68989/",
-      "blockedSince": "2026-12-23T02:47:29.108Z"
+      "directProductUrl": ""
     },
     "barcelona-palau-musica": {
       "cityId": "barcelona",
@@ -4943,51 +4894,41 @@
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
-        "11:15",
-        "13:30",
-        "15:15",
-        "17:00"
+        "11:00",
+        "12:30",
+        "14:00",
+        "16:00"
       ],
+      "searchQuery": "Palau de la Musica Catalana Barcelona Ticket",
       "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 18,
+          "originalPriceEur": 22,
+          "url": "https://www.getyourguide.com/s/?q=Palau+de+la+Musica+Catalana+Barcelona+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 19,
+          "originalPriceEur": 22,
+          "url": "https://www.viator.com/searchResults/all?text=Palau+de+la+Musica+Catalana+Barcelona+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
         {
           "partnerId": "tiqets",
           "priceEur": 18,
           "originalPriceEur": 22,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Palau+de+la+Musica+Catalana+Barcelona+Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "fever",
-          "priceEur": 18,
-          "originalPriceEur": 22,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 21.5,
-          "originalPriceEur": 22,
-          "url": "https://www.getyourguide.com/s/?q=Palau+de+la+M%C3%BAsica+Catalana+Barcelona&partner_id=JZDJSIG",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": ""
-        },
-        {
-          "partnerId": "viator",
-          "priceEur": 24,
-          "originalPriceEur": 22,
-          "url": "https://www.viator.com/searchResults/all?text=Palau+de+la+M%C3%BAsica+Catalana+Barcelona&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
           "availability": "Available"
         }
       ],
@@ -5000,30 +4941,29 @@
       "currency": "EUR",
       "lowestPrice": 28,
       "originalPrice": 35,
-      "entryMode": "timed",
-      "timeSlots": [
-        "09:00",
-        "10:30",
-        "12:30",
-        "14:30",
-        "16:30"
-      ],
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "19:00",
+        "lastEntry": "18:15"
+      },
+      "timeSlots": [],
+      "searchQuery": "FC Barcelona Museum Immersive Tour Ticket",
       "offers": [
         {
-          "partnerId": "stubhub",
+          "partnerId": "getyourguide",
           "priceEur": 28,
           "originalPriceEur": 35,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=FC+Barcelona+Museum+Immersive+Tour+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
+          "availability": "Selling Fast"
         },
         {
-          "partnerId": "hellotickets",
-          "priceEur": 28,
+          "partnerId": "viator",
+          "priceEur": 29,
           "originalPriceEur": 35,
-          "url": "",
+          "url": "https://www.viator.com/searchResults/all?text=FC+Barcelona+Museum+Immersive+Tour+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5031,24 +4971,13 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 31.5,
+          "priceEur": 28,
           "originalPriceEur": 35,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=FC+Barcelona+Museum+Immersive+Tour+Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 34,
-          "originalPriceEur": 35,
-          "url": "https://www.getyourguide.com/barcelona-l45/barcelona-fc-barcelona-museum-immersive-tour-ticket-t468582/?partner_id=JZDJSIG",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/barcelona-l45/barcelona-fc-barcelona-museum-immersive-tour-ticket-t468582/"
+          "availability": "Available"
         }
       ],
       "directProductUrl": "/barcelona-l45/barcelona-fc-barcelona-museum-immersive-tour-ticket-t468582/",
@@ -5058,54 +4987,45 @@
       "cityId": "barcelona",
       "slug": "montjuic-cable-car",
       "currency": "EUR",
-      "lowestPrice": 16,
-      "originalPrice": 20,
+      "lowestPrice": 17,
+      "originalPrice": 21,
       "entryMode": "flexible",
       "openingHours": {
-        "openUntil": "20:00",
-        "lastEntry": "19:15"
+        "openUntil": "19:30",
+        "lastEntry": "19:00"
       },
       "timeSlots": [],
+      "searchQuery": "Montjuic Cable Car Barcelona Roundtrip Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 16,
-          "originalPriceEur": 20,
-          "url": "",
-          "skipTheLine": true,
+          "partnerId": "getyourguide",
+          "priceEur": 17,
+          "originalPriceEur": 21,
+          "url": "https://www.getyourguide.com/s/?q=Montjuic+Cable+Car+Barcelona+Roundtrip+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "barcelonaturisme",
-          "priceEur": 16,
-          "originalPriceEur": 20,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 19.5,
-          "originalPriceEur": 20,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
         },
         {
           "partnerId": "klook",
-          "priceEur": 22,
-          "originalPriceEur": 20,
-          "url": "https://www.klook.com/search/result/?query=Montju%C3%AFc+Cable+Car+Roundtrip+Barcelona&aid=148136",
+          "priceEur": 18,
+          "originalPriceEur": 21,
+          "url": "https://www.klook.com/search/result/?query=Montjuic+Cable+Car+Barcelona+Roundtrip+Ticket&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 17.5,
+          "originalPriceEur": 21,
+          "url": "https://www.viator.com/searchResults/all?text=Montjuic+Cable+Car+Barcelona+Roundtrip+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
         }
       ],
       "directProductUrl": ""
@@ -5114,42 +5034,22 @@
       "cityId": "barcelona",
       "slug": "montserrat-monastery",
       "currency": "EUR",
-      "lowestPrice": 54,
-      "originalPrice": 66,
+      "lowestPrice": 60,
+      "originalPrice": 72,
       "entryMode": "timed",
       "timeSlots": [
-        "09:00",
-        "10:30",
-        "12:30",
-        "14:30",
-        "16:30"
+        "08:30",
+        "09:30",
+        "11:00",
+        "13:30"
       ],
+      "searchQuery": "Montserrat Day Trip from Barcelona",
       "offers": [
         {
-          "partnerId": "civitatis",
-          "priceEur": 54,
-          "originalPriceEur": 66,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "spaintop",
-          "priceEur": 54,
-          "originalPriceEur": 66,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "viator",
-          "priceEur": 57.5,
-          "originalPriceEur": 66,
-          "url": "https://www.viator.com/searchResults/all?text=Montserrat+Monastery+%26+Cogwheel+Train+Tour+Barcelona&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 60,
+          "originalPriceEur": 72,
+          "url": "https://www.viator.com/searchResults/all?text=Montserrat+Day+Trip+from+Barcelona&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5157,14 +5057,13 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 60,
-          "originalPriceEur": 66,
-          "url": "https://www.getyourguide.com/barcelona-l45/from-barcelona-montserrat-monastery-half-day-tour-t161875/?partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "priceEur": 62,
+          "originalPriceEur": 72,
+          "url": "https://www.getyourguide.com/s/?q=Montserrat+Day+Trip+from+Barcelona&partner_id=JZDJSIG",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/barcelona-l45/from-barcelona-montserrat-monastery-half-day-tour-t161875/"
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "/barcelona-l45/from-barcelona-montserrat-monastery-half-day-tour-t161875/",
@@ -5174,30 +5073,21 @@
       "cityId": "barcelona",
       "slug": "barcelona-aquarium",
       "currency": "EUR",
-      "lowestPrice": 25,
-      "originalPrice": 30,
+      "lowestPrice": 26,
+      "originalPrice": 32,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "20:00",
         "lastEntry": "19:00"
       },
       "timeSlots": [],
+      "searchQuery": "Aquarium Barcelona Entrance Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 25,
-          "originalPriceEur": 30,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 25,
-          "originalPriceEur": 30,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 26,
+          "originalPriceEur": 32,
+          "url": "https://www.getyourguide.com/s/?q=Aquarium+Barcelona+Entrance+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5205,22 +5095,22 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 28.5,
-          "originalPriceEur": 30,
-          "url": "https://www.klook.com/search/result/?query=L%E2%80%99Aqu%C3%A0rium+de+Barcelona&aid=148136",
+          "priceEur": 27,
+          "originalPriceEur": 32,
+          "url": "https://www.klook.com/search/result/?query=Aquarium+Barcelona+Entrance+Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "musement",
-          "priceEur": 31,
-          "originalPriceEur": 30,
-          "url": "",
-          "skipTheLine": false,
+          "partnerId": "tiqets",
+          "priceEur": 26,
+          "originalPriceEur": 32,
+          "url": "https://www.tiqets.com/en/search/?q=Aquarium+Barcelona+Entrance+Ticket",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -5239,46 +5129,27 @@
         "lastEntry": "17:00"
       },
       "timeSlots": [],
+      "searchQuery": "Barcelona City Pass 3 Days Metro",
       "offers": [
         {
-          "partnerId": "gocity",
+          "partnerId": "getyourguide",
           "priceEur": 118,
           "originalPriceEur": 145,
-          "url": "",
+          "url": "https://www.getyourguide.com/s/?q=Barcelona+City+Pass+3+Days+Metro&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "turbopass",
-          "priceEur": 118,
+          "partnerId": "viator",
+          "priceEur": 121,
           "originalPriceEur": 145,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "barcelonaturisme",
-          "priceEur": 121.5,
-          "originalPriceEur": 145,
-          "url": "",
+          "url": "https://www.viator.com/searchResults/all?text=Barcelona+City+Pass+3+Days+Metro&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "bigbus",
-          "priceEur": 124,
-          "originalPriceEur": 145,
-          "url": "",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
         }
       ],
       "directProductUrl": ""
@@ -5288,52 +5159,43 @@
       "slug": "mnac-montjuic",
       "currency": "EUR",
       "lowestPrice": 12,
-      "originalPrice": 15,
+      "originalPrice": 16,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:00",
         "lastEntry": "17:00"
       },
       "timeSlots": [],
+      "searchQuery": "MNAC National Art Museum of Catalonia Barcelona Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
+          "partnerId": "viator",
           "priceEur": 12,
-          "originalPriceEur": 15,
-          "url": "",
+          "originalPriceEur": 16,
+          "url": "https://www.viator.com/searchResults/all?text=MNAC+National+Art+Museum+of+Catalonia+Barcelona+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "barcelonaturisme",
-          "priceEur": 12,
-          "originalPriceEur": 15,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 15.5,
-          "originalPriceEur": 15,
-          "url": "",
+          "partnerId": "getyourguide",
+          "priceEur": 13,
+          "originalPriceEur": 16,
+          "url": "https://www.getyourguide.com/s/?q=MNAC+National+Art+Museum+of+Catalonia+Barcelona+Ticket&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "civitatis",
-          "priceEur": 18,
-          "originalPriceEur": 15,
-          "url": "",
-          "skipTheLine": false,
+          "partnerId": "tiqets",
+          "priceEur": 12,
+          "originalPriceEur": 16,
+          "url": "https://www.tiqets.com/en/search/?q=MNAC+National+Art+Museum+of+Catalonia+Barcelona+Ticket",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -5343,40 +5205,27 @@
       "cityId": "barcelona",
       "slug": "sant-pau-modernista",
       "currency": "EUR",
-      "lowestPrice": 17,
-      "originalPrice": 21,
+      "lowestPrice": 18,
+      "originalPrice": 22,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "18:30",
         "lastEntry": "18:00"
       },
       "timeSlots": [],
+      "searchQuery": "Sant Pau Recinte Modernista Barcelona Entrance Ticket",
+      "allowedPartners": [
+        "viator",
+        "gyg"
+      ],
+      "image": "/src/assets/images/sant_pau_modernista_1798119071704.jpg",
+      "imageAlt": "Recinte Modernista de Sant Pau brick Art Nouveau pavilions, tiled domes, and palm gardens in Barcelona",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 17,
-          "originalPriceEur": 21,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "spaintop",
-          "priceEur": 17,
-          "originalPriceEur": 21,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 20.5,
-          "originalPriceEur": 21,
-          "url": "",
+          "partnerId": "viator",
+          "priceEur": 18,
+          "originalPriceEur": 22,
+          "url": "https://www.viator.com/searchResults/all?text=Sant+Pau+Recinte+Modernista+Barcelona+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5384,14 +5233,13 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 23,
-          "originalPriceEur": 21,
-          "url": "https://www.getyourguide.com/s/?q=Recinte+Modernista+de+Sant+Pau+Fast+Barcelona&partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "priceEur": 19,
+          "originalPriceEur": 22,
+          "url": "https://www.getyourguide.com/s/?q=Sant+Pau+Recinte+Modernista+Barcelona+Entrance+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
@@ -5401,30 +5249,21 @@
       "cityId": "barcelona",
       "slug": "poble-espanyol",
       "currency": "EUR",
-      "lowestPrice": 15,
-      "originalPrice": 19,
+      "lowestPrice": 16,
+      "originalPrice": 20,
       "entryMode": "flexible",
       "openingHours": {
         "openUntil": "20:00",
         "lastEntry": "19:00"
       },
       "timeSlots": [],
+      "searchQuery": "Poble Espanyol Barcelona Entrance Ticket",
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 15,
-          "originalPriceEur": 19,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "barcelonaturisme",
-          "priceEur": 15,
-          "originalPriceEur": 19,
-          "url": "",
+          "partnerId": "viator",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.viator.com/searchResults/all?text=Poble+Espanyol+Barcelona+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5432,22 +5271,22 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 18.5,
-          "originalPriceEur": 19,
-          "url": "https://www.klook.com/search/result/?query=Poble+Espanyol+Open-Air+Museum+%26+Night+Option+Barcelona&aid=148136",
+          "priceEur": 17,
+          "originalPriceEur": 20,
+          "url": "https://www.klook.com/search/result/?query=Poble+Espanyol+Barcelona+Entrance+Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Selling Fast"
         },
         {
-          "partnerId": "viator",
-          "priceEur": 21,
-          "originalPriceEur": 19,
-          "url": "https://www.viator.com/searchResults/all?text=Poble+Espanyol+Open-Air+Museum+%26+Night+Option+Barcelona&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
+          "partnerId": "tiqets",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.tiqets.com/en/search/?q=Poble+Espanyol+Barcelona+Entrance+Ticket",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
@@ -5461,38 +5300,17 @@
       "originalPrice": 89,
       "entryMode": "timed",
       "timeSlots": [
-        "09:30",
-        "11:15",
-        "13:30",
-        "15:15",
-        "17:00"
+        "08:00",
+        "08:30",
+        "09:00"
       ],
+      "searchQuery": "Girona and Dali Museum Figueres Day Trip from Barcelona",
       "offers": [
         {
-          "partnerId": "civitatis",
-          "priceEur": 74,
-          "originalPriceEur": 89,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "spaintop",
-          "priceEur": 74,
-          "originalPriceEur": 89,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "viator",
-          "priceEur": 77.5,
+          "priceEur": 74,
           "originalPriceEur": 89,
-          "url": "https://www.viator.com/searchResults/all?text=Girona+Medieval+Old+Town+%26+Figueres+Dal%C3%AD+Museum+Barcelona&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Girona+and+Dali+Museum+Figueres+Day+Trip+from+Barcelona&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5500,14 +5318,13 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 80,
+          "priceEur": 76,
           "originalPriceEur": 89,
-          "url": "https://www.getyourguide.com/s/?q=Girona+Medieval+Old+Town+%26+Figueres+Dal%C3%AD+Museum+Barcelona&partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "url": "https://www.getyourguide.com/s/?q=Girona+and+Dali+Museum+Figueres+Day+Trip+from+Barcelona&partner_id=JZDJSIG",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": ""
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
       "directProductUrl": "",
@@ -32643,6 +32460,47 @@
           "availability": "Available"
         }
       ]
+    },
+    "barcelona-miro-foundation": {
+      "cityId": "barcelona",
+      "slug": "miro-foundation",
+      "currency": "EUR",
+      "lowestPrice": 15,
+      "originalPrice": 19,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "19:00",
+        "lastEntry": "18:30"
+      },
+      "timeSlots": [],
+      "searchQuery": "Fundacio Joan Miro Barcelona Entrance Ticket",
+      "closedWeekdays": [
+        1
+      ],
+      "closedNotice": "Closed on Mondays",
+      "offers": [
+        {
+          "partnerId": "viator",
+          "priceEur": 15,
+          "originalPriceEur": 19,
+          "url": "https://www.viator.com/searchResults/all?text=Fundacio+Joan+Miro+Barcelona+Entrance+Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 16,
+          "originalPriceEur": 19,
+          "url": "https://www.getyourguide.com/s/?q=Fundacio+Joan+Miro+Barcelona+Entrance+Ticket&partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        }
+      ],
+      "directProductUrl": ""
     }
   }
 }
