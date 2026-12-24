@@ -396,6 +396,9 @@ export const EUROPE_CITIES: CityData[] = [
         description: 'Explore 1.5 kilometers of atmospheric underground tunnels lined with the remains of six million Parisians, complete with limited-capacity timed entry and an included audio guide.',
         category: 'Skip-the-Line',
         duration: '1.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['tiqets', 'viator'],
+        searchQuery: 'Paris Catacombs Skip the Line Ticket Audio Guide',
       },
       {
         slug: 'disneyland-paris',
@@ -668,6 +671,9 @@ export const EUROPE_CITIES: CityData[] = [
         description: 'Confirmed museum entry paired with a relaxing 60-minute glass-roof cruise past historic gabled houses.',
         category: 'Skip-the-Line',
         duration: '3.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['tiqets', 'viator'],
+        searchQuery: 'Van Gogh Museum Amsterdam Entrance Ticket',
       },
       {
         slug: 'heineken-experience',
@@ -1224,6 +1230,9 @@ export const EUROPE_CITIES: CityData[] = [
         description: 'Guided admission into the 1722 frescoed Baroque hall, Meridian Room, and rooftop clocktower.',
         category: 'Museums',
         duration: '1 hour',
+        excludeGyg: true,
+        allowedPartners: ['tiqets', 'viator'],
+        searchQuery: 'Klementinum Baroque Library Prague Guided Tour',
       },
       {
         slug: 'lobkowicz-palace',

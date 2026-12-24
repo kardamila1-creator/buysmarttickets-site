@@ -553,9 +553,9 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Montez à bord de la réplique du XVIIIe siècle amarrée au port et admirez d’anciennes cartes maritimes',
   ],
   'amsterdam-anne-frank-guided-walk': [
-    'Visite Guidée Anne Frank & Quartier Juif d’Amsterdam',
-    'Extérieur de la Maison + découverte du quartier Jordaan',
-    'Écoutez les récits émouvants de la Seconde Guerre mondiale le long du Prinsengracht avec un guide',
+    'Visite à pied Anne Frank & Quartier Juif',
+    'Extérieur de la Maison d’Anne Frank & Jordaan (sans billet musée)',
+    'Écoutez les récits de la Seconde Guerre mondiale le long du Prinsengracht avec un guide. Il s’agit d’une visite à pied guidée qui n’inclut pas l’entrée à l’intérieur de la Maison d’Anne Frank.',
   ],
   'amsterdam-giethoorn-dutch-venice': [
     'Village de Giethoorn + Croisière en Bateau Électrique',

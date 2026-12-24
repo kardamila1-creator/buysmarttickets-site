@@ -124,8 +124,34 @@ for (const [id, data] of entries) {
     }
   }
 
+  if (data.searchQuery && /[\u0370-\u03FF]/.test(data.searchQuery)) {
+    errors.push(`[localized searchQuery] ${id} has non-English characters in searchQuery: ${data.searchQuery}`);
+  }
+
+  const isHopOnAttraction = /hop[- ]?on/i.test(id) || /hop[- ]?on/i.test(data.slug || '');
+  if (!isHopOnAttraction) {
+    for (const offer of offers) {
+      if (offer.url && /hop[- ]?on[- ]?hop[- ]?off/i.test(offer.url)) {
+        errors.push(`[hop-on mismatch] ${id} has Hop-On Hop-Off URL on partner ${offer.partnerId}`);
+      }
+    }
+  }
+
+  const ACTIVE_PARTNERS = new Set(['getyourguide', 'viator', 'klook', 'fever', 'raynatours']);
+  if (data.excludeGyg || allowed) {
+    const hasActive = offers.some((o) => {
+      const p = normalizePartner(o.partnerId || o.partner);
+      if (data.excludeGyg && p === 'getyourguide') return false;
+      if (allowed && !allowed.includes(p)) return false;
+      return ACTIVE_PARTNERS.has(p);
+    });
+    if (!hasActive) {
+      errors.push(`[no active partner] ${id} has no currently active partner among allowed offers`);
+    }
+  }
+
   const city = data.cityId || data.city || id.split('-')[0];
-  if (city === 'athens' || id === 'rome-domus-aurea') {
+  if (city === 'athens' || id === 'rome-domus-aurea' || data.excludeGyg || allowed) {
     const prices = offers
       .map((o) => Number(o.priceEur ?? o.price))
       .filter((n) => Number.isFinite(n) && n > 0);

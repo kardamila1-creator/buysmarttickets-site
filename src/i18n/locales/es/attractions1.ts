@@ -554,9 +554,9 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Sube a bordo del velero histórico del siglo XVIII atracado en el puerto y explora antiguas cartas náuticas',
   ],
   'amsterdam-anne-frank-guided-walk': [
-    'Visita Guiada de Ana Frank y el Barrio Judío',
-    'Exterior de la Casa de Ana Frank y canales de Jordaan',
-    'Escucha relatos íntimos de la II Guerra Mundial junto a los tranquilos canales del Prinsengracht',
+    'Tour a pie de Ana Frank y Barrio Judío',
+    'Exterior de la Casa de Ana Frank y Jordaan (sin entrada al museo)',
+    'Escucha relatos de la II Guerra Mundial junto a los canales del Prinsengracht con un guía. Este es un recorrido a pie y no incluye entradas al interior de la Casa de Ana Frank.',
   ],
   'amsterdam-giethoorn-dutch-venice': [
     'Pueblo de Canales de Giethoorn + Paseo en Barco Eléctrico',

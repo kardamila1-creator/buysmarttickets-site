@@ -65,6 +65,8 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Cruise across New York Harbor to Liberty Island grounds and the historic Ellis Island Immigration Museum.',
         category: 'Events & Tours',
         duration: '4 hours',
+        allowedPartners: ['viator', 'tiqets', 'gyg'],
+        searchQuery: 'Statue of Liberty Ellis Island Ferry Ticket New York',
       },
       {
         slug: '911-memorial-museum',
@@ -132,6 +134,9 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Step into Toyosu’s museum where light, water, and digital flower projections respond to your movement.',
         category: 'Museums',
         duration: '2 hours',
+        excludeGyg: true,
+        allowedPartners: ['klook', 'viator', 'tiqets'],
+        searchQuery: 'teamLab Planets Tokyo Entrance Ticket',
       },
       {
         slug: 'shibuya-sky',
@@ -140,6 +145,9 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Ride the high-speed Sky Gate elevator to Tokyo’s favorite open-air rooftop overlooking Mount Fuji.',
         category: 'Skip-the-Line',
         duration: '1.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['klook', 'viator', 'tiqets'],
+        searchQuery: 'Shibuya Sky Observation Deck Ticket Tokyo',
       },
       {
         slug: 'tokyo-skytree',
@@ -156,6 +164,9 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Explore interconnected digital art rooms that move seamlessly across walls and floors.',
         category: 'Museums',
         duration: '2.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['klook', 'viator', 'tiqets'],
+        searchQuery: 'teamLab Borderless Azabudai Hills Tokyo Entrance Ticket',
       },
       {
         slug: 'tokyo-tower-deck',
@@ -239,6 +250,9 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Ride the 10-meter-per-second elevator to step onto the outdoor terrace above Downtown Dubai.',
         category: 'Skip-the-Line',
         duration: '1.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['rayna', 'klook', 'tiqets', 'viator'],
+        searchQuery: 'Burj Khalifa At the Top Level 124 125 Ticket Dubai',
       },
       {
         slug: 'dubai-frame',
@@ -247,6 +261,9 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Walk across the pressure-activated clear glass floor inside Zabeel Park’s giant golden frame.',
         category: 'Skip-the-Line',
         duration: '1 hour',
+        excludeGyg: true,
+        allowedPartners: ['rayna', 'klook', 'tiqets', 'viator'],
+        searchQuery: 'Dubai Frame Entrance Ticket',
       },
       {
         slug: 'view-at-the-palm',
@@ -1196,6 +1213,9 @@ export const GLOBAL_CITIES: CityData[] = [
         description: 'Ride the glass-fronted elevator up Toronto’s iconic spire and test your nerve on the Glass Floor.',
         category: 'Skip-the-Line',
         duration: '1.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['viator', 'tiqets', 'klook'],
+        searchQuery: 'CN Tower Toronto Observation Deck Ticket',
       },
       {
         slug: 'ripleys-aquarium',

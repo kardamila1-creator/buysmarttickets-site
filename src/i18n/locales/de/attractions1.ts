@@ -553,9 +553,9 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Gehen Sie an Bord des historischen Segelschiffs am Hafen und entdecken Sie seltene alte Seekarten',
   ],
   'amsterdam-anne-frank-guided-walk': [
-    'Anne Frank & Jüdisches Viertel – Geführter Rundgang',
-    'Außenbesichtigung Anne-Frank-Haus & Jordaan-Grachten',
-    'Hören Sie bewegende Geschichten des Zweiten Weltkriegs entlang ruhiger Prinsengracht-Wege mit Experten',
+    'Anne Frank Stadtrundgang & Jüdisches Viertel',
+    'Außenführung Anne-Frank-Haus & Jordaan (ohne Museumseintritt)',
+    'Hören Sie bewegende Geschichten des Zweiten Weltkriegs entlang der Prinsengracht-Grachten. Dies ist ein geführter Rundgang ohne Eintritt in das Anne-Frank-Haus.',
   ],
   'amsterdam-giethoorn-dutch-venice': [
     'Grachtendorf Giethoorn + Elektroboot-Fahrt ab Amsterdam',

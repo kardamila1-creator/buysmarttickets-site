@@ -2584,48 +2584,29 @@
       ],
       "offers": [
         {
-          "partnerId": "visitbritain",
-          "priceEur": 32,
-          "originalPriceEur": 39,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "goldentours",
-          "priceEur": 32,
-          "originalPriceEur": 39,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "getyourguide",
-          "priceEur": 35.5,
+          "priceEur": 32,
           "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/s/?q=British+Museum+Guided+Highlights+Entry+Tour+London&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=British%20Museum%20London%20Guided%20Highlights%20Tour&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Available"
         },
         {
           "partnerId": "viator",
-          "priceEur": 38,
+          "priceEur": 35,
           "originalPriceEur": 39,
-          "url": "https://www.viator.com/searchResults/all?text=British+Museum+Guided+Highlights+Entry+Tour+London&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
+          "url": "https://www.viator.com/searchResults/all?text=British%20Museum%20London%20Guided%20Highlights%20Tour&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_london_british_museum_highlights_1797947391569.webp"
+      "image": "/src/assets/images/ticket_london_british_museum_highlights_1797947391569.webp",
+      "searchQuery": "British Museum London Guided Highlights Tour"
     },
     "london-buckingham-palace-state": {
       "cityId": "london",
@@ -2702,47 +2683,33 @@
       ],
       "offers": [
         {
+          "partnerId": "viator",
+          "priceEur": 35,
+          "originalPriceEur": 42,
+          "url": "https://www.viator.com/searchResults/all?text=Churchill%20War%20Rooms%20London%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "tiqets",
           "priceEur": 35,
           "originalPriceEur": 42,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Churchill%20War%20Rooms%20London%20Entrance%20Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "visitbritain",
-          "priceEur": 35,
-          "originalPriceEur": 42,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "musement",
-          "priceEur": 38.5,
-          "originalPriceEur": 42,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "viator",
-          "priceEur": 41,
-          "originalPriceEur": 42,
-          "url": "https://www.viator.com/searchResults/all?text=Churchill+War+Rooms+Underground+Bunker+London&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "viator",
+        "tiqets"
+      ],
+      "searchQuery": "Churchill War Rooms London Entrance Ticket"
     },
     "london-madame-tussauds-london": {
       "cityId": "london",
@@ -3327,10 +3294,10 @@
       "guidedDuration": "1.5–2 hrs",
       "offers": [
         {
-          "partnerId": "getyourguide",
+          "partnerId": "tiqets",
           "priceEur": 31,
           "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/s/?q=Paris%20Catacombs%20Timed%20Entry%20%2B%20Audio%20Guide&partner_id=JZDJSIG",
+          "url": "https://www.tiqets.com/en/search/?q=Paris%20Catacombs%20Skip%20the%20Line%20Ticket%20Audio%20Guide",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3340,27 +3307,7 @@
           "partnerId": "viator",
           "priceEur": 33,
           "originalPriceEur": 39,
-          "url": "https://www.viator.com/searchResults/all?text=Paris%20Catacombs%20Timed%20Entry%20%2B%20Audio%20Guide&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "klook",
-          "priceEur": 35,
-          "originalPriceEur": 39,
-          "url": "https://www.klook.com/search/result/?query=Paris%20Catacombs%20Timed%20Entry%20%2B%20Audio%20Guide&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "fever",
-          "priceEur": 34,
-          "originalPriceEur": 39,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DParis%2520Catacombs%2520Timed%2520Entry%2520%252B%2520Audio%2520Guide",
+          "url": "https://www.viator.com/searchResults/all?text=Paris%20Catacombs%20Skip%20the%20Line%20Ticket%20Audio%20Guide&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3368,7 +3315,13 @@
         }
       ],
       "directProductUrl": "",
-      "image": "/src/assets/images/ticket_paris_paris_catacombs_1797945004741.webp"
+      "image": "/src/assets/images/ticket_paris_paris_catacombs_1797945004741.webp",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Paris Catacombs Skip the Line Ticket Audio Guide"
     },
     "paris-disneyland-paris": {
       "cityId": "paris",
@@ -5791,20 +5744,10 @@
       ],
       "offers": [
         {
-          "partnerId": "headout",
+          "partnerId": "tiqets",
           "priceEur": 37,
           "originalPriceEur": 45,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "toursandtickets",
-          "priceEur": 37,
-          "originalPriceEur": 45,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Van%20Gogh%20Museum%20Amsterdam%20Entrance%20Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -5812,27 +5755,23 @@
         },
         {
           "partnerId": "viator",
-          "priceEur": 40.5,
+          "priceEur": 37,
           "originalPriceEur": 45,
-          "url": "https://www.viator.com/searchResults/all?text=Van+Gogh+Museum+%2B+1-Hour+Canal+Cruise+Amsterdam&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Van%20Gogh%20Museum%20Amsterdam%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "klook",
-          "priceEur": 43,
-          "originalPriceEur": 45,
-          "url": "https://www.klook.com/search/result/?query=Van+Gogh+Museum+%2B+1-Hour+Canal+Cruise+Amsterdam&aid=148136",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
           "availability": "Available"
         }
       ],
       "directProductUrl": "/amsterdam-l36/amsterdam-1-hour-canal-cruise-and-van-gogh-museum-t25101/",
-      "blockedSince": "2026-12-23T02:47:47.611Z"
+      "blockedSince": "2026-12-23T02:47:47.611Z",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Van Gogh Museum Amsterdam Entrance Ticket"
     },
     "amsterdam-heineken-experience": {
       "cityId": "amsterdam",
@@ -6552,49 +6491,34 @@
       ],
       "offers": [
         {
-          "partnerId": "civitatis",
+          "partnerId": "tiqets",
           "priceEur": 29,
           "originalPriceEur": 36,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Anne%20Frank%20House%20Walking%20Tour%20Amsterdam",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "toursandtickets",
-          "priceEur": 29,
-          "originalPriceEur": 36,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 32.5,
-          "originalPriceEur": 36,
-          "url": "https://www.getyourguide.com/s/?q=Anne+Frank+%26+Jewish+Quarter+Guided+History+Walk+Amsterdam&partner_id=JZDJSIG",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast",
-          "directProductUrl": ""
         },
         {
           "partnerId": "viator",
-          "priceEur": 35,
+          "priceEur": 29,
           "originalPriceEur": 36,
-          "url": "https://www.viator.com/searchResults/all?text=Anne+Frank+%26+Jewish+Quarter+Guided+History+Walk+Amsterdam&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
+          "url": "https://www.viator.com/searchResults/all?text=Anne%20Frank%20House%20Walking%20Tour%20Amsterdam&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
       "directProductUrl": "",
-      "blockedSince": "2026-12-23T02:51:12.225Z"
+      "blockedSince": "2026-12-23T02:51:12.225Z",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Anne Frank House Walking Tour Amsterdam"
     },
     "amsterdam-giethoorn-dutch-venice": {
       "cityId": "amsterdam",
@@ -10625,47 +10549,33 @@
       ],
       "offers": [
         {
-          "partnerId": "praguevisitor",
-          "priceEur": 18,
-          "originalPriceEur": 23,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 18,
-          "originalPriceEur": 23,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "tiqets",
-          "priceEur": 21.5,
+          "priceEur": 18,
           "originalPriceEur": 23,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Klementinum%20Baroque%20Library%20Prague%20Guided%20Tour",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Available"
         },
         {
-          "partnerId": "musement",
-          "priceEur": 24,
+          "partnerId": "viator",
+          "priceEur": 18,
           "originalPriceEur": 23,
-          "url": "",
-          "skipTheLine": false,
+          "url": "https://www.viator.com/searchResults/all?text=Klementinum%20Baroque%20Library%20Prague%20Guided%20Tour&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Klementinum Baroque Library Prague Guided Tour"
     },
     "prague-lobkowicz-palace": {
       "cityId": "prague",
@@ -22594,17 +22504,17 @@
           "partnerId": "viator",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.viator.com/searchResults/all?text=Statue+of+Liberty+%26+Ellis+Island+Reserve+Ferry+New+York&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Statue%20of%20Liberty%20Ellis%20Island%20Ferry%20Ticket%20New%20York&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "citypassus",
+          "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Statue%20of%20Liberty%20Ellis%20Island%20Ferry%20Ticket%20New%20York",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -22612,25 +22522,21 @@
         },
         {
           "partnerId": "getyourguide",
-          "priceEur": 29.5,
+          "priceEur": 28,
           "originalPriceEur": 32,
-          "url": "https://www.getyourguide.com/s/?q=Statue+of+Liberty+%26+Ellis+Island+Reserve+Ferry+New+York&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Statue%20of%20Liberty%20Ellis%20Island%20Ferry%20Ticket%20New%20York&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "civitatis",
-          "priceEur": 32,
-          "originalPriceEur": 32,
-          "url": "",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "allowedPartners": [
+        "viator",
+        "tiqets",
+        "gyg"
+      ],
+      "searchQuery": "Statue of Liberty Ellis Island Ferry Ticket New York"
     },
     "new-york-911-memorial-museum": {
       "cityId": "new-york",
@@ -23217,17 +23123,17 @@
           "partnerId": "klook",
           "priceEur": 27,
           "originalPriceEur": 33,
-          "url": "https://www.klook.com/search/result/?query=teamLab+Planets+TOKYO+Digital+Art+Timed&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=teamLab%20Planets%20Tokyo%20Entrance%20Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "rakutentravel",
-          "priceEur": 27,
+          "partnerId": "viator",
+          "priceEur": 29,
           "originalPriceEur": 33,
-          "url": "",
+          "url": "https://www.viator.com/searchResults/all?text=teamLab%20Planets%20Tokyo%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -23237,23 +23143,20 @@
           "partnerId": "tiqets",
           "priceEur": 30.5,
           "originalPriceEur": 33,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=teamLab%20Planets%20Tokyo%20Entrance%20Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 33,
-          "originalPriceEur": 33,
-          "url": "https://www.getyourguide.com/s/?q=teamLab+Planets+TOKYO+Digital+Art+Timed&partner_id=JZDJSIG",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "klook",
+        "viator",
+        "tiqets"
+      ],
+      "searchQuery": "teamLab Planets Tokyo Entrance Ticket"
     },
     "tokyo-shibuya-sky": {
       "cityId": "tokyo",
@@ -23274,43 +23177,40 @@
           "partnerId": "klook",
           "priceEur": 19,
           "originalPriceEur": 24,
-          "url": "https://www.klook.com/search/result/?query=SHIBUYA+SKY+360%C2%B0+Open-Air+Observation+Deck+Tokyo&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Shibuya%20Sky%20Observation%20Deck%20Ticket%20Tokyo&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
-        },
-        {
-          "partnerId": "pelago",
-          "priceEur": 19,
-          "originalPriceEur": 24,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "headout",
-          "priceEur": 22.5,
-          "originalPriceEur": 24,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
         },
         {
           "partnerId": "viator",
-          "priceEur": 25,
+          "priceEur": 21,
           "originalPriceEur": 24,
-          "url": "https://www.viator.com/searchResults/all?text=SHIBUYA+SKY+360%C2%B0+Open-Air+Observation+Deck+Tokyo&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
+          "url": "https://www.viator.com/searchResults/all?text=Shibuya%20Sky%20Observation%20Deck%20Ticket%20Tokyo&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 22,
+          "originalPriceEur": 24,
+          "url": "https://www.tiqets.com/en/search/?q=Shibuya%20Sky%20Observation%20Deck%20Ticket%20Tokyo",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
-      ]
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "klook",
+        "viator",
+        "tiqets"
+      ],
+      "searchQuery": "Shibuya Sky Observation Deck Ticket Tokyo"
     },
     "tokyo-tokyo-skytree": {
       "cityId": "tokyo",
@@ -23385,46 +23285,43 @@
       ],
       "offers": [
         {
-          "partnerId": "rakutentravel",
-          "priceEur": 28,
-          "originalPriceEur": 34,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "klook",
           "priceEur": 28,
           "originalPriceEur": 34,
-          "url": "https://www.klook.com/search/result/?query=teamLab+Borderless+Azabudai+Hills+Tokyo&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=teamLab%20Borderless%20Azabudai%20Hills%20Tokyo%20Entrance%20Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "pelago",
-          "priceEur": 31.5,
+          "partnerId": "viator",
+          "priceEur": 30,
           "originalPriceEur": 34,
-          "url": "",
+          "url": "https://www.viator.com/searchResults/all?text=teamLab%20Borderless%20Azabudai%20Hills%20Tokyo%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Available"
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 34,
+          "priceEur": 31.5,
           "originalPriceEur": 34,
-          "url": "",
-          "skipTheLine": false,
+          "url": "https://www.tiqets.com/en/search/?q=teamLab%20Borderless%20Azabudai%20Hills%20Tokyo%20Entrance%20Ticket",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
-      ]
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "klook",
+        "viator",
+        "tiqets"
+      ],
+      "searchQuery": "teamLab Borderless Azabudai Hills Tokyo Entrance Ticket"
     },
     "tokyo-tokyo-tower-deck": {
       "cityId": "tokyo",
@@ -24115,20 +24012,20 @@
       ],
       "offers": [
         {
-          "partnerId": "headout",
+          "partnerId": "raynatours",
           "priceEur": 45,
           "originalPriceEur": 56,
-          "url": "",
+          "url": "https://www.raynatours.com/search?q=Burj%20Khalifa%20At%20the%20Top%20Level%20124%20125%20Ticket%20Dubai&promo=LEONIDAS10",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "raynatours",
-          "priceEur": 45,
+          "partnerId": "klook",
+          "priceEur": 47,
           "originalPriceEur": 56,
-          "url": "",
+          "url": "https://www.klook.com/search/result/?query=Burj%20Khalifa%20At%20the%20Top%20Level%20124%20125%20Ticket%20Dubai&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -24138,23 +24035,31 @@
           "partnerId": "tiqets",
           "priceEur": 48.5,
           "originalPriceEur": 56,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=Burj%20Khalifa%20At%20the%20Top%20Level%20124%20125%20Ticket%20Dubai",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Available"
         },
         {
-          "partnerId": "klook",
-          "priceEur": 51,
+          "partnerId": "viator",
+          "priceEur": 49,
           "originalPriceEur": 56,
-          "url": "https://www.klook.com/search/result/?query=Burj+Khalifa+At+the+Top+%28124th+%26+125th+Floors%29+Dubai&aid=148136",
-          "skipTheLine": false,
+          "url": "https://www.viator.com/searchResults/all?text=Burj%20Khalifa%20At%20the%20Top%20Level%20124%20125%20Ticket%20Dubai&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
           "availability": "Available"
         }
-      ]
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "rayna",
+        "klook",
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Burj Khalifa At the Top Level 124 125 Ticket Dubai"
     },
     "dubai-dubai-frame": {
       "cityId": "dubai",
@@ -24170,20 +24075,10 @@
       "timeSlots": [],
       "offers": [
         {
-          "partnerId": "tiqets",
-          "priceEur": 14,
-          "originalPriceEur": 18,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "raynatours",
           "priceEur": 14,
           "originalPriceEur": 18,
-          "url": "",
+          "url": "https://www.raynatours.com/search?q=Dubai%20Frame%20Entrance%20Ticket&promo=LEONIDAS10",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -24191,25 +24086,43 @@
         },
         {
           "partnerId": "klook",
-          "priceEur": 17.5,
+          "priceEur": 15,
           "originalPriceEur": 18,
-          "url": "https://www.klook.com/search/result/?query=Dubai+Frame+Sky+Bridge+%26+Glass+Walkway&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Dubai%20Frame%20Entrance%20Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Available"
         },
         {
-          "partnerId": "musement",
-          "priceEur": 20,
+          "partnerId": "tiqets",
+          "priceEur": 14,
           "originalPriceEur": 18,
-          "url": "",
-          "skipTheLine": false,
+          "url": "https://www.tiqets.com/en/search/?q=Dubai%20Frame%20Entrance%20Ticket",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 16,
+          "originalPriceEur": 18,
+          "url": "https://www.viator.com/searchResults/all?text=Dubai%20Frame%20Entrance%20Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
           "availability": "Available"
         }
-      ]
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "rayna",
+        "klook",
+        "tiqets",
+        "viator"
+      ],
+      "searchQuery": "Dubai Frame Entrance Ticket"
     },
     "dubai-view-at-the-palm": {
       "cityId": "dubai",
@@ -32013,46 +31926,43 @@
       ],
       "offers": [
         {
+          "partnerId": "viator",
+          "priceEur": 32,
+          "originalPriceEur": 39,
+          "url": "https://www.viator.com/searchResults/all?text=CN%20Tower%20Toronto%20Observation%20Deck%20Ticket&pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
           "partnerId": "tiqets",
           "priceEur": 32,
           "originalPriceEur": 39,
-          "url": "",
+          "url": "https://www.tiqets.com/en/search/?q=CN%20Tower%20Toronto%20Observation%20Deck%20Ticket",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         },
         {
-          "partnerId": "citypassus",
-          "priceEur": 32,
+          "partnerId": "klook",
+          "priceEur": 34,
           "originalPriceEur": 39,
-          "url": "",
+          "url": "https://www.klook.com/search/result/?query=CN%20Tower%20Toronto%20Observation%20Deck%20Ticket&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "getyourguide",
-          "priceEur": 35.5,
-          "originalPriceEur": 39,
-          "url": "https://www.getyourguide.com/s/?q=CN+Tower+Observation+Deck+%26+Glass+Floor+Toronto&partner_id=JZDJSIG",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Selling Fast"
-        },
-        {
-          "partnerId": "viator",
-          "priceEur": 38,
-          "originalPriceEur": 39,
-          "url": "https://www.viator.com/searchResults/all?text=CN+Tower+Observation+Deck+%26+Glass+Floor+Toronto&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": false,
-          "instantMobile": true,
-          "freeCancellation": false,
           "availability": "Available"
         }
-      ]
+      ],
+      "excludeGyg": true,
+      "allowedPartners": [
+        "viator",
+        "tiqets",
+        "klook"
+      ],
+      "searchQuery": "CN Tower Toronto Observation Deck Ticket"
     },
     "toronto-ripleys-aquarium": {
       "cityId": "toronto",

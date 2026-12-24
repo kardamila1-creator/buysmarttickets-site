@@ -553,9 +553,9 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Sali a bordo della fedele ricostruzione di una nave del XVIII secolo ed esplora antiche carte nautiche.',
   ],
   'amsterdam-anne-frank-guided-walk': [
-    'Tour Guidato Quartiere Ebraico e Anna Frank',
-    'Visita esterna della Casa e quartiere dei canali Jordaan',
-    'Ascolta toccanti storie della Seconda Guerra Mondiale lungo i canali tranquilli del Prinsengracht.',
+    'Tour a piedi di Anna Frank e Quartiere Ebraico',
+    'Esterno della Casa di Anna Frank e Jordaan (senza ingresso museo)',
+    'Ascolta storie della Seconda Guerra Mondiale lungo i canali del Prinsengracht con una guida. È un tour a piedi guidato e non include i biglietti interni per la Casa di Anna Frank.',
   ],
   'amsterdam-giethoorn-dutch-venice': [
     'Giethoorn Villaggio sui Canali + Barca Elettrica',

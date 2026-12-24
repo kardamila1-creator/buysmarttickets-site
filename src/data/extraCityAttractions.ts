@@ -106,6 +106,7 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       duration: '2 hours',
       entryType: 'Guided Tour / Audio Guide',
       freeGeneralAdmission: true,
+      searchQuery: 'British Museum London Guided Highlights Tour',
     },
     {
       slug: 'buckingham-palace-state',
@@ -122,6 +123,9 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
       description: 'Walk the preserved underground map room and Churchill Museum galleries exactly as left in 1945.',
       category: 'Museums',
       duration: '2 hours',
+      excludeGyg: true,
+      allowedPartners: ['viator', 'tiqets'],
+      searchQuery: 'Churchill War Rooms London Entrance Ticket',
     },
     {
       slug: 'madame-tussauds-london',
@@ -294,11 +298,15 @@ export const EXTRA_CITY_ATTRACTIONS: Record<string, AttractionSeed[]> = {
     },
     {
       slug: 'anne-frank-guided-walk',
-      title: 'Anne Frank & Jewish Quarter Guided History Walk',
-      subtitle: 'Anne Frank House exterior & Jordaan canal walk',
-      description: 'Hear intimate WWII stories through quiet Prinsengracht canals and historical squares with an expert guide.',
+      title: 'Anne Frank Walking Tour & Jewish Quarter',
+      subtitle: 'Exterior walk past Anne Frank House & Jordaan canals (no museum entry)',
+      description: 'Hear intimate WWII stories through quiet Prinsengracht canals and historical squares with an expert guide. This is a guided walking tour and does not include Anne Frank House interior tickets.',
       category: 'Events & Tours',
       duration: '2 hours',
+      entryType: 'Guided Tour / Audio Guide',
+      excludeGyg: true,
+      allowedPartners: ['tiqets', 'viator'],
+      searchQuery: 'Anne Frank House Walking Tour Amsterdam',
     },
     {
       slug: 'giethoorn-dutch-venice',
