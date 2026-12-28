@@ -863,6 +863,26 @@ for (const [id, data] of entries) {
     }
   }
 
+  if (id === 'rome-borghese-gallery') {
+    const viatorOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'viator');
+    const tiqetsOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'tiqets');
+    if (!data.excludeGyg) {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Borghese Gallery must set excludeGyg=true`);
+    }
+    if (Number(data.lowestPrice) !== 25) {
+      addFinding('ERROR', 'PRICE_SYNC', city, id, 'all', `Borghese Gallery lowestPrice must be €25 (got €${data.lowestPrice})`);
+    }
+    if (data.searchQuery !== 'Borghese Gallery Rome') {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Borghese Gallery searchQuery must be "Borghese Gallery Rome"`);
+    }
+    if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Borghese Gallery must route through tracked Viator (pid=P00337266)`);
+    }
+    if (!tiqetsOffer || !String(tiqetsOffer.url || '').includes('tiqets.com')) {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Borghese Gallery must include Tiqets offer`);
+    }
+  }
+
   // Partner URL checks (non-ASCII localized leaks + Hop-On Hop-Off mismatch)
   const isHopOnAttraction =
     /hop[- ]?on/i.test(id) || /hop[- ]?on/i.test(data.slug || '');
@@ -923,6 +943,19 @@ for (const [id, data] of entries) {
         id,
         'en',
         msg
+      );
+    }
+    const isMultiDayOrPremium = /(?:pass|go-city|citypass|turbopass|omnia|day-trip|-day$|tour|balloon|disney|universal|safari|cruise|show|concert|vip)/i.test(
+      `${id} ${data.slug || ''}`
+    );
+    if (!isMultiDayOrPremium && Number(data.lowestPrice) > 150) {
+      addFinding(
+        'ERROR',
+        'PRICE_SANITY',
+        city,
+        id,
+        'all',
+        `Standard entry price €${data.lowestPrice} exceeds €150 PRICE_SANITY cap`
       );
     }
   }
@@ -1148,6 +1181,7 @@ lines.push('--------------------------------------------------------------------
 const categories = [
   'PARTNER_MISMATCH',
   'PRICE_SYNC',
+  'PRICE_SANITY',
   'CARD_COUNT',
   'SEO_META',
   'TRANSLATION_GRAMMAR',

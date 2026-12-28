@@ -414,6 +414,41 @@ for (const [id, entry] of Object.entries(tickets)) {
     }
   }
 
+  // Permanent Borghese Gallery routing: excludeGyg=true (hides €900 GYG private tour widget) -> route strictly to Viator & Tiqets at €25
+  if (id === 'rome-borghese-gallery') {
+    entry.excludeGyg = true;
+    delete entry.excludeViator;
+    entry.allowedPartners = ['viator', 'tiqets'];
+    entry.directProductUrl = '';
+    entry.lowestPrice = 25;
+    entry.originalPrice = 30;
+    entry.searchQuery = 'Borghese Gallery Rome';
+    entry.closedWeekdays = [1];
+    entry.closedNotice = 'Closed on Mondays';
+    entry.offers = [
+      {
+        partnerId: 'viator',
+        priceEur: 25,
+        originalPriceEur: 30,
+        url: 'https://www.viator.com/searchResults/all?text=Borghese%20Gallery%20Rome&pid=P00337266&mcid=42383&medium=link',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+      {
+        partnerId: 'tiqets',
+        priceEur: 25,
+        originalPriceEur: 30,
+        url: 'https://www.tiqets.com/en/search/?q=Borghese%20Gallery%20Rome',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+    ];
+  }
+
   // Strip any non-affiliate external URLs globally so 100% of attractions route strictly to commission-paying partners
   const isAllowedAffiliateUrl = (raw) => {
     const s = String(raw || '').trim();
@@ -583,6 +618,28 @@ for (const city of allCityIds) {
         issues.push('Benaki pass still references non-affiliate benaki.org');
       }
     }
+    if (id === 'rome-borghese-gallery') {
+      const viatorOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'viator');
+      const tiqetsOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'tiqets');
+      if (!data.excludeGyg) {
+        issues.push('Borghese Gallery must set excludeGyg=true');
+      }
+      if ((data.offers || []).some((o) => normalizePartner(o.partnerId) === 'getyourguide')) {
+        issues.push('Borghese Gallery must NOT include getyourguide offer');
+      }
+      if (Number(data.lowestPrice) !== 25) {
+        issues.push('Borghese Gallery lowestPrice must be €25');
+      }
+      if (data.searchQuery !== 'Borghese Gallery Rome') {
+        issues.push('Borghese Gallery searchQuery must be "Borghese Gallery Rome"');
+      }
+      if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
+        issues.push('Borghese Gallery missing tracked Viator offer (pid=P00337266)');
+      }
+      if (!tiqetsOffer || !String(tiqetsOffer.url || '').includes('tiqets.com')) {
+        issues.push('Borghese Gallery missing Tiqets offer');
+      }
+    }
     const allowed = Array.isArray(data.allowedPartners)
       ? data.allowedPartners.map(normalizePartner)
       : null;
@@ -597,6 +654,13 @@ for (const city of allCityIds) {
     const prices = (data.offers || []).map((o) => Number(o.priceEur)).filter((n) => Number.isFinite(n) && n > 0);
     if (prices.length === 0 || Number(data.lowestPrice) !== Math.min(...prices)) {
       issues.push('price out of sync');
+    }
+    // PRICE_SANITY: standard single-entry tickets must never exceed €150 (prevents private tour price leaks)
+    const isMultiDayOrPremiumExperience = /(?:pass|go-city|citypass|turbopass|omnia|day-trip|-day$|tour|balloon|disney|universal|safari|cruise|show|concert|vip)/i.test(
+      `${id} ${data.slug || ''}`
+    );
+    if (!isMultiDayOrPremiumExperience && Number(data.lowestPrice) > 150) {
+      issues.push(`PRICE_SANITY violation: standard entry €${data.lowestPrice} exceeds €150 cap`);
     }
     if (city === 'dubai') {
       const rayna = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'raynatours');

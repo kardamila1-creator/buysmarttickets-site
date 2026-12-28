@@ -3995,8 +3995,8 @@
       "cityId": "rome",
       "slug": "borghese-gallery",
       "currency": "EUR",
-      "lowestPrice": 20,
-      "originalPrice": 25,
+      "lowestPrice": 25,
+      "originalPrice": 30,
       "entryMode": "timed",
       "timeSlots": [
         "09:00",
@@ -4007,19 +4007,9 @@
       ],
       "offers": [
         {
-          "partnerId": "getyourguide",
-          "priceEur": 20,
-          "originalPriceEur": 25,
-          "url": "https://www.getyourguide.com/s/?q=Borghese%20Gallery%20Rome&partner_id=JZDJSIG",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "viator",
-          "priceEur": 20,
-          "originalPriceEur": 25,
+          "priceEur": 25,
+          "originalPriceEur": 30,
           "url": "https://www.viator.com/searchResults/all?text=Borghese%20Gallery%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
@@ -4028,8 +4018,8 @@
         },
         {
           "partnerId": "tiqets",
-          "priceEur": 20,
-          "originalPriceEur": 25,
+          "priceEur": 25,
+          "originalPriceEur": 30,
           "url": "https://www.tiqets.com/en/search/?q=Borghese%20Gallery%20Rome",
           "skipTheLine": true,
           "instantMobile": true,
@@ -4043,7 +4033,12 @@
       "closedWeekdays": [
         1
       ],
-      "closedNotice": "Closed on Mondays"
+      "closedNotice": "Closed on Mondays",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "viator",
+        "tiqets"
+      ]
     },
     "rome-pantheon-rome": {
       "cityId": "rome",

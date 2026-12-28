@@ -502,7 +502,9 @@ export const EUROPE_CITIES: CityData[] = [
         duration: '2 hours',
         closedWeekdays: [1],
         closedNotice: 'Closed on Mondays',
-        searchQuery: 'Borghese Gallery Rome Reserved Entrance Ticket',
+        excludeGyg: true,
+        allowedPartners: ['viator', 'tiqets'],
+        searchQuery: 'Borghese Gallery Rome',
       },
       {
         slug: 'pantheon-rome',
