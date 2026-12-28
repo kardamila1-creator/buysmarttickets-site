@@ -333,7 +333,7 @@ for (const [id, entry] of Object.entries(tickets)) {
     sqNormalized++;
   }
 
-  // Permanent Benaki Museum routing: NO GYG, NO Viator -> Tiqets search + official benaki.org box office (€12)
+  // Permanent Benaki Museum routing: 100% affiliate-monetized (excludeGyg=true -> Viator primary pid=P00337266, Klook secondary aid=148136, €12)
   if (id === 'athens-benaki-museum') {
     const prevSnapshot = JSON.stringify({
       excludeGyg: entry.excludeGyg,
@@ -343,18 +343,17 @@ for (const [id, entry] of Object.entries(tickets)) {
       lowestPrice: entry.lowestPrice,
     });
     entry.excludeGyg = true;
-    entry.allowedPartners = ['tiqets', 'klook'];
-    entry.directProductUrl = 'https://benaki.org';
+    entry.allowedPartners = ['viator', 'klook'];
+    entry.directProductUrl = '';
     entry.lowestPrice = 12;
     entry.originalPrice = 15;
     entry.searchQuery = 'Benaki Museum Athens';
     entry.offers = [
       {
-        partnerId: 'tiqets',
+        partnerId: 'viator',
         priceEur: 12,
         originalPriceEur: 15,
-        url: 'https://www.tiqets.com/en/search/?q=Benaki%20Museum%20Athens',
-        directProductUrl: 'https://benaki.org',
+        url: 'https://www.viator.com/searchResults/all?text=Benaki%20Museum%20Athens&pid=P00337266&mcid=42383&medium=link',
         skipTheLine: true,
         instantMobile: true,
         freeCancellation: true,
@@ -365,7 +364,6 @@ for (const [id, entry] of Object.entries(tickets)) {
         priceEur: 12,
         originalPriceEur: 15,
         url: 'https://www.klook.com/search/result/?query=Benaki%20Museum%20Athens&aid=148136',
-        directProductUrl: 'https://benaki.org',
         skipTheLine: true,
         instantMobile: true,
         freeCancellation: true,
@@ -382,6 +380,46 @@ for (const [id, entry] of Object.entries(tickets)) {
       }) !== prevSnapshot
     ) {
       benakiEnforced++;
+    }
+  }
+
+  // Strip any non-affiliate external URLs globally so 100% of attractions route strictly to commission-paying partners
+  const isAllowedAffiliateUrl = (raw) => {
+    const s = String(raw || '').trim();
+    if (!s || s.startsWith('/')) return true;
+    try {
+      const host = new URL(s).hostname;
+      return /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|cliomusetours\.com|pariscityvision\.com|goldentours\.com|todaytix\.com|visitbritainshop\.com|bigbustours\.com|gocity\.com|citypass\.com|hellotickets\.com|turbopass\.com|voxcity\.com|keytours\.gr|istanbultouristpass\.com|istanbulwelcomecard\.com|weekendinitaly\.com|italyxp\.com|amigostours\.com|barcelonaturisme\.com|toursandtickets\.com|viennapass\.com|praguevisitorpass\.eu|lisboacard\.org|berlinwelcomecard\.de|budapestinfo\.hu|krakowdirect\.com|dubrovnikpass\.com|copenhagencard\.com|rakuten\.com|pelago\.com|experienceoz\.com\.au|memphistours\.com|paineirascorcovado\.com\.br|stubhub\.com|francebillet\.com)$/i.test(host);
+    } catch {
+      return false;
+    }
+  };
+  if (entry.directProductUrl && !isAllowedAffiliateUrl(entry.directProductUrl)) {
+    entry.directProductUrl = '';
+    urlsHealed++;
+  }
+  if (entry.partnerUrl && !isAllowedAffiliateUrl(entry.partnerUrl)) {
+    entry.partnerUrl = '';
+    urlsHealed++;
+  }
+  if (Array.isArray(entry.options)) {
+    for (const opt of entry.options) {
+      if (opt && opt.directProductUrl && !isAllowedAffiliateUrl(opt.directProductUrl)) {
+        opt.directProductUrl = '';
+        urlsHealed++;
+      }
+    }
+  }
+  if (Array.isArray(entry.offers)) {
+    for (const offer of entry.offers) {
+      if (offer && offer.directProductUrl && !isAllowedAffiliateUrl(offer.directProductUrl)) {
+        delete offer.directProductUrl;
+        urlsHealed++;
+      }
+      if (offer && offer.url && !isAllowedAffiliateUrl(offer.url)) {
+        offer.url = buildCanonicalPartnerUrl(offer.partnerId, entry.searchQuery) || '';
+        urlsHealed++;
+      }
     }
   }
 
@@ -462,12 +500,34 @@ for (const city of allCityIds) {
     if (data.excludeGyg && (data.offers || []).some((o) => normalizePartner(o.partnerId) === 'getyourguide')) {
       issues.push('excludeGyg violation');
     }
-    if (id === 'athens-benaki-museum') {
-      if ((data.offers || []).some((o) => normalizePartner(o.partnerId) === 'viator')) {
-        issues.push('Benaki must not route to Viator');
+    const AFFILIATE_HOST_RE = /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|cliomusetours\.com|pariscityvision\.com|goldentours\.com|todaytix\.com|visitbritainshop\.com|bigbustours\.com|gocity\.com|citypass\.com|hellotickets\.com|turbopass\.com|voxcity\.com|keytours\.gr|istanbultouristpass\.com|istanbulwelcomecard\.com|weekendinitaly\.com|italyxp\.com|amigostours\.com|barcelonaturisme\.com|toursandtickets\.com|viennapass\.com|praguevisitorpass\.eu|lisboacard\.org|berlinwelcomecard\.de|budapestinfo\.hu|krakowdirect\.com|dubrovnikpass\.com|copenhagencard\.com|rakuten\.com|pelago\.com|experienceoz\.com\.au|memphistours\.com|paineirascorcovado\.com\.br|stubhub\.com|francebillet\.com)$/i;
+    const isAffUrl = (u) => {
+      const s = String(u || '').trim();
+      if (!s || s.startsWith('/')) return true;
+      try { return AFFILIATE_HOST_RE.test(new URL(s).hostname); } catch { return false; }
+    };
+    if (!isAffUrl(data.directProductUrl) || !isAffUrl(data.partnerUrl)) {
+      issues.push('non-affiliate external directProductUrl/partnerUrl');
+    }
+    for (const opt of data.options || []) {
+      if (!isAffUrl(opt?.directProductUrl)) issues.push('non-affiliate option directProductUrl');
+    }
+    for (const off of data.offers || []) {
+      if (!isAffUrl(off?.url) || !isAffUrl(off?.directProductUrl)) {
+        issues.push(`non-affiliate offer URL (${off?.partnerId})`);
       }
-      if (data.directProductUrl !== 'https://benaki.org') {
-        issues.push('Benaki missing benaki.org directProductUrl');
+    }
+    if (id === 'athens-benaki-museum') {
+      const viatorOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'viator');
+      const klookOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'klook');
+      if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
+        issues.push('Benaki missing tracked Viator offer (pid=P00337266)');
+      }
+      if (!klookOffer || !String(klookOffer.url || '').includes('aid=148136')) {
+        issues.push('Benaki missing tracked Klook offer (aid=148136)');
+      }
+      if (/benaki\.org/i.test(JSON.stringify(data))) {
+        issues.push('Benaki still references non-affiliate benaki.org');
       }
     }
     const allowed = Array.isArray(data.allowedPartners)

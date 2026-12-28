@@ -728,25 +728,72 @@ for (const [id, data] of entries) {
     );
   }
 
-  if (id === 'athens-benaki-museum') {
-    if (offers.some((o) => normalizePartner(o.partnerId || o.partner) === 'viator')) {
+  const AFFILIATE_HOST_RE = /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|cliomusetours\.com|pariscityvision\.com|goldentours\.com|todaytix\.com|visitbritainshop\.com|bigbustours\.com|gocity\.com|citypass\.com|hellotickets\.com|turbopass\.com|voxcity\.com|keytours\.gr|istanbultouristpass\.com|istanbulwelcomecard\.com|weekendinitaly\.com|italyxp\.com|amigostours\.com|barcelonaturisme\.com|toursandtickets\.com|viennapass\.com|praguevisitorpass\.eu|lisboacard\.org|berlinwelcomecard\.de|budapestinfo\.hu|krakowdirect\.com|dubrovnikpass\.com|copenhagencard\.com|rakuten\.com|pelago\.com|experienceoz\.com\.au|memphistours\.com|paineirascorcovado\.com\.br|stubhub\.com|francebillet\.com)$/i;
+  const checkAffiliateOnly = (label, rawUrl) => {
+    const s = String(rawUrl || '').trim();
+    if (!s || s.startsWith('/')) return;
+    let host = '';
+    try {
+      host = new URL(s).hostname;
+    } catch {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Invalid ${label} URL: '${s}'`);
+      return;
+    }
+    if (!AFFILIATE_HOST_RE.test(host)) {
       addFinding(
         'ERROR',
         'PARTNER_MISMATCH',
         city,
         id,
         'all',
-        `Benaki Museum must not route to Viator search (use Tiqets / official benaki.org box office)`
+        `Non-affiliate external URL forbidden in ${label}: '${s}'`
       );
     }
-    if (data.directProductUrl !== 'https://benaki.org') {
+  };
+  checkAffiliateOnly('directProductUrl', data.directProductUrl);
+  checkAffiliateOnly('partnerUrl', data.partnerUrl);
+  for (const [p, u] of Object.entries(data.partnerLinks || {})) {
+    checkAffiliateOnly(`partnerLinks.${p}`, u);
+  }
+  for (const opt of data.options || []) {
+    checkAffiliateOnly(`options.${opt?.id}.directProductUrl`, opt?.directProductUrl);
+  }
+  for (const off of offers) {
+    checkAffiliateOnly(`offers.${off?.partnerId}.url`, off?.url);
+    checkAffiliateOnly(`offers.${off?.partnerId}.directProductUrl`, off?.directProductUrl);
+  }
+
+  if (id === 'athens-benaki-museum') {
+    const viatorOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'viator');
+    const klookOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'klook');
+    if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
       addFinding(
         'ERROR',
         'PARTNER_MISMATCH',
         city,
         id,
         'all',
-        `Benaki Museum missing directProductUrl='https://benaki.org'`
+        `Benaki Museum must route through tracked Viator affiliate link (pid=P00337266)`
+      );
+    }
+    if (!klookOffer || !String(klookOffer.url || '').includes('aid=148136')) {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum missing secondary tracked Klook affiliate link (aid=148136)`
+      );
+    }
+    if (/benaki\.org/i.test(JSON.stringify(data))) {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum must NOT reference non-affiliate benaki.org`
       );
     }
   }

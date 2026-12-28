@@ -526,11 +526,10 @@
       ],
       "offers": [
         {
-          "partnerId": "tiqets",
+          "partnerId": "viator",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.tiqets.com/en/search/?q=Benaki%20Museum%20Athens",
-          "directProductUrl": "https://benaki.org",
+          "url": "https://www.viator.com/searchResults/all?text=Benaki%20Museum%20Athens&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -541,19 +540,18 @@
           "priceEur": 12,
           "originalPriceEur": 15,
           "url": "https://www.klook.com/search/result/?query=Benaki%20Museum%20Athens&aid=148136",
-          "directProductUrl": "https://benaki.org",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
           "availability": "Available"
         }
       ],
-      "directProductUrl": "https://benaki.org",
+      "directProductUrl": "",
       "image": "/src/assets/images/ticket_athens_benaki_museum_1797941936881.webp",
       "blockedSince": "2026-12-23T02:51:38.385Z",
       "excludeGyg": true,
       "allowedPartners": [
-        "tiqets",
+        "viator",
         "klook"
       ],
       "searchQuery": "Benaki Museum Athens",
@@ -13979,7 +13977,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift",
+          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift%20Milan",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -14019,7 +14017,7 @@
       ],
       "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/",
       "blockedSince": "2026-12-23T02:50:11.708Z",
-      "searchQuery": "Duomo Milano Lift"
+      "searchQuery": "Duomo Milano Lift Milan"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",

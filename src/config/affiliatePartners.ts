@@ -871,7 +871,7 @@ function isBarePartnerHomepageUrl(rawUrl: string): boolean {
     if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
       return true;
     }
-    // External non-partner URLs (e.g. https://benaki.org) are valid direct URLs.
+    // External non-partner URLs are kept untouched if explicitly passed by caller.
     if (!isRegisteredAffiliateHost(parsed.hostname)) {
       return false;
     }
@@ -1448,7 +1448,7 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
 
     let trackedUrl: string | null;
     if (validation.isValid && validation.isExternalNonPartner) {
-      // Never wrap external official venue URLs (e.g. https://benaki.org) in partner params or /s? search.
+      // Never wrap non-partner URLs in partner params or /s? search.
       trackedUrl = validation.normalizedUrl;
     } else if (validation.isValid) {
       const destinationPartner =
