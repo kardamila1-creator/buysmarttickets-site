@@ -717,6 +717,38 @@ for (const [id, data] of entries) {
       'all',
       `searchQuery contains non-English/non-ASCII characters: '${data.searchQuery}'`
     );
+  } else if (String(data.searchQuery).trim().split(/\s+/).length > 4) {
+    addFinding(
+      'ERROR',
+      'PARTNER_MISMATCH',
+      city,
+      id,
+      'all',
+      `searchQuery exceeds 4-word short query rule: '${data.searchQuery}'`
+    );
+  }
+
+  if (id === 'athens-benaki-museum') {
+    if (offers.some((o) => normalizePartner(o.partnerId || o.partner) === 'viator')) {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum must not route to Viator search (use Tiqets / official benaki.org box office)`
+      );
+    }
+    if (data.directProductUrl !== 'https://benaki.org') {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum missing directProductUrl='https://benaki.org'`
+      );
+    }
   }
 
   // Partner URL checks (non-ASCII localized leaks + Hop-On Hop-Off mismatch)

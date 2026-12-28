@@ -1468,6 +1468,8 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     attraction={attraction}
                     locale={locale}
                     href={attractionHref}
+                    fallbackImage={city.image}
+                    cityName={city.name}
                     onClick={(e) => {
                       e.preventDefault();
                       openAttractionModal(attraction.id);

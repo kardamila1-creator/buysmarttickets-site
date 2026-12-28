@@ -651,3 +651,145 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     paymentMethods: ['card'],
   },
 };
+
+const SHORT_QUERY_FILLER_PATTERNS: readonly RegExp[] = [
+  /\([^)]*\)/g,
+  /\bfrom\s+(?:the\s+)?[a-z]+(?:\s+[a-z]+)?\b/gi,
+  /\bof\s+greek\s+culture\b/gi,
+  /\bskip[- ]the[- ]line\b/gi,
+  /\bfast[- ]track\b/gi,
+  /\btimed\s+(?:entry|entrance|admission|access|tickets?)\b/gi,
+  /\breserved\s+(?:entry|entrance|admission|access|tickets?)\b/gi,
+  /\bgeneral\s+(?:entry|entrance|admission|access)\b/gi,
+  /\bpriority\s+(?:entry|entrance|admission|access|tickets?)\b/gi,
+  /\bhosted\s+(?:entry|entrance|access|tours?)\b/gi,
+  /\b(?:entrance|entry|admission|combo|all[- ]inclusive|classic|roundtrip|round[- ]trip|1[- ]day|2[- ]day|3[- ]day|24h|48h|72h|72[- ]hour|24[- ]hour|48[- ]hour)\s+(?:tickets?|pass(?:es)?|card)\b/gi,
+  /\b(?:entrance|entry|admission|tickets?|pass(?:es)?)\b/gi,
+  /\b(?:guided|self[- ]guided|small[- ]group|private|walking|immersive|panoramic|live|sunset|evening|night|morning|express)\s+(?:tours?|walks?|visits?|experiences?|guides?|cruises?)\b/gi,
+  /\b(?:audio\s+guides?|audio|day\s+trips?|full[- ]day\s+trips?|full[- ]day|half[- ]day|highlights?|guided|tour|tours|walk|vr|4d)\b/gi,
+  /\b(?:level\s+\d+(?:\s*(?:&|and|\+|\/|-)?\s*\d+)*|\d+(?:st|nd|rd|th)\s+floor|at\s+the\s+top|summit\s+elevator|elevator|observatory\s+deck|observation\s+deck|sky\s+deck)\b/gi,
+  /\b(?:standard|flexible|official|mobile|digital|qr|instant|direct|exclusive|unlimited|unlimited\s+access)\b/gi,
+];
+
+const SHORT_QUERY_CONNECTORS = new Set([
+  'and',
+  '&',
+  'with',
+  'plus',
+  'by',
+  'the',
+  'of',
+  'for',
+  'to',
+  'in',
+  'at',
+  'on',
+  'from',
+  'de',
+  'del',
+  'la',
+  'le',
+  'les',
+  'des',
+  'du',
+  'van',
+  'der',
+  'di',
+  'da',
+  'e',
+  'y',
+  'a',
+  'an',
+]);
+
+function escapeRegex(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function normalizeQueryAscii(value: string): string {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`]/g, ' ')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/[-–—:,;|/+()]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Permanent short-query sanitizer for ALL affiliate partner URLs.
+ * Strips SEO filler words and returns strictly 2–4 clean ASCII words:
+ * `<Short Core Landmark Name> <English City>` (never duplicating city name).
+ */
+export function sanitizeShortAffiliateQuery(
+  rawTitle: string,
+  rawCity = ''
+): string {
+  const city = normalizeQueryAscii(rawCity);
+  let cleaned = normalizeQueryAscii(rawTitle);
+
+  for (const pattern of SHORT_QUERY_FILLER_PATTERNS) {
+    cleaned = cleaned.replace(pattern, ' ');
+  }
+
+  const seenTokens = new Set<string>();
+  cleaned = cleaned
+    .split(/\s+/)
+    .filter((tok) => {
+      if (!tok) return false;
+      const lower = tok.toLowerCase();
+      if (SHORT_QUERY_CONNECTORS.has(lower)) return false;
+      if (seenTokens.has(lower)) return false;
+      seenTokens.add(lower);
+      return true;
+    })
+    .join(' ')
+    .trim();
+
+  if (!cleaned) return city;
+  if (!city) {
+    return cleaned.split(/\s+/).slice(0, 4).join(' ');
+  }
+
+  const cityWordCount = city.split(/\s+/).filter(Boolean).length;
+  const maxWords = 4;
+  const cityRegex = new RegExp(`\\b${escapeRegex(city)}\\b`, 'gi');
+  const cityMatches = cityRegex.test(cleaned);
+  const startsWithCity = new RegExp(`^${escapeRegex(city)}\\b`, 'i').test(cleaned);
+
+  // If attraction name naturally starts with the city (e.g. "Dubai Frame", "Paris Catacombs")
+  // keep the city at the front without appending it a second time.
+  if (startsWithCity) {
+    const words = cleaned.replace(/\s+/g, ' ').trim().split(/\s+/);
+    const deduped: string[] = [];
+    for (const w of words) {
+      if (deduped.length > 0 && deduped[deduped.length - 1].toLowerCase() === w.toLowerCase()) {
+        continue;
+      }
+      deduped.push(w);
+    }
+    if (deduped.length > cityWordCount) {
+      return deduped.slice(0, maxWords).join(' ');
+    }
+  }
+
+  const withoutCity = cleaned
+    .replace(new RegExp(`\\b${escapeRegex(city)}\\b`, 'gi'), ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!withoutCity) {
+    return city;
+  }
+
+  const maxCoreWords = Math.max(1, maxWords - cityWordCount);
+  const coreWords = withoutCity.split(/\s+/).filter(Boolean);
+  const core = coreWords.slice(0, maxCoreWords).join(' ');
+
+  if (cityMatches && core.toLowerCase().includes(city.toLowerCase())) {
+    return core;
+  }
+  return `${core} ${city}`.replace(/\s+/g, ' ').trim();
+}
+

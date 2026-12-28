@@ -1301,12 +1301,23 @@ export const AttractionCardBanner: React.FC<{
   locale: LocaleCode;
   href: string;
   onClick: (e: React.MouseEvent<HTMLAnchorElement>) => void;
-}> = ({ attraction, locale, href, onClick }) => {
+  fallbackImage?: string;
+  cityName?: string;
+}> = ({ attraction, locale, href, onClick, fallbackImage, cityName }) => {
   const label = getCategoryAccentLabel(locale, attraction.category);
   const CategoryIcon = getCategoryIcon(attraction.category);
   const barTheme = getCategoryBarTheme(attraction.category);
+  const [failedSrc, setFailedSrc] = React.useState<string | null>(null);
 
-  if (attraction.image) {
+  const primarySrc = attraction.image?.trim() || '';
+  const safeFallback = fallbackImage?.trim() || '';
+  const resolvedSrc =
+    primarySrc && primarySrc !== failedSrc ? primarySrc : safeFallback;
+  const resolvedAlt =
+    attraction.imageAlt ||
+    (cityName ? `${attraction.title} – ${cityName}` : attraction.title);
+
+  if (resolvedSrc) {
     return (
       <a
         href={href}
@@ -1314,11 +1325,16 @@ export const AttractionCardBanner: React.FC<{
         className="relative block aspect-[21/9] w-full overflow-hidden bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0066FF]"
       >
         <img
-          src={attraction.image}
-          alt={attraction.imageAlt || attraction.title}
+          src={resolvedSrc}
+          alt={resolvedAlt}
           loading="lazy"
           decoding="async"
           referrerPolicy="no-referrer"
+          onError={() => {
+            if (primarySrc && resolvedSrc === primarySrc && safeFallback) {
+              setFailedSrc(primarySrc);
+            }
+          }}
           className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
         />
         <div

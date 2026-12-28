@@ -10,6 +10,8 @@
  * for compatibility with `src/utils/routing.ts`.
  * ============================================================================
  */
+import { sanitizeShortAffiliateQuery } from '../data/affiliates';
+
 export const VIATOR_PARTNER_ID = 'P00337266';
 export const VIATOR_MCID = '42383';
 export const VIATOR_MEDIUM = 'link';
@@ -49,23 +51,7 @@ export function buildCanonicalEnglishSearchQuery(
   canonicalTitle: string,
   canonicalCity = ''
 ): string {
-  const cleanTitle = canonicalTitle
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\x20-\x7E]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  const cleanCity = canonicalCity
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^\x20-\x7E]/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  if (!cleanTitle) return cleanCity;
-  if (cleanCity && !cleanTitle.toLowerCase().includes(cleanCity.toLowerCase())) {
-    return `${cleanTitle} ${cleanCity}`;
-  }
-  return cleanTitle;
+  return sanitizeShortAffiliateQuery(canonicalTitle, canonicalCity);
 }
 
 /**

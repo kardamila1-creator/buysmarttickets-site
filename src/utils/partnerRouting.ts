@@ -9,6 +9,7 @@ import {
   resolveFeverImpactUrl,
   validateAndNormalizeDirectProductUrl,
 } from '../config/affiliatePartners';
+import { sanitizeShortAffiliateQuery } from '../data/affiliates';
 
 export type { DirectProductUrlValidationResult };
 export { validateAndNormalizeDirectProductUrl as validatePartnerDirectUrl };
@@ -428,49 +429,22 @@ function toAsciiEnglishQuery(value: string): string {
 export function buildExactTicketQuery(
   canonicalEnglishTitle: string,
   cityName?: string,
-  optionTierLabel?: string
+  _optionTierLabel?: string
 ): string {
-  const title = toAsciiEnglishQuery(canonicalEnglishTitle);
-  const city = toAsciiEnglishQuery(cityName || '');
-  const tier = toAsciiEnglishQuery(optionTierLabel || '');
-
-  const parts: string[] = [];
-  if (title) {
-    parts.push(title);
-  }
-
-  if (
-    tier &&
-    !GENERIC_INTERNAL_TIER_LABELS.has(tier.toLowerCase()) &&
-    !/^(standard|flexible|timed|open)\b/i.test(tier)
-  ) {
-    const lowerTitle = title.toLowerCase();
-    const lowerTier = tier.toLowerCase();
-    if (!lowerTitle.includes(lowerTier) && lowerTier.length <= 28) {
-      parts.push(tier);
-    }
-  }
-
-  if (city) {
-    const combinedLower = parts.join(' ').toLowerCase();
-    if (!combinedLower.includes(city.toLowerCase())) {
-      parts.push(city);
-    }
-  }
-
-  return parts.join(' ').replace(/\s+/g, ' ').trim();
+  void GENERIC_INTERNAL_TIER_LABELS;
+  void toAsciiEnglishQuery;
+  void _optionTierLabel;
+  return sanitizeShortAffiliateQuery(canonicalEnglishTitle, cityName || '');
 }
 
 function buildCanonicalAttractionCityQuery(
   canonicalEnglishTitle: string,
   canonicalEnglishCity?: string
 ): string {
-  const title = toAsciiEnglishQuery(canonicalEnglishTitle);
-  const city = toAsciiEnglishQuery(canonicalEnglishCity || '');
-  if (!title) return city;
-  if (!city) return title;
-  if (title.toLowerCase().includes(city.toLowerCase())) return title;
-  return `${title} ${city}`.replace(/\s+/g, ' ').trim();
+  return sanitizeShortAffiliateQuery(
+    canonicalEnglishTitle,
+    canonicalEnglishCity || ''
+  );
 }
 
 function resolveCanonicalCity(params: PartnerCheckoutParams): string {

@@ -70,13 +70,188 @@ function normalizePartner(pid) {
   return s;
 }
 
+const CITY_DISPLAY_NAMES = {
+  athens: 'Athens',
+  istanbul: 'Istanbul',
+  london: 'London',
+  paris: 'Paris',
+  rome: 'Rome',
+  barcelona: 'Barcelona',
+  amsterdam: 'Amsterdam',
+  venice: 'Venice',
+  florence: 'Florence',
+  madrid: 'Madrid',
+  lisbon: 'Lisbon',
+  prague: 'Prague',
+  vienna: 'Vienna',
+  berlin: 'Berlin',
+  munich: 'Munich',
+  budapest: 'Budapest',
+  milan: 'Milan',
+  naples: 'Naples',
+  seville: 'Seville',
+  dublin: 'Dublin',
+  edinburgh: 'Edinburgh',
+  copenhagen: 'Copenhagen',
+  krakow: 'Krakow',
+  dubrovnik: 'Dubrovnik',
+  santorini: 'Santorini',
+  'new-york': 'New York',
+  tokyo: 'Tokyo',
+  dubai: 'Dubai',
+  singapore: 'Singapore',
+  bangkok: 'Bangkok',
+  cairo: 'Cairo',
+  sydney: 'Sydney',
+  'rio-de-janeiro': 'Rio de Janeiro',
+  marrakech: 'Marrakech',
+  kyoto: 'Kyoto',
+  'los-angeles': 'Los Angeles',
+  toronto: 'Toronto',
+};
+
+const SHORT_QUERY_OVERRIDES = {
+  'athens-benaki-museum': 'Benaki Museum Athens',
+  'athens-acropolis-parthenon': 'Acropolis Athens',
+  'athens-cycladic-art-museum': 'Cycladic Museum Athens',
+  'athens-national-archaeological-museum': 'Archaeological Museum Athens',
+  'athens-epidaurus-mycenae-nafplio': 'Mycenae Epidaurus Athens',
+  'athens-meteora-monasteries-day-trip': 'Meteora Athens',
+  'athens-hop-on-hop-off': 'Athens Hop On Bus',
+  'paris-louvre-priority': 'Louvre Museum Paris',
+  'paris-eiffel-tower-summit': 'Eiffel Tower Paris',
+  'paris-paris-catacombs': 'Paris Catacombs',
+  'paris-disneyland-paris': 'Disneyland Paris',
+  'rome-domus-aurea': 'Domus Aurea Rome',
+  'rome-baths-of-caracalla': 'Baths Caracalla Rome',
+  'rome-colosseum-arena': 'Colosseum Rome',
+  'rome-omnia-rome-pass': 'Omnia Pass Rome',
+  'rome-hop-on-bus': 'Rome Hop On Bus',
+  'london-churchill-war-rooms': 'Churchill War Rooms London',
+  'london-british-museum-highlights': 'British Museum London',
+  'london-tower-of-london': 'Tower of London',
+  'barcelona-sagrada-familia': 'Sagrada Familia Barcelona',
+  'barcelona-park-guell': 'Park Guell Barcelona',
+  'barcelona-picasso-museum': 'Picasso Museum Barcelona',
+  'dubai-burj-khalifa-124': 'Burj Khalifa Dubai',
+  'dubai-dubai-frame': 'Dubai Frame',
+  'dubai-miracle-garden': 'Dubai Miracle Garden',
+  'dubai-global-village': 'Global Village Dubai',
+  'dubai-museum-of-the-future': 'Museum of Future Dubai',
+  'amsterdam-royal-palace-amsterdam': 'Royal Palace Amsterdam',
+  'madrid-liria-palace': 'Palacio Liria Madrid',
+  'munich-bmw-museum': 'BMW Museum Munich',
+  'rio-de-janeiro-rio-highlights-pass': 'Rio City Pass',
+  'rio-de-janeiro-rio-botanical-garden': 'Botanical Garden Rio',
+  'tokyo-teamlab-planets': 'teamLab Planets Tokyo',
+  'tokyo-shibuya-sky': 'Shibuya Sky Tokyo',
+  'tokyo-teamlab-borderless': 'teamLab Borderless Tokyo',
+  'new-york-statue-liberty-ellis': 'Statue Liberty New York',
+};
+
+const SHORT_QUERY_FILLER_PATTERNS = [
+  /\([^)]*\)/g,
+  /\bfrom\s+(?:the\s+)?[a-z]+(?:\s+[a-z]+)?\b/gi,
+  /\bof\s+greek\s+culture\b/gi,
+  /\bskip[- ]the[- ]line\b/gi,
+  /\bfast[- ]track\b/gi,
+  /\btimed\s+(?:entry|entrance|admission|access|tickets?)\b/gi,
+  /\breserved\s+(?:entry|entrance|admission|access|tickets?)\b/gi,
+  /\bgeneral\s+(?:entry|entrance|admission|access)\b/gi,
+  /\bpriority\s+(?:entry|entrance|admission|access|tickets?)\b/gi,
+  /\bhosted\s+(?:entry|entrance|access|tours?)\b/gi,
+  /\b(?:entrance|entry|admission|combo|all[- ]inclusive|classic|roundtrip|round[- ]trip|1[- ]day|2[- ]day|3[- ]day|24h|48h|72h|72[- ]hour|24[- ]hour|48[- ]hour)\s+(?:tickets?|pass(?:es)?|card)\b/gi,
+  /\b(?:entrance|entry|admission|tickets?|pass(?:es)?)\b/gi,
+  /\b(?:guided|self[- ]guided|small[- ]group|private|walking|immersive|panoramic|live|sunset|evening|night|morning|express)\s+(?:tours?|walks?|visits?|experiences?|guides?|cruises?)\b/gi,
+  /\b(?:audio\s+guides?|audio|day\s+trips?|full[- ]day\s+trips?|full[- ]day|half[- ]day|highlights?|guided|tour|tours|walk|vr|4d)\b/gi,
+  /\b(?:level\s+\d+(?:\s*(?:&|and|\+|\/|-)?\s*\d+)*|\d+(?:st|nd|rd|th)\s+floor|at\s+the\s+top|summit\s+elevator|elevator|observatory\s+deck|observation\s+deck|sky\s+deck)\b/gi,
+  /\b(?:standard|flexible|official|mobile|digital|qr|instant|direct|exclusive|unlimited|unlimited\s+access)\b/gi,
+];
+
+const SHORT_QUERY_CONNECTORS = new Set([
+  'and', '&', 'with', 'plus', 'by', 'the', 'of', 'for', 'to', 'in', 'at', 'on', 'from',
+  'de', 'del', 'la', 'le', 'les', 'des', 'du', 'van', 'der', 'di', 'da', 'e', 'y', 'a', 'an',
+]);
+
+function escapeRegex(value) {
+  return String(value).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
 function toAsciiEnglish(value) {
   return String(value || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
+    .replace(/['’`]/g, ' ')
     .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/[-–—:,;|/+()]+/g, ' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+function sanitizeShortAffiliateQuery(rawTitle, rawCity = '', id = '') {
+  if (id && SHORT_QUERY_OVERRIDES[id]) {
+    return SHORT_QUERY_OVERRIDES[id];
+  }
+  const city = toAsciiEnglish(rawCity);
+  let cleaned = toAsciiEnglish(rawTitle);
+  for (const pattern of SHORT_QUERY_FILLER_PATTERNS) {
+    cleaned = cleaned.replace(pattern, ' ');
+  }
+  const seenTokens = new Set();
+  cleaned = cleaned
+    .split(/\s+/)
+    .filter((tok) => {
+      if (!tok) return false;
+      const lower = tok.toLowerCase();
+      if (SHORT_QUERY_CONNECTORS.has(lower)) return false;
+      if (seenTokens.has(lower)) return false;
+      seenTokens.add(lower);
+      return true;
+    })
+    .join(' ')
+    .trim();
+
+  if (!cleaned) return city;
+  if (!city) return cleaned.split(/\s+/).slice(0, 4).join(' ');
+
+  const cityWordCount = city.split(/\s+/).filter(Boolean).length;
+  const maxWords = 4;
+  const cityMatches = new RegExp(`\\b${escapeRegex(city)}\\b`, 'gi').test(cleaned);
+  const startsWithCity = new RegExp(`^${escapeRegex(city)}\\b`, 'i').test(cleaned);
+
+  if (startsWithCity) {
+    const words = cleaned.replace(/\s+/g, ' ').trim().split(/\s+/);
+    const deduped = [];
+    for (const w of words) {
+      if (deduped.length > 0 && deduped[deduped.length - 1].toLowerCase() === w.toLowerCase()) continue;
+      deduped.push(w);
+    }
+    if (deduped.length > cityWordCount) {
+      return deduped.slice(0, maxWords).join(' ');
+    }
+  }
+
+  const withoutCity = cleaned
+    .replace(new RegExp(`\\b${escapeRegex(city)}\\b`, 'gi'), ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+
+  if (!withoutCity) return city;
+  const maxCoreWords = Math.max(1, maxWords - cityWordCount);
+  const core = withoutCity.split(/\s+/).filter(Boolean).slice(0, maxCoreWords).join(' ');
+  if (cityMatches && core.toLowerCase().includes(city.toLowerCase())) return core;
+  return `${core} ${city}`.replace(/\s+/g, ' ').trim();
+}
+
+function isPartnerSearchUrl(urlStr) {
+  return (
+    /getyourguide\.com\/s(?:\/|\?)/i.test(urlStr) ||
+    /viator\.com\/searchResults/i.test(urlStr) ||
+    /klook\.com\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?search\/result/i.test(urlStr) ||
+    /tiqets\.com\/(?:[a-z]{2}\/)?search/i.test(urlStr) ||
+    /raynatours\.com\/search/i.test(urlStr) ||
+    /fever\.pxf\.io\/L0QrPY/i.test(urlStr)
+  );
 }
 
 function buildCanonicalPartnerUrl(partnerId, searchQuery) {
@@ -131,9 +306,12 @@ let excludedGygRemoved = 0;
 let urlsHealed = 0;
 let imagesUpgraded = 0;
 let sqNormalized = 0;
+let benakiEnforced = 0;
 
 for (const [id, entry] of Object.entries(tickets)) {
   if (!entry || typeof entry !== 'object') continue;
+  const cityId = entry.cityId || id.split('-')[0];
+  const cityName = CITY_DISPLAY_NAMES[cityId] || cityId.replace(/-/g, ' ');
 
   // Upgrade .jpg/.png -> .webp if sibling .webp exists
   if (typeof entry.image === 'string' && /\.(jpg|jpeg|png)$/i.test(entry.image)) {
@@ -145,12 +323,65 @@ for (const [id, entry] of Object.entries(tickets)) {
     }
   }
 
-  // Ensure ASCII-only searchQuery when present
-  if (typeof entry.searchQuery === 'string' && entry.searchQuery.trim()) {
-    const clean = toAsciiEnglish(entry.searchQuery);
-    if (clean !== entry.searchQuery) {
-      entry.searchQuery = clean;
-      sqNormalized++;
+  // Enforce short ASCII searchQuery (2-4 words: <Core Landmark> <English City>)
+  const seedSq =
+    (typeof entry.searchQuery === 'string' && entry.searchQuery.trim()) ||
+    String(entry.slug || id).replace(/-/g, ' ');
+  const shortSq = sanitizeShortAffiliateQuery(seedSq, cityName, id);
+  if (shortSq && shortSq !== entry.searchQuery) {
+    entry.searchQuery = shortSq;
+    sqNormalized++;
+  }
+
+  // Permanent Benaki Museum routing: NO GYG, NO Viator -> Tiqets search + official benaki.org box office (€12)
+  if (id === 'athens-benaki-museum') {
+    const prevSnapshot = JSON.stringify({
+      excludeGyg: entry.excludeGyg,
+      allowedPartners: entry.allowedPartners,
+      directProductUrl: entry.directProductUrl,
+      offers: entry.offers,
+      lowestPrice: entry.lowestPrice,
+    });
+    entry.excludeGyg = true;
+    entry.allowedPartners = ['tiqets', 'klook'];
+    entry.directProductUrl = 'https://benaki.org';
+    entry.lowestPrice = 12;
+    entry.originalPrice = 15;
+    entry.searchQuery = 'Benaki Museum Athens';
+    entry.offers = [
+      {
+        partnerId: 'tiqets',
+        priceEur: 12,
+        originalPriceEur: 15,
+        url: 'https://www.tiqets.com/en/search/?q=Benaki%20Museum%20Athens',
+        directProductUrl: 'https://benaki.org',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+      {
+        partnerId: 'klook',
+        priceEur: 12,
+        originalPriceEur: 15,
+        url: 'https://www.klook.com/search/result/?query=Benaki%20Museum%20Athens&aid=148136',
+        directProductUrl: 'https://benaki.org',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+    ];
+    if (
+      JSON.stringify({
+        excludeGyg: entry.excludeGyg,
+        allowedPartners: entry.allowedPartners,
+        directProductUrl: entry.directProductUrl,
+        offers: entry.offers,
+        lowestPrice: entry.lowestPrice,
+      }) !== prevSnapshot
+    ) {
+      benakiEnforced++;
     }
   }
 
@@ -163,16 +394,19 @@ for (const [id, entry] of Object.entries(tickets)) {
     excludedGygRemoved += before - entry.offers.length;
   }
 
-  // Fill empty affiliate URLs for core active/known partners when canonical searchQuery exists
+  // Rebuild empty, non-ASCII, or stale search URLs so ALL partner URLs use the locked short ASCII searchQuery
   if (Array.isArray(entry.offers) && entry.searchQuery) {
     for (const offer of entry.offers) {
       const currentUrl = String(offer.url || '').trim();
-      if (!currentUrl || /[^\x00-\x7F]/.test(currentUrl)) {
-        const built = buildCanonicalPartnerUrl(offer.partnerId, entry.searchQuery);
-        if (built) {
-          offer.url = built;
-          urlsHealed++;
-        }
+      const expected = buildCanonicalPartnerUrl(offer.partnerId, entry.searchQuery);
+      if (
+        expected &&
+        (!currentUrl ||
+          /[^\x00-\x7F]/.test(currentUrl) ||
+          (isPartnerSearchUrl(currentUrl) && currentUrl !== expected))
+      ) {
+        offer.url = expected;
+        urlsHealed++;
       }
     }
   }
@@ -197,7 +431,7 @@ if (nextJson !== rawJson) {
   fs.writeFileSync(TICKETS_PATH, nextJson, 'utf8');
 }
 
-// 3. Verify ALL cities & ALL attractions (plus strict 16-card check on core 6 and every city)
+// 3. Verify ALL cities & ALL attractions (strict 16-card + short query check across all 36 cities)
 const allCityIds = Array.from(
   new Set(Object.entries(tickets).map(([id, data]) => data.cityId || id.split('-')[0]))
 ).sort();
@@ -222,8 +456,19 @@ for (const city of allCityIds) {
     const issues = [];
     if (!data.searchQuery || !data.searchQuery.trim()) issues.push('missing searchQuery');
     if (data.searchQuery && /[^\x00-\x7F]/.test(data.searchQuery)) issues.push('non-ASCII searchQuery');
+    if (data.searchQuery && data.searchQuery.trim().split(/\s+/).length > 4) {
+      issues.push(`searchQuery too long (${data.searchQuery})`);
+    }
     if (data.excludeGyg && (data.offers || []).some((o) => normalizePartner(o.partnerId) === 'getyourguide')) {
       issues.push('excludeGyg violation');
+    }
+    if (id === 'athens-benaki-museum') {
+      if ((data.offers || []).some((o) => normalizePartner(o.partnerId) === 'viator')) {
+        issues.push('Benaki must not route to Viator');
+      }
+      if (data.directProductUrl !== 'https://benaki.org') {
+        issues.push('Benaki missing benaki.org directProductUrl');
+      }
     }
     const allowed = Array.isArray(data.allowedPartners)
       ? data.allowedPartners.map(normalizePartner)
@@ -255,7 +500,7 @@ for (const city of allCityIds) {
 }
 
 console.log(
-  `[auto-heal] Healed: textFiles=${healedTextFiles}, prices=${priceSynced}, excludeGygRemoved=${excludedGygRemoved}, urls=${urlsHealed}, images=${imagesUpgraded}, sqNormalized=${sqNormalized}`
+  `[auto-heal] Healed: textFiles=${healedTextFiles}, prices=${priceSynced}, excludeGygRemoved=${excludedGygRemoved}, urls=${urlsHealed}, images=${imagesUpgraded}, sqNormalized=${sqNormalized}, benakiEnforced=${benakiEnforced}`
 );
 console.log(
   `[auto-heal] Core 6 Cities (${CORE_CITIES.join(', ')}): ${corePassed}/${coreTotal} PASS`
