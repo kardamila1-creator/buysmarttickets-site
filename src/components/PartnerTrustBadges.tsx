@@ -250,6 +250,7 @@ interface OfficialPartnerHeroPillProps {
   activePartnerId?: string;
   activePartnerName?: string;
   excludeGyg?: boolean;
+  excludeViator?: boolean;
   allowedPartners?: string[];
 }
 
@@ -265,6 +266,7 @@ export const OfficialPartnerHeroPill: React.FC<OfficialPartnerHeroPillProps> = (
   activePartnerId,
   activePartnerName,
   excludeGyg = false,
+  excludeViator = false,
   allowedPartners,
 }) => {
   const allowedSet =
@@ -275,6 +277,7 @@ export const OfficialPartnerHeroPill: React.FC<OfficialPartnerHeroPillProps> = (
   const canShow = (id: string) => {
     const norm = normalizeAllowedPartner(id);
     if (excludeGyg && norm === 'getyourguide') return false;
+    if (excludeViator && norm === 'viator') return false;
     if (allowedSet && !allowedSet.has(norm)) return false;
     return true;
   };

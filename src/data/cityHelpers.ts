@@ -29,6 +29,7 @@ export interface TicketJsonEntry {
   verifiedOn?: string;
   hiddenPartners?: string[];
   excludeGyg?: boolean;
+  excludeViator?: boolean;
   allowedPartners?: string[];
   searchQuery?: string;
   blockedSince?: string;
@@ -121,6 +122,7 @@ export interface AttractionSeed {
   openingHours?: FlexibleOpeningHours;
   closedWeekdays?: number[];
   excludeGyg?: boolean;
+  excludeViator?: boolean;
   allowedPartners?: string[];
   searchQuery?: string;
   closedNotice?: string;
@@ -570,6 +572,9 @@ export function createCityAttractions(
         : {}),
       ...(ticketEntry?.excludeGyg ?? item.excludeGyg
         ? { excludeGyg: true }
+        : {}),
+      ...(ticketEntry?.excludeViator ?? item.excludeViator
+        ? { excludeViator: true }
         : {}),
       ...(Array.isArray(ticketEntry?.allowedPartners ?? item.allowedPartners) &&
       (ticketEntry?.allowedPartners ?? item.allowedPartners)!.length > 0

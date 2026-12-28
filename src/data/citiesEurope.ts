@@ -82,8 +82,9 @@ export const EUROPE_CITIES: CityData[] = [
         duration: '2 hours',
         closedWeekdays: [2],
         excludeGyg: true,
-        allowedPartners: ['viator', 'klook'],
-        searchQuery: 'Benaki Museum of Greek Culture Entrance Ticket Athens',
+        excludeViator: true,
+        allowedPartners: ['klook'],
+        searchQuery: 'Benaki Museum Athens',
         closedNotice: 'Closed on Tuesdays',
       },
       {

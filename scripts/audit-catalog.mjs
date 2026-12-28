@@ -630,7 +630,7 @@ for (const [id, data] of entries) {
     addFinding('ERROR', 'IMAGE_ALT', city, id, 'en', `Missing imageAlt and no fallback in CityDetailView.tsx`);
   }
 
-  // excludeGyg compliance
+  // excludeGyg & excludeViator compliance
   if (data.excludeGyg) {
     for (const offer of offers) {
       const pid = normalizePartner(offer.partnerId || offer.partner);
@@ -642,6 +642,21 @@ for (const [id, data] of entries) {
           id,
           'all',
           `excludeGyg=true violation: getyourguide offer still present`
+        );
+      }
+    }
+  }
+  if (data.excludeViator) {
+    for (const offer of offers) {
+      const pid = normalizePartner(offer.partnerId || offer.partner);
+      if (pid === 'viator') {
+        addFinding(
+          'ERROR',
+          'PARTNER_MISMATCH',
+          city,
+          id,
+          'all',
+          `excludeViator=true violation: viator offer still present`
         );
       }
     }
@@ -668,6 +683,7 @@ for (const [id, data] of entries) {
   const activeOffers = offers.filter((o) => {
     const pid = normalizePartner(o.partnerId || o.partner);
     if (data.excludeGyg && pid === 'getyourguide') return false;
+    if (data.excludeViator && pid === 'viator') return false;
     if (allowed && !allowed.includes(pid)) return false;
     return ACTIVE_PARTNERS.has(pid);
   });
@@ -764,16 +780,15 @@ for (const [id, data] of entries) {
   }
 
   if (id === 'athens-benaki-museum') {
-    const viatorOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'viator');
     const klookOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'klook');
-    if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
+    if (!data.excludeGyg || !data.excludeViator) {
       addFinding(
         'ERROR',
         'PARTNER_MISMATCH',
         city,
         id,
         'all',
-        `Benaki Museum must route through tracked Viator affiliate link (pid=P00337266)`
+        `Benaki Museum must set excludeGyg=true and excludeViator=true`
       );
     }
     if (!klookOffer || !String(klookOffer.url || '').includes('aid=148136')) {
@@ -783,7 +798,7 @@ for (const [id, data] of entries) {
         city,
         id,
         'all',
-        `Benaki Museum missing secondary tracked Klook affiliate link (aid=148136)`
+        `Benaki Museum must route through tracked Klook affiliate link (aid=148136)`
       );
     }
     if (/benaki\.org/i.test(JSON.stringify(data))) {

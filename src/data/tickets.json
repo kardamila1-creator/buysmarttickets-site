@@ -526,16 +526,6 @@
       ],
       "offers": [
         {
-          "partnerId": "viator",
-          "priceEur": 12,
-          "originalPriceEur": 15,
-          "url": "https://www.viator.com/searchResults/all?text=Benaki%20Museum%20Athens&pid=P00337266&mcid=42383&medium=link",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "klook",
           "priceEur": 12,
           "originalPriceEur": 15,
@@ -551,11 +541,11 @@
       "blockedSince": "2026-12-23T02:51:38.385Z",
       "excludeGyg": true,
       "allowedPartners": [
-        "viator",
         "klook"
       ],
       "searchQuery": "Benaki Museum Athens",
-      "closedNotice": "Closed on Tuesdays"
+      "closedNotice": "Closed on Tuesdays",
+      "excludeViator": true
     },
     "athens-athens-food-walk": {
       "cityId": "athens",
@@ -13977,7 +13967,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift%20Milan",
+          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -14017,7 +14007,7 @@
       ],
       "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/",
       "blockedSince": "2026-12-23T02:50:11.708Z",
-      "searchQuery": "Duomo Milano Lift Milan"
+      "searchQuery": "Duomo Milano Lift"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",

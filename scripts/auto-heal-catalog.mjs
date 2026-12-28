@@ -333,32 +333,24 @@ for (const [id, entry] of Object.entries(tickets)) {
     sqNormalized++;
   }
 
-  // Permanent Benaki Museum routing: 100% affiliate-monetized (excludeGyg=true -> Viator primary pid=P00337266, Klook secondary aid=148136, €12)
+  // Permanent Benaki Museum routing: GYG & Viator lack the exact entry ticket -> route exclusively to Klook (aid=148136, €12)
   if (id === 'athens-benaki-museum') {
     const prevSnapshot = JSON.stringify({
       excludeGyg: entry.excludeGyg,
+      excludeViator: entry.excludeViator,
       allowedPartners: entry.allowedPartners,
       directProductUrl: entry.directProductUrl,
       offers: entry.offers,
       lowestPrice: entry.lowestPrice,
     });
     entry.excludeGyg = true;
-    entry.allowedPartners = ['viator', 'klook'];
+    entry.excludeViator = true;
+    entry.allowedPartners = ['klook'];
     entry.directProductUrl = '';
     entry.lowestPrice = 12;
     entry.originalPrice = 15;
     entry.searchQuery = 'Benaki Museum Athens';
     entry.offers = [
-      {
-        partnerId: 'viator',
-        priceEur: 12,
-        originalPriceEur: 15,
-        url: 'https://www.viator.com/searchResults/all?text=Benaki%20Museum%20Athens&pid=P00337266&mcid=42383&medium=link',
-        skipTheLine: true,
-        instantMobile: true,
-        freeCancellation: true,
-        availability: 'Available',
-      },
       {
         partnerId: 'klook',
         priceEur: 12,
@@ -373,6 +365,7 @@ for (const [id, entry] of Object.entries(tickets)) {
     if (
       JSON.stringify({
         excludeGyg: entry.excludeGyg,
+        excludeViator: entry.excludeViator,
         allowedPartners: entry.allowedPartners,
         directProductUrl: entry.directProductUrl,
         offers: entry.offers,
@@ -423,11 +416,18 @@ for (const [id, entry] of Object.entries(tickets)) {
     }
   }
 
-  // Enforce excludeGyg compliance
+  // Enforce excludeGyg & excludeViator compliance globally
   if (entry.excludeGyg && Array.isArray(entry.offers)) {
     const before = entry.offers.length;
     entry.offers = entry.offers.filter(
       (o) => normalizePartner(o.partnerId) !== 'getyourguide'
+    );
+    excludedGygRemoved += before - entry.offers.length;
+  }
+  if (entry.excludeViator && Array.isArray(entry.offers)) {
+    const before = entry.offers.length;
+    entry.offers = entry.offers.filter(
+      (o) => normalizePartner(o.partnerId) !== 'viator'
     );
     excludedGygRemoved += before - entry.offers.length;
   }
@@ -500,6 +500,9 @@ for (const city of allCityIds) {
     if (data.excludeGyg && (data.offers || []).some((o) => normalizePartner(o.partnerId) === 'getyourguide')) {
       issues.push('excludeGyg violation');
     }
+    if (data.excludeViator && (data.offers || []).some((o) => normalizePartner(o.partnerId) === 'viator')) {
+      issues.push('excludeViator violation');
+    }
     const AFFILIATE_HOST_RE = /(?:^|\.)(?:getyourguide\.com|viator\.com|klook\.com|tiqets\.com|raynatours\.com|feverup\.com|pxf\.io|musement\.com|civitatis\.com|headout\.com|cliomusetours\.com|pariscityvision\.com|goldentours\.com|todaytix\.com|visitbritainshop\.com|bigbustours\.com|gocity\.com|citypass\.com|hellotickets\.com|turbopass\.com|voxcity\.com|keytours\.gr|istanbultouristpass\.com|istanbulwelcomecard\.com|weekendinitaly\.com|italyxp\.com|amigostours\.com|barcelonaturisme\.com|toursandtickets\.com|viennapass\.com|praguevisitorpass\.eu|lisboacard\.org|berlinwelcomecard\.de|budapestinfo\.hu|krakowdirect\.com|dubrovnikpass\.com|copenhagencard\.com|rakuten\.com|pelago\.com|experienceoz\.com\.au|memphistours\.com|paineirascorcovado\.com\.br|stubhub\.com|francebillet\.com)$/i;
     const isAffUrl = (u) => {
       const s = String(u || '').trim();
@@ -518,10 +521,9 @@ for (const city of allCityIds) {
       }
     }
     if (id === 'athens-benaki-museum') {
-      const viatorOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'viator');
       const klookOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'klook');
-      if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
-        issues.push('Benaki missing tracked Viator offer (pid=P00337266)');
+      if (!data.excludeGyg || !data.excludeViator) {
+        issues.push('Benaki must set excludeGyg=true and excludeViator=true');
       }
       if (!klookOffer || !String(klookOffer.url || '').includes('aid=148136')) {
         issues.push('Benaki missing tracked Klook offer (aid=148136)');
@@ -536,6 +538,7 @@ for (const city of allCityIds) {
     const hasActive = (data.offers || []).some((o) => {
       const pid = normalizePartner(o.partnerId);
       if (data.excludeGyg && pid === 'getyourguide') return false;
+      if (data.excludeViator && pid === 'viator') return false;
       if (allowed && !allowed.includes(pid)) return false;
       return activePartners.has(pid);
     });

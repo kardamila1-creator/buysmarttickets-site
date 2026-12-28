@@ -639,6 +639,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     const filteredOffers = attraction.offers.filter((offer) => {
       const pid = normalizePartnerFilterId(offer.partnerId);
       if (attraction.excludeGyg && pid === 'getyourguide') return false;
+      if (attraction.excludeViator && pid === 'viator') return false;
       if (allowedSet && !allowedSet.has(pid)) return false;
       return true;
     });
@@ -662,6 +663,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     ).filter((item) => {
       const pid = normalizePartnerFilterId(item.partner.id);
       if (attraction.excludeGyg && pid === 'getyourguide') return false;
+      if (attraction.excludeViator && pid === 'viator') return false;
       if (allowedSet && !allowedSet.has(pid)) return false;
       return true;
     });
@@ -812,6 +814,7 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   activePartnerId={winner.partner.id}
                   activePartnerName={winner.partner.name}
                   excludeGyg={attraction.excludeGyg}
+                  excludeViator={attraction.excludeViator}
                   allowedPartners={attraction.allowedPartners}
                 />
 

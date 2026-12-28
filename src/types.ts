@@ -124,6 +124,7 @@ export interface AttractionItem {
   verifiedOn?: string;
   hiddenPartners?: string[];
   excludeGyg?: boolean;
+  excludeViator?: boolean;
   allowedPartners?: string[];
   searchQuery?: string;
   image?: string;
