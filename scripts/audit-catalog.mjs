@@ -781,25 +781,74 @@ for (const [id, data] of entries) {
   }
 
   if (id === 'athens-benaki-museum') {
-    const klookOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'klook');
-    if (!data.excludeGyg || !data.excludeViator) {
+    const gygOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'getyourguide');
+    const tiqetsOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'tiqets');
+    if (data.excludeGyg) {
       addFinding(
         'ERROR',
         'PARTNER_MISMATCH',
         city,
         id,
         'all',
-        `Benaki Museum must set excludeGyg=true and excludeViator=true`
+        `Benaki Museum 3-Museum Pass must NOT set excludeGyg=true`
       );
     }
-    if (!klookOffer || !String(klookOffer.url || '').includes('aid=148136')) {
+    if (!data.excludeViator) {
       addFinding(
         'ERROR',
         'PARTNER_MISMATCH',
         city,
         id,
         'all',
-        `Benaki Museum must route through tracked Klook affiliate link (aid=148136)`
+        `Benaki Museum 3-Museum Pass must set excludeViator=true`
+      );
+    }
+    if (Number(data.lowestPrice) !== 39) {
+      addFinding(
+        'ERROR',
+        'PRICE_SYNC',
+        city,
+        id,
+        'all',
+        `Benaki Museum 3-Museum Pass lowestPrice must be €39 (got €${data.lowestPrice})`
+      );
+    }
+    if (data.searchQuery !== 'Athens Museum Pass Benaki') {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum 3-Museum Pass searchQuery must be "Athens Museum Pass Benaki"`
+      );
+    }
+    if (
+      !gygOffer ||
+      !String(gygOffer.url || '').includes('partner_id=JZDJSIG') ||
+      !String(gygOffer.url || '').includes('Athens%20Museum%20Pass%20Benaki')
+    ) {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum 3-Museum Pass must route through tracked GetYourGuide (partner_id=JZDJSIG) with Athens Museum Pass Benaki query`
+      );
+    }
+    if (
+      !tiqetsOffer ||
+      !String(tiqetsOffer.url || '').includes('tiqets.com') ||
+      !String(tiqetsOffer.url || '').includes('Athens%20Museum%20Pass%20Benaki')
+    ) {
+      addFinding(
+        'ERROR',
+        'PARTNER_MISMATCH',
+        city,
+        id,
+        'all',
+        `Benaki Museum 3-Museum Pass must include Tiqets offer with Athens Museum Pass Benaki query`
       );
     }
     if (/benaki\.org/i.test(JSON.stringify(data))) {

@@ -111,7 +111,7 @@ const CITY_DISPLAY_NAMES = {
 };
 
 const SHORT_QUERY_OVERRIDES = {
-  'athens-benaki-museum': 'Benaki Museum Athens',
+  'athens-benaki-museum': 'Athens Museum Pass Benaki',
   'athens-acropolis-parthenon': 'Acropolis Athens',
   'athens-cycladic-art-museum': 'Cycladic Museum Athens',
   'athens-national-archaeological-museum': 'Archaeological Museum Athens',
@@ -333,7 +333,7 @@ for (const [id, entry] of Object.entries(tickets)) {
     sqNormalized++;
   }
 
-  // Permanent Benaki Museum routing: GYG & Viator lack the exact entry ticket -> route exclusively to Klook (aid=148136, €12)
+  // Permanent Benaki Museum routing: Benaki Museum & Athens 3-Museum Cultural Pass (€39) routed strictly to GetYourGuide (partner_id=JZDJSIG) & Tiqets
   if (id === 'athens-benaki-museum') {
     const prevSnapshot = JSON.stringify({
       excludeGyg: entry.excludeGyg,
@@ -342,20 +342,54 @@ for (const [id, entry] of Object.entries(tickets)) {
       directProductUrl: entry.directProductUrl,
       offers: entry.offers,
       lowestPrice: entry.lowestPrice,
+      originalPrice: entry.originalPrice,
+      image: entry.image,
+      searchQuery: entry.searchQuery,
+      options: entry.options,
     });
-    entry.excludeGyg = true;
+    delete entry.excludeGyg;
     entry.excludeViator = true;
-    entry.allowedPartners = ['klook'];
+    entry.allowedPartners = ['getyourguide', 'tiqets'];
     entry.directProductUrl = '';
-    entry.lowestPrice = 12;
-    entry.originalPrice = 15;
-    entry.searchQuery = 'Benaki Museum Athens';
+    entry.lowestPrice = 39;
+    entry.originalPrice = 46;
+    entry.searchQuery = 'Athens Museum Pass Benaki';
+    entry.image = '/src/assets/images/ticket_athens_benaki_pass_1798453904662.webp';
+    entry.closedNotice = 'Closed on Tuesdays';
+    entry.options = [
+      {
+        id: 'benaki-3-museum-pass',
+        label: 'Benaki Museum & Athens 3-Museum Cultural Pass',
+        summary: 'Official multi-museum digital pass covering Benaki Museum, Museum of Cycladic Art, and Acropolis Museum. Closed on Tuesdays.',
+        priceDeltaEur: 0,
+        freeCancellation: true,
+        directProductUrl: '',
+      },
+      {
+        id: 'benaki-3-museum-pass-audio',
+        label: '3-Museum Pass + Multilingual Audio Guide',
+        summary: 'Includes Benaki Museum, Museum of Cycladic Art, and Acropolis Museum plus curated audio commentary. Closed on Tuesdays.',
+        priceDeltaEur: 6,
+        freeCancellation: true,
+        directProductUrl: '',
+      },
+    ];
     entry.offers = [
       {
-        partnerId: 'klook',
-        priceEur: 12,
-        originalPriceEur: 15,
-        url: 'https://www.klook.com/search/result/?query=Benaki%20Museum%20Athens&aid=148136',
+        partnerId: 'getyourguide',
+        priceEur: 39,
+        originalPriceEur: 46,
+        url: 'https://www.getyourguide.com/s/?q=Athens%20Museum%20Pass%20Benaki&partner_id=JZDJSIG',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+      {
+        partnerId: 'tiqets',
+        priceEur: 41,
+        originalPriceEur: 46,
+        url: 'https://www.tiqets.com/en/search/?q=Athens%20Museum%20Pass%20Benaki',
         skipTheLine: true,
         instantMobile: true,
         freeCancellation: true,
@@ -370,6 +404,10 @@ for (const [id, entry] of Object.entries(tickets)) {
         directProductUrl: entry.directProductUrl,
         offers: entry.offers,
         lowestPrice: entry.lowestPrice,
+        originalPrice: entry.originalPrice,
+        image: entry.image,
+        searchQuery: entry.searchQuery,
+        options: entry.options,
       }) !== prevSnapshot
     ) {
       benakiEnforced++;
@@ -521,15 +559,28 @@ for (const city of allCityIds) {
       }
     }
     if (id === 'athens-benaki-museum') {
-      const klookOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'klook');
-      if (!data.excludeGyg || !data.excludeViator) {
-        issues.push('Benaki must set excludeGyg=true and excludeViator=true');
+      const gygOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'getyourguide');
+      const tiqetsOffer = (data.offers || []).find((o) => normalizePartner(o.partnerId) === 'tiqets');
+      if (data.excludeGyg) {
+        issues.push('Benaki pass must NOT set excludeGyg=true');
       }
-      if (!klookOffer || !String(klookOffer.url || '').includes('aid=148136')) {
-        issues.push('Benaki missing tracked Klook offer (aid=148136)');
+      if (!data.excludeViator) {
+        issues.push('Benaki pass must set excludeViator=true');
+      }
+      if (Number(data.lowestPrice) !== 39) {
+        issues.push('Benaki pass lowestPrice must be €39');
+      }
+      if (data.searchQuery !== 'Athens Museum Pass Benaki') {
+        issues.push('Benaki pass searchQuery must be "Athens Museum Pass Benaki"');
+      }
+      if (!gygOffer || !String(gygOffer.url || '').includes('partner_id=JZDJSIG')) {
+        issues.push('Benaki pass missing tracked GetYourGuide offer (partner_id=JZDJSIG)');
+      }
+      if (!tiqetsOffer || !String(tiqetsOffer.url || '').includes('tiqets.com')) {
+        issues.push('Benaki pass missing Tiqets offer');
       }
       if (/benaki\.org/i.test(JSON.stringify(data))) {
-        issues.push('Benaki still references non-affiliate benaki.org');
+        issues.push('Benaki pass still references non-affiliate benaki.org');
       }
     }
     const allowed = Array.isArray(data.allowedPartners)

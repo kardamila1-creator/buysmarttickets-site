@@ -726,8 +726,12 @@ export function sanitizeShortAffiliateQuery(
   rawTitle: string,
   rawCity = ''
 ): string {
+  const exactAscii = normalizeQueryAscii(rawTitle);
+  if (/^athens museum pass benaki$/i.test(exactAscii)) {
+    return 'Athens Museum Pass Benaki';
+  }
   const city = normalizeQueryAscii(rawCity);
-  let cleaned = normalizeQueryAscii(rawTitle);
+  let cleaned = exactAscii;
 
   for (const pattern of SHORT_QUERY_FILLER_PATTERNS) {
     cleaned = cleaned.replace(pattern, ' ');

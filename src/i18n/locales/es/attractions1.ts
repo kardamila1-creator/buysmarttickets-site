@@ -37,9 +37,9 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Pisa la pista histórica de 1896, cruza el túnel abovedado de los atletas y visita la galería de antorchas',
   ],
   'athens-benaki-museum': [
-    'Museo Benaki de Cultura Griega – Entrada',
-    'Acceso a la colección permanente, Koumpari 1 · Cerrado los martes',
-    'Explora 5.000 años de cultura griega en la mansión neoclásica de Koumpari 1 en Kolonaki. Cerrado los martes.',
+    'Museo Benaki y Pase Cultural de 3 Museos de Atenas',
+    'Pase oficial: Benaki, Arte Cicládico y Museo de la Acrópolis · Cerrado martes',
+    'Visita el Museo Benaki de Cultura Griega en Kolonaki junto con el Museo de Arte Cicládico y el Museo de la Acrópolis en un solo pase digital oficial. Cerrado los martes.',
   ],
   'athens-athens-food-walk': [
     'Tour Gastronómico de Street Food y Mercado en Atenas',

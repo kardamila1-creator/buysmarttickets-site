@@ -36,9 +36,9 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Foulez la piste historique de 1896, traversez le tunnel voûté des athlètes et visitez la galerie des flambeaux',
   ],
   'athens-benaki-museum': [
-    'Musée Benaki de la Culture Grecque – Billet d’Entrée',
-    'Accès à la collection permanente, rue Koumpari 1 · Fermé le mardi',
-    'Parcourez 5 000 ans d’histoire grecque dans l’hôtel particulier néoclassique du 1 rue Koumpari à Kolonaki. Fermé le mardi.',
+    'Musée Benaki & Pass Culturel 3 Musées d’Athènes',
+    'Pass officiel : Benaki, Art Cycladique & Musée de l’Acropole · Fermé mardi',
+    'Visitez le Musée Benaki de la Culture Grecque à Kolonaki ainsi que le Musée d’Art Cycladique et le Musée de l’Acropole avec un seul pass numérique officiel. Fermé le mardi.',
   ],
   'athens-athens-food-walk': [
     'Balade Gastronomique & Marché d’Athènes',

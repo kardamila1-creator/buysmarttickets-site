@@ -36,9 +36,9 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Betreten Sie die historische Bahn von 1896, den Gewölbetunnel der Athleten und die Fackelsammlung',
   ],
   'athens-benaki-museum': [
-    'Benaki-Museum für Griechische Kultur – Eintrittsticket',
-    'Zugang zur Dauerausstellung, Koumpari 1 · Dienstags geschlossen',
-    'Entdecken Sie 5.000 Jahre griechische Kultur im neoklassizistischen Herrenhaus in der Koumpari 1 (Kolonaki). Dienstags geschlossen.',
+    'Benaki-Museum & Athen 3-Museen-Kulturpass',
+    'Offizieller Pass: Benaki-, Kykladen- & Akropolismuseum · Dienstags geschlossen',
+    'Besuchen Sie das Benaki-Museum für Griechische Kultur in Kolonaki sowie das Museum für Kykladische Kunst und das Akropolismuseum mit einem digitalen Pass. Dienstags geschlossen.',
   ],
   'athens-athens-food-walk': [
     'Athen Street-Food- & Marktrundgang mit Verkostung',

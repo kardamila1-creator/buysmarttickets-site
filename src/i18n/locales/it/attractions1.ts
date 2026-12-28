@@ -36,9 +36,9 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Scendi sulla pista dei Giochi Olimpici del 1896, attraversa il tunnel degli atleti e visita la galleria delle torce.',
   ],
   'athens-benaki-museum': [
-    'Museo Benaki della Cultura Greca – Biglietto d’Ingresso',
-    'Accesso alla collezione permanente, Koumpari 1 · Chiuso il martedì',
-    'Esplora 5.000 anni di cultura greca nella dimora neoclassica di via Koumpari 1 a Kolonaki. Chiuso il martedì.',
+    'Museo Benaki e Pass Culturale 3 Musei di Atene',
+    'Pass ufficiale: Benaki, Arte Cicladica e Museo dell’Acropoli · Chiuso martedì',
+    'Visita il Museo Benaki della Cultura Greca a Kolonaki insieme al Museo d’Arte Cicladica e al Museo dell’Acropoli con un unico pass digitale ufficiale. Chiuso il martedì.',
   ],
   'athens-athens-food-walk': [
     'Tour Gastronomico e Mercato di Atene',
