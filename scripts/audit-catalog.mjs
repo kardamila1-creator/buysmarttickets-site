@@ -15,6 +15,7 @@
  *   - 0 when 0 ERROR findings (WARNING findings are still reported in the email)
  *   - 1 when >= 1 ERROR finding
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -594,6 +595,9 @@ for (const [imgPath, ids] of imageUsage.entries()) {
 // 4. PER-PRODUCT PARTNER, LINK, PRICE PARITY & IMAGE CHECKS
 // =====================================================================
 let legacyFallbackSqCount = 0;
+let coreImageTotal = 0;
+let coreImagePassed = 0;
+const coreImageHashes = new Map();
 
 for (const [id, data] of entries) {
   const city = data.cityId || data.city || id.split('-')[0];
@@ -606,9 +610,14 @@ for (const [id, data] of entries) {
 
   // Image .webp reference check (strict ERROR on audited cities or non-.webp values; WARNING for legacy fallback)
   const resolvedImage = String(data.image || catalogEntry?.image || '').trim();
+  const isStrictImgCity = STRICT_IMAGE_CITIES.has(city);
+  let strictImgOk = true;
+  if (isStrictImgCity) coreImageTotal++;
+
   if (!resolvedImage) {
+    strictImgOk = false;
     addFinding(
-      STRICT_IMAGE_CITIES.has(city) ? 'ERROR' : 'WARNING',
+      isStrictImgCity ? 'ERROR' : 'WARNING',
       'IMAGE_ALT',
       city,
       id,
@@ -616,6 +625,7 @@ for (const [id, data] of entries) {
       `Missing per-attraction .webp image reference (uses city hero fallback)`
     );
   } else if (!resolvedImage.endsWith('.webp')) {
+    strictImgOk = false;
     addFinding(
       'ERROR',
       'IMAGE_ALT',
@@ -624,7 +634,64 @@ for (const [id, data] of entries) {
       'all',
       `Non-.webp image reference: '${resolvedImage}'`
     );
+  } else if (isStrictImgCity) {
+    if (/(?:^|\/)city_[^/]*$/i.test(resolvedImage)) {
+      strictImgOk = false;
+      addFinding(
+        'ERROR',
+        'IMAGE_ALT',
+        city,
+        id,
+        'all',
+        `Generic city hero fallback forbidden on core attraction: '${resolvedImage}'`
+      );
+    }
+    const sharedIds = imageUsage.get(resolvedImage) || [];
+    if (sharedIds.length > 1) {
+      strictImgOk = false;
+    }
+    const absImg = path.join(ROOT, resolvedImage.replace(/^\//, ''));
+    if (!fs.existsSync(absImg)) {
+      strictImgOk = false;
+      addFinding(
+        'ERROR',
+        'IMAGE_ALT',
+        city,
+        id,
+        'all',
+        `Dedicated .webp image missing on disk: '${resolvedImage}'`
+      );
+    } else {
+      const buf = fs.readFileSync(absImg);
+      if (buf.length === 0) {
+        strictImgOk = false;
+        addFinding(
+          'ERROR',
+          'IMAGE_ALT',
+          city,
+          id,
+          'all',
+          `Dedicated .webp image file is empty: '${resolvedImage}'`
+        );
+      } else {
+        const hash = crypto.createHash('sha256').update(buf).digest('hex');
+        if (coreImageHashes.has(hash)) {
+          strictImgOk = false;
+          addFinding(
+            'ERROR',
+            'IMAGE_ALT',
+            city,
+            id,
+            'all',
+            `Duplicate .webp file content (SHA-256) shared with '${coreImageHashes.get(hash)}'`
+          );
+        } else {
+          coreImageHashes.set(hash, id);
+        }
+      }
+    }
   }
+  if (isStrictImgCity && strictImgOk) coreImagePassed++;
 
   // English imageAlt check (error only if neither explicit nor UI fallback hook exists)
   if (!catalogEntry?.imageAlt && !hasEnFallbackAlt) {
@@ -1189,8 +1256,11 @@ lines.push(`Status        : ${errorFindings.length === 0 ? 'PASS' : 'ALERT'}`);
 lines.push('');
 lines.push('EXECUTIVE SUMMARY');
 lines.push('--------------------------------------------------------------------');
+const coreImgStatus =
+  coreImagePassed === coreImageTotal && coreImageTotal === 96 ? 'PASS' : 'FAIL';
 lines.push(`Total Cities Audited       : ${byCity.size}`);
 lines.push(`Total Attractions Audited  : ${entries.length}`);
+lines.push(`Core Dedicated Images      : ${coreImagePassed}/${coreImageTotal} dedicated images ${coreImgStatus}`);
 lines.push(`Locales Audited            : ${ALL_LOCALES.join(', ')} (${ALL_LOCALES.length} locales)`);
 lines.push(`Total Localized Pages      : ${entries.length * ALL_LOCALES.length}`);
 lines.push(`Errors (Blocking Issues)   : ${errorFindings.length}`);
@@ -1258,6 +1328,7 @@ fs.writeFileSync(
       summary: {
         cities: byCity.size,
         attractions: entries.length,
+        coreDedicatedImages: `${coreImagePassed}/${coreImageTotal} ${coreImgStatus}`,
         locales: ALL_LOCALES,
         localizedPages: entries.length * ALL_LOCALES.length,
         errors: errorFindings.length,
@@ -1273,6 +1344,6 @@ fs.writeFileSync(
 );
 
 console.log(reportText);
-if (errorFindings.length > 0) {
+if (errorFindings.length > 0 || coreImgStatus !== 'PASS') {
   process.exit(1);
 }

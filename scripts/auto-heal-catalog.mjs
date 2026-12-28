@@ -13,6 +13,7 @@
  *   6. Upgrades .jpg/.png image refs to .webp whenever the .webp sibling exists
  *   7. Audits the 6 core cities (athens, rome, paris, london, barcelona, dubai = 96 cards)
  */
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -614,6 +615,10 @@ let totalPassed = 0;
 let totalChecked = 0;
 let corePassed = 0;
 let coreTotal = 0;
+let coreImagesPassed = 0;
+let coreImagesTotal = 0;
+const coreImagePaths = new Map();
+const coreImageHashes = new Map();
 const failures = [];
 
 for (const city of allCityIds) {
@@ -628,6 +633,47 @@ for (const city of allCityIds) {
     totalChecked++;
     if (isCore) coreTotal++;
     const issues = [];
+    if (isCore) {
+      coreImagesTotal++;
+      const imgPath = String(data.image || '').trim();
+      const imgIssues = [];
+      if (!imgPath) {
+        imgIssues.push('missing dedicated image');
+      } else {
+        if (!imgPath.endsWith('.webp')) {
+          imgIssues.push(`non-.webp image (${imgPath})`);
+        }
+        if (/(?:^|\/)city_[^/]*$/i.test(imgPath)) {
+          imgIssues.push(`generic city hero fallback forbidden (${imgPath})`);
+        }
+        const absImg = path.join(ROOT, imgPath.replace(/^\//, ''));
+        if (!fs.existsSync(absImg)) {
+          imgIssues.push(`image file missing on disk (${imgPath})`);
+        } else {
+          const buf = fs.readFileSync(absImg);
+          if (buf.length === 0) {
+            imgIssues.push(`empty image file (${imgPath})`);
+          } else {
+            const hash = crypto.createHash('sha256').update(buf).digest('hex');
+            if (coreImageHashes.has(hash)) {
+              imgIssues.push(`duplicate image content shared with ${coreImageHashes.get(hash)}`);
+            } else {
+              coreImageHashes.set(hash, id);
+            }
+          }
+        }
+        if (coreImagePaths.has(imgPath)) {
+          imgIssues.push(`duplicate image path shared with ${coreImagePaths.get(imgPath)}`);
+        } else {
+          coreImagePaths.set(imgPath, id);
+        }
+      }
+      if (imgIssues.length === 0) {
+        coreImagesPassed++;
+      } else {
+        issues.push(...imgIssues);
+      }
+    }
     if (!data.searchQuery || !data.searchQuery.trim()) issues.push('missing searchQuery');
     if (data.searchQuery && /[^\x00-\x7F]/.test(data.searchQuery)) issues.push('non-ASCII searchQuery');
     if (data.searchQuery && data.searchQuery.trim().split(/\s+/).length > 4) {
@@ -746,9 +792,17 @@ console.log(
 console.log(
   `[auto-heal] Core 6 Cities (${CORE_CITIES.join(', ')}): ${corePassed}/${coreTotal} PASS`
 );
+const coreImgStatus =
+  coreImagesPassed === coreImagesTotal && coreImagesTotal === 96 ? 'PASS' : 'FAIL';
+console.log(
+  `[auto-heal] ${coreImagesPassed}/${coreImagesTotal} dedicated images ${coreImgStatus}`
+);
 console.log(
   `[auto-heal] All ${allCityIds.length} Cities: ${totalPassed}/${totalChecked} PASS`
 );
+if (coreImgStatus !== 'PASS' && failures.length === 0) {
+  failures.push(`dedicated images check failed: ${coreImagesPassed}/${coreImagesTotal} (expected 96/96)`);
+}
 if (failures.length > 0) {
   console.error('[auto-heal] Failures:', failures.join(' | '));
   process.exit(1);

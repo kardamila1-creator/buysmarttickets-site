@@ -13996,7 +13996,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift",
+          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift%20Milan",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -14036,7 +14036,7 @@
       ],
       "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/",
       "blockedSince": "2026-12-23T02:50:11.708Z",
-      "searchQuery": "Duomo Milano Lift"
+      "searchQuery": "Duomo Milano Lift Milan"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",
