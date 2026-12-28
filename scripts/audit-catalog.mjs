@@ -36,8 +36,9 @@ const NON_EN_LOCALES = ['el', 'fr', 'de', 'es', 'it'];
 const ALL_LOCALES = ['en', ...NON_EN_LOCALES];
 
 // Cities locked to strict 16-card count & explicit searchQuery enforcement
-const STRICT_CARD_COUNT_CITIES = new Set(['athens', 'rome']);
-const STRICT_EXPLICIT_SQ_CITIES = new Set(['rome', 'paris', 'london', 'barcelona']);
+const STRICT_CARD_COUNT_CITIES = new Set(['athens', 'rome', 'paris', 'london', 'barcelona', 'dubai']);
+const STRICT_EXPLICIT_SQ_CITIES = new Set(['athens', 'rome', 'paris', 'london', 'barcelona', 'dubai']);
+const STRICT_IMAGE_CITIES = new Set(['athens', 'rome']);
 
 const ACTIVE_PARTNERS = new Set([
   'getyourguide',
@@ -104,6 +105,17 @@ const REQUIRED_IDS_BY_CITY = {
     'barcelona-sant-pau-modernista',
     'barcelona-miro-foundation',
   ],
+  dubai: [
+    'dubai-burj-khalifa-124',
+    'dubai-dubai-frame',
+    'dubai-miracle-garden',
+    'dubai-global-village',
+    'dubai-aya-universe',
+    'dubai-img-worlds-of-adventure',
+    'dubai-ski-dubai-snow-park',
+    'dubai-sky-views-observatory',
+    'dubai-dubai-marina-dhow-cruise',
+  ],
 };
 
 const BOILERPLATE_PATTERNS = [
@@ -115,6 +127,11 @@ const BOILERPLATE_PATTERNS = [
   { re: /key highlights include/i, label: 'Key highlights include' },
   { re: /unforgettable look at/i, label: 'unforgettable look at' },
   { re: /instant smartphone qr access/i, label: 'instant smartphone QR access' },
+  { re: /απολαύστε εντυπωσιακές εικόνες/i, label: 'Απολαύστε εντυπωσιακές εικόνες' },
+  { re: /conçu autour/i, label: 'Conçu autour' },
+  { re: /freuen sie sich auf/i, label: 'Freuen Sie sich auf' },
+  { re: /diseñado en torno/i, label: 'Diseñado en torno' },
+  { re: /progettato attorno/i, label: 'Progettato attorno' },
 ];
 
 const BAD_PREPOSITION_PATTERNS = {
@@ -124,6 +141,7 @@ const BAD_PREPOSITION_PATTERNS = {
     { re: /\bσε\s+Παρίσι\b/, label: 'σε Παρίσι' },
     { re: /\bσε\s+Λονδίνο\b/, label: 'σε Λονδίνο' },
     { re: /\bσε\s+Βαρκελώνη\b/, label: 'σε Βαρκελώνη' },
+    { re: /\bσε\s+Ντουμπάι\b/, label: 'σε Ντουμπάι' },
   ],
   fr: [
     { re: /\ben\s+Athènes\b/i, label: 'en Athènes' },
@@ -131,6 +149,7 @@ const BAD_PREPOSITION_PATTERNS = {
     { re: /\ben\s+Paris\b/i, label: 'en Paris' },
     { re: /\ben\s+Londres\b/i, label: 'en Londres' },
     { re: /\ben\s+Barcelone\b/i, label: 'en Barcelone' },
+    { re: /\ben\s+Dubaï\b/i, label: 'en Dubaï' },
   ],
 };
 
@@ -582,7 +601,7 @@ for (const [id, data] of entries) {
   const resolvedImage = String(data.image || catalogEntry?.image || '').trim();
   if (!resolvedImage) {
     addFinding(
-      STRICT_CARD_COUNT_CITIES.has(city) ? 'ERROR' : 'WARNING',
+      STRICT_IMAGE_CITIES.has(city) ? 'ERROR' : 'WARNING',
       'IMAGE_ALT',
       city,
       id,

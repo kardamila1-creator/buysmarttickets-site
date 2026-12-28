@@ -585,7 +585,7 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartner> = {
     epcRating: 66,
     deepLinkReady: true,
     signupUrl: 'https://www.raynatours.com/affiliate-program',
-    baseTrackUrl: 'https://www.raynatours.com/',
+    baseTrackUrl: 'https://www.raynatours.com/search?promo=LEONIDAS10',
     tier: 'Regional Specialist',
     acceptedCards: ['Visa', 'Mastercard', 'Amex'],
     paymentMethods: ['card', 'apple_pay', 'google_pay', 'paypal'],

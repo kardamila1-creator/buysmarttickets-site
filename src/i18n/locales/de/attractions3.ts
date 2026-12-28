@@ -187,42 +187,62 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'dubai-miracle-garden': [
     'Dubai Miracle Garden – Eintrittsticket',
     '150 Millionen Blüten & blumenbedeckter Emirates A380',
-    'Flanieren Sie unter Herzbögen und riesigen Blumenskulpturen im größten Blumengarten der Welt',
+    'Flanieren Sie unter Herzbögen und riesigen Blumenskulpturen in Dubai. Saisonale Attraktion: geöffnet Oktober–April (geschlossen Mai–September).',
   ],
   'dubai-desert-safari-bbq': [
     'Premium Rote-Dünen-Wüstensafari + BBQ-Abendessen',
     '4x4-Dünenfahrt, Kamelritt & Show im Sternencamp',
-    'Abholung im klimatisierten 4x4 zum Sandboarding bei Sonnenuntergang und Dinner unter Wüstensternen',
+    'Abholung im klimatisierten 4x4 zum Sandboarding bei Sonnenuntergang und Dinner unter Wüstensternen ab Dubai. Täglich buchbar.',
   ],
   'dubai-aquaventure-waterpark': [
     'Atlantis Aquaventure World – Tagespass',
     '105 Rekord-Wasserrutschen & Privatstrand',
-    'Ganztägiger Mobile-Zugang zum größten Wasserpark der Welt direkt auf Palm Jumeirah',
+    'Ganztägiger Mobile-Zugang zum größten Wasserpark der Welt direkt auf Palm Jumeirah in Dubai. Täglich geöffnet.',
   ],
   'dubai-global-village': [
     'Global Village Dubai – Flexibles Tagesticket',
     'Über 90 Länderpavillons, Street Food & Live-Stunts',
-    'Abendliches Kultur- und Shoppingfestival mit Shows, schwimmenden Märkten und Feuerwerk',
+    'Abendliches Kultur- und Shoppingfestival mit Shows, schwimmenden Märkten und Feuerwerk. Saisonal geöffnet Oktober–April (geschlossen Mai–September).',
   ],
   'dubai-aya-universe': [
     'AYA Universe – Immersiver Lichtpark (WAFI City)',
     '12 interaktive Kosmos- & Sinneslichtkammern',
-    'Tauchen Sie ein in leuchtende Gärten, verspiegelte Galaxien und reaktive Licht- und Klangwelten',
+    'Tauchen Sie ein in leuchtende Gärten, verspiegelte Galaxien und reaktive Licht- und Klangwelten in der WAFI City Mall in Dubai. Täglich geöffnet.',
   ],
   'dubai-dubai-go-city-pass': [
     'Dubai Go City 3-Attraktionen-Explorer-Pass',
     '3 wählen aus Burj Khalifa, Safari, Aquaventure & Frame',
-    '60 Tage flexibler Pass für Dubais Top-Aussichtstürme, Themenparks und Bootsfahrten',
+    '60 Tage flexibler Pass für Dubais Top-Aussichtstürme, Themenparks und Bootsfahrten.',
   ],
   'dubai-museum-of-the-future': [
     'Museum of the Future – Zeitfenster-Eintritt',
     'Dubais kalligrafischer Torusbau & Raumstation 2071',
-    'Erkunden Sie fünf immersive Etagen rund um Raumfahrt-Habitate, Bio-Engineering und Zukunftsvisionen',
+    'Erkunden Sie fünf immersive Etagen rund um Raumfahrt-Habitate, Bio-Engineering und Zukunftsvisionen in Dubai. Täglich geöffnet.',
   ],
   'dubai-abu-dhabi-louvre-mosque': [
     'Scheich-Zayid-Moschee & Louvre Abu Dhabi – Tagestour',
     'Ganztägige Führung ab Dubai inklusive Museumseintritt',
-    'Besichtigen Sie weiße Marmorkuppeln in Abu Dhabi und Jean Nouvels lichtdurchfluteten Louvre-Bau',
+    'Besichtigen Sie weiße Marmorkuppeln in Abu Dhabi und Jean Nouvels lichtdurchfluteten Louvre-Bau ab Dubai.',
+  ],
+  'dubai-img-worlds-of-adventure': [
+    'IMG Worlds of Adventure – Eintrittsticket',
+    'Vollklimatisierter Indoor-Themenpark mit sechs Erlebniswelten',
+    'Entfliehen Sie der Wüstenhitze in Dubais riesigem Indoor-Freizeitpark mit Achterbahnen, Marvel- & Cartoon-Network-Zonen und Live-Shows. Täglich geöffnet.',
+  ],
+  'dubai-ski-dubai-snow-park': [
+    'Ski Dubai Snow Park – Classic Pass (Mall of the Emirates)',
+    'Echte Indoor-Skipisten, Rodelbahn & Sessellift',
+    'Tauschen Sie Wüstensonne gegen Alpenkälte in Dubai inklusive kompletter Winterkleidung, Bob-Bahnen, Sessellift und Eishöhlen. Täglich geöffnet.',
+  ],
+  'dubai-sky-views-observatory': [
+    'Sky Views Observatory & Glasrutsche – Ticket',
+    'Glasboden in 219,5 m Höhe mit direktem Burj-Khalifa-Blick',
+    'Betreten Sie den freitragenden Glassteg im Address Sky View in Dubai und sausen Sie durch die transparente Außenrutsche vor dem Burj Khalifa. Täglich geöffnet.',
+  ],
+  'dubai-dubai-marina-dhow-cruise': [
+    'Dubai Marina Dinner-Dhow-Kreuzfahrt mit Buffet',
+    '2 Std. abendliche Skyline-Fahrt mit Live-Unterhaltung',
+    'Gleiten Sie in einem traditionellen hölzernen Dhau an den Wolkenkratzern der Marina und Bluewaters Island vorbei – mit Buffet-Dinner und Tanoura-Show. Jeden Abend.',
   ],
 
   // Singapore

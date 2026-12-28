@@ -187,42 +187,62 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
   'dubai-miracle-garden': [
     'Dubai Miracle Garden – Entrada General',
     '150 millones de flores y avión Emirates A380 floral',
-    'Pasea bajo arcos en forma de corazón y esculturas florales gigantes en el mayor jardín del mundo',
+    'Pasea bajo arcos en forma de corazón y esculturas florales gigantes en Dubái. Atracción de temporada: abierto de octubre a abril (cerrado de mayo a septiembre).',
   ],
   'dubai-desert-safari-bbq': [
     'Safari Premium por Dunas Rojas + Cena BBQ',
     '4x4 por las dunas, paseo en camello y espectáculo nocturno',
-    'Recogida en hotel en 4x4 climatizado para hacer sandboarding al ocaso y cenar bajo las estrellas',
+    'Recogida en hotel en 4x4 climatizado para hacer sandboarding al ocaso y cenar bajo las estrellas cerca de Dubái. Salidas diarias.',
   ],
   'dubai-aquaventure-waterpark': [
     'Parque Acuático Atlantis Aquaventure – Pase de 1 Día',
     '105 toboganes récord mundial y playa privada',
-    'Acceso móvil de día completo al mayor parque acuático del mundo situado en Palm Jumeirah',
+    'Acceso móvil de día completo al mayor parque acuático del mundo situado en Palm Jumeirah, en Dubái. Abierto todos los días.',
   ],
   'dubai-global-village': [
     'Global Village Dubái – Entrada Flexible Cualquier Día',
     'Más de 90 pabellones de países, comida callejera y shows',
-    'Festival nocturno cultural y comercial con espectáculos en vivo, mercados flotantes y fuegos artificiales',
+    'Festival nocturno cultural y comercial con espectáculos en vivo, mercados flotantes y fuegos artificiales. Abierto de octubre a abril (cerrado de mayo a septiembre).',
   ],
   'dubai-aya-universe': [
     'AYA Universe – Parque de Luz Inmersivo (WAFI City)',
     '12 cámaras cósmicas interactivas y sensoriales',
-    'Adéntrate en jardines luminosos, galaxias con espejos y espacios reactivos de luz y sonido',
+    'Adéntrate en jardines luminosos, galaxias con espejos y espacios reactivos de luz y sonido en WAFI City Mall, en Dubái. Abierto todos los días.',
   ],
   'dubai-dubai-go-city-pass': [
     'Dubai Go City Explorer Pass (3 Atracciones)',
     'Elige 3 entre Burj Khalifa, Safari, Aquaventure y Frame',
-    'Pase flexible de 60 días para combinar rascacielos icónicos, parques temáticos y cruceros en Dubái',
+    'Pase flexible de 60 días para combinar rascacielos icónicos, parques temáticos y cruceros en Dubái.',
   ],
   'dubai-museum-of-the-future': [
     'Museo del Futuro – Entrada Horaria Reservada',
     'Icono arquitectónico caligráfico y Estación Espacial 2071',
-    'Explora cinco plantas inmersivas dedicadas a hábitats espaciales, bioingeniería y bienestar',
+    'Explora cinco plantas inmersivas dedicadas a hábitats espaciales, bioingeniería y bienestar en Dubái. Abierto todos los días.',
   ],
   'dubai-abu-dhabi-louvre-mosque': [
     'Tour Gran Mezquita Sheikh Zayed y Louvre Abu Dabi',
     'Excursión guiada de día completo desde Dubái con entrada',
-    'Visita las cúpulas de mármol blanco en Abu Dabi y la luminosa cúpula marina del Louvre de Jean Nouvel',
+    'Visita las cúpulas de mármol blanco en Abu Dabi y la luminosa cúpula marina del Louvre de Jean Nouvel saliendo desde Dubái.',
+  ],
+  'dubai-img-worlds-of-adventure': [
+    'IMG Worlds of Adventure – Entrada General',
+    'Gran parque temático cubierto con seis zonas y atracciones',
+    'Evita el calor del desierto en el enorme parque interior climatizado en Dubái con montañas rusas, zonas Marvel, Cartoon Network y espectáculos. Abierto a diario.',
+  ],
+  'dubai-ski-dubai-snow-park': [
+    'Ski Dubai Snow Park – Pase Clásico (Mall of the Emirates)',
+    'Pistas de nieve cubiertas, trineos y telesilla bajo cero',
+    'Cambia el sol del desierto por nieve alpina en Dubái con ropa de invierno incluida, toboganes de nieve, telesilla y cuevas de hielo. Abierto a diario.',
+  ],
+  'dubai-sky-views-observatory': [
+    'Sky Views Observatory y Tobogán de Cristal',
+    'Pasarela de cristal a 219,5 m frente al Burj Khalifa',
+    'Camina por el mirador acristalado de Address Sky View en Dubái y deslízate por el tubo transparente exterior frente al Burj Khalifa. Abierto a diario.',
+  ],
+  'dubai-dubai-marina-dhow-cruise': [
+    'Crucero con Cena en Dhow por Dubai Marina',
+    'Travesía nocturna de 2 horas con buffet y show en vivo',
+    'Navega junto a los rascacielos iluminados de la Marina y Bluewaters Island en un dhow tradicional de madera con cena buffet y danza Tanoura. Todas las noches.',
   ],
 
   // Singapore

@@ -94,30 +94,35 @@ const CLOSED_NOTICE_LABELS: Partial<
     'Closed on Tuesdays': 'Κλειστό κάθε Τρίτη',
     'Closed to visitors on Sundays': 'Κλειστό για επισκέψεις κάθε Κυριακή',
     'Open Friday–Sunday': 'Ανοιχτό Παρασκευή–Κυριακή',
+    'Seasonal: Closed May–September': 'Εποχικό: Κλειστό Μάιο–Σεπτέμβριο',
   },
   fr: {
     'Closed on Mondays': 'Fermé le lundi',
     'Closed on Tuesdays': 'Fermé le mardi',
     'Closed to visitors on Sundays': 'Fermé aux visiteurs le dimanche',
     'Open Friday–Sunday': 'Ouvert vendredi–dimanche',
+    'Seasonal: Closed May–September': 'Saisonnier : fermé mai–septembre',
   },
   de: {
     'Closed on Mondays': 'Montags geschlossen',
     'Closed on Tuesdays': 'Dienstags geschlossen',
     'Closed to visitors on Sundays': 'Sonntags für Besucher geschlossen',
     'Open Friday–Sunday': 'Geöffnet Freitag–Sonntag',
+    'Seasonal: Closed May–September': 'Saisonal: geschlossen Mai–September',
   },
   es: {
     'Closed on Mondays': 'Cerrado los lunes',
     'Closed on Tuesdays': 'Cerrado los martes',
     'Closed to visitors on Sundays': 'Cerrado a visitantes los domingos',
     'Open Friday–Sunday': 'Abierto viernes–domingo',
+    'Seasonal: Closed May–September': 'De temporada: cerrado mayo–septiembre',
   },
   it: {
     'Closed on Mondays': 'Chiuso il lunedì',
     'Closed on Tuesdays': 'Chiuso il martedì',
     'Closed to visitors on Sundays': 'Chiuso ai visitatori la domenica',
     'Open Friday–Sunday': 'Aperta venerdì–domenica',
+    'Seasonal: Closed May–September': 'Stagionale: chiuso maggio–settembre',
   },
 };
 
@@ -127,22 +132,62 @@ const LOCALIZED_IMAGE_ALTS: Partial<
   el: {
     'barcelona-sant-pau-modernista':
       'Τα κόκκινα κεραμικά περίπτερα Art Nouveau, οι τρούλοι μωσαϊκού και οι κήποι με φοίνικες του Recinte Modernista de Sant Pau στη Βαρκελώνη',
+    'dubai-img-worlds-of-adventure':
+      'Τεράστιο κλειστό θεματικό πάρκο με τρενάκια και φωτισμένες θεματικές ζώνες στο IMG Worlds of Adventure στο Ντουμπάι',
+    'dubai-ski-dubai-snow-park':
+      'Κλειστές πίστες σκι με αληθινό χιόνι και τελεφερίκ στο Ski Dubai Snow Park στο Ντουμπάι',
+    'dubai-sky-views-observatory':
+      'Γυάλινο παρατηρητήριο και διάφανη τσουλήθρα με θέα το Burj Khalifa στο ηλιοβασίλεμα στο Ντουμπάι',
+    'dubai-dubai-marina-dhow-cruise':
+      'Παραδοσιακό φωτισμένο ξύλινο dhow σε βραδινή κρουαζιέρα στη Dubai Marina στο Ντουμπάι',
   },
   fr: {
     'barcelona-sant-pau-modernista':
       'Pavillons Art Nouveau en brique rouge, coupoles en céramique et jardins bordés de palmiers du Recinte Modernista de Sant Pau à Barcelone',
+    'dubai-img-worlds-of-adventure':
+      'Vaste parc d’attractions couvert avec montagnes russes et zones thématiques illuminées à IMG Worlds of Adventure à Dubaï',
+    'dubai-ski-dubai-snow-park':
+      'Pistes de ski alpines couvertes, télésiège et chalets enneigés à Ski Dubai Snow Park à Dubaï',
+    'dubai-sky-views-observatory':
+      'Observatoire panoramique vitré et toboggan transparent face au Burj Khalifa au coucher du soleil à Dubaï',
+    'dubai-dubai-marina-dhow-cruise':
+      'Boutre traditionnel illuminé naviguant le long des gratte-ciels de Dubai Marina au crépuscule à Dubaï',
   },
   de: {
     'barcelona-sant-pau-modernista':
       'Rote Backstein-Jugendstilpavillons, bunte Keramikkuppeln und Palmengärten des Recinte Modernista de Sant Pau in Barcelona',
+    'dubai-img-worlds-of-adventure':
+      'Riesiger klimatisierter Indoor-Themenpark mit Achterbahnen und Erlebniswelten bei IMG Worlds of Adventure in Dubai',
+    'dubai-ski-dubai-snow-park':
+      'Überdachte Skipisten mit echtem Schnee, Sessellift und Alpenchalets im Ski Dubai Snow Park in Dubai',
+    'dubai-sky-views-observatory':
+      'Gläserne Aussichtsplattform und transparente Außenrutsche mit Blick auf den Burj Khalifa bei Sonnenuntergang in Dubai',
+    'dubai-dubai-marina-dhow-cruise':
+      'Traditionelles beleuchtetes Holz-Dhau auf abendlicher Dinner-Fahrt durch die Dubai Marina in Dubai',
   },
   es: {
     'barcelona-sant-pau-modernista':
       'Pabellones modernistas de ladrillo rojo, cúpulas de cerámica y jardines con palmeras del Recinte Modernista de Sant Pau en Barcelona',
+    'dubai-img-worlds-of-adventure':
+      'Gran parque temático cubierto con montañas rusas y zonas iluminadas en IMG Worlds of Adventure en Dubái',
+    'dubai-ski-dubai-snow-park':
+      'Pistas de esquí cubiertas con nieve real, telesilla y cabañas alpinas en Ski Dubai Snow Park en Dubái',
+    'dubai-sky-views-observatory':
+      'Mirador panorámico acristalado y tobogán transparente frente al Burj Khalifa al atardecer en Dubái',
+    'dubai-dubai-marina-dhow-cruise':
+      'Barco tradicional de madera iluminado navegando por los rascacielos de Dubai Marina al anochecer en Dubái',
   },
   it: {
     'barcelona-sant-pau-modernista':
       'Padiglioni Art Nouveau in mattoni rossi, cupole in ceramica e giardini di palme del Recinte Modernista de Sant Pau a Barcellona',
+    'dubai-img-worlds-of-adventure':
+      'Grande parco tematico al coperto con montagne russe e aree illuminate a IMG Worlds of Adventure a Dubai',
+    'dubai-ski-dubai-snow-park':
+      'Piste da sci indoor con neve vera, seggiovia e chalet alpini allo Ski Dubai Snow Park a Dubai',
+    'dubai-sky-views-observatory':
+      'Osservatorio panoramico in vetro e scivolo trasparente di fronte al Burj Khalifa al tramonto a Dubai',
+    'dubai-dubai-marina-dhow-cruise':
+      'Tradizionale dhow in legno illuminato in navigazione serale lungo i grattacieli di Dubai Marina a Dubai',
   },
 };
 

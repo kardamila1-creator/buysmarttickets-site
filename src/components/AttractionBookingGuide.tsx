@@ -21,6 +21,7 @@ import {
   getStartingPriceDisclaimer,
 } from '../utils/pricing';
 import { BARCELONA_INSIDER_TIPS } from '../data/barcelonaCuratedData';
+import { DUBAI_INSIDER_TIPS } from '../data/dubaiCuratedData';
 import { LONDON_INSIDER_TIPS } from '../data/londonCuratedData';
 import { PARIS_INSIDER_TIPS } from '../data/parisCuratedData';
 import { CurrencyConverter } from './CurrencyConverter';
@@ -1259,7 +1260,8 @@ function resolveInsiderTips(
     CURATED_INSIDER_TIPS[attraction.id] ||
     PARIS_INSIDER_TIPS[attraction.id] ||
     LONDON_INSIDER_TIPS[attraction.id] ||
-    BARCELONA_INSIDER_TIPS[attraction.id];
+    BARCELONA_INSIDER_TIPS[attraction.id] ||
+    DUBAI_INSIDER_TIPS[attraction.id];
   if (curated) {
     return curated[locale] ?? curated.en;
   }

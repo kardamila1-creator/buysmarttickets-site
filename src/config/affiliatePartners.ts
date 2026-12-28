@@ -1216,8 +1216,16 @@ export function buildTrackedSearchUrl(
     return resolveFeverImpactUrl(undefined, itemTitle, cityName);
   }
 
-  const trimmedTitle = itemTitle.trim();
-  const trimmedCity = cityName.trim();
+  const toCanonicalEnglish = (value: string) =>
+    value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^\x20-\x7E]/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+
+  const trimmedTitle = toCanonicalEnglish(itemTitle);
+  const trimmedCity = toCanonicalEnglish(cityName);
   const parts: string[] = [];
   if (trimmedTitle) parts.push(trimmedTitle);
   if (
