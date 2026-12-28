@@ -883,6 +883,26 @@ for (const [id, data] of entries) {
     }
   }
 
+  if (id === 'milan-last-supper-guaranteed') {
+    const viatorOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'viator');
+    const tiqetsOffer = offers.find((o) => normalizePartner(o.partnerId || o.partner) === 'tiqets');
+    if (!data.excludeGyg) {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Milan Last Supper must set excludeGyg=true`);
+    }
+    if (Number(data.lowestPrice) !== 48) {
+      addFinding('ERROR', 'PRICE_SYNC', city, id, 'all', `Milan Last Supper lowestPrice must be €48 (got €${data.lowestPrice})`);
+    }
+    if (data.searchQuery !== 'Last Supper Milan') {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Milan Last Supper searchQuery must be "Last Supper Milan"`);
+    }
+    if (!viatorOffer || !String(viatorOffer.url || '').includes('pid=P00337266')) {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Milan Last Supper must route through tracked Viator (pid=P00337266)`);
+    }
+    if (!tiqetsOffer || !String(tiqetsOffer.url || '').includes('tiqets.com')) {
+      addFinding('ERROR', 'PARTNER_MISMATCH', city, id, 'all', `Milan Last Supper must include Tiqets offer`);
+    }
+  }
+
   // Partner URL checks (non-ASCII localized leaks + Hop-On Hop-Off mismatch)
   const isHopOnAttraction =
     /hop[- ]?on/i.test(id) || /hop[- ]?on/i.test(data.slug || '');

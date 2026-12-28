@@ -1701,6 +1701,9 @@ export const EUROPE_CITIES: CityData[] = [
         description: 'Secure scarce timed entry to stand before Leonardo da Vinci’s iconic 15th-century mural.',
         category: 'Museums',
         duration: '1.5 hours',
+        excludeGyg: true,
+        allowedPartners: ['viator', 'tiqets'],
+        searchQuery: 'Last Supper Milan',
       },
       {
         slug: 'san-siro-museum',

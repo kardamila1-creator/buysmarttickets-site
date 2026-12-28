@@ -147,6 +147,36 @@ const SHORT_QUERY_OVERRIDES = {
   'tokyo-shibuya-sky': 'Shibuya Sky Tokyo',
   'tokyo-teamlab-borderless': 'teamLab Borderless Tokyo',
   'new-york-statue-liberty-ellis': 'Statue Liberty New York',
+  'new-york-ny-citypass': 'New York CityPASS',
+  'new-york-guggenheim-timed': 'Guggenheim Museum New York',
+  'london-st-pauls-cathedral': 'St Pauls Cathedral London',
+  'paris-musee-dorsay': 'Musee Orsay Paris',
+  'rome-tivoli-villas-day': 'Villa Este Tivoli Rome',
+  'venice-doges-palace-skip': 'Doges Palace Venice',
+  'venice-st-marks-basilica': 'St Marks Basilica Venice',
+  'venice-st-marks-campanile': 'St Marks Campanile Venice',
+  'venice-vivaldi-concert': 'Vivaldi Concert Venice',
+  'madrid-madrid-art-pass': 'Madrid Art Pass',
+  'vienna-st-stephens-cathedral': 'St Stephens Cathedral Vienna',
+  'milan-last-supper-guaranteed': 'Last Supper Milan',
+  'dublin-st-patricks-cathedral': 'St Patricks Cathedral Dublin',
+  'budapest-st-stephens-basilica': 'St Stephens Basilica Budapest',
+  'krakow-schindler-factory': 'Schindler Factory Krakow',
+  'krakow-st-marys-basilica': 'St Marys Basilica Krakow',
+  'dubrovnik-rectors-palace': 'Rectors Palace Dubrovnik',
+  'dubrovnik-got-walking-tour': 'Game Thrones Tour Dubrovnik',
+  'singapore-sea-aquarium-sentosa': 'SEA Aquarium Singapore',
+  'singapore-singapore-go-city': 'Singapore Go City',
+  'bangkok-bangkok-go-city': 'Bangkok Go City',
+  'sydney-sydney-go-city': 'Sydney Go City',
+  'toronto-ripleys-aquarium': 'Ripleys Aquarium Toronto',
+  'toronto-toronto-harbour-cruise': 'Toronto Harbour Cruise',
+  'toronto-toronto-hop-on-bus': 'Toronto Hop On Bus',
+  'toronto-niagara-falls-day': 'Niagara Falls Toronto',
+  'toronto-casa-loma': 'Casa Loma Toronto',
+  'toronto-little-canada': 'Little Canada Toronto',
+  'toronto-gardiner-ceramic-museum': 'Gardiner Museum Toronto',
+  'toronto-distillery-district-walk': 'Distillery District Toronto',
 };
 
 const SHORT_QUERY_FILLER_PATTERNS = [
@@ -441,6 +471,39 @@ for (const [id, entry] of Object.entries(tickets)) {
         priceEur: 25,
         originalPriceEur: 30,
         url: 'https://www.tiqets.com/en/search/?q=Borghese%20Gallery%20Rome',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+    ];
+  }
+
+  // Permanent Milan Last Supper routing: excludeGyg=true (avoids inflated VIP tours) -> route strictly to Viator & Tiqets at €48
+  if (id === 'milan-last-supper-guaranteed') {
+    entry.excludeGyg = true;
+    delete entry.excludeViator;
+    entry.allowedPartners = ['viator', 'tiqets'];
+    entry.directProductUrl = '';
+    entry.lowestPrice = 48;
+    entry.originalPrice = 56;
+    entry.searchQuery = 'Last Supper Milan';
+    entry.offers = [
+      {
+        partnerId: 'viator',
+        priceEur: 48,
+        originalPriceEur: 56,
+        url: 'https://www.viator.com/searchResults/all?text=Last%20Supper%20Milan&pid=P00337266&mcid=42383&medium=link',
+        skipTheLine: true,
+        instantMobile: true,
+        freeCancellation: true,
+        availability: 'Available',
+      },
+      {
+        partnerId: 'tiqets',
+        priceEur: 48,
+        originalPriceEur: 56,
+        url: 'https://www.tiqets.com/en/search/?q=Last%20Supper%20Milan',
         skipTheLine: true,
         instantMobile: true,
         freeCancellation: true,

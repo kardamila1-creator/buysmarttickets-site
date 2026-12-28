@@ -2321,7 +2321,7 @@
           "partnerId": "viator",
           "priceEur": 30,
           "originalPriceEur": 36,
-          "url": "https://www.viator.com/searchResults/all?text=St%20Paul%20s%20London&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=St%20Pauls%20Cathedral%20London&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -2331,7 +2331,7 @@
           "partnerId": "tiqets",
           "priceEur": 33,
           "originalPriceEur": 36,
-          "url": "https://www.tiqets.com/en/search/?q=St%20Paul%20s%20London",
+          "url": "https://www.tiqets.com/en/search/?q=St%20Pauls%20Cathedral%20London",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -2351,7 +2351,7 @@
       "directProductUrl": "/london-l57/st-pauls-cathedral-fast-track-entry-ticket-t46528/",
       "image": "/src/assets/images/ticket_london_st_pauls_cathedral_1797946908381.webp",
       "blockedSince": "2026-12-23T02:46:29.692Z",
-      "searchQuery": "St Paul s London",
+      "searchQuery": "St Pauls Cathedral London",
       "closedWeekdays": [
         0
       ],
@@ -3141,7 +3141,7 @@
           "partnerId": "getyourguide",
           "priceEur": 16,
           "originalPriceEur": 21,
-          "url": "https://www.getyourguide.com/s/?q=Musee%20d%20Orsay%20Paris&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Musee%20Orsay%20Paris&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3151,7 +3151,7 @@
           "partnerId": "viator",
           "priceEur": 18,
           "originalPriceEur": 21,
-          "url": "https://www.viator.com/searchResults/all?text=Musee%20d%20Orsay%20Paris&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Musee%20Orsay%20Paris&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3161,7 +3161,7 @@
           "partnerId": "fever",
           "priceEur": 19,
           "originalPriceEur": 22,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMusee%2520d%2520Orsay%2520Paris",
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DMusee%2520Orsay%2520Paris",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -3171,7 +3171,7 @@
           "partnerId": "klook",
           "priceEur": 20,
           "originalPriceEur": 24,
-          "url": "https://www.klook.com/search/result/?query=Musee%20d%20Orsay%20Paris&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Musee%20Orsay%20Paris&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -3180,7 +3180,7 @@
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_paris_musee_dorsay_1797943745089.webp",
-      "searchQuery": "Musee d Orsay Paris",
+      "searchQuery": "Musee Orsay Paris",
       "closedNotice": "Closed on Mondays"
     },
     "paris-arc-de-triomphe": {
@@ -4650,7 +4650,7 @@
           "partnerId": "viator",
           "priceEur": 65,
           "originalPriceEur": 79,
-          "url": "https://www.viator.com/searchResults/all?text=Villa%20d%20Este%20Rome&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Villa%20Este%20Tivoli%20Rome&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4660,7 +4660,7 @@
           "partnerId": "getyourguide",
           "priceEur": 65,
           "originalPriceEur": 79,
-          "url": "https://www.getyourguide.com/s/?q=Villa%20d%20Este%20Rome&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Villa%20Este%20Tivoli%20Rome&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -4669,7 +4669,7 @@
       ],
       "directProductUrl": "",
       "image": "/src/assets/images/ticket_rome_tivoli_villas_day_1797943404554.webp",
-      "searchQuery": "Villa d Este Rome"
+      "searchQuery": "Villa Este Tivoli Rome"
     },
     "barcelona-sagrada-familia": {
       "cityId": "barcelona",
@@ -6333,7 +6333,7 @@
           "partnerId": "tiqets",
           "priceEur": 31,
           "originalPriceEur": 39,
-          "url": "https://www.tiqets.com/en/search/?q=Doge%20s%20Palace%20Venice",
+          "url": "https://www.tiqets.com/en/search/?q=Doges%20Palace%20Venice",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -6364,7 +6364,7 @@
           "partnerId": "viator",
           "priceEur": 37,
           "originalPriceEur": 39,
-          "url": "https://www.viator.com/searchResults/all?text=Doge%20s%20Palace%20Venice&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Doges%20Palace%20Venice&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -6373,7 +6373,7 @@
       ],
       "directProductUrl": "/venice-l35/venice-doge-s-palace-reserved-entry-ticket-t65664/",
       "blockedSince": "2026-12-23T02:48:10.195Z",
-      "searchQuery": "Doge s Palace Venice"
+      "searchQuery": "Doges Palace Venice"
     },
     "venice-st-marks-basilica": {
       "cityId": "venice",
@@ -6394,7 +6394,7 @@
           "partnerId": "getyourguide",
           "priceEur": 19,
           "originalPriceEur": 25,
-          "url": "https://www.getyourguide.com/s/?q=St.%20Mark%20s%20Venice&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=St%20Marks%20Basilica%20Venice&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -6443,7 +6443,7 @@
       ],
       "directProductUrl": "/venice-l35/venice-st-mark-s-basilica-skip-the-line-entry-ticket-t65665/",
       "blockedSince": "2026-12-23T02:48:13.924Z",
-      "searchQuery": "St. Mark s Venice"
+      "searchQuery": "St Marks Basilica Venice"
     },
     "venice-st-marks-campanile": {
       "cityId": "venice",
@@ -6464,7 +6464,7 @@
           "partnerId": "tiqets",
           "priceEur": 15,
           "originalPriceEur": 19,
-          "url": "https://www.tiqets.com/en/search/?q=St.%20Mark%20s%20Venice",
+          "url": "https://www.tiqets.com/en/search/?q=St%20Marks%20Campanile%20Venice",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -6494,7 +6494,7 @@
           "partnerId": "klook",
           "priceEur": 21,
           "originalPriceEur": 19,
-          "url": "https://www.klook.com/search/result/?query=St.%20Mark%20s%20Venice&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=St%20Marks%20Campanile%20Venice&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -6502,7 +6502,7 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "St. Mark s Venice"
+      "searchQuery": "St Marks Campanile Venice"
     },
     "venice-grand-canal-gondola": {
       "cityId": "venice",
@@ -6831,7 +6831,7 @@
           "partnerId": "fever",
           "priceEur": 33,
           "originalPriceEur": 41,
-          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DVivaldi%2520s%2520Four%2520Venice",
+          "url": "https://fever.pxf.io/L0QrPY?u=https%3A%2F%2Ffeverup.com%2Fen%2Fsearch%3Fq%3DVivaldi%2520Concert%2520Venice",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -6841,7 +6841,7 @@
           "partnerId": "tiqets",
           "priceEur": 36.5,
           "originalPriceEur": 41,
-          "url": "https://www.tiqets.com/en/search/?q=Vivaldi%20s%20Four%20Venice",
+          "url": "https://www.tiqets.com/en/search/?q=Vivaldi%20Concert%20Venice",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -6851,7 +6851,7 @@
           "partnerId": "viator",
           "priceEur": 39,
           "originalPriceEur": 41,
-          "url": "https://www.viator.com/searchResults/all?text=Vivaldi%20s%20Four%20Venice&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Vivaldi%20Concert%20Venice&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -6859,7 +6859,7 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Vivaldi s Four Venice"
+      "searchQuery": "Vivaldi Concert Venice"
     },
     "venice-venice-vaporetto-pass": {
       "cityId": "venice",
@@ -8858,7 +8858,7 @@
           "partnerId": "getyourguide",
           "priceEur": 34,
           "originalPriceEur": 44,
-          "url": "https://www.getyourguide.com/s/?q=Madrid%20Paseo%20Arte%203&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Madrid%20Art%20Pass&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -8898,7 +8898,7 @@
           "partnerId": "tiqets",
           "priceEur": 40,
           "originalPriceEur": 44,
-          "url": "https://www.tiqets.com/en/search/?q=Madrid%20Paseo%20Arte%203",
+          "url": "https://www.tiqets.com/en/search/?q=Madrid%20Art%20Pass",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -8906,7 +8906,7 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Madrid Paseo Arte 3"
+      "searchQuery": "Madrid Art Pass"
     },
     "madrid-cerralbo-museum-madrid": {
       "cityId": "madrid",
@@ -9708,7 +9708,7 @@
           "partnerId": "tiqets",
           "priceEur": 25,
           "originalPriceEur": 30,
-          "url": "https://www.tiqets.com/en/search/?q=St.%20Stephen%20s%20Vienna",
+          "url": "https://www.tiqets.com/en/search/?q=St%20Stephens%20Cathedral%20Vienna",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -9738,7 +9738,7 @@
           "partnerId": "getyourguide",
           "priceEur": 31,
           "originalPriceEur": 30,
-          "url": "https://www.getyourguide.com/s/?q=St.%20Stephen%20s%20Vienna&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=St%20Stephens%20Cathedral%20Vienna&partner_id=JZDJSIG",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
@@ -9747,7 +9747,7 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "St. Stephen s Vienna"
+      "searchQuery": "St Stephens Cathedral Vienna"
     },
     "vienna-danube-canal-cruise": {
       "cityId": "vienna",
@@ -14043,7 +14043,7 @@
       "slug": "last-supper-guaranteed",
       "currency": "EUR",
       "lowestPrice": 48,
-      "originalPrice": 59,
+      "originalPrice": 56,
       "entryMode": "timed",
       "timeSlots": [
         "09:30",
@@ -14054,50 +14054,34 @@
       ],
       "offers": [
         {
-          "partnerId": "musement",
-          "priceEur": 48,
-          "originalPriceEur": 59,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
-          "partnerId": "italyxp",
-          "priceEur": 48,
-          "originalPriceEur": 59,
-          "url": "",
-          "skipTheLine": true,
-          "instantMobile": true,
-          "freeCancellation": true,
-          "availability": "Available"
-        },
-        {
           "partnerId": "viator",
-          "priceEur": 51.5,
-          "originalPriceEur": 59,
-          "url": "https://www.viator.com/searchResults/all?text=Vinci%20s%20Last%20Milan&pid=P00337266&mcid=42383&medium=link",
+          "priceEur": 48,
+          "originalPriceEur": 56,
+          "url": "https://www.viator.com/searchResults/all?text=Last%20Supper%20Milan&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
-          "availability": "Selling Fast"
+          "availability": "Available"
         },
         {
-          "partnerId": "getyourguide",
-          "priceEur": 54,
-          "originalPriceEur": 59,
-          "url": "https://www.getyourguide.com/milan-l139/milan-da-vinci-s-last-supper-guided-tour-t68992/?partner_id=JZDJSIG",
-          "skipTheLine": false,
+          "partnerId": "tiqets",
+          "priceEur": 48,
+          "originalPriceEur": 56,
+          "url": "https://www.tiqets.com/en/search/?q=Last%20Supper%20Milan",
+          "skipTheLine": true,
           "instantMobile": true,
-          "freeCancellation": false,
-          "availability": "Available",
-          "directProductUrl": "/milan-l139/milan-da-vinci-s-last-supper-guided-tour-t68992/"
+          "freeCancellation": true,
+          "availability": "Available"
         }
       ],
-      "directProductUrl": "/milan-l139/milan-da-vinci-s-last-supper-guided-tour-t68992/",
+      "directProductUrl": "",
       "blockedSince": "2026-12-23T02:50:14.476Z",
-      "searchQuery": "Vinci s Last Milan"
+      "searchQuery": "Last Supper Milan",
+      "excludeGyg": true,
+      "allowedPartners": [
+        "viator",
+        "tiqets"
+      ]
     },
     "milan-san-siro-museum": {
       "cityId": "milan",
@@ -16135,7 +16119,7 @@
           "partnerId": "getyourguide",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.getyourguide.com/s/?q=St.%20Patrick%20s%20Dublin&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=St%20Patricks%20Cathedral%20Dublin&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -16145,7 +16129,7 @@
           "partnerId": "tiqets",
           "priceEur": 12,
           "originalPriceEur": 15,
-          "url": "https://www.tiqets.com/en/search/?q=St.%20Patrick%20s%20Dublin",
+          "url": "https://www.tiqets.com/en/search/?q=St%20Patricks%20Cathedral%20Dublin",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -16183,7 +16167,7 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "St. Patrick s Dublin"
+      "searchQuery": "St Patricks Cathedral Dublin"
     },
     "dublin-dublin-castle": {
       "cityId": "dublin",
@@ -17090,7 +17074,7 @@
           "partnerId": "getyourguide",
           "priceEur": 17,
           "originalPriceEur": 22,
-          "url": "https://www.getyourguide.com/s/?q=St.%20Stephen%20s%20Budapest&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=St%20Stephens%20Basilica%20Budapest&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -17100,7 +17084,7 @@
           "partnerId": "tiqets",
           "priceEur": 17,
           "originalPriceEur": 22,
-          "url": "https://www.tiqets.com/en/search/?q=St.%20Stephen%20s%20Budapest",
+          "url": "https://www.tiqets.com/en/search/?q=St%20Stephens%20Basilica%20Budapest",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -17139,7 +17123,7 @@
       ],
       "directProductUrl": "/budapest-l29/budapest-st-stephen-s-basilica-entry-ticket-t410512/",
       "blockedSince": "2026-12-23T02:50:52.998Z",
-      "searchQuery": "St. Stephen s Budapest"
+      "searchQuery": "St Stephens Basilica Budapest"
     },
     "budapest-fishermans-bastion": {
       "cityId": "budapest",
@@ -17928,7 +17912,7 @@
         }
       ],
       "blockedSince": "2026-12-23T02:51:00.677Z",
-      "searchQuery": "Oskar Schindler s Krakow"
+      "searchQuery": "Schindler Factory Krakow"
     },
     "krakow-wawel-royal-castle": {
       "cityId": "krakow",
@@ -18125,7 +18109,7 @@
           "partnerId": "getyourguide",
           "priceEur": 9,
           "originalPriceEur": 12,
-          "url": "https://www.getyourguide.com/s/?q=St.%20Mary%20s%20Krakow&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=St%20Marys%20Basilica%20Krakow&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -18135,7 +18119,7 @@
           "partnerId": "tiqets",
           "priceEur": 9,
           "originalPriceEur": 12,
-          "url": "https://www.tiqets.com/en/search/?q=St.%20Mary%20s%20Krakow",
+          "url": "https://www.tiqets.com/en/search/?q=St%20Marys%20Basilica%20Krakow",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -18172,7 +18156,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "St. Mary s Krakow"
+      "searchQuery": "St Marys Basilica Krakow"
     },
     "krakow-czartoryski-museum": {
       "cityId": "krakow",
@@ -19863,7 +19847,7 @@
           "partnerId": "tiqets",
           "priceEur": 16,
           "originalPriceEur": 20,
-          "url": "https://www.tiqets.com/en/search/?q=Rector%20s%20Palace%20Dubrovnik",
+          "url": "https://www.tiqets.com/en/search/?q=Rectors%20Palace%20Dubrovnik",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -19883,14 +19867,14 @@
           "partnerId": "klook",
           "priceEur": 22,
           "originalPriceEur": 20,
-          "url": "https://www.klook.com/search/result/?query=Rector%20s%20Palace%20Dubrovnik&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Rectors%20Palace%20Dubrovnik&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Rector s Palace Dubrovnik"
+      "searchQuery": "Rectors Palace Dubrovnik"
     },
     "dubrovnik-lokrum-island-ferry": {
       "cityId": "dubrovnik",
@@ -20205,7 +20189,7 @@
           "partnerId": "getyourguide",
           "priceEur": 24,
           "originalPriceEur": 30,
-          "url": "https://www.getyourguide.com/s/?q=King%20s%20Landing%20Dubrovnik&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Game%20Thrones%20Tour%20Dubrovnik&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -20225,7 +20209,7 @@
           "partnerId": "viator",
           "priceEur": 27.5,
           "originalPriceEur": 30,
-          "url": "https://www.viator.com/searchResults/all?text=King%20s%20Landing%20Dubrovnik&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Game%20Thrones%20Tour%20Dubrovnik&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -20242,7 +20226,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "King s Landing Dubrovnik"
+      "searchQuery": "Game Thrones Tour Dubrovnik"
     },
     "dubrovnik-dubrovnik-3day-pass": {
       "cityId": "dubrovnik",
@@ -23077,14 +23061,14 @@
           "partnerId": "viator",
           "priceEur": 142,
           "originalPriceEur": 165,
-          "url": "https://www.viator.com/searchResults/all?text=New%20York%20CityPASS%205&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=New%20York%20CityPASS&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "New York CityPASS 5"
+      "searchQuery": "New York CityPASS"
     },
     "new-york-met-museum-pass": {
       "cityId": "new-york",
@@ -23163,7 +23147,7 @@
           "partnerId": "getyourguide",
           "priceEur": 28,
           "originalPriceEur": 34,
-          "url": "https://www.getyourguide.com/s/?q=Solomon%20R.%20New%20York&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Guggenheim%20Museum%20New%20York&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -23183,7 +23167,7 @@
           "partnerId": "tiqets",
           "priceEur": 28,
           "originalPriceEur": 34,
-          "url": "https://www.tiqets.com/en/search/?q=Solomon%20R.%20New%20York",
+          "url": "https://www.tiqets.com/en/search/?q=Guggenheim%20Museum%20New%20York",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -23210,7 +23194,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Solomon R. New York"
+      "searchQuery": "Guggenheim Museum New York"
     },
     "new-york-intrepid-sea-air-space": {
       "cityId": "new-york",
@@ -25362,7 +25346,7 @@
           "partnerId": "klook",
           "priceEur": 31,
           "originalPriceEur": 37,
-          "url": "https://www.klook.com/search/result/?query=S.E.A.%20Aquarium%20Sentosa%20Singapore&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=SEA%20Aquarium%20Singapore&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -25392,14 +25376,14 @@
           "partnerId": "tiqets",
           "priceEur": 37,
           "originalPriceEur": 37,
-          "url": "https://www.tiqets.com/en/search/?q=S.E.A.%20Aquarium%20Sentosa%20Singapore",
+          "url": "https://www.tiqets.com/en/search/?q=SEA%20Aquarium%20Singapore",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "S.E.A. Aquarium Sentosa Singapore"
+      "searchQuery": "SEA Aquarium Singapore"
     },
     "singapore-jewel-changi-canopy": {
       "cityId": "singapore",
@@ -25606,7 +25590,7 @@
           "partnerId": "klook",
           "priceEur": 171.5,
           "originalPriceEur": 205,
-          "url": "https://www.klook.com/search/result/?query=Singapore%20Go%20City%202&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Singapore%20Go%20City&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -25616,14 +25600,14 @@
           "partnerId": "viator",
           "priceEur": 174,
           "originalPriceEur": 205,
-          "url": "https://www.viator.com/searchResults/all?text=Singapore%20Go%20City%202&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Singapore%20Go%20City&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Singapore Go City 2"
+      "searchQuery": "Singapore Go City"
     },
     "singapore-asian-civilisations-museum": {
       "cityId": "singapore",
@@ -26526,7 +26510,7 @@
           "partnerId": "klook",
           "priceEur": 82.5,
           "originalPriceEur": 98,
-          "url": "https://www.klook.com/search/result/?query=Bangkok%20Go%20City%202&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Bangkok%20Go%20City&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -26543,7 +26527,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Bangkok Go City 2"
+      "searchQuery": "Bangkok Go City"
     },
     "bangkok-bangkok-national-museum": {
       "cityId": "bangkok",
@@ -28399,7 +28383,7 @@
           "partnerId": "klook",
           "priceEur": 112.5,
           "originalPriceEur": 135,
-          "url": "https://www.klook.com/search/result/?query=Sydney%20Go%20City%203&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Sydney%20Go%20City&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -28416,7 +28400,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Sydney Go City 3"
+      "searchQuery": "Sydney Go City"
     },
     "sydney-australian-maritime-museum": {
       "cityId": "sydney",
@@ -32486,7 +32470,7 @@
           "partnerId": "tiqets",
           "priceEur": 37.5,
           "originalPriceEur": 41,
-          "url": "https://www.tiqets.com/en/search/?q=Ripley%20s%20Aquarium%20Toronto",
+          "url": "https://www.tiqets.com/en/search/?q=Ripleys%20Aquarium%20Toronto",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32496,14 +32480,14 @@
           "partnerId": "klook",
           "priceEur": 40,
           "originalPriceEur": 41,
-          "url": "https://www.klook.com/search/result/?query=Ripley%20s%20Aquarium%20Toronto&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Ripleys%20Aquarium%20Toronto&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Ripley s Aquarium Toronto"
+      "searchQuery": "Ripleys Aquarium Toronto"
     },
     "toronto-casa-loma": {
       "cityId": "toronto",
@@ -32522,7 +32506,7 @@
           "partnerId": "tiqets",
           "priceEur": 31,
           "originalPriceEur": 37,
-          "url": "https://www.tiqets.com/en/search/?q=Casa%20Loma%20Gothic%20Toronto",
+          "url": "https://www.tiqets.com/en/search/?q=Casa%20Loma%20Toronto",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32552,14 +32536,14 @@
           "partnerId": "viator",
           "priceEur": 37,
           "originalPriceEur": 37,
-          "url": "https://www.viator.com/searchResults/all?text=Casa%20Loma%20Gothic%20Toronto&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Casa%20Loma%20Toronto&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Casa Loma Gothic Toronto"
+      "searchQuery": "Casa Loma Toronto"
     },
     "toronto-royal-ontario-museum": {
       "cityId": "toronto",
@@ -32760,7 +32744,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Little%20Canada%20Miniature%20Toronto",
+          "url": "https://www.tiqets.com/en/search/?q=Little%20Canada%20Toronto",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32770,7 +32754,7 @@
           "partnerId": "getyourguide",
           "priceEur": 29.5,
           "originalPriceEur": 32,
-          "url": "https://www.getyourguide.com/s/?q=Little%20Canada%20Miniature%20Toronto&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Little%20Canada%20Toronto&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32780,14 +32764,14 @@
           "partnerId": "klook",
           "priceEur": 32,
           "originalPriceEur": 32,
-          "url": "https://www.klook.com/search/result/?query=Little%20Canada%20Miniature%20Toronto&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Little%20Canada%20Toronto&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Little Canada Miniature Toronto"
+      "searchQuery": "Little Canada Toronto"
     },
     "toronto-niagara-falls-day": {
       "cityId": "toronto",
@@ -32808,7 +32792,7 @@
           "partnerId": "getyourguide",
           "priceEur": 84,
           "originalPriceEur": 105,
-          "url": "https://www.getyourguide.com/s/?q=Niagara%20Falls%20Coach%20Toronto&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Niagara%20Falls%20Toronto&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32818,7 +32802,7 @@
           "partnerId": "viator",
           "priceEur": 84,
           "originalPriceEur": 105,
-          "url": "https://www.viator.com/searchResults/all?text=Niagara%20Falls%20Coach%20Toronto&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Niagara%20Falls%20Toronto&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32845,7 +32829,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Niagara Falls Coach Toronto"
+      "searchQuery": "Niagara Falls Toronto"
     },
     "toronto-toronto-harbour-cruise": {
       "cityId": "toronto",
@@ -32864,7 +32848,7 @@
           "partnerId": "tiqets",
           "priceEur": 23,
           "originalPriceEur": 28,
-          "url": "https://www.tiqets.com/en/search/?q=Toronto%20Harbour%20Islands%201",
+          "url": "https://www.tiqets.com/en/search/?q=Toronto%20Harbour%20Cruise",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32884,7 +32868,7 @@
           "partnerId": "getyourguide",
           "priceEur": 26.5,
           "originalPriceEur": 28,
-          "url": "https://www.getyourguide.com/s/?q=Toronto%20Harbour%20Islands%201&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Toronto%20Harbour%20Cruise&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32894,14 +32878,14 @@
           "partnerId": "viator",
           "priceEur": 29,
           "originalPriceEur": 28,
-          "url": "https://www.viator.com/searchResults/all?text=Toronto%20Harbour%20Islands%201&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Toronto%20Harbour%20Cruise&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Toronto Harbour Islands 1"
+      "searchQuery": "Toronto Harbour Cruise"
     },
     "toronto-toronto-hop-on-bus": {
       "cityId": "toronto",
@@ -32920,7 +32904,7 @@
           "partnerId": "tiqets",
           "priceEur": 39,
           "originalPriceEur": 48,
-          "url": "https://www.tiqets.com/en/search/?q=Toronto%2024h%20Hop%20Off",
+          "url": "https://www.tiqets.com/en/search/?q=Toronto%20Hop%20On%20Bus",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32940,7 +32924,7 @@
           "partnerId": "klook",
           "priceEur": 42.5,
           "originalPriceEur": 48,
-          "url": "https://www.klook.com/search/result/?query=Toronto%2024h%20Hop%20Off&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Toronto%20Hop%20On%20Bus&aid=148136",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -32957,7 +32941,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Toronto 24h Hop Off"
+      "searchQuery": "Toronto Hop On Bus"
     },
     "toronto-toronto-citypass": {
       "cityId": "toronto",
@@ -33098,7 +33082,7 @@
           "partnerId": "tiqets",
           "priceEur": 13,
           "originalPriceEur": 17,
-          "url": "https://www.tiqets.com/en/search/?q=Gardiner%20Museum%20Ceramic%20Toronto",
+          "url": "https://www.tiqets.com/en/search/?q=Gardiner%20Museum%20Toronto",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -33118,14 +33102,14 @@
           "partnerId": "klook",
           "priceEur": 19,
           "originalPriceEur": 17,
-          "url": "https://www.klook.com/search/result/?query=Gardiner%20Museum%20Ceramic%20Toronto&aid=148136",
+          "url": "https://www.klook.com/search/result/?query=Gardiner%20Museum%20Toronto&aid=148136",
           "skipTheLine": false,
           "instantMobile": true,
           "freeCancellation": false,
           "availability": "Available"
         }
       ],
-      "searchQuery": "Gardiner Museum Ceramic Toronto"
+      "searchQuery": "Gardiner Museum Toronto"
     },
     "toronto-aga-khan-islamic-art": {
       "cityId": "toronto",
@@ -33202,7 +33186,7 @@
           "partnerId": "getyourguide",
           "priceEur": 22,
           "originalPriceEur": 28,
-          "url": "https://www.getyourguide.com/s/?q=Historic%20Distillery%20District%20Toronto&partner_id=JZDJSIG",
+          "url": "https://www.getyourguide.com/s/?q=Distillery%20District%20Toronto&partner_id=JZDJSIG",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -33222,7 +33206,7 @@
           "partnerId": "viator",
           "priceEur": 25.5,
           "originalPriceEur": 28,
-          "url": "https://www.viator.com/searchResults/all?text=Historic%20Distillery%20District%20Toronto&pid=P00337266&mcid=42383&medium=link",
+          "url": "https://www.viator.com/searchResults/all?text=Distillery%20District%20Toronto&pid=P00337266&mcid=42383&medium=link",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -33239,7 +33223,7 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Historic Distillery District Toronto"
+      "searchQuery": "Distillery District Toronto"
     },
     "toronto-st-lawrence-market-food": {
       "cityId": "toronto",
