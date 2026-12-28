@@ -79,32 +79,32 @@ export const PARIS_INSIDER_TIPS: Record<
   'paris-eiffel-tower-summit': {
     en: [
       { label: 'Best Time:', text: 'Book 60 days ahead for sunset slots, or go early morning for crisp light and shorter security lines.' },
-      { label: 'Ticket Options:', text: '2026 official rates: ~€14.80 stairs to 2nd floor, ~€23.50 lift to 2nd floor, and ~€36.70 full lift to summit.' },
+      { label: 'Ticket Options:', text: '2026 online summit elevator & hosted packages start from €74 (official counter summit rate is ~€36.70 when available).' },
       { label: 'Good to Know:', text: 'The summit can close briefly in high winds, and the tower sparkles for 5 minutes every hour after dusk.' },
     ],
     el: [
       { label: 'Ιδανική Ώρα:', text: 'Κλείστε νωρίς για ηλιοβασίλεμα ή προτιμήστε πρωινή ώρα για καθαρή ορατότητα και πιο γρήγορο έλεγχο.' },
-      { label: 'Επιλογές Εισιτηρίων:', text: 'Τιμές 2026: ~€14,80 σκάλες 2ος όροφος, ~€23,50 ασανσέρ 2ος όροφος, ~€36,70 πλήρης ανάβαση στην κορυφή.' },
+      { label: 'Επιλογές Εισιτηρίων:', text: 'Τα online πακέτα κορυφής με ασανσέρ & συνοδό ξεκινούν από €74 (επίσημο εκδοτήριο ~€36,70 όταν υπάρχει διαθεσιμότητα).' },
       { label: 'Να Ξέρετε:', text: 'Η κορυφή ενδέχεται να κλείσει με δυνατούς ανέμους· ο πύργος λαμπυρίζει κάθε ώρα μετά τη δύση για 5 λεπτά.' },
     ],
     es: [
       { label: 'Mejor Hora:', text: 'Reserva con semanas de antelación para el atardecer o ve temprano para menos colas de seguridad.' },
-      { label: 'Opciones 2026:', text: 'Tarifas aprox.: €14,80 escaleras 2ª planta, €23,50 ascensor 2ª planta y €36,70 ascensor hasta la cima.' },
+      { label: 'Opciones 2026:', text: 'Los paquetes online con ascensor hasta la cima parten de €74 (taquilla oficial aprox. €36,70 según disponibilidad).' },
       { label: 'Ten en Cuenta:', text: 'La cima puede cerrarse por viento fuerte y la torre centellea 5 minutos a cada hora al anochecer.' },
     ],
     de: [
       { label: 'Beste Zeit:', text: 'Frühzeitig für Sonnenuntergang buchen oder morgens kommen für kürzere Sicherheitskontrollen.' },
-      { label: 'Optionen 2026:', text: 'Ca. €14,80 Treppe (2. Etage), €23,50 Aufzug (2. Etage) und €36,70 voller Aufzug bis zur Spitze.' },
+      { label: 'Optionen 2026:', text: 'Online-Pakete mit Aufzug zur Spitze starten ab €74 (offizieller Schalterpreis ca. €36,70 bei Verfügbarkeit).' },
       { label: 'Gut zu Wissen:', text: 'Bei starkem Wind kann die Spitze schließen; nach Einbruch der Dunkelheit glitzert der Turm stündlich.' },
     ],
     fr: [
       { label: 'Meilleur Horaire :', text: 'Réservez tôt pour le coucher de soleil ou privilégiez le matin pour un contrôle sécurité plus rapide.' },
-      { label: 'Options 2026 :', text: 'Env. 14,80 € escaliers 2e étage, 23,50 € ascenseur 2e étage et 36,70 € ascenseur jusqu’au sommet.' },
+      { label: 'Options 2026 :', text: 'Les formules en ligne ascenseur sommet débutent à 74 € (tarif guichet officiel env. 36,70 € selon disponibilité).' },
       { label: 'Bon à Savoir :', text: 'Le sommet peut fermer par vent fort ; la tour scintille 5 minutes chaque heure après la tombée de la nuit.' },
     ],
     it: [
       { label: 'Orario Migliore:', text: 'Prenota in anticipo per il tramonto oppure sali al mattino presto per code di sicurezza più rapide.' },
-      { label: 'Opzioni 2026:', text: 'Circa €14,80 scale 2° piano, €23,50 ascensore 2° piano e €36,70 ascensore fino alla cima.' },
+      { label: 'Opzioni 2026:', text: 'I pacchetti online con ascensore fino alla cima partono da €74 (biglietteria ufficiale circa €36,70 se disponibile).' },
       { label: 'Buono a Sapersi:', text: 'La cima può chiudere in caso di vento forte; dopo il tramonto la torre scintilla ogni ora per 5 minuti.' },
     ],
   },

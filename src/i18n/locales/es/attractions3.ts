@@ -364,7 +364,7 @@ export const ES_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Refréscate bajo el agua rodeado de tiburones, pingüinos gentú y pulpos gigantes del Pacífico',
   ],
   'bangkok-muay-thai-rajadamnern': [
-    'Entradas Muay Thai en Vivo – Estadio Rajadamnern',
+    'Muay Thai en Vivo – Estadio Rajadamnern',
     'Localidades ringside o club en el estadio más antiguo',
     'Vive una noche vibrante de auténticas artes marciales tailandesas con música ceremonial previa',
   ],

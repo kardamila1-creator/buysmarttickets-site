@@ -160,7 +160,7 @@ export const AFFILIATE_PARTNERS: Record<string, AffiliatePartnerEntry> = {
     id: 'tiqets',
     name: 'Tiqets',
     isActive: false,
-    commissionRate: 10.0,
+    commissionRate: 7.5,
     cookieDays: 30,
     trackingParam: PARTNER_SETTINGS.tiqets.trackingParam,
     trackingId: PARTNER_SETTINGS.tiqets.trackingId,

@@ -12,9 +12,10 @@ const SITEMAP_PATHS = [
   path.resolve(ROOT_DIR, 'public/sitemap.xml'),
 ];
 const CANONICAL_ORIGIN = 'https://buysmarttickets.com';
-const CONCURRENCY = 2;
+const CONCURRENCY = 4;
 
 const EXPECTED_HREFLANGS = ['en', 'el', 'es', 'de', 'fr', 'it', 'x-default'];
+const NON_DEFAULT_LOCALES = ['el', 'es', 'de', 'fr', 'it'];
 
 async function readSitemapXml() {
   for (const candidate of SITEMAP_PATHS) {
@@ -37,12 +38,14 @@ function buildRouteEntry(urlString) {
       ? rawPathname.slice(0, -1)
       : rawPathname;
 
-  const isGreek = pathname === '/el' || pathname.startsWith('/el/');
-  const lang = isGreek ? 'el' : 'en';
-  const unprefixed = isGreek
-    ? pathname === '/el'
+  const matchedLocale = NON_DEFAULT_LOCALES.find(
+    (code) => pathname === `/${code}` || pathname.startsWith(`/${code}/`)
+  );
+  const lang = matchedLocale || 'en';
+  const unprefixed = matchedLocale
+    ? pathname === `/${matchedLocale}`
       ? '/'
-      : pathname.slice(3) || '/'
+      : pathname.slice(matchedLocale.length + 1) || '/'
     : pathname;
 
   let type = 'home';
@@ -53,13 +56,15 @@ function buildRouteEntry(urlString) {
   const parts = unprefixed.split('/').filter(Boolean);
   if (parts[0] === 'city' && parts[1]) {
     cityId = decodeURIComponent(parts[1]);
-    groupKey = cityId;
+    groupKey = `${lang}:${cityId}`;
     if (parts[2]) {
       type = 'attraction';
       attractionId = decodeURIComponent(parts[2]);
     } else {
       type = 'city';
     }
+  } else {
+    groupKey = `${lang}:__home__`;
   }
 
   const outputParts = pathname.split('/').filter(Boolean);
@@ -84,12 +89,15 @@ async function buildRoutesFromSitemap() {
   const routes = [];
 
   for (const loc of locs) {
-    if (
-      loc !== `${CANONICAL_ORIGIN}/` &&
-      loc !== `${CANONICAL_ORIGIN}/el` &&
-      !loc.startsWith(`${CANONICAL_ORIGIN}/city/`) &&
-      !loc.startsWith(`${CANONICAL_ORIGIN}/el/city/`)
-    ) {
+    const isEnRoute =
+      loc === `${CANONICAL_ORIGIN}/` ||
+      loc.startsWith(`${CANONICAL_ORIGIN}/city/`);
+    const isLocRoute = NON_DEFAULT_LOCALES.some(
+      (code) =>
+        loc === `${CANONICAL_ORIGIN}/${code}` ||
+        loc.startsWith(`${CANONICAL_ORIGIN}/${code}/city/`)
+    );
+    if (!isEnRoute && !isLocRoute) {
       continue;
     }
     if (seen.has(loc)) continue;
@@ -220,7 +228,7 @@ async function waitForRouteDom(page, route) {
 
       return true;
     },
-    { timeout: 30000, polling: 16 },
+    { timeout: 30000, polling: 50 },
     route.lang,
     route.canonical,
     route.type,
@@ -277,12 +285,13 @@ async function main() {
   ).length;
 
   console.log(
-    `[prerender] Starting prerender for ${routes.length} routes (home + ${cityCount} cities + ${attractionCount} attractions in en & el)...`
+    `[prerender] Starting prerender for ${routes.length} routes (home + ${cityCount} cities + ${attractionCount} attractions across en, el, es, de, fr, it)...`
   );
 
   const { server, origin } = await startStaticServer(templateHtml);
   const browser = await puppeteer.launch({
     headless: true,
+    protocolTimeout: 300000,
     args: [
       '--no-sandbox',
       '--disable-setuid-sandbox',

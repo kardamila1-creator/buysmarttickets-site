@@ -370,7 +370,7 @@ export const FR_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-rome-hop-on-bus': [
     'Bus Panoramique Hop-On Hop-Off Rome 24h',
-    '8 arrêts : Colisée, Trevi, Vatican & Cirque Maxime',
+    'Colisée, Fontaine de Trevi, Vatican & Cirque Maxime',
     'Parcourez les grands monuments de Rome en bus impérial découvert avec audioguide multilingue',
   ],
   'rome-st-peters-dome': [

@@ -197,26 +197,44 @@ if (nextJson !== rawJson) {
   fs.writeFileSync(TICKETS_PATH, nextJson, 'utf8');
 }
 
-// 3. Verify the 6 core cities (96 cards target)
+// 3. Verify ALL cities & ALL attractions (plus strict 16-card check on core 6 and every city)
+const allCityIds = Array.from(
+  new Set(Object.entries(tickets).map(([id, data]) => data.cityId || id.split('-')[0]))
+).sort();
+const activePartners = new Set(['getyourguide', 'viator', 'klook', 'fever', 'raynatours']);
+let totalPassed = 0;
+let totalChecked = 0;
 let corePassed = 0;
 let coreTotal = 0;
-const coreFailures = [];
+const failures = [];
 
-for (const city of CORE_CITIES) {
+for (const city of allCityIds) {
   const items = Object.entries(tickets).filter(
     ([id, data]) => (data.cityId || id.split('-')[0]) === city
   );
   if (items.length !== 16) {
-    coreFailures.push(`${city}: expected 16 cards, got ${items.length}`);
+    failures.push(`${city}: expected 16 cards, got ${items.length}`);
   }
+  const isCore = CORE_CITIES.includes(city);
   for (const [id, data] of items) {
-    coreTotal++;
+    totalChecked++;
+    if (isCore) coreTotal++;
     const issues = [];
     if (!data.searchQuery || !data.searchQuery.trim()) issues.push('missing searchQuery');
     if (data.searchQuery && /[^\x00-\x7F]/.test(data.searchQuery)) issues.push('non-ASCII searchQuery');
     if (data.excludeGyg && (data.offers || []).some((o) => normalizePartner(o.partnerId) === 'getyourguide')) {
       issues.push('excludeGyg violation');
     }
+    const allowed = Array.isArray(data.allowedPartners)
+      ? data.allowedPartners.map(normalizePartner)
+      : null;
+    const hasActive = (data.offers || []).some((o) => {
+      const pid = normalizePartner(o.partnerId);
+      if (data.excludeGyg && pid === 'getyourguide') return false;
+      if (allowed && !allowed.includes(pid)) return false;
+      return activePartners.has(pid);
+    });
+    if (!hasActive) issues.push('no active partner offer');
     const prices = (data.offers || []).map((o) => Number(o.priceEur)).filter((n) => Number.isFinite(n) && n > 0);
     if (prices.length === 0 || Number(data.lowestPrice) !== Math.min(...prices)) {
       issues.push('price out of sync');
@@ -228,9 +246,10 @@ for (const city of CORE_CITIES) {
       }
     }
     if (issues.length === 0) {
-      corePassed++;
+      totalPassed++;
+      if (isCore) corePassed++;
     } else {
-      coreFailures.push(`${id}: ${issues.join(', ')}`);
+      failures.push(`${id}: ${issues.join(', ')}`);
     }
   }
 }
@@ -241,7 +260,10 @@ console.log(
 console.log(
   `[auto-heal] Core 6 Cities (${CORE_CITIES.join(', ')}): ${corePassed}/${coreTotal} PASS`
 );
-if (coreFailures.length > 0) {
-  console.error('[auto-heal] Failures:', coreFailures.join(' | '));
+console.log(
+  `[auto-heal] All ${allCityIds.length} Cities: ${totalPassed}/${totalChecked} PASS`
+);
+if (failures.length > 0) {
+  console.error('[auto-heal] Failures:', failures.join(' | '));
   process.exit(1);
 }

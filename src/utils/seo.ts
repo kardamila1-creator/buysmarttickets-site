@@ -78,7 +78,7 @@ function alreadyHasTicketOrPassWord(name: string): boolean {
 }
 
 function endsWithTicketWord(name: string): boolean {
-  return /\b(ticket|tickets|pass|passes|card|cards)\b$|εισιτήρι[οα]$|κάρτα$|πάσο$|entradas?$|billets?$|bigliett[io]$/i.test(
+  return /\b(ticket|tickets|pass|passes|card|cards|karte|karten|pässe|eintritt)\b$|εισιτήρι[οα]$|κάρτα$|πάσο$|entradas?$|billets?$|bigliett[io]$/i.test(
     name.trim()
   );
 }
@@ -98,19 +98,22 @@ export function formatAttractionHeadlineName(
     return base;
   }
 
-  if (/\b(ticket|tickets|entradas?|billets?|bigliett[io])\b|εισιτήρι[οα]/i.test(base)) {
+  if (/\b(ticket|tickets|entradas?|billets?|bigliett[io]|eintritt|karte|pässe)\b|εισιτήρι[οα]/i.test(base)) {
     return base;
   }
 
   if (locale === 'el') {
-    if (/εισιτήρι/i.test(base)) return base;
+    if (/εισιτήρι|κάρτα|πάσο/i.test(base)) return base;
     return `${ticketsSuffix} ${stripLeadingTicketWord(base)}`;
   }
   if (locale === 'es' || locale === 'fr' || locale === 'it') {
-    if (alreadyHasTicketOrPassWord(base) && /pass|pase|passe|pässe/i.test(base)) {
+    if (alreadyHasTicketOrPassWord(base) && /pass|pase|passe|pässe|card|carte|carta/i.test(base)) {
       return base;
     }
     return `${ticketsSuffix} ${stripLeadingTicketWord(base)}`;
+  }
+  if (alreadyHasTicketOrPassWord(base) && /\b(pass|passes|card|cards|karte|pässe)\b/i.test(base)) {
+    return base;
   }
   return `${base} ${ticketsSuffix}`;
 }
@@ -297,7 +300,9 @@ export function buildHighCtrDescription(params: {
   const year = String(getCurrentSeoYear());
 
   if (activeCity && activeAttraction) {
-    const coreName = stripTrailingAttractionModifiers(activeAttraction.title);
+    const coreName = stripLeadingTicketWord(
+      stripTrailingAttractionModifiers(activeAttraction.title)
+    );
     const shortSeg = coreName.split(/[,:–—]/)[0]?.trim() || coreName;
     const cityName = activeCity.name;
 

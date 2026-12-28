@@ -412,6 +412,15 @@ function slugifyCity(cityName?: string): string {
     .replace(/^-+|-+$/g, '');
 }
 
+function toAsciiEnglishQuery(value: string): string {
+  return String(value || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\x20-\x7E]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
  * Constructs a precise, canonical English query combining attraction title
  * and city name (without duplicating city name or adding generic internal UI tier labels).
@@ -421,9 +430,9 @@ export function buildExactTicketQuery(
   cityName?: string,
   optionTierLabel?: string
 ): string {
-  const title = canonicalEnglishTitle.trim();
-  const city = cityName?.trim() || '';
-  const tier = optionTierLabel?.trim() || '';
+  const title = toAsciiEnglishQuery(canonicalEnglishTitle);
+  const city = toAsciiEnglishQuery(cityName || '');
+  const tier = toAsciiEnglishQuery(optionTierLabel || '');
 
   const parts: string[] = [];
   if (title) {
@@ -456,8 +465,8 @@ function buildCanonicalAttractionCityQuery(
   canonicalEnglishTitle: string,
   canonicalEnglishCity?: string
 ): string {
-  const title = canonicalEnglishTitle.trim();
-  const city = canonicalEnglishCity?.trim() || '';
+  const title = toAsciiEnglishQuery(canonicalEnglishTitle);
+  const city = toAsciiEnglishQuery(canonicalEnglishCity || '');
   if (!title) return city;
   if (!city) return title;
   if (title.toLowerCase().includes(city.toLowerCase())) return title;

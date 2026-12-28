@@ -511,6 +511,7 @@ export const EUROPE_CITIES: CityData[] = [
         description: 'Bypass the cashier line at Piazza della Rotonda and listen to the architectural story of the famous oculus. Includes Audio Guide.',
         category: 'Skip-the-Line',
         duration: '1 hour',
+        entryType: 'Guided Tour / Audio Guide',
         searchQuery: 'Pantheon Rome Fast Track Ticket Audio Guide',
       },
       {
@@ -553,7 +554,7 @@ export const EUROPE_CITIES: CityData[] = [
       {
         slug: 'rome-hop-on-bus',
         title: 'Rome 24h Hop-On Hop-Off Panoramic Bus',
-        subtitle: '8 stops covering Colosseum, Trevi, Vatican & Circus Maximus',
+        subtitle: 'Colosseum, Trevi Fountain, Vatican & Circus Maximus',
         description: 'Ride open-top double-decker buses across Rome’s main landmarks with multilingual audio commentary.',
         category: 'Events & Tours',
         duration: '24 hours',

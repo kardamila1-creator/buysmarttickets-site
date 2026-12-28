@@ -370,7 +370,7 @@ export const DE_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-rome-hop-on-bus': [
     'Rom 24h Hop-On Hop-Off Panoramabus',
-    '8 Haltestellen: Kolosseum, Trevi, Vatikan & Circus Maximus',
+    'Kolosseum, Trevi-Brunnen, Vatikan & Circus Maximus',
     'Fahren Sie im offenen Doppeldeckerbus bequem zwischen Roms Hauptattraktionen mit mehrsprachigem Audioguide',
   ],
   'rome-st-peters-dome': [

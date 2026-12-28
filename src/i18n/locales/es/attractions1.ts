@@ -371,7 +371,7 @@ export const ES_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-rome-hop-on-bus': [
     'Autobús Panorámico Hop-On Hop-Off 24h por Roma',
-    '8 paradas cubriendo Coliseo, Fontana di Trevi, Vaticano y Circo Máximo',
+    'Coliseo, Fontana di Trevi, Vaticano y Circo Máximo',
     'Recorre los grandes monumentos romanos en autobús descapotable con audioguía multilingüe',
   ],
   'rome-st-peters-dome': [

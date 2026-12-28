@@ -370,7 +370,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
   ],
   'rome-rome-hop-on-bus': [
     'Roma Bus Panoramico Hop-On Hop-Off 24h',
-    '8 fermate tra Colosseo, Trevi, Vaticano e Circo Massimo',
+    'Colosseo, Fontana di Trevi, Vaticano e Circo Massimo',
     'Viaggia sui bus scoperti a due piani tra i principali monumenti di Roma con audioguida multilingue.',
   ],
   'rome-st-peters-dome': [

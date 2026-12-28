@@ -132,6 +132,12 @@ const BOILERPLATE_PATTERNS = [
   { re: /freuen sie sich auf/i, label: 'Freuen Sie sich auf' },
   { re: /diseñado en torno/i, label: 'Diseñado en torno' },
   { re: /progettato attorno/i, label: 'Progettato attorno' },
+  { re: /\b8\s+stops\b/i, label: '8 stops (inaccurate Rome HOHO count)' },
+  { re: /\b8\s+στάσεις\b/i, label: '8 στάσεις (inaccurate Rome HOHO count)' },
+  { re: /\b8\s+paradas\b/i, label: '8 paradas (inaccurate Rome HOHO count)' },
+  { re: /\b8\s+haltestellen\b/i, label: '8 Haltestellen (inaccurate Rome HOHO count)' },
+  { re: /\b8\s+arrêts\b/i, label: '8 arrêts (inaccurate Rome HOHO count)' },
+  { re: /\b8\s+fermate\b/i, label: '8 fermate (inaccurate Rome HOHO count)' },
 ];
 
 const BAD_PREPOSITION_PATTERNS = {

@@ -228,6 +228,23 @@ export const ViatorBadge: React.FC<{ size?: 'sm' | 'md' }> = ({
   );
 };
 
+export const RaynaBadge: React.FC<{ size?: 'sm' | 'md' }> = ({
+  size = 'sm',
+}) => {
+  const sizeClasses =
+    size === 'md'
+      ? 'px-3 py-1 text-xs gap-1.5'
+      : 'px-2.5 py-0.5 text-[11px] gap-1.5';
+
+  return (
+    <span
+      className={`inline-flex items-center rounded-full bg-[#00A859] font-extrabold tracking-tight text-white shadow-xs whitespace-nowrap shrink-0 ${sizeClasses}`}
+    >
+      <span>Rayna Tours</span>
+    </span>
+  );
+};
+
 interface OfficialPartnerHeroPillProps {
   label: string;
   activePartnerId?: string;
@@ -268,6 +285,7 @@ export const OfficialPartnerHeroPill: React.FC<OfficialPartnerHeroPillProps> = (
     if (norm === 'tiqets') return <TiqetsBadge key={norm} size="sm" />;
     if (norm === 'klook') return <KlookBadge key={norm} size="sm" />;
     if (norm === 'viator') return <ViatorBadge key={norm} size="sm" />;
+    if (norm === 'raynatours') return <RaynaBadge key={norm} size="sm" />;
     return (
       <span
         key={norm}

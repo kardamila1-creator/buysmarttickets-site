@@ -364,7 +364,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Rafraîchissez-vous sous les eaux parmi requins, manchots papous et poulpes géants du Pacifique',
   ],
   'bangkok-muay-thai-rajadamnern': [
-    'Billets Muay Thai en Direct – Stade Rajadamnern',
+    'Muay Thai en Direct – Stade Rajadamnern',
     'Places ringside ou club dans le plus vieux stade',
     'Vivez une soirée électrique de boxe thaïlandaise authentique avec musique cérémonielle d’avant-combat',
   ],
