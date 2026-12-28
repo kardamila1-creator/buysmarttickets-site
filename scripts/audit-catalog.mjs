@@ -38,7 +38,7 @@ const ALL_LOCALES = ['en', ...NON_EN_LOCALES];
 // Cities locked to strict 16-card count & explicit searchQuery enforcement
 const STRICT_CARD_COUNT_CITIES = new Set(['athens', 'rome', 'paris', 'london', 'barcelona', 'dubai']);
 const STRICT_EXPLICIT_SQ_CITIES = new Set(['athens', 'rome', 'paris', 'london', 'barcelona', 'dubai']);
-const STRICT_IMAGE_CITIES = new Set(['athens', 'rome']);
+const STRICT_IMAGE_CITIES = new Set(['athens', 'rome', 'paris', 'london', 'barcelona', 'dubai']);
 
 const ACTIVE_PARTNERS = new Set([
   'getyourguide',
@@ -161,7 +161,8 @@ const BAD_PREPOSITION_PATTERNS = {
 
 const DUPLICATE_TICKET_RE =
   /\b(ticket tickets|tickets tickets|εισιτήρια εισιτήρια|billet billets|billets billets|biglietti biglietti|entradas entradas)\b/i;
-const DUPLICATE_SKIP_RE = /skip-the-line\s*[·|]\s*skip-the-line/i;
+const DUPLICATE_SKIP_RE =
+  /(?:skip-the-line|χωρίς αναμονή|sin colas|ohne anstehen|coupe-file|salta la fila)\s*[·|]\s*(?:[^·|\n]{0,30})?(?:skip-the-line|χωρίς αναμονή|sin colas|ohne anstehen|coupe-file|salta la fila)/i;
 const NON_ASCII_RE = /[^\x00-\x7F]/;
 const NON_ENGLISH_SCRIPT_RE = /[\u0370-\u03FF\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u3040-\u30FF\u4E00-\u9FFF]/;
 const RAW_HRS_RE = /\bhrs\b/i;

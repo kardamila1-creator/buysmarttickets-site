@@ -784,18 +784,43 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {city.name}, {city.country}
                   </span>
                   <span aria-hidden="true" className="text-white/40">·</span>
-                  <span className="text-white/95 wrap-break-word">
-                    <SafeParenText text={ui.cityDetail.categories[attraction.category]} />
-                  </span>
-                  {ui.cityDetail.categories[attraction.category].toLowerCase() !==
-                    attraction.entryType.toLowerCase() && (
-                    <>
-                      <span aria-hidden="true" className="text-white/40">·</span>
-                      <span className="text-emerald-200 wrap-break-word">
-                        <SafeParenText text={attraction.entryType} />
-                      </span>
-                    </>
-                  )}
+                  {(() => {
+                    const catLabel = ui.cityDetail.categories[attraction.category];
+                    const entryLabel = attraction.entryType;
+                    const norm = (s: string) =>
+                      s
+                        .toLowerCase()
+                        .normalize('NFD')
+                        .replace(/[\u0300-\u036f]/g, '')
+                        .replace(/[-–—_/·]+/g, ' ')
+                        .replace(/\s+/g, ' ')
+                        .trim();
+                    const catNorm = norm(catLabel);
+                    const entryNorm = norm(entryLabel);
+                    const entryContainsCat =
+                      Boolean(catNorm && entryNorm) &&
+                      (entryNorm.includes(catNorm) || catNorm.includes(entryNorm));
+                    if (entryContainsCat) {
+                      const richer =
+                        entryLabel.length >= catLabel.length ? entryLabel : catLabel;
+                      return (
+                        <span className="text-emerald-200 wrap-break-word">
+                          <SafeParenText text={richer} />
+                        </span>
+                      );
+                    }
+                    return (
+                      <>
+                        <span className="text-white/95 wrap-break-word">
+                          <SafeParenText text={catLabel} />
+                        </span>
+                        <span aria-hidden="true" className="text-white/40">·</span>
+                        <span className="text-emerald-200 wrap-break-word">
+                          <SafeParenText text={entryLabel} />
+                        </span>
+                      </>
+                    );
+                  })()}
                   <span className="inline-flex items-center gap-1 rounded-md border border-white/25 bg-white/15 px-2.5 py-0.5 text-xs font-bold text-white">
                     <Clock className="h-3.5 w-3.5 text-amber-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={attraction.suggestedDuration} />

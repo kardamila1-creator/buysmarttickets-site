@@ -2728,7 +2728,8 @@
         "viator",
         "tiqets"
       ],
-      "searchQuery": "Churchill War Rooms London"
+      "searchQuery": "Churchill War Rooms London",
+      "image": "/src/assets/images/ticket_london_churchill_1798452953087.webp"
     },
     "london-madame-tussauds-london": {
       "cityId": "london",
@@ -2789,7 +2790,8 @@
       ],
       "directProductUrl": "/london-l57/madame-tussauds-london-entry-ticket-t46531/",
       "blockedSince": "2026-12-23T02:46:36.680Z",
-      "searchQuery": "Madame Tussauds London"
+      "searchQuery": "Madame Tussauds London",
+      "image": "/src/assets/images/ticket_london_tussauds_1798452953662.webp"
     },
     "london-windsor-stonehenge-bath": {
       "cityId": "london",
@@ -2848,7 +2850,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Stonehenge Windsor Castle London"
+      "searchQuery": "Stonehenge Windsor Castle London",
+      "image": "/src/assets/images/ticket_london_stonehenge_1798452953496.webp"
     },
     "london-hampton-court-palace": {
       "cityId": "london",
@@ -2907,7 +2910,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_london_hampton_1798452954707.webp"
     },
     "paris-louvre-priority": {
       "cityId": "paris",
@@ -3577,7 +3581,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Montmartre Sacre Coeur Paris"
+      "searchQuery": "Montmartre Sacre Coeur Paris",
+      "image": "/src/assets/images/ticket_paris_montmartre_1798452950600.webp"
     },
     "paris-giverny-monet-day-trip": {
       "cityId": "paris",
@@ -3636,7 +3641,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Giverny Monet Gardens Paris"
+      "searchQuery": "Giverny Monet Gardens Paris",
+      "image": "/src/assets/images/ticket_paris_giverny_1798452951093.webp"
     },
     "paris-loire-valley-castles": {
       "cityId": "paris",
@@ -3694,7 +3700,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Loire Valley Castles Paris"
+      "searchQuery": "Loire Valley Castles Paris",
+      "image": "/src/assets/images/ticket_paris_loire_1798452951960.webp"
     },
     "paris-champagne-day-trip": {
       "cityId": "paris",
@@ -3752,7 +3759,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Champagne Region Tasting Paris"
+      "searchQuery": "Champagne Region Tasting Paris",
+      "image": "/src/assets/images/ticket_paris_champagne_1798452952497.webp"
     },
     "paris-mont-saint-michel": {
       "cityId": "paris",
@@ -3810,7 +3818,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Mont Saint Michel Paris"
+      "searchQuery": "Mont Saint Michel Paris",
+      "image": "/src/assets/images/ticket_paris_michel_1798452951634.webp"
     },
     "paris-hop-on-hop-off": {
       "cityId": "paris",
@@ -3869,7 +3878,8 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Paris Hop Off Sightseeing"
+      "searchQuery": "Paris Hop Off Sightseeing",
+      "image": "/src/assets/images/ticket_paris_hoho_1798452952926.webp"
     },
     "rome-colosseum-arena": {
       "cityId": "rome",
@@ -4704,7 +4714,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/sagrada-familia-entry-ticket-with-audio-guide-t112945/",
-      "blockedSince": "2026-12-23T02:47:14.936Z"
+      "blockedSince": "2026-12-23T02:47:14.936Z",
+      "image": "/src/assets/images/ticket_bcn_sagrada_1798452967681.webp"
     },
     "barcelona-park-guell": {
       "cityId": "barcelona",
@@ -4754,7 +4765,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/barcelona-park-guell-entry-ticket-t123338/",
-      "blockedSince": "2026-12-23T02:47:18.199Z"
+      "blockedSince": "2026-12-23T02:47:18.199Z",
+      "image": "/src/assets/images/ticket_bcn_park_guell_1798452966951.webp"
     },
     "barcelona-casa-batllo": {
       "cityId": "barcelona",
@@ -4804,7 +4816,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/barcelona-casa-batllo-entry-ticket-with-self-audioguide-t54663/",
-      "blockedSince": "2026-12-23T02:47:22.287Z"
+      "blockedSince": "2026-12-23T02:47:22.287Z",
+      "image": "/src/assets/images/ticket_bcn_casa_batllo_1798452967557.webp"
     },
     "barcelona-casa-mila": {
       "cityId": "barcelona",
@@ -4854,7 +4867,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/barcelona-la-pedrera-essential-skip-the-line-ticket-t54662/",
-      "blockedSince": "2026-12-23T02:47:25.194Z"
+      "blockedSince": "2026-12-23T02:47:25.194Z",
+      "image": "/src/assets/images/ticket_bcn_casa_mila_1798452967420.webp"
     },
     "barcelona-picasso-museum": {
       "cityId": "barcelona",
@@ -4902,7 +4916,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_bcn_picasso_1798452968654.webp"
     },
     "barcelona-palau-musica": {
       "cityId": "barcelona",
@@ -4952,7 +4967,8 @@
         }
       ],
       "directProductUrl": "",
-      "blockedSince": "2026-12-23T02:52:39.073Z"
+      "blockedSince": "2026-12-23T02:52:39.073Z",
+      "image": "/src/assets/images/ticket_bcn_palau_musica_1798452967638.webp"
     },
     "barcelona-fc-barcelona-museum": {
       "cityId": "barcelona",
@@ -5000,7 +5016,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/barcelona-fc-barcelona-museum-immersive-tour-ticket-t468582/",
-      "blockedSince": "2026-12-23T02:47:33.271Z"
+      "blockedSince": "2026-12-23T02:47:33.271Z",
+      "image": "/src/assets/images/ticket_bcn_fc_museum_1798452968576.webp"
     },
     "barcelona-montjuic-cable-car": {
       "cityId": "barcelona",
@@ -5047,7 +5064,8 @@
           "availability": "Selling Fast"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_bcn_cable_car_1798452968382.webp"
     },
     "barcelona-montserrat-monastery": {
       "cityId": "barcelona",
@@ -5086,7 +5104,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/from-barcelona-montserrat-monastery-half-day-tour-t161875/",
-      "blockedSince": "2026-12-23T02:47:37.414Z"
+      "blockedSince": "2026-12-23T02:47:37.414Z",
+      "image": "/src/assets/images/ticket_bcn_montserrat_1798452968842.webp"
     },
     "barcelona-barcelona-aquarium": {
       "cityId": "barcelona",
@@ -5134,7 +5153,8 @@
         }
       ],
       "directProductUrl": "/barcelona-l45/l-aquarium-de-barcelona-skip-the-line-ticket-t53482/",
-      "blockedSince": "2026-12-23T02:47:40.490Z"
+      "blockedSince": "2026-12-23T02:47:40.490Z",
+      "image": "/src/assets/images/ticket_bcn_aquarium_1798452969511.webp"
     },
     "barcelona-barcelona-turbopass": {
       "cityId": "barcelona",
@@ -5171,7 +5191,8 @@
           "availability": "Selling Fast"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_bcn_pass_1798452983421.webp"
     },
     "barcelona-mnac-montjuic": {
       "cityId": "barcelona",
@@ -5218,7 +5239,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_bcn_mnac_1798452984217.webp"
     },
     "barcelona-sant-pau-modernista": {
       "cityId": "barcelona",
@@ -5309,7 +5331,8 @@
           "availability": "Available"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_bcn_poble_1798452983041.webp"
     },
     "barcelona-girona-costa-brava": {
       "cityId": "barcelona",
@@ -5347,7 +5370,8 @@
         }
       ],
       "directProductUrl": "",
-      "blockedSince": "2026-12-23T02:52:35.395Z"
+      "blockedSince": "2026-12-23T02:52:35.395Z",
+      "image": "/src/assets/images/ticket_bcn_girona_1798453026283.webp"
     },
     "amsterdam-rijksmuseum-entry": {
       "cityId": "amsterdam",
@@ -13967,7 +13991,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift",
+          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift%20Milan",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -14007,7 +14031,7 @@
       ],
       "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/",
       "blockedSince": "2026-12-23T02:50:11.708Z",
-      "searchQuery": "Duomo Milano Lift"
+      "searchQuery": "Duomo Milano Lift Milan"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",
@@ -24323,7 +24347,8 @@
         "tiqets",
         "viator"
       ],
-      "searchQuery": "Burj Khalifa Dubai"
+      "searchQuery": "Burj Khalifa Dubai",
+      "image": "/src/assets/images/ticket_dubai_burj_1798453026783.webp"
     },
     "dubai-dubai-frame": {
       "cityId": "dubai",
@@ -24386,7 +24411,8 @@
         "tiqets",
         "viator"
       ],
-      "searchQuery": "Dubai Frame"
+      "searchQuery": "Dubai Frame",
+      "image": "/src/assets/images/ticket_dubai_frame_1798453026623.webp"
     },
     "dubai-view-at-the-palm": {
       "cityId": "dubai",
@@ -24444,7 +24470,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "View Palm Dubai"
+      "searchQuery": "View Palm Dubai",
+      "image": "/src/assets/images/ticket_dubai_palm_1798453025288.webp"
     },
     "dubai-dubai-aquarium": {
       "cityId": "dubai",
@@ -24500,7 +24527,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Dubai Aquarium Underwater Zoo"
+      "searchQuery": "Dubai Aquarium Underwater Zoo",
+      "image": "/src/assets/images/ticket_dubai_aquarium_1798453025468.webp"
     },
     "dubai-miracle-garden": {
       "cityId": "dubai",
@@ -24557,7 +24585,8 @@
         }
       ],
       "searchQuery": "Dubai Miracle Garden",
-      "closedNotice": "Seasonal: Closed May–September"
+      "closedNotice": "Seasonal: Closed May–September",
+      "image": "/src/assets/images/ticket_dubai_miracle_1798452985241.webp"
     },
     "dubai-desert-safari-bbq": {
       "cityId": "dubai",
@@ -24615,7 +24644,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Red Dunes Desert Dubai"
+      "searchQuery": "Red Dunes Desert Dubai",
+      "image": "/src/assets/images/ticket_dubai_safari_1798453066833.webp"
     },
     "dubai-aquaventure-waterpark": {
       "cityId": "dubai",
@@ -24671,7 +24701,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Atlantis Aquaventure Waterpark Dubai"
+      "searchQuery": "Atlantis Aquaventure Waterpark Dubai",
+      "image": "/src/assets/images/ticket_dubai_aquaventure_1798453067393.webp"
     },
     "dubai-global-village": {
       "cityId": "dubai",
@@ -24728,7 +24759,8 @@
         }
       ],
       "searchQuery": "Global Village Dubai",
-      "closedNotice": "Seasonal: Closed May–September"
+      "closedNotice": "Seasonal: Closed May–September",
+      "image": "/src/assets/images/ticket_dubai_global_village_1798453068207.webp"
     },
     "dubai-aya-universe": {
       "cityId": "dubai",
@@ -24786,7 +24818,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "AYA Universe WAFI Dubai"
+      "searchQuery": "AYA Universe WAFI Dubai",
+      "image": "/src/assets/images/ticket_dubai_aya_1798453068775.webp"
     },
     "dubai-dubai-go-city-pass": {
       "cityId": "dubai",
@@ -24842,7 +24875,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Dubai Go City Explorer"
+      "searchQuery": "Dubai Go City Explorer",
+      "image": "/src/assets/images/ticket_dubai_pass_1798453069022.webp"
     },
     "dubai-museum-of-the-future": {
       "cityId": "dubai",
@@ -24900,7 +24934,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Museum of Future Dubai"
+      "searchQuery": "Museum of Future Dubai",
+      "image": "/src/assets/images/ticket_dubai_future_1798453068897.webp"
     },
     "dubai-abu-dhabi-louvre-mosque": {
       "cityId": "dubai",
@@ -24958,7 +24993,8 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "Sheikh Zayed Grand Dubai"
+      "searchQuery": "Sheikh Zayed Grand Dubai",
+      "image": "/src/assets/images/ticket_dubai_abu_dhabi_1798453082807.webp"
     },
     "singapore-gardens-by-bay": {
       "cityId": "singapore",
@@ -33297,7 +33333,8 @@
           "availability": "Selling Fast"
         }
       ],
-      "directProductUrl": ""
+      "directProductUrl": "",
+      "image": "/src/assets/images/ticket_bcn_miro_1798453026146.webp"
     },
     "dubai-img-worlds-of-adventure": {
       "cityId": "dubai",
