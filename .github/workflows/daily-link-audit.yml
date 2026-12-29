@@ -1,6 +1,5 @@
 name: Daily Read-Only Link Audit
 
-# Runs daily at 04:00 AM Greece/Cyprus time (02:00 UTC) and manually on demand.
 on:
   schedule:
     - cron: '0 2 * * *'
@@ -8,14 +7,13 @@ on:
 
 permissions:
   contents: read
-  issues: write
 
 jobs:
   check-links:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     steps:
-      - name: Checkout repository (read-only)
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           persist-credentials: false
@@ -25,13 +23,11 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Install Playwright temporarily (without modifying package.json)
+      - name: Install Playwright temporarily
         run: |
-          npm install --no-save playwright
-          npx playwright install chromium
-          npx playwright install-deps chromium
+          npm install --no-save playwright && npx playwright install chromium && npx playwright install-deps chromium
 
-      - name: Run read-only live link & mismatch audit
+      - name: Run read-only link & mismatch audit
         id: check_links
         env:
           SITE_URL: https://buysmarttickets.com
@@ -39,18 +35,16 @@ jobs:
           CONCURRENCY: '4'
         run: node scripts/check-links.js
 
-      - name: Open GitHub Issue only if broken links or mismatches were found
+      - name: Send email alert only if errors were found
         if: steps.check_links.outputs.has_issues == 'true'
-        uses: actions/github-script@v7
-        env:
-          REPORT_MD: ${{ steps.check_links.outputs.report_md }}
+        uses: dawidd6/action-send-mail@v3
         with:
-          script: |
-            const fs = require('node:fs');
-            const body = fs.readFileSync(process.env.REPORT_MD, 'utf8');
-            await github.rest.issues.create({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              title: '⚠️ Link Mismatch Report',
-              body,
-            });
+          server_address: ${{ secrets.SMTP_SERVER }}
+          server_port: ${{ secrets.SMTP_PORT }}
+          username: ${{ secrets.SMTP_USERNAME }}
+          password: ${{ secrets.SMTP_PASSWORD }}
+          subject: '⚠️ Link Mismatch Report - BuySmartTickets.com'
+          to: support@buysmarttickets.com
+          from: ${{ secrets.SMTP_USERNAME }}
+          content_type: text/html
+          html_body: file://${{ steps.check_links.outputs.report_html }}
