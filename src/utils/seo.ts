@@ -8,7 +8,9 @@ export function getCurrentSeoYear(): number {
   return new Date().getFullYear();
 }
 
-const MAX_TITLE_LENGTH = 65;
+const MIN_TITLE_LENGTH = 50;
+const MAX_TITLE_LENGTH = 60;
+const MIN_DESCRIPTION_LENGTH = 135;
 const MAX_DESCRIPTION_LENGTH = 155;
 
 function cleanWhitespace(text: string): string {
@@ -25,29 +27,74 @@ export function truncateAtWordBoundary(text: string, maxLength: number): string 
   return `${safeSlice.replace(/[.,;:\-–—|]+$/, '').trim()}…`;
 }
 
+function pickBestLengthCandidate(
+  candidates: string[],
+  minLen: number,
+  maxLen: number,
+  preferredLen: number
+): string {
+  const normalized = candidates
+    .map(cleanWhitespace)
+    .filter((value, index, arr) => value.length > 0 && arr.indexOf(value) === index);
+
+  const inIdealRange = normalized.filter(
+    (c) => c.length >= minLen && c.length <= maxLen
+  );
+  if (inIdealRange.length > 0) {
+    return inIdealRange.reduce((best, curr) =>
+      Math.abs(curr.length - preferredLen) < Math.abs(best.length - preferredLen)
+        ? curr
+        : best
+    );
+  }
+
+  const withinMax = normalized.filter((c) => c.length <= maxLen);
+  if (withinMax.length > 0) {
+    return withinMax.reduce((best, curr) =>
+      curr.length > best.length ? curr : best
+    );
+  }
+
+  return truncateAtWordBoundary(normalized[normalized.length - 1] || '', maxLen);
+}
+
 export function stripTrailingAttractionModifiers(rawTitle: string): string {
   let cleaned = cleanWhitespace(rawTitle);
-  // Remove parenthetical notes like "(Egon Schiele & Gustav Klimt)" or "(La Pedrera)" only when shortening
+  // Remove parenthetical notes only when shortening
   cleaned = cleaned.replace(/\s*\([^)]*\)/g, '');
 
   const trailingPatterns = [
-    /\s*\+\s*audio\s*guide$/i,
-    /\s*\+\s*digital\s*audio\s*guide$/i,
+    // Punctuation-separated multilingual ticket/entry suffixes (space+dash OR colon)
+    /(?:\s+[–—-]\s+|:\s+)(?:skip[-\s]the[-\s]line|fast[-\s]track|timed\s+entry|reserved\s+entry|priority\s+entry|entry\s+ticket|admission\s+ticket|tickets?|entry)(?:\s*\+.*)?$/i,
+    /(?:\s+[–—-]\s+|:\s+)(?:ταχεία\s+είσοδος|γρήγορη\s+είσοδος|χωρίς\s+αναμονή|χωρίς\s+ουρά|εισιτήρι[οα](?:\s+εισόδου|\s+με\s+ώρα|\s+προτεραιότητας|\s+χωρίς\s+αναμονή)?|κρατημένο\s+εισιτήριο|είσοδος(?:\s+με\s+ώρα|\s+χωρίς\s+αναμονή)?|πλήρης\s+πρόσβαση)(?:\s*\+.*)?$/i,
+    /(?:\s+[–—-]\s+|:\s+)(?:entrada\s+(?:rápida|sin\s+colas|general|con\s+hora|prioritaria|oficial|horaria|reservada|interactiva)|sin\s+colas|acceso\s+rápido|entrada)(?:\s*\+.*)?$/i,
+    /(?:\s+[–—-]\s+|:\s+)(?:schnelleinlass|ohne\s+anstehen|eintrittsticket|ticket\s+ohne\s+anstehen|prioritätsticket|zeitfenster|eintritt|ticket)(?:\s*\+.*)?$/i,
+    /(?:\s+[–—-]\s+|:\s+)(?:billet\s+(?:coupe[-\s]file|d[’']entrée|prioritaire|horodaté)|entrée\s+(?:rapide|horodatée|interactive)|accès\s+(?:rapide|complet)|coupe[-\s]file|billet|entrée)(?:\s*\+.*)?$/i,
+    /(?:\s+[–—-]\s+|:\s+)(?:biglietto\s+(?:salta\s+la\s+fila|d[’']ingresso|a\s+orario|prioritario)|ingresso\s+(?:rapido|salta\s+la\s+fila|a\s+orario|riservato(?:\s+a\s+orario)?)|salta\s+la\s+fila|biglietto|ingresso)(?:\s*\+.*)?$/i,
+    // Plain trailing modifiers across locales
+    /\s*\+\s*(?:digital\s+)?audio\s*guide$/i,
+    /\s*\+\s*(?:ηχητική\s+ξενάγηση|audioguía|audioguide|audioguida)$/i,
     /\s*\+\s*terrace$/i,
-    /\s*skip[-\s]the[-\s]line(\s+tickets?)?$/i,
-    /\s*fast[-\s]track(\s+(ticket|entry|boarding|admission)s?)?$/i,
-    /\s*reserved\s+timed\s+admission$/i,
-    /\s*reserved\s+entry(\s*\+\s*audio\s*guide)?$/i,
-    /\s*timed\s+(entry\s+)?ticket$/i,
-    /\s*admission\s+ticket$/i,
-    /\s*entry\s+ticket$/i,
-    /\s*tickets?$/i,
-    /\s*entry$/i,
-    /\s*είσοδος(\s+χωρίς\s+αναμονή)?$/i,
-    /\s*εισιτήρι[οα](\s+χωρίς\s+αναμονή)?$/i,
-    /\s*entradas?(\s+sin\s+colas)?$/i,
-    /\s*billets?(\s+coupe[-\s]file)?$/i,
-    /\s*bigliett[io](\s+salta\s+la\s+fila)?$/i,
+    /\s+skip[-\s]the[-\s]line(\s+tickets?)?$/i,
+    /\s+fast[-\s]track(\s+(ticket|entry|boarding|admission)s?)?$/i,
+    /\s+reserved\s+timed\s+admission$/i,
+    /\s+reserved\s+entry(\s*\+\s*audio\s*guide)?$/i,
+    /\s+timed\s+(entry\s+)?ticket$/i,
+    /\s+priority\s+(entry|ticket|access)$/i,
+    /\s+admission\s+ticket$/i,
+    /\s+entry\s+ticket$/i,
+    /\s+tickets?$/i,
+    /\s+entry$/i,
+    /\s+ταχεία\s+είσοδος$/i,
+    /\s+είσοδος(\s+(χωρίς\s+αναμονή|με\s+ώρα))?$/i,
+    /\s+εισιτήρι[οα](\s+(εισόδου|χωρίς\s+αναμονή|προτεραιότητας|με\s+ώρα))?$/i,
+    /\s+entrada(\s+(rápida|sin\s+colas|general|con\s+hora|prioritaria|oficial|horaria))?$/i,
+    /\s+entradas(\s+sin\s+colas)?$/i,
+    /\s+billets?(\s+coupe[-\s]file|\s+d[’']entrée)?$/i,
+    /\s+entrée(\s+(rapide|horodatée))?$/i,
+    /\s+bigliett[io](\s+(salta\s+la\s+fila|d[’']ingresso|a\s+orario))?$/i,
+    /\s+ingresso(\s+(rapido|salta\s+la\s+fila|a\s+orario|riservato))?$/i,
+    /\s+(?:schnelleinlass|eintrittsticket|ohne\s+anstehen)$/i,
   ];
 
   let changed = true;
@@ -55,7 +102,7 @@ export function stripTrailingAttractionModifiers(rawTitle: string): string {
     changed = false;
     for (const pattern of trailingPatterns) {
       const next = cleaned.replace(pattern, '').trim();
-      if (next && next !== cleaned) {
+      if (next && next !== cleaned && next.length >= 4) {
         cleaned = next;
         changed = true;
       }
@@ -83,16 +130,23 @@ function endsWithTicketWord(name: string): boolean {
   );
 }
 
+function includesNormalized(haystack: string, needle: string): boolean {
+  if (!needle) return true;
+  const norm = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .trim();
+  return norm(haystack).includes(norm(needle));
+}
+
 export function formatAttractionHeadlineName(
   rawTitle: string,
   locale: LocaleCode,
   ticketsSuffix: string
 ): string {
   const cleaned = cleanWhitespace(rawTitle);
-  if (endsWithTicketWord(cleaned)) {
-    return cleaned;
-  }
-
   const base = stripTrailingAttractionModifiers(cleaned);
   if (endsWithTicketWord(base)) {
     return base;
@@ -128,123 +182,182 @@ export function buildHighCtrTitle(params: {
   const year = String(getCurrentSeoYear());
 
   if (activeCity && activeAttraction) {
-    const fullHeadline = formatAttractionHeadlineName(
-      activeAttraction.title,
-      locale,
-      ui.seo.ticketsSuffix
+    const coreName = stripLeadingTicketWord(
+      stripTrailingAttractionModifiers(activeAttraction.title)
     );
-    const coreName = stripTrailingAttractionModifiers(activeAttraction.title);
+    const shortSeg = coreName.split(/[,:–—]/)[0]?.trim() || coreName;
+    const cityName = activeCity.name;
+    const coreHasCity = includesNormalized(coreName, cityName);
+    const segHasCity = includesNormalized(shortSeg, cityName);
+
     const coreHeadline = formatAttractionHeadlineName(
       coreName,
       locale,
       ui.seo.ticketsSuffix
     );
+    const segHeadline = formatAttractionHeadlineName(
+      shortSeg,
+      locale,
+      ui.seo.ticketsSuffix
+    );
+    const coreWithCity = coreHasCity ? coreName : `${coreName} ${cityName}`;
+    const segWithCity = segHasCity ? shortSeg : `${shortSeg} ${cityName}`;
+    const headlineWithCity = coreHasCity
+      ? coreHeadline
+      : `${coreHeadline} ${cityName}`;
 
-    const suffixByLocale: Record<
-      LocaleCode,
-      { full: string; medium: string }
-    > = {
-      en: {
-        full: `(${year}) – Skip the Line & Best Prices`,
-        medium: `(${year}) – Best Prices`,
-      },
-      el: {
-        full: `(${year}) – Χωρίς Ουρά & Καλύτερες Τιμές`,
-        medium: `(${year}) – Καλύτερες Τιμές`,
-      },
-      es: {
-        full: `(${year}) – Sin Colas y Mejores Precios`,
-        medium: `(${year}) – Mejores Precios`,
-      },
-      de: {
-        full: `(${year}) – Ohne Anstehen & Beste Preise`,
-        medium: `(${year}) – Beste Preise`,
-      },
-      fr: {
-        full: `(${year}) – Coupe-File & Meilleurs Prix`,
-        medium: `(${year}) – Meilleurs Prix`,
-      },
-      it: {
-        full: `(${year}) – Salta la Fila & Migliori Prezzi`,
-        medium: `(${year}) – Migliori Prezzi`,
-      },
-    };
-
-    const s = suffixByLocale[locale];
-    const candidates = [
-      `${fullHeadline} ${s.full}`,
-      `${coreHeadline} ${s.full}`,
-      `${fullHeadline} ${s.medium}`,
-      `${coreHeadline} ${s.medium}`,
-      `${coreHeadline} (${year})`,
-    ];
-
-    for (const candidate of candidates) {
-      if (candidate.length <= MAX_TITLE_LENGTH) {
-        return candidate;
-      }
-    }
-
-    // Compact split at comma/colon if a very long compound title exceeds 65 chars
-    const primarySegment = coreName.split(/[,:–—]/)[0]?.trim();
-    if (primarySegment && primarySegment.length >= 6) {
-      const segHeadline = formatAttractionHeadlineName(
-        primarySegment,
-        locale,
-        ui.seo.ticketsSuffix
-      );
-      const segFull = `${segHeadline} ${s.full}`;
-      if (segFull.length <= MAX_TITLE_LENGTH) return segFull;
-      const segMed = `${segHeadline} ${s.medium}`;
-      if (segMed.length <= MAX_TITLE_LENGTH) return segMed;
-      const segYear = `${segHeadline} (${year})`;
-      if (segYear.length <= MAX_TITLE_LENGTH) return segYear;
-    }
-
-    return truncateAtWordBoundary(`${coreHeadline} (${year})`, MAX_TITLE_LENGTH);
-  }
-
-  if (activeCity) {
-    const cityCandidatesByLocale: Record<LocaleCode, string[]> = {
+    const candidatesByLocale: Record<string, string[]> = {
       en: [
-        `Best ${activeCity.name} Attraction Tickets & Skip-the-Line Passes (${year})`,
-        `Best ${activeCity.name} Tickets & Skip-the-Line Passes (${year})`,
-        `${activeCity.name} Attraction Tickets & Passes (${year})`,
+        `${coreWithCity} Tickets (${year}) – Skip the Line & Rates`,
+        `${coreWithCity} Tickets (${year}) – Skip the Line`,
+        `${coreHeadline} (${year}) – Skip the Line & Prices`,
+        `${coreHeadline} (${year}) – Skip the Line`,
+        `${segWithCity} Tickets (${year}) – Skip the Line & Rates`,
+        `${segWithCity} Tickets (${year}) – Skip the Line`,
+        `${segHeadline} (${year}) – Skip the Line & Prices`,
+        `${segHeadline} (${year}) – Skip the Line`,
+        `${segHeadline} (${year})`,
       ],
       el: [
-        `Καλύτερα Εισιτήρια για ${activeCity.name} & Κάρτες Χωρίς Αναμονή (${year})`,
-        `${activeCity.name}: Εισιτήρια Χωρίς Αναμονή & Κάρτες (${year})`,
+        `${coreWithCity} Εισιτήρια (${year}) – Χωρίς Ουρά & Τιμές`,
+        `${coreWithCity} Εισιτήρια (${year}) – Χωρίς Ουρά`,
+        `${coreName} Εισιτήρια (${year}) – Χωρίς Ουρά & Τιμές`,
+        `${coreName} Εισιτήρια (${year}) – Χωρίς Ουρά`,
+        `${segWithCity} Εισιτήρια (${year}) – Χωρίς Ουρά & Τιμές`,
+        `${segWithCity} Εισιτήρια (${year}) – Χωρίς Ουρά`,
+        `${segHeadline} (${year}) – Χωρίς Ουρά & Τιμές`,
+        `${segHeadline} (${year}) – Χωρίς Ουρά`,
+        `${segHeadline} (${year})`,
       ],
       es: [
-        `Mejores Entradas en ${activeCity.name} y Pases Sin Colas (${year})`,
-        `${activeCity.name}: Entradas Sin Colas y Pases (${year})`,
+        `Entradas ${coreWithCity} (${year}) – Sin Colas y Precios`,
+        `Entradas ${coreWithCity} (${year}) – Sin Colas`,
+        `${coreHeadline} (${year}) – Sin Colas y Precios`,
+        `${coreHeadline} (${year}) – Sin Colas`,
+        `Entradas ${segWithCity} (${year}) – Sin Colas y Precios`,
+        `Entradas ${segWithCity} (${year}) – Sin Colas`,
+        `${segHeadline} (${year}) – Sin Colas y Precios`,
+        `${segHeadline} (${year}) – Sin Colas`,
+        `${segHeadline} (${year})`,
       ],
       de: [
-        `Beste ${activeCity.name} Tickets & Pässe Ohne Anstehen (${year})`,
-        `${activeCity.name} Tickets & Pässe (${year})`,
+        `${coreWithCity} Tickets (${year}) – Ohne Anstehen & Preise`,
+        `${coreWithCity} Tickets (${year}) – Ohne Anstehen`,
+        `${coreHeadline} (${year}) – Ohne Anstehen & Preise`,
+        `${coreHeadline} (${year}) – Ohne Anstehen`,
+        `${segWithCity} Tickets (${year}) – Ohne Anstehen & Preise`,
+        `${segWithCity} Tickets (${year}) – Ohne Anstehen`,
+        `${segHeadline} (${year}) – Ohne Anstehen & Preise`,
+        `${segHeadline} (${year}) – Ohne Anstehen`,
+        `${segHeadline} (${year})`,
       ],
       fr: [
-        `Meilleurs Billets ${activeCity.name} & Pass Coupe-File (${year})`,
-        `${activeCity.name} Billets Coupe-File & Pass (${year})`,
+        `Billets ${coreWithCity} (${year}) – Coupe-File & Tarifs`,
+        `Billets ${coreWithCity} (${year}) – Coupe-File`,
+        `${coreHeadline} (${year}) – Coupe-File & Tarifs`,
+        `${coreHeadline} (${year}) – Coupe-File`,
+        `Billets ${segWithCity} (${year}) – Coupe-File & Tarifs`,
+        `Billets ${segWithCity} (${year}) – Coupe-File`,
+        `${segHeadline} (${year}) – Coupe-File & Tarifs`,
+        `${segHeadline} (${year}) – Coupe-File`,
+        `${segHeadline} (${year})`,
       ],
       it: [
-        `Migliori Biglietti ${activeCity.name} e Pass Salta la Fila (${year})`,
-        `${activeCity.name} Biglietti Salta la Fila & Pass (${year})`,
+        `Biglietti ${coreWithCity} (${year}) – Salta la Fila & Prezzi`,
+        `Biglietti ${coreWithCity} (${year}) – Salta la Fila`,
+        `${coreHeadline} (${year}) – Salta la Fila & Prezzi`,
+        `${coreHeadline} (${year}) – Salta la Fila`,
+        `Biglietti ${segWithCity} (${year}) – Salta la Fila & Prezzi`,
+        `Biglietti ${segWithCity} (${year}) – Salta la Fila`,
+        `${segHeadline} (${year}) – Salta la Fila & Prezzi`,
+        `${segHeadline} (${year}) – Salta la Fila`,
+        `${segHeadline} (${year})`,
       ],
     };
 
-    for (const candidate of cityCandidatesByLocale[locale]) {
-      if (candidate.length <= MAX_TITLE_LENGTH) {
-        return candidate;
-      }
-    }
-    return truncateAtWordBoundary(
-      cityCandidatesByLocale[locale][cityCandidatesByLocale[locale].length - 1],
-      MAX_TITLE_LENGTH
+    const candidates = candidatesByLocale[locale] ?? [
+      `${headlineWithCity} (${year})`,
+      formatTemplate(ui.seo.attractionTitleTemplate, {
+        attraction: coreName,
+        city: cityName,
+        year,
+      }),
+      formatTemplate(ui.seo.attractionTitleTemplate, {
+        attraction: shortSeg,
+        city: cityName,
+        year,
+      }),
+      `${segHeadline} (${year})`,
+    ];
+
+    return pickBestLengthCandidate(
+      candidates,
+      MIN_TITLE_LENGTH,
+      MAX_TITLE_LENGTH,
+      55
     );
   }
 
-  return formatTemplate(ui.seo.homeTitle, { year });
+  if (activeCity) {
+    const cityCandidatesByLocale: Record<string, string[]> = {
+      en: [
+        `${activeCity.name} Attraction Tickets & Skip-the-Line Passes (${year})`,
+        `Best ${activeCity.name} Tickets & Skip-the-Line Passes (${year})`,
+        `${activeCity.name} Tickets & Skip-the-Line Passes (${year})`,
+        `${activeCity.name} Museum Tickets & Passes (${year})`,
+      ],
+      el: [
+        `Εισιτήρια ${activeCity.name} Χωρίς Ουρά & Κάρτες Πόλης (${year})`,
+        `Εισιτήρια ${activeCity.name} Χωρίς Ουρά & Κάρτες (${year})`,
+        `Εισιτήρια Αξιοθέατων ${activeCity.name} (${year}) – Χωρίς Ουρά`,
+        `${activeCity.name} Εισιτήρια & Κάρτες (${year})`,
+      ],
+      es: [
+        `Entradas ${activeCity.name} Sin Colas y Pases Turísticos (${year})`,
+        `Mejores Entradas ${activeCity.name} Sin Colas y Pases (${year})`,
+        `Entradas ${activeCity.name} Sin Colas y Pases (${year})`,
+        `Entradas ${activeCity.name} y Pases (${year})`,
+      ],
+      de: [
+        `${activeCity.name} Tickets Ohne Anstehen & City-Pässe (${year})`,
+        `Beste ${activeCity.name} Tickets & City-Pässe (${year})`,
+        `${activeCity.name} Tickets Ohne Anstehen & Pässe (${year})`,
+        `${activeCity.name} Tickets & Pässe (${year})`,
+      ],
+      fr: [
+        `Billets ${activeCity.name} Coupe-File & Pass Touristiques (${year})`,
+        `Meilleurs Billets ${activeCity.name} & City Pass (${year})`,
+        `Billets ${activeCity.name} Coupe-File & City Pass (${year})`,
+        `Billets ${activeCity.name} & Pass (${year})`,
+      ],
+      it: [
+        `Biglietti ${activeCity.name} Salta la Fila & Pass Città (${year})`,
+        `Biglietti ${activeCity.name} Salta la Fila & Pass Musei (${year})`,
+        `Migliori Biglietti ${activeCity.name} Salta la Fila (${year})`,
+        `Biglietti ${activeCity.name} Salta la Fila & Pass (${year})`,
+        `Biglietti ${activeCity.name} & Pass (${year})`,
+      ],
+    };
+
+    const candidates = cityCandidatesByLocale[locale] ?? [
+      formatTemplate(ui.seo.cityTitleTemplate, { city: activeCity.name, year }),
+      `${activeCity.name} ${ui.seo.ticketsSuffix} (${year})`,
+    ];
+
+    return pickBestLengthCandidate(
+      candidates,
+      MIN_TITLE_LENGTH,
+      MAX_TITLE_LENGTH,
+      55
+    );
+  }
+
+  return pickBestLengthCandidate(
+    [formatTemplate(ui.seo.homeTitle, { year })],
+    MIN_TITLE_LENGTH,
+    MAX_TITLE_LENGTH,
+    55
+  );
 }
 
 const GREEK_CITY_LOCATIVE: Record<string, string> = {
@@ -290,6 +403,12 @@ function formatGreekInCity(cityName: string): string {
   return GREEK_CITY_LOCATIVE[cityName] || `σε ${cityName}`;
 }
 
+function formatItalianInCity(cityName: string): string {
+  return /^[aeiouàèéìòù]/i.test(cityName.trim())
+    ? `ad ${cityName}`
+    : `a ${cityName}`;
+}
+
 export function buildHighCtrDescription(params: {
   locale: LocaleCode;
   ui: LocaleUi;
@@ -305,103 +424,150 @@ export function buildHighCtrDescription(params: {
     );
     const shortSeg = coreName.split(/[,:–—]/)[0]?.trim() || coreName;
     const cityName = activeCity.name;
+    const grCity = formatGreekInCity(cityName);
+    const itCity = formatItalianInCity(cityName);
 
-    const candidatesByLocale: Record<LocaleCode, string[]> = {
+    const candidatesByLocale: Record<string, string[]> = {
       en: [
-        `Book ${coreName} tickets online (${year}). Skip the line, compare official & guided tour prices & get instant mobile entry in ${cityName}.`,
-        `Book ${shortSeg} tickets online (${year}). Skip the line, compare official rates & get instant mobile QR entry in ${cityName}.`,
-        `Book ${shortSeg} tickets (${year}) in ${cityName}. Skip the line & get instant mobile QR entry.`,
+        `Book ${coreName} tickets online in ${cityName} (${year}). Skip the line, compare official partner prices & get instant QR mobile entry with flexible terms.`,
+        `Book ${coreName} tickets in ${cityName} (${year}). Skip the line, compare official rates & get instant mobile QR entry. Book online today.`,
+        `Book ${shortSeg} tickets online in ${cityName} (${year}). Skip the line, compare official partner prices & get instant QR mobile entry with flexible terms.`,
+        `Book ${shortSeg} tickets online in ${cityName} (${year}). Skip the line, compare official partner prices & get instant mobile QR entry today.`,
+        `Book ${shortSeg} tickets (${year}) in ${cityName}. Skip the line, compare official prices & enjoy instant mobile QR entry.`,
       ],
       el: [
-        `Κλείστε εισιτήρια ${coreName} online (${year}). Χωρίς ουρά, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR ${formatGreekInCity(cityName)}.`,
-        `Εισιτήρια ${shortSeg} (${year}) ${formatGreekInCity(cityName)}: χωρίς ουρά, επίσημες τιμές & άμεση είσοδος QR στο κινητό.`,
-        `Εισιτήρια ${shortSeg} (${year}) ${formatGreekInCity(cityName)}. Άμεση είσοδος QR χωρίς αναμονή στις επίσημες τιμές.`,
+        `Κλείστε εισιτήρια ${coreName} ${grCity} (${year}). Αποφύγετε ουρές, συγκρίνετε επίσημες τιμές συνεργατών & μπείτε άμεσα με QR εισιτήριο στο κινητό.`,
+        `Κλείστε εισιτήρια ${coreName} (${year}) ${grCity}: χωρίς ουρά, επίσημες τιμές & άμεση είσοδος QR στο κινητό. Δείτε διαθεσιμότητα σήμερα.`,
+        `Κλείστε εισιτήρια ${shortSeg} ${grCity} (${year}). Αποφύγετε ουρές, συγκρίνετε επίσημες τιμές συνεργατών & μπείτε άμεσα με QR εισιτήριο στο κινητό.`,
+        `Κλείστε εισιτήρια ${shortSeg} ${grCity} (${year}). Χωρίς ουρά, συγκρίνετε επίσημες τιμές συνεργατών & μπείτε άμεσα με QR στο κινητό.`,
+        `Εισιτήρια ${shortSeg} (${year}) ${grCity}: χωρίς αναμονή, επίσημες τιμές & άμεση είσοδος με QR εισιτήριο στο κινητό σας.`,
       ],
       es: [
-        `Reserva entradas para ${coreName} online (${year}). Evita colas, compara precios oficiales y accede con QR móvil en ${cityName}.`,
-        `Entradas ${shortSeg} (${year}) en ${cityName}: sin colas, precios oficiales y acceso móvil inmediato.`,
+        `Reserva entradas para ${coreName} en ${cityName} (${year}). Evita colas, compara precios oficiales de socios y accede al instante con QR móvil hoy.`,
+        `Reserva entradas ${coreName} en ${cityName} (${year}). Sin colas, precios oficiales comparados y acceso QR móvil inmediato. Reserva online.`,
+        `Reserva entradas para ${shortSeg} en ${cityName} (${year}). Evita colas, compara precios oficiales de socios y accede al instante con QR móvil hoy.`,
+        `Reserva entradas para ${shortSeg} en ${cityName} (${year}). Evita colas, compara precios oficiales de socios y obtén QR móvil al instante.`,
+        `Entradas ${shortSeg} (${year}) en ${cityName}: sin colas, precios oficiales y acceso móvil inmediato con cancelación flexible.`,
       ],
       de: [
-        `${coreName} Tickets online buchen (${year}). Ohne Anstehen, offizielle Preise vergleichen & sofort per QR in ${cityName} eintreten.`,
-        `${shortSeg} Tickets (${year}) in ${cityName}: ohne Anstehen, offizielle Preise & Sofort-Handyticket.`,
+        `${coreName} Tickets in ${cityName} online buchen (${year}). Ohne Anstehen, offizielle Partnerpreise vergleichen & sofort per QR-Ticket einchecken.`,
+        `${coreName} Tickets (${year}) in ${cityName}: ohne Anstehen, offizielle Preise vergleichen & sofortiges mobiles QR-Ticket sichern. Jetzt buchen.`,
+        `${shortSeg} Tickets in ${cityName} online buchen (${year}). Ohne Anstehen, offizielle Partnerpreise vergleichen & sofort per QR-Ticket einchecken.`,
+        `${shortSeg} Tickets in ${cityName} online buchen (${year}). Ohne Anstehen, offizielle Partnerpreise vergleichen & sofort per QR eintreten.`,
+        `${shortSeg} Tickets (${year}) in ${cityName}: ohne Anstehen, offizielle Preise & sofortiges Handyticket mit flexiblen Konditionen.`,
       ],
       fr: [
-        `Réservez vos billets ${coreName} en ligne (${year}). Coupe-file, tarifs officiels comparés et billet QR mobile à ${cityName}.`,
-        `Billets ${shortSeg} (${year}) à ${cityName} : accès coupe-file, tarifs officiels et billet mobile instantané.`,
+        `Réservez vos billets ${coreName} à ${cityName} (${year}). Accès coupe-file, tarifs officiels comparés et billet QR mobile immédiat avec annulation.`,
+        `Réservez ${coreName} à ${cityName} (${year}) : coupe-file, tarifs officiels comparés et billet mobile QR instantané. Réservez en ligne aujourd’hui.`,
+        `Réservez vos billets ${shortSeg} à ${cityName} (${year}). Accès coupe-file, tarifs officiels comparés et billet QR mobile immédiat avec annulation.`,
+        `Réservez vos billets ${shortSeg} à ${cityName} (${year}). Accès coupe-file, tarifs officiels comparés et billet QR mobile immédiat en ligne.`,
+        `Billets ${shortSeg} (${year}) à ${cityName} : accès coupe-file, tarifs officiels et billet mobile instantané. Vérifiez les disponibilités.`,
       ],
       it: [
-        `Prenota biglietti ${coreName} online (${year}). Salta la fila, confronta prezzi ufficiali e accedi con QR mobile a ${cityName}.`,
-        `Biglietti ${shortSeg} (${year}) a ${cityName}: salta la fila, tariffe ufficiali e ingresso QR immediato.`,
+        `Prenota biglietti ${coreName} ${itCity} (${year}). Salta la fila, confronta prezzi ufficiali dei partner e accedi subito con biglietto QR mobile.`,
+        `Prenota ${coreName} ${itCity} (${year}): salta la fila, confronta tariffe ufficiali e ottieni ingresso QR immediato. Prenota online oggi.`,
+        `Prenota biglietti ${shortSeg} ${itCity} (${year}). Salta la fila, confronta prezzi ufficiali dei partner e accedi subito con biglietto QR mobile.`,
+        `Prenota biglietti ${shortSeg} ${itCity} (${year}). Salta la fila, confronta prezzi ufficiali dei partner e accedi con QR mobile subito.`,
+        `Biglietti ${shortSeg} (${year}) ${itCity}: salta la fila, prezzi ufficiali dei partner e ingresso QR immediato sul telefono.`,
       ],
     };
 
-    for (const candidate of candidatesByLocale[locale]) {
-      if (candidate.length <= MAX_DESCRIPTION_LENGTH) {
-        return candidate;
-      }
-    }
-    return truncateAtWordBoundary(
-      candidatesByLocale[locale][candidatesByLocale[locale].length - 1],
-      MAX_DESCRIPTION_LENGTH
+    const candidates = candidatesByLocale[locale] ?? [
+      formatTemplate(ui.seo.attractionDescriptionTemplate, {
+        attraction: coreName,
+        city: cityName,
+        year,
+        description: activeAttraction.description,
+        entryType: activeAttraction.entryType,
+        duration: activeAttraction.duration,
+      }),
+      formatTemplate(ui.seo.attractionDescriptionTemplate, {
+        attraction: shortSeg,
+        city: cityName,
+        year,
+        description: activeAttraction.description,
+        entryType: activeAttraction.entryType,
+        duration: activeAttraction.duration,
+      }),
+    ];
+
+    return pickBestLengthCandidate(
+      candidates,
+      MIN_DESCRIPTION_LENGTH,
+      MAX_DESCRIPTION_LENGTH,
+      146
     );
   }
 
   if (activeCity) {
     const cityName = activeCity.name;
-    const spot1 = stripTrailingAttractionModifiers(
-      activeCity.attractions[0]?.title || activeCity.landmark
+    const grCity = formatGreekInCity(cityName);
+    const spot1 = stripLeadingTicketWord(
+      stripTrailingAttractionModifiers(
+        activeCity.attractions[0]?.title || activeCity.landmark
+      )
     )
       .split(/[,:–—]/)[0]
       .trim();
     const spot2 = activeCity.attractions[1]
-      ? stripTrailingAttractionModifiers(activeCity.attractions[1].title)
+      ? stripLeadingTicketWord(
+          stripTrailingAttractionModifiers(activeCity.attractions[1].title)
+        )
           .split(/[,:–—]/)[0]
           .trim()
       : '';
     const twoSpots = spot2 ? `${spot1} & ${spot2}` : spot1;
 
-    const candidatesByLocale: Record<LocaleCode, string[]> = {
+    const candidatesByLocale: Record<string, string[]> = {
       en: [
-        `Book ${cityName} attraction tickets online (${year}). Skip the line at ${twoSpots}, compare official prices & get instant mobile QR entry.`,
-        `Book ${cityName} tickets online (${year}). Skip the line at ${spot1}, compare official partner prices & get instant mobile QR entry.`,
-        `Compare & book ${cityName} skip-the-line museum tickets and attraction passes (${year}) with instant mobile QR entry.`,
+        `Book ${cityName} attraction tickets online (${year}). Skip the line at ${twoSpots}, compare official partner prices & get instant mobile QR entry.`,
+        `Book ${cityName} museum & attraction tickets (${year}). Skip the line at ${spot1}, compare official rates & get instant QR mobile entry online today.`,
+        `Compare & book ${cityName} skip-the-line museum tickets and city passes (${year}). Official partner rates with instant mobile QR entry.`,
       ],
       el: [
-        `Κλείστε εισιτήρια ${formatGreekInCity(cityName)} online (${year}). Αποφύγετε ουρές σε ${twoSpots}, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR.`,
-        `Εισιτήρια χωρίς αναμονή ${formatGreekInCity(cityName)} (${year}): συγκρίνετε επίσημες τιμές για ${spot1} & αξιοθέατα με άμεσο QR στο κινητό.`,
+        `Κλείστε εισιτήρια ${grCity} online (${year}). Αποφύγετε ουρές σε ${twoSpots}, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR στο κινητό.`,
+        `Εισιτήρια χωρίς ουρά ${grCity} (${year}): συγκρίνετε επίσημες τιμές για ${spot1} & κορυφαία μουσεία με άμεση είσοδο QR στο κινητό σας.`,
       ],
       es: [
-        `Reserva entradas en ${cityName} online (${year}). Evita colas en ${twoSpots}, compara precios oficiales y obtén acceso móvil QR.`,
-        `Entradas sin colas en ${cityName} (${year}): compara precios oficiales para ${spot1} y pases turísticos con acceso QR.`,
+        `Reserva entradas en ${cityName} online (${year}). Evita colas en ${twoSpots}, compara precios oficiales de socios y accede al instante con QR móvil.`,
+        `Entradas sin colas en ${cityName} (${year}): compara precios oficiales para ${spot1} y pases turísticos con entrada móvil QR inmediata hoy.`,
       ],
       de: [
-        `${cityName} Tickets online buchen (${year}). Ohne Anstehen bei ${twoSpots}, offizielle Preise vergleichen & sofort per QR einchecken.`,
-        `${cityName} Tickets ohne Anstehen (${year}): offizielle Preise für ${spot1} & City-Pässe vergleichen mit mobilem QR-Einlass.`,
+        `${cityName} Tickets online buchen (${year}). Ohne Anstehen bei ${twoSpots}, offizielle Partnerpreise vergleichen & sofort per QR einchecken.`,
+        `${cityName} Tickets ohne Anstehen (${year}): offizielle Preise für ${spot1} & City-Pässe vergleichen mit sofortigem mobilem QR-Einlass heute.`,
       ],
       fr: [
-        `Réservez vos billets à ${cityName} (${year}). Coupe-file pour ${twoSpots}, tarifs officiels comparés et accès QR mobile immédiat.`,
-        `Billets coupe-file à ${cityName} (${year}) : comparez les tarifs officiels pour ${spot1} avec billet mobile instantané.`,
+        `Réservez vos billets à ${cityName} (${year}). Coupe-file pour ${twoSpots}, tarifs officiels comparés et billet QR mobile immédiat pour vos visites.`,
+        `Billets coupe-file à ${cityName} (${year}) : comparez les tarifs officiels pour ${spot1} et les pass avec billet mobile QR instantané en ligne.`,
       ],
       it: [
-        `Prenota biglietti a ${cityName} (${year}). Salta la fila per ${twoSpots}, confronta prezzi ufficiali e ottieni ingresso QR mobile.`,
-        `Biglietti salta la fila a ${cityName} (${year}): confronta prezzi ufficiali per ${spot1} con ingresso QR immediato.`,
+        `Prenota biglietti a ${cityName} online (${year}). Salta la fila per ${twoSpots}, confronta prezzi ufficiali dei partner e accedi con QR mobile.`,
+        `Biglietti salta la fila a ${cityName} (${year}): confronta prezzi ufficiali per ${spot1} e pass città con ingresso QR mobile immediato oggi.`,
       ],
     };
 
-    for (const candidate of candidatesByLocale[locale]) {
-      if (candidate.length <= MAX_DESCRIPTION_LENGTH) {
-        return candidate;
-      }
-    }
-    return truncateAtWordBoundary(
-      candidatesByLocale[locale][candidatesByLocale[locale].length - 1],
-      MAX_DESCRIPTION_LENGTH
+    const candidates = candidatesByLocale[locale] ?? [
+      formatTemplate(ui.seo.cityDescriptionTemplate, {
+        city: cityName,
+        year,
+        tagline: activeCity.tagline,
+        topSpots: twoSpots,
+      }),
+    ];
+
+    return pickBestLengthCandidate(
+      candidates,
+      MIN_DESCRIPTION_LENGTH,
+      MAX_DESCRIPTION_LENGTH,
+      146
     );
   }
 
-  return truncateAtWordBoundary(
-    formatTemplate(ui.seo.homeDescription, { year }),
-    MAX_DESCRIPTION_LENGTH
+  return pickBestLengthCandidate(
+    [formatTemplate(ui.seo.homeDescription, { year })],
+    MIN_DESCRIPTION_LENGTH,
+    MAX_DESCRIPTION_LENGTH,
+    146
   );
 }
 

@@ -9,6 +9,8 @@ import {
   type LocaleUi,
 } from '../i18n/types';
 import type { AttractionItem, CityData } from '../types';
+import { getPartnerCurrency } from '../utils/currency';
+import { getAttractionMinPrice } from '../utils/pricing';
 import {
   buildAttractionFaqItems,
   buildCityFaqItems,
@@ -16,7 +18,6 @@ import {
   buildHighCtrTitle,
   formatAttractionHeadlineName,
   getCurrentSeoYear,
-  stripTrailingAttractionModifiers,
 } from '../utils/seo';
 
 interface SeoHeadProps {
@@ -29,7 +30,9 @@ interface SeoHeadProps {
 }
 
 const DEFAULT_OG_IMAGE_PATH =
-  '/src/assets/images/hero_europe_travel_1796381221040.jpg';
+  '/src/assets/images/hero_europe_travel_1796381221040.webp';
+
+const MERCHANT_COUNTRIES = ['GR', 'ES', 'DE', 'FR', 'IT', 'GB', 'US'];
 
 function resolveImageUrl(imagePath?: string): string {
   const path = imagePath || DEFAULT_OG_IMAGE_PATH;
@@ -50,58 +53,87 @@ function getAttractionRatingMetrics(
   return { ratingValue, reviewCount };
 }
 
-function buildAttractionCtrTitle(
-  locale: LocaleCode,
-  rawAttractionTitle: string,
-  cityName: string,
-  year: string
-): string {
-  const cleanName = stripTrailingAttractionModifiers(rawAttractionTitle);
-  const nameWithCity =
-    cityName && !cleanName.toLowerCase().includes(cityName.toLowerCase())
-      ? `${cleanName} ${cityName}`
-      : cleanName;
+function buildOfferSchema(params: {
+  attraction: AttractionItem;
+  city: CityData;
+  pageUrl: string;
+  baseUrl: string;
+  includeMerchantDetails?: boolean;
+}): Record<string, unknown> | undefined {
+  const { attraction, city, pageUrl, baseUrl, includeMerchantDetails } = params;
+  const minPrice = getAttractionMinPrice(attraction);
+  if (minPrice === null) return undefined;
 
-  switch (locale) {
-    case 'el':
-      return `${nameWithCity} Εισιτήρια (${year}) – Άμεση Είσοδος | BuySmartTickets`;
-    case 'es':
-      return `Entradas ${nameWithCity} (${year}) – Acceso Instantáneo | BuySmartTickets`;
-    case 'de':
-      return `${nameWithCity} Tickets (${year}) – Sofortiger Einlass | BuySmartTickets`;
-    case 'fr':
-      return `Billets ${nameWithCity} (${year}) – Accès Instantané | BuySmartTickets`;
-    case 'it':
-      return `Biglietti ${nameWithCity} (${year}) – Ingresso Istantaneo | BuySmartTickets`;
-    case 'en':
-    default:
-      return `${nameWithCity} Tickets (${year}) – Instant Mobile Entry | BuySmartTickets`;
+  const currency = getPartnerCurrency(city.region);
+  const priceValidUntil = `${getCurrentSeoYear() + 1}-12-31`;
+  const hasFreeCancel = (attraction.offers || []).some(
+    (offer) => offer.freeCancellation
+  );
+
+  const baseOffer: Record<string, unknown> = {
+    '@type': 'Offer',
+    priceCurrency: currency,
+    price: String(minPrice),
+    priceValidUntil,
+    availability: 'https://schema.org/InStock',
+    url: pageUrl,
+    seller: {
+      '@type': 'Organization',
+      name: 'BuySmartTickets',
+      url: baseUrl,
+    },
+  };
+
+  if (!includeMerchantDetails) {
+    return baseOffer;
   }
-}
 
-function buildAttractionCtrDescription(
-  locale: LocaleCode,
-  rawAttractionTitle: string,
-  cityName: string,
-  year: string
-): string {
-  const cleanName = stripTrailingAttractionModifiers(rawAttractionTitle);
-
-  switch (locale) {
-    case 'el':
-      return `Κλείστε εισιτήρια για ${cleanName} (${cityName}, ${year}) με άμεσο εισιτήριο στο κινητό, είσοδο χωρίς ουρά & ευέλικτη ακύρωση. Ισχύουν οι φθηνότερες τιμές των συνεργατών.`;
-    case 'es':
-      return `Reserva entradas para ${cleanName} en ${cityName} (${year}) con entrada móvil instantánea, acceso sin colas y cancelación flexible. Se aplican los precios en vivo más bajos de los socios.`;
-    case 'de':
-      return `Buchen Sie ${cleanName} Tickets in ${cityName} (${year}) mit sofortigem Mobile Ticket, Einlass ohne Anstehen & flexibler Stornierung. Es gelten die günstigsten Live-Partnerpreise.`;
-    case 'fr':
-      return `Réservez vos billets ${cleanName} à ${cityName} (${year}) avec billet mobile instantané, accès coupe-file et annulation flexible. Les meilleurs tarifs partenaires en direct s’appliquent.`;
-    case 'it':
-      return `Prenota biglietti per ${cleanName} a ${cityName} (${year}) con biglietto mobile istantaneo, ingresso salta la fila e cancellazione flessibile. Si applicano i prezzi live più bassi dei partner.`;
-    case 'en':
-    default:
-      return `Book ${cleanName} tickets in ${cityName} (${year}) with Instant Mobile Ticket, skip-the-line entry & flexible cancellation. Lowest live partner prices apply.`;
-  }
+  return {
+    ...baseOffer,
+    shippingDetails: {
+      '@type': 'OfferShippingDetails',
+      shippingRate: {
+        '@type': 'MonetaryAmount',
+        value: 0,
+        currency,
+      },
+      shippingDestination: {
+        '@type': 'DefinedRegion',
+        addressCountry: MERCHANT_COUNTRIES,
+      },
+      deliveryTime: {
+        '@type': 'ShippingDeliveryTime',
+        handlingTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 0,
+          maxValue: 0,
+          unitCode: 'DAY',
+        },
+        transitTime: {
+          '@type': 'QuantitativeValue',
+          minValue: 0,
+          maxValue: 0,
+          unitCode: 'DAY',
+        },
+      },
+    },
+    hasMerchantReturnPolicy: hasFreeCancel
+      ? {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: MERCHANT_COUNTRIES,
+          returnPolicyCategory:
+            'https://schema.org/MerchantReturnFiniteReturnWindow',
+          merchantReturnDays: 1,
+          returnMethod: 'https://schema.org/ReturnByMail',
+          returnFees: 'https://schema.org/FreeReturn',
+        }
+      : {
+          '@type': 'MerchantReturnPolicy',
+          applicableCountry: MERCHANT_COUNTRIES,
+          returnPolicyCategory:
+            'https://schema.org/MerchantReturnNotPermitted',
+        },
+  };
 }
 
 function upsertMetaTag(
@@ -140,53 +172,35 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     activeCity?.id,
     activeAttraction?.id
   );
-  const pageImage = resolveImageUrl(activeCity?.image);
+  const pageImage = resolveImageUrl(activeAttraction?.image || activeCity?.image);
 
-  const schemaPageTitle = buildHighCtrTitle({
-    locale,
-    ui,
-    activeCity,
-    activeAttraction,
-  });
+  const { pageTitle, pageDescription } = useMemo(
+    () => ({
+      pageTitle: buildHighCtrTitle({
+        locale,
+        ui,
+        activeCity,
+        activeAttraction,
+      }),
+      pageDescription: buildHighCtrDescription({
+        locale,
+        ui,
+        activeCity,
+        activeAttraction,
+      }),
+    }),
+    [activeCity, activeAttraction, locale, ui]
+  );
 
-  const schemaPageDescription = buildHighCtrDescription({
-    locale,
-    ui,
-    activeCity,
-    activeAttraction,
-  });
-
-  const { pageTitle, pageDescription } = useMemo(() => {
-    if (!activeCity || !activeAttraction) {
-      return {
-        pageTitle: schemaPageTitle,
-        pageDescription: schemaPageDescription,
-      };
+  const imageAlt = useMemo(() => {
+    if (activeCity && activeAttraction) {
+      return activeAttraction.imageAlt || `${activeAttraction.title} – ${activeCity.name}`;
     }
-
-    const year = String(getCurrentSeoYear());
-
-    return {
-      pageTitle: buildAttractionCtrTitle(
-        locale,
-        activeAttraction.title,
-        activeCity.name,
-        year
-      ),
-      pageDescription: buildAttractionCtrDescription(
-        locale,
-        activeAttraction.title,
-        activeCity.name,
-        year
-      ),
-    };
-  }, [
-    activeCity,
-    activeAttraction,
-    locale,
-    schemaPageTitle,
-    schemaPageDescription,
-  ]);
+    if (activeCity) {
+      return `${activeCity.name} – ${activeCity.landmark}`;
+    }
+    return pageTitle;
+  }, [activeCity, activeAttraction, pageTitle]);
 
   const hreflangEntries = useMemo(
     () => [
@@ -221,15 +235,28 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     let routeSpecificNodes: Record<string, unknown>[] = [];
 
     if (activeCity && activeAttraction) {
-      const faqSchemaNode = buildFaqNode(
-        buildAttractionFaqItems({
-          locale,
-          city: activeCity,
-          attraction: activeAttraction,
-        })
-      );
+      const faqItems = buildAttractionFaqItems({
+        locale,
+        city: activeCity,
+        attraction: activeAttraction,
+      });
+      const faqSchemaNode = faqItems.length > 0 ? buildFaqNode(faqItems) : null;
       const isTour = activeAttraction.category === 'Events & Tours';
       const cityUrl = buildCanonicalUrl(locale, activeCity.id);
+      const baseOfferSchema = buildOfferSchema({
+        attraction: activeAttraction,
+        city: activeCity,
+        pageUrl,
+        baseUrl,
+        includeMerchantDetails: false,
+      });
+      const productOfferSchema = buildOfferSchema({
+        attraction: activeAttraction,
+        city: activeCity,
+        pageUrl,
+        baseUrl,
+        includeMerchantDetails: true,
+      });
 
       const attractionNode = isTour
         ? {
@@ -254,6 +281,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               name: 'BuySmartTickets',
               url: baseUrl,
             },
+            ...(baseOfferSchema ? { offers: baseOfferSchema } : {}),
           }
         : {
             '@type': 'TouristAttraction',
@@ -273,6 +301,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: activeCity.name,
               addressCountry: activeCity.country,
             },
+            ...(baseOfferSchema ? { offers: baseOfferSchema } : {}),
           };
 
       const { ratingValue, reviewCount } =
@@ -320,6 +349,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             city: activeCity.name,
           }),
         },
+        ...(productOfferSchema ? { offers: productOfferSchema } : {}),
       };
 
       const breadcrumbNode = {
@@ -350,16 +380,15 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         attractionNode,
         productNode,
         breadcrumbNode,
-        faqSchemaNode,
+        ...(faqSchemaNode ? [faqSchemaNode] : []),
       ];
     } else if (activeCity) {
       const cityImageUrl = resolveImageUrl(activeCity.image);
-      const faqSchemaNode = buildFaqNode(
-        buildCityFaqItems({
-          locale,
-          city: activeCity,
-        })
-      );
+      const faqItems = buildCityFaqItems({
+        locale,
+        city: activeCity,
+      });
+      const faqSchemaNode = faqItems.length > 0 ? buildFaqNode(faqItems) : null;
 
       const schemaItems = activeCity.attractions.map((attraction, idx) => {
         const attractionUrl = buildCanonicalUrl(
@@ -367,7 +396,15 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           activeCity.id,
           attraction.id
         );
+        const itemImageUrl = resolveImageUrl(attraction.image || activeCity.image);
         const isTour = attraction.category === 'Events & Tours';
+        const offerSchema = buildOfferSchema({
+          attraction,
+          city: activeCity,
+          pageUrl: attractionUrl,
+          baseUrl,
+          includeMerchantDetails: false,
+        });
 
         if (isTour) {
           return {
@@ -378,7 +415,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               name: attraction.title,
               description: attraction.description,
               inLanguage: locale,
-              image: cityImageUrl,
+              image: itemImageUrl || cityImageUrl,
               url: attractionUrl,
               touristType: attraction.category,
               itinerary: {
@@ -395,6 +432,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
                 name: 'BuySmartTickets',
                 url: baseUrl,
               },
+              ...(offerSchema ? { offers: offerSchema } : {}),
             },
           };
         }
@@ -407,7 +445,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             name: attraction.title,
             description: attraction.description,
             inLanguage: locale,
-            image: cityImageUrl,
+            image: itemImageUrl || cityImageUrl,
             url: attractionUrl,
             touristType: attraction.category,
             ...(attraction.openingHours
@@ -420,6 +458,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: activeCity.name,
               addressCountry: activeCity.country,
             },
+            ...(offerSchema ? { offers: offerSchema } : {}),
           },
         };
       });
@@ -454,7 +493,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           numberOfItems: schemaItems.length,
           itemListElement: schemaItems,
         },
-        faqSchemaNode,
+        ...(faqSchemaNode ? [faqSchemaNode] : []),
       ];
     } else {
       const schemaItems = cities.slice(0, 12).map((city, idx) => {
@@ -462,6 +501,15 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         const attractionUrl = primaryAttr
           ? buildCanonicalUrl(locale, city.id, primaryAttr.id)
           : buildCanonicalUrl(locale, city.id);
+        const offerSchema = primaryAttr
+          ? buildOfferSchema({
+              attraction: primaryAttr,
+              city,
+              pageUrl: attractionUrl,
+              baseUrl,
+              includeMerchantDetails: false,
+            })
+          : undefined;
 
         return {
           '@type': 'ListItem',
@@ -478,6 +526,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
               addressLocality: city.name,
               addressCountry: city.country,
             },
+            ...(offerSchema ? { offers: offerSchema } : {}),
           },
         };
       });
@@ -507,6 +556,11 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
           url: baseUrl,
           inLanguage: locale,
           description: resolvedHomeDescription,
+          availableLanguage: SUPPORTED_LOCALES.map((code) => ({
+            '@type': 'Language',
+            name: LOCALE_META[code]?.nativeName ?? code,
+            alternateName: code,
+          })),
         },
         {
           '@type': 'TravelAgency',
@@ -517,8 +571,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         },
         {
           '@type': 'WebPage',
-          name: schemaPageTitle,
-          description: schemaPageDescription,
+          name: pageTitle,
+          description: pageDescription,
           inLanguage: locale,
           url: pageUrl,
           primaryImageOfPage: pageImage,
@@ -539,8 +593,8 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     cities,
     baseUrl,
     pageUrl,
-    schemaPageTitle,
-    schemaPageDescription,
+    pageTitle,
+    pageDescription,
     pageImage,
     isAttractionRoute,
   ]);
@@ -589,18 +643,21 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
       document.head.appendChild(link);
     }
 
+    const activeOgLocale = LOCALE_META[locale]?.ogLocale ?? 'en_US';
     upsertMetaTag('property', 'og:type', 'website');
     upsertMetaTag('property', 'og:site_name', 'BuySmartTickets');
-    upsertMetaTag('property', 'og:locale', LOCALE_META[locale].ogLocale);
+    upsertMetaTag('property', 'og:locale', activeOgLocale);
 
     document.head
       .querySelectorAll('meta[property="og:locale:alternate"]')
       .forEach((node) => node.remove());
     for (const code of SUPPORTED_LOCALES) {
       if (code === locale) continue;
+      const altOgLocale = LOCALE_META[code]?.ogLocale;
+      if (!altOgLocale) continue;
       const meta = document.createElement('meta');
       meta.setAttribute('property', 'og:locale:alternate');
-      meta.setAttribute('content', LOCALE_META[code].ogLocale);
+      meta.setAttribute('content', altOgLocale);
       document.head.appendChild(meta);
     }
 
@@ -608,10 +665,12 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     upsertMetaTag('property', 'og:description', pageDescription);
     upsertMetaTag('property', 'og:url', pageUrl);
     upsertMetaTag('property', 'og:image', pageImage);
+    upsertMetaTag('property', 'og:image:alt', imageAlt);
     upsertMetaTag('name', 'twitter:card', 'summary_large_image');
     upsertMetaTag('name', 'twitter:title', pageTitle);
     upsertMetaTag('name', 'twitter:description', pageDescription);
     upsertMetaTag('name', 'twitter:image', pageImage);
+    upsertMetaTag('name', 'twitter:image:alt', imageAlt);
 
     let scriptEl = document.head.querySelector<HTMLScriptElement>(
       'script#buysmart-jsonld[type="application/ld+json"]'
@@ -637,6 +696,7 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
     pageDescription,
     pageUrl,
     pageImage,
+    imageAlt,
     hreflangEntries,
     jsonLdString,
   ]);

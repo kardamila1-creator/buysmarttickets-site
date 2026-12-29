@@ -3,17 +3,17 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 export const FR_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'Billets Coupe-File Musées & City Pass ({year}) | BuySmartTickets',
+      'Billets Coupe-File Musées & Pass Touristiques ({year})',
     homeDescription:
-      'Réservez billets coupe-file musées, city pass et visites dans 36 villes ({year}). Comparez les tarifs officiels avec entrée mobile QR.',
+      'Réservez billets coupe-file musées, monuments et city pass dans 36 villes ({year}). Comparez les tarifs officiels avec billet QR mobile immédiat.',
     cityTitleTemplate:
-      'Meilleurs Billets {city} & Pass Coupe-File ({year})',
+      'Billets {city} Coupe-File & City Pass ({year})',
     cityDescriptionTemplate:
-      'Réservez vos billets à {city} ({year}). Coupe-file pour {topSpots}, tarifs officiels comparés et accès QR mobile immédiat.',
+      'Réservez vos billets à {city} ({year}). Coupe-file pour {topSpots}, tarifs officiels comparés et billet QR mobile immédiat pour vos visites.',
     attractionTitleTemplate:
-      'Billets {attraction} ({year}) – Coupe-File & Meilleurs Prix',
+      'Billets {attraction} ({year}) – Coupe-File',
     attractionDescriptionTemplate:
-      'Réservez vos billets {attraction} en ligne ({year}). Évitez la file, comparez les tarifs officiels et profitez d’une entrée mobile à {city}.',
+      'Réservez vos billets {attraction} à {city} ({year}). Accès coupe-file, tarifs officiels comparés et billet QR mobile immédiat avec annulation.',
     cityItemListTemplate:
       '{city} Billets Coupe-File Musées & Pass Attractions',
     homeItemListName:

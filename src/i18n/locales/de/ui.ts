@@ -3,17 +3,17 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 export const DE_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'Museumstickets Ohne Anstehen & City-Pässe ({year}) | BuySmartTickets',
+      'Museumstickets Ohne Anstehen & Top City-Pässe ({year})',
     homeDescription:
-      'Museumstickets ohne Anstehen, City-Pässe & Führungen in 36 Top-Städten ({year}) buchen. Offizielle Partnertarife mit Sofort-Handyticket.',
+      'Museumstickets ohne Anstehen, Top-Wahrzeichen & City-Pässe in 36 Städten ({year}) buchen. Offizielle Preise vergleichen & sofort per QR einchecken.',
     cityTitleTemplate:
-      'Beste {city} Tickets & Pässe Ohne Anstehen ({year})',
+      '{city} Tickets Ohne Anstehen & Pässe ({year})',
     cityDescriptionTemplate:
-      '{city} Tickets online buchen ({year}). Ohne Anstehen bei {topSpots}, offizielle Preise vergleichen & sofort per QR eintreten.',
+      '{city} Tickets online buchen ({year}). Ohne Anstehen bei {topSpots}, offizielle Partnerpreise vergleichen & sofort per mobilem QR-Ticket eintreten.',
     attractionTitleTemplate:
-      '{attraction} Tickets ({year}) – Ohne Anstehen & Beste Preise',
+      '{attraction} Tickets ({year}) – Ohne Anstehen',
     attractionDescriptionTemplate:
-      '{attraction} Tickets online buchen ({year}). Warteschlange überspringen, offizielle Preise & Touren vergleichen mit mobilem QR-Einlass in {city}.',
+      '{attraction} Tickets in {city} buchen ({year}). Ohne Anstehen, offizielle Partnerpreise vergleichen & sofortiges mobiles QR-Ticket sichern.',
     cityItemListTemplate:
       '{city} Museumstickets Ohne Anstehen & Attraktionspässe',
     homeItemListName:

@@ -3,17 +3,17 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 export const ES_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'Entradas Sin Colas a Museos y Pases ({year}) | BuySmartTickets',
+      'Entradas Sin Colas a Museos y Pases Turísticos ({year})',
     homeDescription:
-      'Reserva entradas sin colas a museos, pases turísticos y tours en 36 ciudades top ({year}). Compara precios oficiales con acceso móvil QR.',
+      'Reserva entradas sin colas para museos, monumentos y pases en 36 ciudades top ({year}). Compara precios oficiales y accede al instante con QR móvil.',
     cityTitleTemplate:
-      'Mejores Entradas en {city} y Pases Sin Colas ({year})',
+      'Entradas {city} Sin Colas y Pases ({year})',
     cityDescriptionTemplate:
-      'Reserva entradas en {city} online ({year}). Evita colas en {topSpots}, compara precios oficiales y obtén acceso móvil QR.',
+      'Reserva entradas en {city} online ({year}). Evita colas en {topSpots}, compara precios oficiales de socios y obtén entrada móvil QR inmediata.',
     attractionTitleTemplate:
-      'Entradas {attraction} ({year}) – Sin Colas y Mejores Precios',
+      'Entradas {attraction} ({year}) – Sin Colas',
     attractionDescriptionTemplate:
-      'Reserva entradas para {attraction} online ({year}). Evita colas, compara precios oficiales y visitas guiadas con acceso móvil en {city}.',
+      'Reserva entradas para {attraction} en {city} ({year}). Salta la fila, compara precios oficiales y accede al instante con QR móvil y cambio flexible.',
     cityItemListTemplate:
       '{city}: Entradas Sin Colas a Museos y Pases Turísticos',
     homeItemListName:

@@ -78,6 +78,11 @@ export interface ParsedRoute {
   canonicalTargetPath: string;
 }
 
+const NON_DEFAULT_LOCALE_PATTERN =
+  NON_DEFAULT_LOCALES.length > 0
+    ? new RegExp(`^\\/(${NON_DEFAULT_LOCALES.join('|')})(?:\\/(.*))?$`, 'i')
+    : null;
+
 export function parseLocalizedRoute(
   pathname: string,
   hash: string
@@ -101,8 +106,8 @@ export function parseLocalizedRoute(
     lang = 'en';
     restPath = enPrefixMatch[1] ? `/${enPrefixMatch[1]}` : '/';
     shouldReplaceUrl = true;
-  } else {
-    const langMatch = restPath.match(/^\/(el|es|de|fr|it)(?:\/(.*))?$/i);
+  } else if (NON_DEFAULT_LOCALE_PATTERN) {
+    const langMatch = restPath.match(NON_DEFAULT_LOCALE_PATTERN);
     if (langMatch) {
       const matchedLang = langMatch[1].toLowerCase();
       if (isNonDefaultLocale(matchedLang)) {

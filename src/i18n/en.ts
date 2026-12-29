@@ -4,17 +4,17 @@ import type { LocaleUi } from './types';
 export const EN_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'Skip-the-Line Museum Tickets & Passes ({year}) | BuySmartTickets',
+      'Skip-the-Line Museum Tickets & Attraction Passes ({year})',
     homeDescription:
-      'Book skip-the-line museum tickets, city passes & tours across 36 top destinations ({year}). Compare official rates with instant mobile entry.',
+      'Book skip-the-line museum tickets, top landmarks & city passes across 36 global destinations ({year}). Compare official rates with instant QR mobile entry.',
     cityTitleTemplate:
-      'Best {city} Attraction Tickets & Skip-the-Line Passes ({year})',
+      '{city} Tickets & Skip-the-Line Passes ({year})',
     cityDescriptionTemplate:
-      'Book {city} attraction tickets online ({year}). Skip the line at {topSpots}, compare official prices & get instant mobile QR entry.',
+      'Book {city} attraction tickets online ({year}). Skip the line at {topSpots}, compare official partner rates & get instant mobile QR entry today.',
     attractionTitleTemplate:
-      '{attraction} Tickets ({year}) – Skip the Line & Best Prices',
+      '{attraction} Tickets ({year}) – Skip the Line',
     attractionDescriptionTemplate:
-      'Book {attraction} tickets online ({year}). Skip the ticket line, compare official & guided tour prices, and get instant mobile entry in {city}.',
+      'Book {attraction} tickets in {city} ({year}). Skip the line, compare official partner prices & get instant mobile QR entry with flexible terms.',
     cityItemListTemplate:
       '{city} Skip-the-Line Museum Tickets & Attraction Passes',
     homeItemListName:

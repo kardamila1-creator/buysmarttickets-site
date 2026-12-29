@@ -3,17 +3,17 @@ import type { LocaleUi, TranslatedCitySeed } from '../../types';
 export const IT_UI: LocaleUi = {
   seo: {
     homeTitle:
-      'Biglietti Salta la Fila Musei & City Pass ({year}) | BuySmartTickets',
+      'Biglietti Salta la Fila Musei & Pass Turistici ({year})',
     homeDescription:
-      'Prenota biglietti salta la fila per musei, city pass e tour in 36 città ({year}). Confronta tariffe ufficiali con ingresso QR mobile.',
+      'Prenota biglietti salta la fila per musei, monumenti e city pass in 36 città ({year}). Confronta prezzi ufficiali e ottieni ingresso QR mobile.',
     cityTitleTemplate:
-      'Migliori Biglietti {city} e Pass Salta la Fila ({year})',
+      'Biglietti {city} Salta la Fila e Pass ({year})',
     cityDescriptionTemplate:
-      'Prenota biglietti a {city} online ({year}). Salta la fila per {topSpots}, confronta prezzi ufficiali e ottieni QR mobile.',
+      'Prenota biglietti a {city} online ({year}). Salta la fila per {topSpots}, confronta prezzi ufficiali dei partner e accedi subito con QR mobile.',
     attractionTitleTemplate:
-      'Biglietti {attraction} ({year}) – Salta la Fila & Migliori Prezzi',
+      'Biglietti {attraction} ({year}) – Salta la Fila',
     attractionDescriptionTemplate:
-      'Prenota biglietti {attraction} online ({year}). Salta la fila, confronta prezzi ufficiali e tour guidati con ingresso mobile a {city}.',
+      'Prenota biglietti {attraction} a {city} ({year}). Salta la fila, confronta prezzi ufficiali dei partner e accedi subito con biglietto QR mobile.',
     cityItemListTemplate:
       '{city} Biglietti Salta la Fila Musei & Pass Attrazioni',
     homeItemListName:
