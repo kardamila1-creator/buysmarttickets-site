@@ -190,7 +190,7 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
   },
   el: {
     planHeading: 'Ταξιδιωτικός Οδηγός & Μυστικά Επίσκεψης',
-    selfGuidedLabel: 'Απλή Είσοδος / Audio Guide',
+    selfGuidedLabel: 'Απλή Είσοδος / Ακουστικός Οδηγός',
     selfGuidedCopy:
       'Μπαίνετε χωρίς ουρά στα εκδοτήρια και εξερευνείτε με τον δικό σας ρυθμό.',
     guidedLabel: 'Με Ζωντανό Ξεναγό',

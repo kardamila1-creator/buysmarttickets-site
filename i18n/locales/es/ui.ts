@@ -681,7 +681,7 @@ export const ES_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Accede al Palacio de Schönbrunn, Belvedere Superior (El Beso de Klimt) y Museo de Sisi en Hofburg o visita más de 90 lugares con la Vienna PASS 2 Días.',
     cityPageIntro:
-      'Disfruta conciertos de Mozart y Strauss en el Musikverein, Albertina, la Noria del Prater y escapadas al valle del Wachau con e-tickets.',
+      'Disfruta conciertos de Mozart y Strauss en el edificio del Musikverein, Albertina, la Noria del Prater y escapadas al valle del Wachau con e-tickets.',
   },
   prague: {
     name: 'Praga',

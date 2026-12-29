@@ -100,7 +100,38 @@ const STATIC_EXT_RE =
   /\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|cjs|json|xml|txt|pdf|zip|woff2?|ttf|eot|mp4|webm|mp3|wav)$/i;
 
 const GENERIC_CTA_RE =
-  /^(?:book\s*now|buy\s*(?:now|tickets?)|check\s*availability|view\s*(?:tickets?|details?|more|all|offers?)|see\s*(?:tickets?|prices?|details?|more)|get\s*tickets?|reserve|learn\s*more|read\s*more|more\s*info|details|official\s*tickets?|select|continue|open|visit\s*site|κλείστε|αγοράστε|δείτε\s*(?:εισιτήρια|τιμές|λεπτομέρειες)|περισσότερα|λεπτομέρειες|réserver|acheter|voir|buchen|kaufen|mehr|reservar|comprar|ver|prenota|acquista|vedi|boeken|bekijk|rezerwuj|kup|забронировать|купить|подробнее)[!.\s→›»]*$/i;
+  /^(?:book\s*now|buy\s*(?:now|tickets?)|check\s*(?:live\s*)?(?:price|prices|rates?|availability)|view\s*(?:live\s*)?(?:rates?|prices?|availability|tickets?|details?|more|all|offers?)|see\s*(?:live\s*)?(?:tickets?|prices?|rates?|availability|details?|more)|get\s*tickets?|reserve(?:\s*now)?|learn\s*more|read\s*more|more\s*info|details|official\s*tickets?|select|continue|open|visit\s*site|live[\s-]*(?:rates?|prices?|preise)(?:\s*(?:&|and|\/|\+)\s*(?:availability|verfügbarkeit))?|κλείστε|αγοράστε|έλεγχος\s*(?:live\s*)?(?:τιμής|τιμών|διαθεσιμότητας)|δείτε\s*(?:live\s*)?(?:εισιτήρια|τιμές|διαθεσιμότητα|λεπτομέρειες)|περισσότερα|λεπτομέρειες|réserver|acheter|voir(?:\s*(?:les\s*)?(?:tarifs?|prix|disponibilités?))?|buchen|kaufen|mehr|verfügbarkeit|reservar|comprar|ver(?:\s*(?:precios?|tarifas?|disponibilidad|ofertas?))?|prenota|acquista|verifica\s*(?:prezzi|disponibilità)|vedi(?:\s*(?:prezzi|biglietti|dettagli))?|prezzi\s*live|controlla\s*disponibilità|boeken|bekijk|rezerwuj|kup|забронировать|купить|подробнее)[!.\s→›»]*$/i;
+
+const CTA_SUBSTRING_RE =
+  /(?:view\s+live\s+rates|live\s+rates\s*(?:&|and)\s*availability|check\s+live\s+(?:price|rates)|check\s+availability|έλεγχος\s+live\s+τιμ|δείτε\s+live\s+τιμ|ver\s+precios|voir\s+tarifs|live[\s-]+preise|verifica\s+prezzi|prezzi\s+live|controlla\s+disponibilit)/i;
+
+const NO_RESULTS_RE =
+  /(?:no\s+results?\s+found|no\s+results?\s+for\b|0\s+results?\s+found|we\s+couldn['’]t\s+find\s+any|couldn['’]t\s+find\s+any\s+(?:results?|activities|tours|tickets)|no\s+(?:activities|tours|tickets|experiences)\s+found|δεν\s+βρέθηκαν\s+αποτελέσματα|no\s+se\s+encontraron\s+resultados|sin\s+resultados|aucun\s+r[eé]sultat|keine\s+ergebnisse|nessun\s+risultato)/i;
+
+function isCtaLikeText(raw) {
+  const text = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!text) return true;
+  if (GENERIC_CTA_RE.test(text)) return true;
+  if (text.length <= 65 && CTA_SUBSTRING_RE.test(text)) return true;
+  return false;
+}
+
+function slugToHumanTitle(urlStr) {
+  try {
+    const u = new URL(urlStr);
+    const parts = u.pathname.split('/').filter(Boolean);
+    const nonLang = parts.filter((seg, idx) => !(idx === 0 && normalizeLangCode(seg)));
+    const rawSlug = nonLang[nonLang.length - 1] || '';
+    if (!rawSlug) return '';
+    return decodeURIComponent(rawSlug)
+      .replace(/\.(?:html?|php)$/i, '')
+      .replace(/[-_]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim();
+  } catch {
+    return '';
+  }
+}
 
 const KNOWN_LANG_CODES = new Set([
   'en', 'el', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'tr', 'ar', 'ja', 'zh', 'ko',
@@ -151,7 +182,7 @@ const STOP_WORDS = new Set([
 ]);
 
 const BRAND_ALLOWLIST_RE =
-  /\b(?:buysmarttickets|tiqets|getyourguide|viator|headout|klook|musement|civitatis|booking\.com|tripadvisor|whatsapp|paypal|apple\s*pay|google\s*pay|visa|mastercard|maestro|amex|euro|eur|usd|gbp|pdf|qr|wifi|wi-fi|faq|faqs|unesco|hop-on|hop-off|covid|gps)\b/gi;
+  /(?:^|[^\p{L}\p{N}])(?:buysmarttickets|tiqets|getyourguide|viator|headout|klook|musement|civitatis|booking\.com|tripadvisor|whatsapp|paypal|apple\s*pay|google\s*pay|visa|mastercard|maestro|amex|euro|eur|usd|gbp|pdf|qr|wifi|wi-fi|faq|faqs|unesco|hop-on|hop-off|covid|gps|schönbrunn|schonbrunn|gaudí|gaudi|keukenhof|citypass|turbopass|gocity|go\s*city|museumpass|vienna\s*pass|paris\s*pass|rome\s*pass|barcelona\s*card|omnipass|i\s*amsterdam)(?:$|[^\p{L}\p{N}])/iu;
 
 const UNTRANSLATED_EN_PHRASES = [
   'skip-the-line',
@@ -388,13 +419,33 @@ function containsNonLatinScript(text) {
   );
 }
 
-function checkKeywordMismatch(attractionTitle, finalUrl, destTitle) {
-  if (!attractionTitle || attractionTitle.length < 4) return null;
-  if (GENERIC_CTA_RE.test(attractionTitle.trim())) return null;
-  if (containsNonLatinScript(attractionTitle)) return null;
+function extractSearchQueryFromUrl(urlStr) {
+  try {
+    const parsed = new URL(urlStr);
+    const params = parsed.searchParams;
+    const queryKeys = ['query', 'q', 'text', 'search', 'keyword', 'keywords', 'searchterm', 'term', 's'];
+    for (const k of queryKeys) {
+      const val = params.get(k);
+      if (val && val.trim()) {
+        return { isSearchUrl: true, query: val.trim() };
+      }
+    }
+    const isSearchPath = /(?:\/search\b|\/srp\b|\/find\b)/i.test(parsed.pathname);
+    return { isSearchUrl: isSearchPath, query: '' };
+  } catch {
+    return { isSearchUrl: false, query: '' };
+  }
+}
 
-  const titleKeywords = extractKeywords(attractionTitle);
-  if (titleKeywords.length === 0) return null;
+function checkKeywordMismatch(attractionTitle, finalUrl, destTitle, destHasNoResults = false, rawUrl = '') {
+  const effectiveTitle = String(attractionTitle || '').trim();
+  const titleIsUsable = effectiveTitle.length >= 4 && !isCtaLikeText(effectiveTitle) && !containsNonLatinScript(effectiveTitle);
+  const titleKeywords = titleIsUsable ? extractKeywords(effectiveTitle) : [];
+
+  const finalSearch = extractSearchQueryFromUrl(finalUrl);
+  const rawSearch = rawUrl ? extractSearchQueryFromUrl(rawUrl) : { isSearchUrl: false, query: '' };
+  const isSearchUrl = finalSearch.isSearchUrl || rawSearch.isSearchUrl;
+  const searchQuery = finalSearch.query || rawSearch.query;
 
   let urlPath = '';
   try {
@@ -403,6 +454,45 @@ function checkKeywordMismatch(attractionTitle, finalUrl, destTitle) {
   } catch {
     urlPath = finalUrl;
   }
+
+  // Search URL handling: check HTTP 200 without "No results found" and query= match
+  if (isSearchUrl) {
+    if (destHasNoResults && !BOT_BLOCK_RE.test(destTitle || '')) {
+      return {
+        isNoResults: true,
+        reason: `Search URL returned "No results found"${searchQuery ? ` for query="${searchQuery}"` : ''}`,
+        titleKeywords: titleKeywords.slice(0, 5),
+        destSample: `${urlPath}${searchQuery ? `?query=${searchQuery}` : ''}${destTitle ? ` | ${destTitle}` : ''}`.slice(0, 180),
+      };
+    }
+
+    if (searchQuery) {
+      if (titleKeywords.length === 0) return null;
+      const queryHaystack = transliterateToLatin(searchQuery).replace(/[^a-z0-9]+/g, ' ');
+      const queryCompact = queryHaystack.replace(/\s+/g, '');
+
+      for (const kw of titleKeywords) {
+        if (queryHaystack.includes(kw) || queryCompact.includes(kw)) return null;
+        const stem = kw.length >= 6 ? kw.slice(0, 5) : kw.slice(0, 4);
+        if (stem.length >= 4 && queryCompact.includes(stem)) return null;
+        for (const [canonical, variants] of Object.entries(ATTRACTIONS_SYNONYMS)) {
+          const group = [canonical, ...variants];
+          if (group.some((g) => kw.includes(g) || g.includes(kw))) {
+            if (group.some((g) => queryCompact.includes(g))) return null;
+          }
+        }
+      }
+
+      return {
+        isNoResults: false,
+        reason: `Search query "${searchQuery}" does not match attraction keywords [${titleKeywords.slice(0, 5).join(', ')}]`,
+        titleKeywords: titleKeywords.slice(0, 5),
+        destSample: `${urlPath}?query=${searchQuery}`.slice(0, 180),
+      };
+    }
+  }
+
+  if (titleKeywords.length === 0) return null;
 
   const destHaystack = transliterateToLatin(`${urlPath} ${destTitle || ''}`).replace(/[^a-z0-9]+/g, ' ');
   const destCompact = destHaystack.replace(/\s+/g, '');
@@ -422,6 +512,8 @@ function checkKeywordMismatch(attractionTitle, finalUrl, destTitle) {
   }
 
   return {
+    isNoResults: false,
+    reason: `No keyword match for [${titleKeywords.slice(0, 5).join(', ')}] in destination`,
     titleKeywords: titleKeywords.slice(0, 5),
     destSample: `${urlPath}${destTitle ? ` | ${destTitle}` : ''}`.slice(0, 180),
   };
@@ -444,6 +536,19 @@ function extractTitleFromHtml(html) {
     .replace(/&#x27;/g, "'");
 }
 
+function detectNoResultsInHtml(html) {
+  if (!html) return false;
+  // Strip script/style/noscript tags to avoid false positives from JS i18n bundles
+  const visible = html
+    .slice(0, 250_000)
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/\s+/g, ' ');
+  return NO_RESULTS_RE.test(visible);
+}
+
 async function fetchUrlCheck(url, timeoutMs = LINK_TIMEOUT_MS, readBody = true) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -459,11 +564,13 @@ async function fetchUrlCheck(url, timeoutMs = LINK_TIMEOUT_MS, readBody = true) 
       },
     });
     let title = '';
+    let hasNoResults = false;
     if (readBody) {
       const contentType = res.headers.get('content-type') || '';
       if (contentType.includes('text/html') || contentType.includes('xhtml')) {
         const text = await res.text();
         title = extractTitleFromHtml(text.slice(0, 180_000));
+        hasNoResults = detectNoResultsInHtml(text);
       } else {
         await res.body?.cancel?.().catch(() => {});
       }
@@ -475,6 +582,7 @@ async function fetchUrlCheck(url, timeoutMs = LINK_TIMEOUT_MS, readBody = true) 
       status: res.status,
       finalUrl: res.url || url,
       title,
+      hasNoResults,
       error: null,
     };
   } catch (err) {
@@ -484,6 +592,7 @@ async function fetchUrlCheck(url, timeoutMs = LINK_TIMEOUT_MS, readBody = true) 
       status: 0,
       finalUrl: url,
       title: '',
+      hasNoResults: false,
       error: isTimeout ? `Timeout after ${timeoutMs}ms` : String(err?.message || err),
     };
   } finally {
@@ -562,13 +671,23 @@ async function waitForReactRender(page) {
 }
 
 async function extractDomAuditData(page, pageUrl, collectSnippets) {
+  const pageSlug = slugToHumanTitle(pageUrl);
   return page.evaluate(
-    ({ currentUrl, skipHostsArr, siteHost, genericCtaPattern, wantSnippets }) => {
+    ({ currentUrl, skipHostsArr, siteHost, genericCtaPattern, ctaSubstringPattern, fallbackSlug, wantSnippets }) => {
       const skipHosts = new Set(skipHostsArr);
       const genericCtaRe = new RegExp(genericCtaPattern, 'i');
+      const ctaSubstringRe = new RegExp(ctaSubstringPattern, 'i');
 
       function cleanText(s) {
         return String(s || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function isCtaText(s) {
+        const t = cleanText(s);
+        if (!t) return true;
+        if (genericCtaRe.test(t)) return true;
+        if (t.length <= 65 && ctaSubstringRe.test(t)) return true;
+        return false;
       }
 
       // 1) SEO metadata
@@ -577,6 +696,7 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
       const description = descEl ? (descEl.getAttribute('content') || '').trim() : '';
       const h1Els = Array.from(document.querySelectorAll('h1'));
       const h1Text = h1Els.length === 1 ? cleanText(h1Els[0].innerText || '') : '';
+      const primaryH1 = h1Els[0] ? cleanText(h1Els[0].innerText || '') : '';
       const canonicalEls = Array.from(document.querySelectorAll('link[rel="canonical"]')).map((el) =>
         (el.getAttribute('href') || '').trim()
       );
@@ -606,7 +726,7 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
         }
       });
 
-      // 3) Ticket / Affiliate links
+      // 3) Ticket / Affiliate links (never use CTA button text as attraction name)
       const ticketCards = [];
       const seenExt = new Set();
       document.querySelectorAll('a[href]').forEach((a) => {
@@ -645,22 +765,35 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
           node = node.parentElement;
         }
 
-        const linkText = cleanText(a.innerText || a.getAttribute('aria-label') || '');
         let attractionTitle = '';
         if (card) {
           const heading = card.querySelector('h2, h3, h4, h5, [class*="title" i], [class*="name" i]');
-          if (heading) attractionTitle = cleanText(heading.innerText);
+          if (heading) {
+            const candidate = cleanText(heading.innerText);
+            if (candidate && !isCtaText(candidate)) attractionTitle = candidate;
+          }
           if (!attractionTitle) {
             const img = card.querySelector('img[alt]');
-            if (img) attractionTitle = cleanText(img.getAttribute('alt'));
+            if (img) {
+              const altCandidate = cleanText(img.getAttribute('alt'));
+              if (altCandidate && !isCtaText(altCandidate)) attractionTitle = altCandidate;
+            }
           }
         }
-        if (!attractionTitle || genericCtaRe.test(attractionTitle)) {
-          const alt = a.querySelector('img[alt]')?.getAttribute('alt') || '';
-          const aria = a.getAttribute('aria-label') || '';
-          const titleAttr = a.getAttribute('title') || '';
-          const candidates = [titleAttr, aria, alt, linkText].map(cleanText);
-          attractionTitle = candidates.find((c) => c && !genericCtaRe.test(c)) || '';
+        // Prefer page <h1>, then non-CTA link attributes, then URL slug — never CTA button text
+        if (!attractionTitle) {
+          if (primaryH1 && !isCtaText(primaryH1)) {
+            attractionTitle = primaryH1;
+          } else {
+            const attrCandidates = [
+              a.getAttribute('title') || '',
+              a.getAttribute('aria-label') || '',
+              a.querySelector('img[alt]')?.getAttribute('alt') || '',
+            ].map(cleanText);
+            attractionTitle =
+              attrCandidates.find((c) => c && !isCtaText(c)) ||
+              (fallbackSlug && !isCtaText(fallbackSlug) ? fallbackSlug : '');
+          }
         }
 
         ticketCards.push({
@@ -699,6 +832,8 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
           hreflangEls,
           htmlLang,
         },
+        primaryH1,
+        pageSlug: fallbackSlug,
         internalLinks,
         ticketCards,
         snippets,
@@ -709,6 +844,8 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
       skipHostsArr: [...SKIP_EXTERNAL_HOSTS],
       siteHost: SITE_HOST,
       genericCtaPattern: GENERIC_CTA_RE.source,
+      ctaSubstringPattern: CTA_SUBSTRING_RE.source,
+      fallbackSlug: pageSlug,
       wantSnippets: collectSnippets,
     }
   );
@@ -955,20 +1092,63 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
 
         const localOffset = offset - range.start;
         const flagged = range.item.text.slice(localOffset, localOffset + length);
+        const flaggedTrimmed = flagged.trim();
+        const ruleId = match.rule?.id || '';
+        const issueType = (match.rule?.issueType || '').toLowerCase();
+        const categoryId = (match.rule?.category?.id || '').toUpperCase();
+
+        // Keep only real grammar/syntax/agreement/spelling issues (drop pure style/typography noise)
         if (
-          (match.rule?.issueType === 'misspelling' || /MORFOLOGIK|HUNSPELL|SPELLER/i.test(match.rule?.id || '')) &&
-          BRAND_ALLOWLIST_RE.test(flagged)
+          issueType === 'style' ||
+          issueType === 'typographical' ||
+          issueType === 'whitespace' ||
+          issueType === 'inconsistency' ||
+          categoryId === 'TYPOGRAPHY' ||
+          categoryId === 'STYLE' ||
+          categoryId === 'PUNCTUATION'
         ) {
-          BRAND_ALLOWLIST_RE.lastIndex = 0;
           continue;
         }
-        BRAND_ALLOWLIST_RE.lastIndex = 0;
+
+        const isTypoRule =
+          issueType === 'misspelling' || /MORFOLOGIK_RULE|HUNSPELL|SPELLER|TYPO/i.test(ruleId);
+
+        if (isTypoRule) {
+          // Ignore proper nouns (capitalized words), allowlisted brands, or words present in page title/slug
+          if (!flaggedTrimmed) continue;
+          if (/^\p{Lu}/u.test(flaggedTrimmed)) continue;
+          if (BRAND_ALLOWLIST_RE.test(flaggedTrimmed)) continue;
+
+          const normFlagged = flaggedTrimmed
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+          const normH1 = String(range.item.pageH1 || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+          const normSlug = String(range.item.pageSlug || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+          const slugUrl = String(range.item.pageUrl || '')
+            .toLowerCase()
+            .normalize('NFD')
+            .replace(/[\u0300-\u036f]/g, '');
+
+          if (
+            normFlagged.length >= 3 &&
+            (normH1.includes(normFlagged) || normSlug.includes(normFlagged) || slugUrl.includes(normFlagged))
+          ) {
+            continue;
+          }
+        }
 
         const suggestions = (match.replacements || []).slice(0, 3).map((r) => r.value).join(', ');
         issues.push({
           lang: range.item.lang,
           pageUrl: range.item.pageUrl,
-          category: match.rule?.category?.name || match.rule?.issueType || 'Grammar/Spelling',
+          category: match.rule?.category?.name || match.rule?.issueType || 'Grammar/Syntax',
           excerpt: flagged || range.item.text.slice(Math.max(0, localOffset - 20), localOffset + 35),
           message: match.message || 'Language issue detected.',
           suggestion: suggestions || '—',
@@ -1127,18 +1307,34 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
           .join('')
       : `<tr><td colspan="6" style="padding:12px;border:1px solid #e2e8f0;color:#15803d;">✅ No language, grammar, or terminology issues found.</td></tr>`;
 
+  const seoTotalOccurrences = stats.counts?.seoTotal ?? seoIssues.reduce((sum, g) => sum + (g.count || 1), 0);
   const seoRows = seoIssues.length
     ? seoIssues
-        .map(
-          (i) => `
+        .map((g) => {
+          const examples = (g.exampleUrls || [])
+            .slice(0, 5)
+            .map(
+              (u) =>
+                `<div style="margin-top:2px;"><a href="${escapeHtml(u)}" style="color:#1d4ed8;word-break:break-all;">${escapeHtml(u)}</a></div>`
+            )
+            .join('');
+          const moreCount = Math.max(0, (g.count || 0) - (g.exampleUrls || []).length);
+          const moreHtml =
+            moreCount > 0
+              ? `<div style="margin-top:3px;color:#64748b;font-style:italic;">… and ${moreCount} more page(s)</div>`
+              : '';
+          return `
       <tr>
-        <td style="padding:8px;border:1px solid #e2e8f0;">${escapeHtml(i.lang.toUpperCase())}</td>
-        <td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;color:${i.severity === 'HIGH' ? '#b91c1c' : i.severity === 'MEDIUM' ? '#b45309' : '#475569'};">${escapeHtml(i.severity)}</td>
-        <td style="padding:8px;border:1px solid #e2e8f0;">${escapeHtml(i.check)}</td>
-        <td style="padding:8px;border:1px solid #e2e8f0;"><a href="${escapeHtml(i.pageUrl)}" style="color:#1d4ed8;">${escapeHtml(i.pageUrl)}</a></td>
-        <td style="padding:8px;border:1px solid #e2e8f0;">${escapeHtml(i.details)}</td>
-      </tr>`
-        )
+        <td style="padding:8px;border:1px solid #e2e8f0;vertical-align:top;">${escapeHtml(g.lang.toUpperCase())}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;vertical-align:top;font-weight:600;color:${g.severity === 'HIGH' ? '#b91c1c' : g.severity === 'MEDIUM' ? '#b45309' : '#475569'};">${escapeHtml(g.severity)}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;vertical-align:top;font-weight:600;">${escapeHtml(g.check)}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;vertical-align:top;text-align:center;font-weight:600;">${g.count}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;vertical-align:top;">
+          <div>${escapeHtml(g.sampleDetails)}</div>
+          <div style="margin-top:6px;font-size:11px;">${examples}${moreHtml}</div>
+        </td>
+      </tr>`;
+        })
         .join('')
     : `<tr><td colspan="5" style="padding:12px;border:1px solid #e2e8f0;color:#15803d;">✅ No SEO issues found.</td></tr>`;
 
@@ -1158,7 +1354,7 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
       Pages audited: <strong>${stats.pagesAudited}</strong> &nbsp;|&nbsp;
       Unique affiliate destinations checked: <strong>${stats.uniqueAffiliateUrls}</strong> &nbsp;|&nbsp;
       Language audit: <strong>${stats.runLanguageAudit ? `ENABLED (${stats.uniqueSnippets} unique snippets)` : 'SKIPPED (Links + SEO fast mode)'}</strong> &nbsp;|&nbsp;
-      Total issues: <strong style="color:#b91c1c;">${totalIssues}</strong>
+      Total issues: <strong style="color:#b91c1c;">${totalIssues}</strong> (SEO: ${seoIssues.length} grouped type(s), ${seoTotalOccurrences} total page issue(s))
     </p>
 
     <h2 style="font-size:17px;margin:24px 0 10px 0;color:#1e293b;">1. Broken / Mismatch Links (${linkIssues.length})</h2>
@@ -1191,15 +1387,15 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
       <tbody>${languageRows}</tbody>
     </table>
 
-    <h2 style="font-size:17px;margin:28px 0 10px 0;color:#1e293b;">3. SEO Issues (${seoIssues.length})</h2>
+    <h2 style="font-size:17px;margin:28px 0 10px 0;color:#1e293b;">3. SEO Issues — Grouped Summary (${seoIssues.length} type(s) / ${seoTotalOccurrences} affected occurrence(s))</h2>
     <table style="width:100%;border-collapse:collapse;font-size:12px;">
       <thead>
         <tr style="background:#f1f5f9;text-align:left;">
           <th style="padding:8px;border:1px solid #e2e8f0;">Lang</th>
           <th style="padding:8px;border:1px solid #e2e8f0;">Severity</th>
-          <th style="padding:8px;border:1px solid #e2e8f0;">Check</th>
-          <th style="padding:8px;border:1px solid #e2e8f0;">Page</th>
-          <th style="padding:8px;border:1px solid #e2e8f0;">Details</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;">Issue Type</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;text-align:center;">Affected Pages</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;">Sample Details &amp; Example URLs (up to 5)</th>
         </tr>
       </thead>
       <tbody>${seoRows}</tbody>
@@ -1356,7 +1552,13 @@ async function main() {
               }
               for (const text of data.snippets) {
                 if (!langMap.has(text)) {
-                  langMap.set(text, { lang: langCode, pageUrl: targetUrl, text });
+                  langMap.set(text, {
+                    lang: langCode,
+                    pageUrl: targetUrl,
+                    pageH1: data.primaryH1 || '',
+                    pageSlug: data.pageSlug || '',
+                    text,
+                  });
                 }
               }
             }
@@ -1492,19 +1694,26 @@ async function main() {
     }
 
     if (res.ok) {
-      const mismatch = checkKeywordMismatch(card.attractionTitle, res.finalUrl, res.title);
+      const mismatch = checkKeywordMismatch(
+        card.attractionTitle,
+        res.finalUrl,
+        res.title,
+        res.hasNoResults,
+        card.rawUrl
+      );
       if (mismatch) {
-        const issueKey = `MISMATCH|${card.lang}|${card.cacheKey}|${card.attractionTitle}`;
+        const issueType = mismatch.isNoResults ? 'BROKEN' : 'MISMATCH';
+        const issueKey = `${issueType}|${card.lang}|${card.cacheKey}|${card.attractionTitle}`;
         if (!seenLinkIssues.has(issueKey)) {
           seenLinkIssues.add(issueKey);
           linkIssues.push({
-            type: 'MISMATCH',
+            type: issueType,
             lang: card.lang,
             pageUrl: card.pageUrl,
             attractionTitle: card.attractionTitle,
             rawUrl: card.rawUrl,
             finalUrl: res.finalUrl,
-            details: `No keyword match for [${mismatch.titleKeywords.join(', ')}] in destination (${mismatch.destSample})`,
+            details: `${mismatch.reason} (${mismatch.destSample})`,
           });
         }
       }
@@ -1537,7 +1746,7 @@ async function main() {
     console.log('RUN_LANGUAGE_AUDIT is false — skipping LanguageTool and linguistic checks.');
   }
 
-  // Deduplicate SEO issues
+  // Deduplicate & group SEO issues by issue type (affected page count + up to 5 example URLs)
   const uniqueSeoIssues = [];
   const seenSeoIssues = new Set();
   for (const issue of seoIssues) {
@@ -1548,8 +1757,49 @@ async function main() {
     }
   }
 
+  const seoGroupMap = new Map();
+  for (const issue of uniqueSeoIssues) {
+    const groupKey = `${issue.lang}|${issue.check}|${issue.severity}`;
+    let group = seoGroupMap.get(groupKey);
+    if (!group) {
+      group = {
+        lang: issue.lang,
+        check: issue.check,
+        severity: issue.severity,
+        pageSet: new Set(),
+        exampleUrls: [],
+        sampleDetails: String(issue.details || '').slice(0, 220),
+      };
+      seoGroupMap.set(groupKey, group);
+    }
+    if (!group.pageSet.has(issue.pageUrl)) {
+      group.pageSet.add(issue.pageUrl);
+      if (group.exampleUrls.length < 5) {
+        group.exampleUrls.push(issue.pageUrl);
+      }
+    }
+  }
+
+  const severityOrder = { HIGH: 0, MEDIUM: 1, LOW: 2 };
+  const groupedSeoIssues = [...seoGroupMap.values()]
+    .map((g) => ({
+      lang: g.lang,
+      check: g.check,
+      severity: g.severity,
+      count: g.pageSet.size,
+      sampleDetails: g.sampleDetails,
+      exampleUrls: g.exampleUrls,
+    }))
+    .sort((a, b) => {
+      const sa = severityOrder[a.severity] ?? 9;
+      const sb = severityOrder[b.severity] ?? 9;
+      if (sa !== sb) return sa - sb;
+      if (b.count !== a.count) return b.count - a.count;
+      return a.lang.localeCompare(b.lang) || a.check.localeCompare(b.check);
+    });
+
   const durationSec = ((Date.now() - startMs) / 1000).toFixed(1);
-  const hasIssues = linkIssues.length > 0 || languageIssues.length > 0 || uniqueSeoIssues.length > 0;
+  const hasIssues = linkIssues.length > 0 || languageIssues.length > 0 || groupedSeoIssues.length > 0;
   const stats = {
     timestamp,
     durationSec,
@@ -1562,7 +1812,8 @@ async function main() {
     counts: {
       links: linkIssues.length,
       language: languageIssues.length,
-      seo: uniqueSeoIssues.length,
+      seo: groupedSeoIssues.length,
+      seoTotal: uniqueSeoIssues.length,
     },
   };
 
@@ -1570,12 +1821,12 @@ async function main() {
   const htmlPath = path.join(REPORT_DIR, 'report.html');
   fs.writeFileSync(
     jsonPath,
-    JSON.stringify({ stats, linkIssues, languageIssues, seoIssues: uniqueSeoIssues }, null, 2),
+    JSON.stringify({ stats, linkIssues, languageIssues, seoIssues: groupedSeoIssues }, null, 2),
     'utf8'
   );
   fs.writeFileSync(
     htmlPath,
-    buildHtmlReport({ linkIssues, languageIssues, seoIssues: uniqueSeoIssues, stats }),
+    buildHtmlReport({ linkIssues, languageIssues, seoIssues: groupedSeoIssues, stats }),
     'utf8'
   );
 
@@ -1584,7 +1835,7 @@ async function main() {
   setGithubOutput('report_json', jsonPath);
 
   console.log(
-    `Audit complete in ${durationSec}s: pages=${pagesAudited}, affiliate_checked=${uniqueCacheKeys.length}, links=${linkIssues.length}, language=${languageIssues.length}, seo=${uniqueSeoIssues.length}, has_issues=${hasIssues}`
+    `Audit complete in ${durationSec}s: pages=${pagesAudited}, affiliate_checked=${uniqueCacheKeys.length}, links=${linkIssues.length}, language=${languageIssues.length}, seoGroups=${groupedSeoIssues.length} (seoTotal=${uniqueSeoIssues.length}), has_issues=${hasIssues}`
   );
 }
 

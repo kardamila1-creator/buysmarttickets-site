@@ -509,7 +509,7 @@ export const BARCELONA_INSIDER_TIPS: Record<
     es: [
       { label: 'Día de Cierre:', text: 'Cerrado los lunes — acude de martes a domingo por la mañana para ver las salas con plena luz natural.' },
       { label: 'Terraza:', text: 'Sal a la terraza encalada superior para ver las esculturas de Miró con el perfil de Barcelona al fondo.' },
-      { label: 'Cerca de Todo:', text: 'Está a 5 minutos a pie del teleférico de Montjuïc y a 12 minutos del MNAC.' },
+      { label: 'Ubicación Ideal:', text: 'Está a 5 minutos a pie del teleférico de Montjuïc y a 12 minutos del MNAC.' },
     ],
     it: [
       { label: 'Giorno di Chiusura:', text: 'Chiuso il lunedì — visita da martedì a domenica mattina per ammirare le sale con luce naturale.' },
