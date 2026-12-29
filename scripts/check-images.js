@@ -6,10 +6,17 @@ const SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 const SITE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
 const REPORT_DIR = path.resolve(process.env.REPORT_DIR || './image-audit-report');
-const CONCURRENCY = Math.min(6, Math.max(3, Number.parseInt(process.env.CONCURRENCY || '5', 10) || 5));
+const CONCURRENCY = Math.min(12, Math.max(1, Number.parseInt(process.env.CONCURRENCY || '6', 10) || 6));
 const MAX_PAGES_PER_LANG = Math.max(10, Number.parseInt(process.env.MAX_PAGES_PER_LANG || '120', 10) || 120);
 const IMG_TIMEOUT_MS = Math.max(5000, Number.parseInt(process.env.IMG_TIMEOUT_MS || '15000', 10) || 15000);
 const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT || '';
+
+// Minimal 1x1 transparent PNG returned instantaneously for already-verified cached image URLs
+// so subsequent languages validate <img> presence, URL consistency, and translated alt text without re-downloading bytes.
+const TINY_PNG_BUFFER = Buffer.from(
+  'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=',
+  'base64'
+);
 
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36';
@@ -239,6 +246,26 @@ function normalizeImageUrlForCompare(rawUrl) {
   }
 }
 
+function getImageCacheKey(rawUrl) {
+  if (!rawUrl) return '';
+  if (rawUrl.startsWith('data:')) return rawUrl;
+  try {
+    const u = new URL(rawUrl, SITE_ORIGIN);
+    u.hash = '';
+    for (const key of [...u.searchParams.keys()]) {
+      if (/^(?:v|t|cb|cachebust|utm_.*|lang|locale)$/i.test(key)) {
+        u.searchParams.delete(key);
+      }
+    }
+    const sorted = [...u.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
+    u.search = '';
+    for (const [k, v] of sorted) u.searchParams.append(k, v);
+    return u.toString().toLowerCase();
+  } catch {
+    return String(rawUrl).trim().toLowerCase();
+  }
+}
+
 function stripLangFromPath(pageUrl) {
   try {
     const u = new URL(pageUrl);
@@ -426,56 +453,58 @@ async function runPool(items, concurrency, worker) {
 
 async function waitForSpaReady(page) {
   await page.waitForLoadState('domcontentloaded').catch(() => {});
-  await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
   await page
     .waitForFunction(
       () => {
         const root = document.querySelector('#root') || document.querySelector('main') || document.body;
         return root && (root.innerText || '').trim().length > 40;
       },
-      { timeout: 15000 }
+      { timeout: 10000 }
     )
     .catch(() => {});
-  await sleep(600);
+  await page.waitForLoadState('networkidle', { timeout: 2500 }).catch(() => {});
+  await sleep(150);
 }
 
 async function scrollAndWaitForImages(page) {
   await page.evaluate(async () => {
-    // Force eager loading on lazy images so Chromium fetches them immediately
+    // Force eager loading on lazy images so Chromium triggers image requests immediately
     document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
       img.setAttribute('loading', 'eager');
     });
-    const maxHeight = Math.min(document.body.scrollHeight || 0, 28000);
-    const step = Math.max(400, Math.floor(window.innerHeight * 0.75));
+    const maxHeight = Math.min(document.body.scrollHeight || 0, 20000);
+    const step = Math.max(800, Math.floor(window.innerHeight * 1.2));
     for (let y = 0; y <= maxHeight; y += step) {
       window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 140));
+      await new Promise((r) => setTimeout(r, 30));
     }
     window.scrollTo(0, 0);
   });
 
-  // Wait up to 8s for visible images to finish decoding
+  // Wait up to 3.5s for any uncached images still loading (cached stubbed images resolve instantaneously)
   await page
     .evaluate(async () => {
-      const imgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+      const pending = Array.from(document.querySelectorAll('img')).filter((img) => {
+        if (img.complete) return false;
         const rect = img.getBoundingClientRect();
-        return rect.width > 0 || rect.height > 0 || img.getAttribute('src');
+        return rect.width > 0 || rect.height > 0 || Boolean(img.getAttribute('src'));
       });
+      if (pending.length === 0) return;
       await Promise.race([
         Promise.all(
-          imgs.map((img) => {
-            if (img.complete) return Promise.resolve();
-            return new Promise((resolve) => {
-              img.addEventListener('load', resolve, { once: true });
-              img.addEventListener('error', resolve, { once: true });
-            });
-          })
+          pending.map(
+            (img) =>
+              new Promise((resolve) => {
+                img.addEventListener('load', resolve, { once: true });
+                img.addEventListener('error', resolve, { once: true });
+              })
+          )
         ),
-        new Promise((resolve) => setTimeout(resolve, 8000)),
+        new Promise((resolve) => setTimeout(resolve, 3500)),
       ]);
     })
     .catch(() => {});
-  await sleep(300);
+  await sleep(50);
 }
 
 async function fetchSitemapUrls() {
@@ -1149,87 +1178,225 @@ async function main() {
   });
 
   const allRecords = [];
+  const recordDedupeKeys = new Set();
   const visitedGlobal = new Set();
+  const imageCache = new Map();
+  const inFlightHttpChecks = new Map();
   let pagesAudited = 0;
+  let cacheHits = 0;
   let languages = [];
 
-  try {
-    const page = await context.newPage();
-    await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 35000 });
-    await waitForSpaReady(page);
+  const getOrCreateCacheEntry = (rawUrl) => {
+    const key = getImageCacheKey(rawUrl);
+    if (!key) return null;
+    let entry = imageCache.get(key);
+    if (!entry) {
+      entry = {
+        key,
+        httpChecked: false,
+        httpOk: false,
+        status: 0,
+        error: null,
+        browserVerified: false,
+        naturalWidth: 0,
+        naturalHeight: 0,
+        verified: false,
+      };
+      imageCache.set(key, entry);
+    }
+    return entry;
+  };
 
-    languages = await detectLanguages(page);
-    console.log(`Detected languages (${languages.length}): ${languages.map((l) => l.code).join(', ')}`);
+  const ensureHttpStatusCached = async (rawUrl) => {
+    const entry = getOrCreateCacheEntry(rawUrl);
+    if (!entry) return null;
+    if (entry.httpChecked) return entry;
 
-    for (const langObj of languages) {
-      const lang = langObj.code;
-      const entryUrl = await switchToLanguage(page, langObj);
-      const queue = [entryUrl];
-      const queued = new Set([entryUrl]);
+    let pending = inFlightHttpChecks.get(entry.key);
+    if (!pending) {
+      pending = fetchImageStatus(rawUrl, IMG_TIMEOUT_MS)
+        .then((res) => {
+          entry.httpChecked = true;
+          entry.httpOk = res.ok;
+          entry.status = res.status;
+          entry.error = res.error;
+          entry.verified = entry.httpOk && entry.browserVerified && entry.naturalWidth > 100;
+          return entry;
+        })
+        .finally(() => {
+          inFlightHttpChecks.delete(entry.key);
+        });
+      inFlightHttpChecks.set(entry.key, pending);
+    }
+    return pending;
+  };
 
-      for (const sUrl of sitemapUrls) {
-        const seg = new URL(sUrl).pathname.split('/').filter(Boolean)[0] || '';
-        const segLang = normalizeLangCode(seg);
-        if (segLang === lang || (!segLang && lang === (languages[0]?.code || 'en'))) {
-          if (!queued.has(sUrl)) {
-            queued.add(sUrl);
-            queue.push(sUrl);
+  const recordExtractedBatch = (records) => {
+    const toVerify = [];
+    for (const rec of records) {
+      const dedupeKey = `${rec.lang}|${rec.pageUrl}|${rec.kind}|${rec.attractionTitle}|${rec.imageUrl}`;
+      if (recordDedupeKeys.has(dedupeKey)) continue;
+      recordDedupeKeys.add(dedupeKey);
+      allRecords.push({ ...rec, canonicalKey: computeCanonicalTicketKey(rec) });
+
+      if (rec.imageUrl) {
+        const entry = getOrCreateCacheEntry(rec.imageUrl);
+        if (entry) {
+          if (rec.mediaType === 'img' && rec.complete && rec.naturalWidth > 100 && !entry.browserVerified) {
+            entry.browserVerified = true;
+            entry.naturalWidth = rec.naturalWidth;
+            entry.naturalHeight = rec.naturalHeight;
+            entry.verified = entry.httpChecked && entry.httpOk;
+          }
+          if (!entry.httpChecked && !inFlightHttpChecks.has(entry.key)) {
+            toVerify.push(rec.imageUrl);
           }
         }
       }
+    }
+    if (toVerify.length > 0) {
+      const uniqueBatch = [...new Set(toVerify)];
+      return runPool(uniqueBatch, CONCURRENCY, (url) => ensureHttpStatusCached(url));
+    }
+    return Promise.resolve();
+  };
 
-      let langPageCount = 0;
-      while (queue.length > 0 && langPageCount < MAX_PAGES_PER_LANG) {
-        const targetUrl = queue.shift();
-        const visitKey = `${lang}::${targetUrl}`;
-        if (visitedGlobal.has(visitKey)) continue;
-        visitedGlobal.add(visitKey);
-        langPageCount++;
-        pagesAudited++;
-
-        console.log(`[${lang.toUpperCase()}] (${langPageCount}) Scanning images on ${targetUrl}`);
-        try {
-          if (normalizeCrawlUrl(page.url()) !== targetUrl) {
-            await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-            await waitForSpaReady(page);
+  // Intercept already-verified image URLs across all worker tabs so subsequent languages skip re-downloading
+  await context.route('**/*', (route) => {
+    const req = route.request();
+    const resType = req.resourceType();
+    if (resType === 'media') {
+      return route.abort().catch(() => {});
+    }
+    if (resType === 'image') {
+      const url = req.url();
+      if (!url.startsWith('data:')) {
+        const cached = imageCache.get(getImageCacheKey(url));
+        if (cached) {
+          if (cached.verified) {
+            cacheHits++;
+            return route
+              .fulfill({
+                status: 200,
+                contentType: 'image/png',
+                body: TINY_PNG_BUFFER,
+              })
+              .catch(() => {});
           }
+          if (cached.httpChecked && !cached.httpOk) {
+            cacheHits++;
+            return route.abort('failed').catch(() => {});
+          }
+        }
+      }
+    }
+    return route.continue().catch(() => {});
+  });
 
+  const scanSinglePage = async (page, lang, targetUrl, alreadyAtUrl) => {
+    if (!alreadyAtUrl && normalizeCrawlUrl(page.url()) !== targetUrl) {
+      await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 25000 });
+      await waitForSpaReady(page);
+    }
+
+    await scrollAndWaitForImages(page);
+
+    const extracted = await extractImagesAndLinks(page, targetUrl, lang);
+    const verifyPromises = [recordExtractedBatch(extracted.records)];
+    const discoveredLinks = new Set(extracted.internalLinks);
+
+    // Click up to 6 visible tabs to reveal lazy-mounted card images without redundant full re-scrolls
+    const tabLocators = page.locator('[role="tab"]:visible, [data-tab]:visible');
+    const tabCount = Math.min(await tabLocators.count().catch(() => 0), 6);
+
+    for (let t = 0; t < tabCount; t++) {
+      try {
+        const beforeUrl = page.url();
+        await tabLocators.nth(t).click({ timeout: 1500 }).catch(() => {});
+        await sleep(120);
+        if (normalizeCrawlUrl(page.url()) !== normalizeCrawlUrl(beforeUrl)) {
+          await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
+          await waitForSpaReady(page);
+          continue;
+        }
+        const deltaCheck = await extractImagesAndLinks(page, targetUrl, lang);
+        const hasNewRecords = deltaCheck.records.some((rec) => {
+          const dedupeKey = `${rec.lang}|${rec.pageUrl}|${rec.kind}|${rec.attractionTitle}|${rec.imageUrl}`;
+          return !recordDedupeKeys.has(dedupeKey);
+        });
+        if (hasNewRecords) {
           await scrollAndWaitForImages(page);
+          const delta = await extractImagesAndLinks(page, targetUrl, lang);
+          for (const l of delta.internalLinks) discoveredLinks.add(l);
+          verifyPromises.push(recordExtractedBatch(delta.records));
+        } else {
+          for (const l of deltaCheck.internalLinks) discoveredLinks.add(l);
+        }
+      } catch {
+        // ignore transient tab errors
+      }
+    }
 
-          // Click safe tabs/accordions to reveal any lazy-mounted card images
-          const tabLocators = page.locator('[role="tab"]:visible, [data-tab]:visible');
-          const tabCount = Math.min(await tabLocators.count().catch(() => 0), 12);
-          const extracted = await extractImagesAndLinks(page, targetUrl, lang);
-          for (const rec of extracted.records) {
-            allRecords.push({ ...rec, canonicalKey: computeCanonicalTicketKey(rec) });
-          }
-          const discoveredLinks = new Set(extracted.internalLinks);
+    await Promise.all(verifyPromises);
+    return discoveredLinks;
+  };
 
-          for (let t = 0; t < tabCount; t++) {
-            try {
-              const beforeUrl = page.url();
-              await tabLocators.nth(t).click({ timeout: 2000 }).catch(() => {});
-              await sleep(250);
-              if (normalizeCrawlUrl(page.url()) !== normalizeCrawlUrl(beforeUrl)) {
-                await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
-                await waitForSpaReady(page);
-                continue;
-              }
-              await scrollAndWaitForImages(page);
-              const delta = await extractImagesAndLinks(page, targetUrl, lang);
-              for (const l of delta.internalLinks) discoveredLinks.add(l);
-              for (const rec of delta.records) {
-                const cKey = computeCanonicalTicketKey(rec);
-                const exists = allRecords.some(
-                  (r) => r.lang === lang && r.pageUrl === targetUrl && r.attractionTitle === rec.attractionTitle && r.imageUrl === rec.imageUrl
-                );
-                if (!exists) allRecords.push({ ...rec, canonicalKey: cKey });
-              }
-            } catch {
-              // ignore transient tab errors
-            }
-          }
+  const crawlLanguageWithPool = async (workerPages, langObj, isPrimaryLang) => {
+    const lang = langObj.code;
+    let entryUrl = langObj.entryUrl || SITE_URL;
+    let firstPagePreloaded = false;
 
+    if (!langObj.entryUrl) {
+      entryUrl = await switchToLanguage(workerPages[0], langObj);
+      firstPagePreloaded = true;
+    }
+
+    const queue = [entryUrl];
+    const queued = new Set([entryUrl]);
+
+    for (const sUrl of sitemapUrls) {
+      const seg = new URL(sUrl).pathname.split('/').filter(Boolean)[0] || '';
+      const segLang = normalizeLangCode(seg);
+      if (segLang === lang || (!segLang && isPrimaryLang)) {
+        if (!queued.has(sUrl)) {
+          queued.add(sUrl);
+          queue.push(sUrl);
+        }
+      }
+    }
+
+    let langPageCount = 0;
+    let activeWorkers = 0;
+    const poolSize = Math.min(workerPages.length, Math.max(1, MAX_PAGES_PER_LANG));
+
+    const runWorker = async (workerPage, workerIdx) => {
+      let canUsePreloaded = workerIdx === 0 && firstPagePreloaded;
+      while (true) {
+        let targetUrl = null;
+        while (queue.length > 0 && langPageCount < MAX_PAGES_PER_LANG) {
+          const candidate = queue.shift();
+          const visitKey = `${lang}::${candidate}`;
+          if (visitedGlobal.has(visitKey)) continue;
+          visitedGlobal.add(visitKey);
+          langPageCount++;
+          pagesAudited++;
+          targetUrl = candidate;
+          break;
+        }
+
+        if (!targetUrl) {
+          if (langPageCount >= MAX_PAGES_PER_LANG || activeWorkers === 0) return;
+          await sleep(60);
+          continue;
+        }
+
+        activeWorkers++;
+        const currentCount = langPageCount;
+        console.log(`[${lang.toUpperCase()}] (W${workerIdx + 1} #${currentCount}) Scanning images on ${targetUrl}`);
+        try {
+          const alreadyAtUrl = canUsePreloaded && normalizeCrawlUrl(workerPage.url()) === targetUrl;
+          canUsePreloaded = false;
+          const discoveredLinks = await scanSinglePage(workerPage, lang, targetUrl, alreadyAtUrl);
           for (const rawLink of discoveredLinks) {
             const norm = normalizeCrawlUrl(rawLink);
             if (!norm || queued.has(norm)) continue;
@@ -1241,22 +1408,55 @@ async function main() {
           }
         } catch (err) {
           console.warn(`[${lang.toUpperCase()}] Render error on ${targetUrl}: ${err?.message || err}`);
+        } finally {
+          activeWorkers--;
         }
       }
+    };
+
+    await Promise.all(workerPages.slice(0, poolSize).map((p, idx) => runWorker(p, idx)));
+  };
+
+  const workerPages = [];
+  try {
+    const bootPage = await context.newPage();
+    workerPages.push(bootPage);
+    await bootPage.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 35000 });
+    await waitForSpaReady(bootPage);
+
+    languages = await detectLanguages(bootPage);
+    console.log(`Detected languages (${languages.length}): ${languages.map((l) => l.code).join(', ')}`);
+
+    // Open remaining worker tabs for the parallel concurrency pool (default 6 tabs total)
+    while (workerPages.length < CONCURRENCY) {
+      workerPages.push(await context.newPage());
+    }
+    console.log(`Initialized concurrency pool with ${workerPages.length} worker tabs.`);
+
+    // Scan primary language first to populate the shared image URL cache (HTTP status + naturalWidth > 100),
+    // then scan remaining languages in parallel so cached images skip re-downloading instantaneously.
+    for (let i = 0; i < languages.length; i++) {
+      await crawlLanguageWithPool(workerPages, languages[i], i === 0);
     }
   } finally {
+    await Promise.all(workerPages.map((p) => p.close().catch(() => {})));
     await context.close().catch(() => {});
     await browser.close().catch(() => {});
   }
 
-  // Verify HTTP status of all unique image URLs with cache & concurrency
+  // Ensure any image URL not yet HTTP-checked during the crawl is checked once (in parallel)
   const uniqueImageUrls = [...new Set(allRecords.map((r) => r.imageUrl).filter(Boolean))];
-  const imageStatusCache = new Map();
-  console.log(`Checking HTTP status for ${uniqueImageUrls.length} unique image URL(s)...`);
-  await runPool(uniqueImageUrls, CONCURRENCY, async (url) => {
-    const status = await fetchImageStatus(url, IMG_TIMEOUT_MS);
-    imageStatusCache.set(url, status);
+  const uncheckedUrls = uniqueImageUrls.filter((url) => {
+    const entry = imageCache.get(getImageCacheKey(url));
+    return !entry || !entry.httpChecked;
   });
+  if (uncheckedUrls.length > 0) {
+    console.log(`Checking HTTP status for ${uncheckedUrls.length} remaining uncached image URL(s)...`);
+    await runPool(uncheckedUrls, CONCURRENCY, (url) => ensureHttpStatusCached(url));
+  }
+  console.log(
+    `Image URL cache summary: unique=${uniqueImageUrls.length}, cached_entries=${imageCache.size}, intercepted_cache_hits=${cacheHits}`
+  );
 
   const issues = [];
   const seenIssues = new Set();
@@ -1287,8 +1487,10 @@ async function main() {
       pushIssue(rec.lang, rec.pageUrl, label, 'Generic placeholder image detected in URL/filename.', rec.imageUrl);
     }
 
+    const cachedEntry = imageCache.get(getImageCacheKey(rec.imageUrl));
     if (rec.mediaType === 'img') {
-      if (!rec.complete || rec.naturalWidth <= 100) {
+      const verifiedInCache = cachedEntry?.browserVerified && cachedEntry.naturalWidth > 100;
+      if (!verifiedInCache && (!rec.complete || rec.naturalWidth <= 100)) {
         pushIssue(
           rec.lang,
           rec.pageUrl,
@@ -1299,13 +1501,12 @@ async function main() {
       }
     }
 
-    const httpStatus = imageStatusCache.get(rec.imageUrl);
-    if (httpStatus && !httpStatus.ok) {
+    if (cachedEntry && cachedEntry.httpChecked && !cachedEntry.httpOk) {
       pushIssue(
         rec.lang,
         rec.pageUrl,
         label,
-        `Image URL returned error (${httpStatus.error || `HTTP ${httpStatus.status}`}).`,
+        `Image URL returned error (${cachedEntry.error || `HTTP ${cachedEntry.status}`}).`,
         rec.imageUrl
       );
     }

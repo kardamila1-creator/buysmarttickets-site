@@ -11,7 +11,7 @@ permissions:
 jobs:
   biweekly-image-audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 180
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
         env:
           SITE_URL: https://buysmarttickets.com
           REPORT_DIR: ${{ runner.temp }}/biweekly-image-audit
-          CONCURRENCY: '5'
+          CONCURRENCY: '6'
         run: node scripts/check-images.js
 
       - name: Send email alert only if image issues were found
