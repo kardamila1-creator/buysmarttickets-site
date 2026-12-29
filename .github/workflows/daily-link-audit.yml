@@ -25,7 +25,7 @@ jobs:
 
       - name: Install Playwright temporarily
         run: |
-          npm install --no-save playwright && npx playwright install chromium && npx playwright install-deps chromium
+          npm install --no-save --legacy-peer-deps playwright && npx playwright install chromium && npx playwright install-deps chromium
 
       - name: Run read-only link & mismatch audit
         id: check_links
