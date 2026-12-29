@@ -1,4 +1,4 @@
-name: Daily Read-Only Link Audit
+name: Daily Full Site Audit
 
 on:
   schedule:
@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  check-links:
+  daily-full-audit:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
@@ -27,24 +27,24 @@ jobs:
         run: |
           npm install --no-save --legacy-peer-deps playwright && npx playwright install chromium && npx playwright install-deps chromium
 
-      - name: Run read-only link & mismatch audit
-        id: check_links
+      - name: Run daily full site audit
+        id: full_audit
         env:
           SITE_URL: https://buysmarttickets.com
-          REPORT_DIR: ${{ runner.temp }}/link-audit
-          CONCURRENCY: '4'
-        run: node scripts/check-links.js
+          REPORT_DIR: ${{ runner.temp }}/daily-full-audit
+          CONCURRENCY: '5'
+        run: node scripts/daily-full-audit.js
 
-      - name: Send email alert only if errors were found
-        if: steps.check_links.outputs.has_issues == 'true'
+      - name: Send email alert only if issues were found
+        if: steps.full_audit.outputs.has_issues == 'true'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          subject: '⚠️ Link Mismatch Report - BuySmartTickets.com'
+          subject: '🚨 Daily Full Site Audit Report - BuySmartTickets.com'
           to: support@buysmarttickets.com
           from: ${{ secrets.SMTP_USERNAME }}
           content_type: text/html
-          html_body: file://${{ steps.check_links.outputs.report_html }}
+          html_body: file://${{ steps.full_audit.outputs.report_html }}
