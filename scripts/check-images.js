@@ -1,0 +1,1452 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright';
+
+const SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const SITE_ORIGIN = new URL(SITE_URL).origin;
+const SITE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const REPORT_DIR = path.resolve(process.env.REPORT_DIR || './image-audit-report');
+const CONCURRENCY = Math.min(6, Math.max(3, Number.parseInt(process.env.CONCURRENCY || '5', 10) || 5));
+const MAX_PAGES_PER_LANG = Math.max(10, Number.parseInt(process.env.MAX_PAGES_PER_LANG || '120', 10) || 120);
+const IMG_TIMEOUT_MS = Math.max(5000, Number.parseInt(process.env.IMG_TIMEOUT_MS || '15000', 10) || 15000);
+const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT || '';
+
+const USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36';
+
+const STATIC_EXT_RE =
+  /\.(?:png|jpe?g|gif|webp|avif|svg|ico|css|js|mjs|cjs|json|xml|txt|pdf|zip|woff2?|ttf|eot|mp4|webm|mp3|wav)$/i;
+
+const PLACEHOLDER_URL_RE =
+  /(?:placeholder|no[-_]?image|no[-_]?photo|default[-_]?(?:img|image|photo|thumb|cover|hero)|dummy|fallback|blank|spacer|transparent|1x1|coming[-_]?soon|missing[-_]?image|image[-_]?not[-_]?found)/i;
+
+const GENERIC_ALT_RE =
+  /^(?:image|img|photo|picture|thumbnail|thumb|banner|hero|cover|background|bg|card|ticket|icon|logo|photo\s*\d+|img[-_\s]*\d+|ει(?:κ[όο]να|σόδου)|φωτογραφ[ίι]α|imagen|foto|bild|image\s+du|immagine|afbeelding|zdjęcie|изображение)$/i;
+
+const STRIP_CRAWL_PARAMS = new Set([
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'fbclid',
+  'gclid',
+  'msclkid',
+]);
+
+const STRIP_AFFILIATE_LANG_PARAMS = new Set([
+  'lang',
+  'locale',
+  'hl',
+  'currency',
+  'curr',
+  'language',
+  'selected_currency',
+  'selectedcurrency',
+  'set_currency',
+  'setlang',
+  'ui_language',
+  'mkt',
+  'region',
+  'l',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'fbclid',
+  'gclid',
+  'msclkid',
+]);
+
+const KNOWN_LANG_CODES = new Set([
+  'en', 'el', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'tr', 'ar', 'ja', 'zh', 'ko',
+  'sv', 'da', 'no', 'fi', 'cs', 'hu', 'ro', 'bg', 'hr', 'sk', 'sl', 'uk', 'he', 'th', 'vi',
+  'id', 'ca', 'sr', 'et', 'lv', 'lt',
+]);
+
+const LANG_NAME_TO_CODE = {
+  english: 'en',
+  ελληνικά: 'el',
+  greek: 'el',
+  français: 'fr',
+  francais: 'fr',
+  french: 'fr',
+  deutsch: 'de',
+  german: 'de',
+  español: 'es',
+  espanol: 'es',
+  spanish: 'es',
+  italiano: 'it',
+  italian: 'it',
+  português: 'pt',
+  portugues: 'pt',
+  portuguese: 'pt',
+  nederlands: 'nl',
+  dutch: 'nl',
+  polski: 'pl',
+  polish: 'pl',
+  русский: 'ru',
+  russian: 'ru',
+  türkçe: 'tr',
+  turkish: 'tr',
+  العربية: 'ar',
+  arabic: 'ar',
+  日本語: 'ja',
+  chinese: 'zh',
+  中文: 'zh',
+  한국어: 'ko',
+  svenska: 'sv',
+  dansk: 'da',
+  norsk: 'no',
+  suomi: 'fi',
+  čeština: 'cs',
+  magyar: 'hu',
+  română: 'ro',
+};
+
+const STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'into', 'over', 'your', 'that', 'this', 'tour', 'tours',
+  'ticket', 'tickets', 'pass', 'entry', 'skip', 'line', 'fast', 'track', 'timed', 'priority',
+  'access', 'guided', 'audio', 'guide', 'free', 'cancellation', 'mobile', 'voucher', 'online',
+  'official', 'booking', 'book', 'buy', 'best', 'price', 'prices', 'cheap', 'discount', 'day',
+  'days', 'hour', 'hours', 'half', 'full', 'private', 'small', 'group', 'combo', 'bundle',
+  'includes', 'included', 'instant', 'confirmation', 'visit', 'explore', 'experience', 'view',
+  'museum', 'museums', 'attraction', 'attractions', 'city', 'card', 'plus', 'all', 'one', 'top',
+  'live', 'walking', 'bus', 'boat', 'cruise', 'evening', 'morning', 'night', 'sunset', 'area',
+  'photo', 'image', 'picture', 'hero', 'banner', 'cover', 'webp', 'jpg', 'jpeg', 'png', 'avif',
+  'και', 'του', 'της', 'των', 'τον', 'την', 'στο', 'στη', 'στην', 'στον', 'στα', 'στις', 'στους',
+  'από', 'για', 'με', 'εισιτήριο', 'εισιτήρια', 'ξενάγηση', 'πρόσβαση', 'ουρά', 'χωρίς',
+  'les', 'des', 'aux', 'pour', 'avec', 'dans', 'sur', 'par', 'billet', 'billets', 'visite',
+  'der', 'die', 'das', 'und', 'mit', 'für', 'von', 'zum', 'zur', 'eintritt', 'führung',
+  'los', 'las', 'del', 'con', 'para', 'por', 'entrada', 'entradas', 'visita',
+  'gli', 'delle', 'degli', 'per', 'con', 'biglietto', 'biglietti', 'ingresso',
+  'van', 'het', 'een', 'voor', 'met', 'naar', 'kaartjes', 'toegang',
+]);
+
+const ENGLISH_ALT_HINT_RE =
+  /\b(?:tickets?|skip[- ]the[- ]line|timed[- ]entry|guided[- ]tour|audio[- ]guide|free[- ]cancellation|entrance|admission|view\s+of|visit|museum|palace|tower|cathedral|city\s+pass|official|booking|experience|walking\s+tour|boat\s+cruise|fast[- ]track)\b/i;
+
+const GREEK_TRANSLIT = {
+  α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l',
+  μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f',
+  χ: 'ch', ψ: 'ps', ω: 'o',
+};
+
+const CYRILLIC_TRANSLIT = {
+  а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'e', ж: 'zh', з: 'z', и: 'i', й: 'i',
+  к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f',
+  х: 'h', ц: 'ts', ч: 'ch', ш: 'sh', щ: 'shch', ы: 'y', э: 'e', ю: 'yu', я: 'ya', ь: '', ъ: '',
+};
+
+const ATTRACTION_SYNONYMS = {
+  acropolis: ['akropoli', 'akropolis', 'acropoli', 'acropole', 'akropol', 'parthenon', 'athens', 'athina'],
+  colosseum: ['kolossaio', 'colosseo', 'colisee', 'coliseo', 'kolosseum', 'kolizey', 'rome', 'roma', 'romi'],
+  louvre: ['louvro', 'luvr', 'louvru', 'paris', 'parisi'],
+  eiffel: ['aifel', 'eifelturm', 'eyfelev', 'paris'],
+  vatican: ['vatikano', 'vaticano', 'vatikan', 'vatikana', 'sistine', 'rome'],
+  sagrada: ['familia', 'sagradas', 'barcelona', 'varkeloni'],
+  uffizi: ['oufitsi', 'ufitsi', 'uffits', 'florence', 'firenze'],
+  pantheon: ['pantheo', 'panteon', 'panteono', 'rome'],
+  alhambra: ['alambra', 'alhambras', 'granada'],
+  versailles: ['versallies', 'versal', 'versalles', 'versaglia'],
+  rijksmuseum: ['rijks', 'raiksmuseum', 'amsterdam'],
+  vangogh: ['van', 'gogh', 'gkogk', 'amsterdam'],
+  pompeii: ['pompiia', 'pompei', 'pompeya', 'pompeji', 'naples'],
+  doge: ['doges', 'ducale', 'dogen', 'venice', 'venezia', 'venetia'],
+  notre: ['dame', 'paris'],
+  sainte: ['chapelle', 'ste', 'paris'],
+  prado: ['madrid', 'madriti'],
+  duomo: ['ntouomo', 'dom', 'milan', 'milano', 'florence'],
+  hagia: ['sophia', 'sofia', 'agia', 'ayasofya', 'istanbul'],
+  topkapi: ['topkap', 'istanbul'],
+  hermitage: ['ermitaz', 'ermitage'],
+  barcelona: ['varkeloni', 'parkguell', 'guell', 'batllo', 'mila', 'pedrera'],
+  london: ['londino', 'londres', 'eye', 'tower', 'buckingham', 'westminster'],
+  amsterdam: ['anne', 'frank', 'heineken', 'canal'],
+  rome: ['roma', 'romi', 'borghese', 'trevi', 'santangelo', 'forum'],
+  florence: ['firenze', 'florentia', 'accademia', 'david', 'pitti'],
+  venice: ['venezia', 'venetia', 'sanmarco', 'gondola', 'murano'],
+  madrid: ['madriti', 'bernabeu', 'reina', 'retiro'],
+  berlin: ['verolino', 'pergamon', 'reichstag', 'brandenburg'],
+  vienna: ['vienni', 'wien', 'schonbrunn', 'belvedere', 'prater'],
+  prague: ['praga', 'praha', 'castle', 'charles'],
+  lisbon: ['lisavona', 'lisboa', 'belem', 'jeronimos', 'sintra'],
+  budapest: ['voudapesti', 'szechenyi', 'parliament', 'danube'],
+  dubai: ['burj', 'khalifa', 'miracle', 'desert'],
+  newyork: ['nyc', 'empire', 'statue', 'liberty', 'met', 'moma', 'topoftherock', 'summit'],
+  tokyo: ['shibuya', 'skytree', 'teamlab', 'sensoji'],
+  athens: ['athina', 'athenes', 'athen', 'atenas', 'plaka', 'agora', 'olympeion'],
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeLangCode(raw) {
+  if (!raw) return '';
+  const cleaned = String(raw).trim().toLowerCase().replace('_', '-');
+  const primary = cleaned.split('-')[0];
+  return KNOWN_LANG_CODES.has(primary) ? primary : '';
+}
+
+function normalizeCrawlUrl(rawUrl) {
+  try {
+    const u = new URL(rawUrl, SITE_ORIGIN);
+    if (u.origin !== SITE_ORIGIN) return null;
+    if (STATIC_EXT_RE.test(u.pathname)) return null;
+    u.hash = '';
+    for (const key of [...u.searchParams.keys()]) {
+      if (STRIP_CRAWL_PARAMS.has(key.toLowerCase())) {
+        u.searchParams.delete(key);
+      }
+    }
+    const sorted = [...u.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
+    u.search = '';
+    for (const [k, v] of sorted) u.searchParams.append(k, v);
+    if (u.pathname.length > 1) {
+      u.pathname = u.pathname.replace(/\/+$/, '');
+    }
+    return u.toString();
+  } catch {
+    return null;
+  }
+}
+
+function normalizeImageUrlForCompare(rawUrl) {
+  if (!rawUrl) return '';
+  if (rawUrl.startsWith('data:')) return rawUrl.slice(0, 64);
+  try {
+    const u = new URL(rawUrl, SITE_ORIGIN);
+    u.hash = '';
+    // Keep path & host consistent while ignoring ephemeral CDN cache-busting query params
+    for (const key of [...u.searchParams.keys()]) {
+      if (/^(?:v|t|cb|cachebust|utm_.*|lang|locale)$/i.test(key)) {
+        u.searchParams.delete(key);
+      }
+    }
+    u.search = '';
+    return u.toString().toLowerCase();
+  } catch {
+    return String(rawUrl).trim().toLowerCase();
+  }
+}
+
+function stripLangFromPath(pageUrl) {
+  try {
+    const u = new URL(pageUrl);
+    const parts = u.pathname.split('/').filter(Boolean);
+    if (parts.length > 0 && normalizeLangCode(parts[0])) {
+      parts.shift();
+    }
+    return `/${parts.join('/')}`.replace(/\/+$/, '') || '/';
+  } catch {
+    return '/';
+  }
+}
+
+function normalizeAffiliateSlugKey(rawUrl) {
+  if (!rawUrl) return '';
+  try {
+    const u = new URL(rawUrl);
+    u.hash = '';
+    for (const key of [...u.searchParams.keys()]) {
+      if (STRIP_AFFILIATE_LANG_PARAMS.has(key.toLowerCase())) {
+        u.searchParams.delete(key);
+      }
+    }
+    const sorted = [...u.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
+    u.search = '';
+    for (const [k, v] of sorted) u.searchParams.append(k, v);
+    if (u.pathname.length > 1) {
+      u.pathname = u.pathname.replace(/\/+$/, '');
+    }
+    return u.toString().toLowerCase();
+  } catch {
+    return String(rawUrl).trim().toLowerCase();
+  }
+}
+
+function transliterateToLatin(input) {
+  let out = String(input || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
+
+  out = out
+    .replace(/ου/g, 'ou')
+    .replace(/αι/g, 'e')
+    .replace(/ει/g, 'i')
+    .replace(/οι/g, 'i')
+    .replace(/μπ/g, 'b')
+    .replace(/ντ/g, 'd')
+    .replace(/γκ/g, 'g')
+    .replace(/τσ/g, 'ts')
+    .replace(/τζ/g, 'tz');
+
+  let mapped = '';
+  for (const ch of out) {
+    if (GREEK_TRANSLIT[ch] !== undefined) mapped += GREEK_TRANSLIT[ch];
+    else if (CYRILLIC_TRANSLIT[ch] !== undefined) mapped += CYRILLIC_TRANSLIT[ch];
+    else mapped += ch;
+  }
+  return mapped;
+}
+
+function extractKeywords(text) {
+  const latin = transliterateToLatin(text);
+  const tokens = latin
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter((t) => t.length >= 4 && !/^\d+$/.test(t) && !STOP_WORDS.has(t));
+  return [...new Set(tokens)];
+}
+
+function hasOtherScriptMismatch(lang, text) {
+  if (!text) return null;
+  const hasGreek = /[\u0370-\u03FF]/.test(text);
+  const hasCyrillic = /[\u0400-\u04FF]/.test(text);
+  const hasArabic = /[\u0600-\u06FF]/.test(text);
+  const hasCjk = /[\u3040-\u30FF\u4E00-\u9FFF]/.test(text);
+
+  if (lang !== 'el' && hasGreek) return 'Greek characters appear in non-Greek alt text.';
+  if (!['ru', 'uk', 'bg', 'sr'].includes(lang) && hasCyrillic) return 'Cyrillic characters appear in alt text.';
+  if (lang !== 'ar' && hasArabic) return 'Arabic characters appear in alt text.';
+  if (!['ja', 'zh', 'ko'].includes(lang) && hasCjk) return 'CJK characters appear in alt text.';
+  return null;
+}
+
+function hasKeywordOverlap(subjectKeywords, haystackRaw) {
+  if (!subjectKeywords.length || !haystackRaw) return false;
+  const haystack = transliterateToLatin(haystackRaw).replace(/[^a-z0-9]+/g, ' ');
+  const compact = haystack.replace(/\s+/g, '');
+  if (!compact) return false;
+
+  for (const kw of subjectKeywords) {
+    if (haystack.includes(kw) || compact.includes(kw)) return true;
+    const stem = kw.length >= 6 ? kw.slice(0, 5) : kw.slice(0, 4);
+    if (stem.length >= 4 && compact.includes(stem)) return true;
+    for (const [canonical, variants] of Object.entries(ATTRACTION_SYNONYMS)) {
+      const group = [canonical, ...variants];
+      if (group.some((g) => kw.includes(g) || g.includes(kw))) {
+        if (group.some((g) => compact.includes(g))) return true;
+      }
+    }
+  }
+  return false;
+}
+
+function getImageFilenamePart(imgUrl) {
+  if (!imgUrl || imgUrl.startsWith('data:')) return '';
+  try {
+    const u = new URL(imgUrl, SITE_ORIGIN);
+    const decodedPath = decodeURIComponent(u.pathname);
+    return decodedPath.replace(/[/._-]+/g, ' ').trim();
+  } catch {
+    return String(imgUrl).replace(/[/._-]+/g, ' ').trim();
+  }
+}
+
+function isOpaqueImageFilename(filenamePart) {
+  // Detect random hashes / UUID / CDN opaque IDs (e.g. "images 8a7d9c2e1b3f4a5b6c") so we don't produce noisy false positives on filename alone
+  const tokens = filenamePart
+    .split(/\s+/)
+    .filter((t) => t.length >= 4 && !/^(?:images?|img|media|assets|uploads|static|photos?|cdn|webp|jpg|jpeg|png|avif|resize|fit|crop|auto|format|quality)$/i.test(t));
+  if (tokens.length === 0) return true;
+  const meaningful = tokens.filter((t) => !/^[a-f0-9]{10,}$/i.test(t) && !/^\d+$/.test(t));
+  return meaningful.length === 0;
+}
+
+async function fetchImageStatus(url, timeoutMs = IMG_TIMEOUT_MS) {
+  if (!url || url.startsWith('data:')) {
+    const isTinyData = !url || url.length < 200;
+    return { ok: !isTinyData, status: isTinyData ? 0 : 200, error: isTinyData ? 'Tiny/placeholder data URI' : null };
+  }
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    let res = await fetch(url, {
+      method: 'HEAD',
+      redirect: 'follow',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': USER_AGENT,
+        Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+      },
+    });
+    if (res.status === 405 || res.status === 403 || res.status === 400) {
+      res = await fetch(url, {
+        method: 'GET',
+        redirect: 'follow',
+        signal: controller.signal,
+        headers: {
+          'User-Agent': USER_AGENT,
+          Accept: 'image/avif,image/webp,image/apng,image/*,*/*;q=0.8',
+          Range: 'bytes=0-1024',
+        },
+      });
+    }
+    await res.body?.cancel?.().catch(() => {});
+    return {
+      ok: res.status >= 200 && res.status < 400,
+      status: res.status,
+      error: res.status >= 400 ? `HTTP ${res.status}` : null,
+    };
+  } catch (err) {
+    const isTimeout = err?.name === 'AbortError' || /timeout|aborted/i.test(String(err?.message));
+    return {
+      ok: false,
+      status: 0,
+      error: isTimeout ? `Timeout after ${timeoutMs}ms` : String(err?.message || err),
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+async function runPool(items, concurrency, worker) {
+  let nextIndex = 0;
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
+    while (true) {
+      const idx = nextIndex++;
+      if (idx >= items.length) return;
+      await worker(items[idx], idx);
+    }
+  });
+  await Promise.all(workers);
+}
+
+async function waitForSpaReady(page) {
+  await page.waitForLoadState('domcontentloaded').catch(() => {});
+  await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
+  await page
+    .waitForFunction(
+      () => {
+        const root = document.querySelector('#root') || document.querySelector('main') || document.body;
+        return root && (root.innerText || '').trim().length > 40;
+      },
+      { timeout: 15000 }
+    )
+    .catch(() => {});
+  await sleep(600);
+}
+
+async function scrollAndWaitForImages(page) {
+  await page.evaluate(async () => {
+    // Force eager loading on lazy images so Chromium fetches them immediately
+    document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+      img.setAttribute('loading', 'eager');
+    });
+    const maxHeight = Math.min(document.body.scrollHeight || 0, 28000);
+    const step = Math.max(400, Math.floor(window.innerHeight * 0.75));
+    for (let y = 0; y <= maxHeight; y += step) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 140));
+    }
+    window.scrollTo(0, 0);
+  });
+
+  // Wait up to 8s for visible images to finish decoding
+  await page
+    .evaluate(async () => {
+      const imgs = Array.from(document.querySelectorAll('img')).filter((img) => {
+        const rect = img.getBoundingClientRect();
+        return rect.width > 0 || rect.height > 0 || img.getAttribute('src');
+      });
+      await Promise.race([
+        Promise.all(
+          imgs.map((img) => {
+            if (img.complete) return Promise.resolve();
+            return new Promise((resolve) => {
+              img.addEventListener('load', resolve, { once: true });
+              img.addEventListener('error', resolve, { once: true });
+            });
+          })
+        ),
+        new Promise((resolve) => setTimeout(resolve, 8000)),
+      ]);
+    })
+    .catch(() => {});
+  await sleep(300);
+}
+
+async function fetchSitemapUrls() {
+  const urls = new Set();
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  try {
+    const res = await fetch(`${SITE_URL}/sitemap.xml`, { signal: controller.signal });
+    if (!res.ok) return urls;
+    const xml = await res.text();
+    for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+      const normalized = normalizeCrawlUrl(m[1].trim());
+      if (normalized) urls.add(normalized);
+    }
+  } catch {
+    // Ignore missing sitemap
+  } finally {
+    clearTimeout(timer);
+  }
+  return urls;
+}
+
+async function detectLanguages(page) {
+  const detected = new Map();
+
+  const register = (codeRaw, entryUrl, label = '', switchStrategy = null) => {
+    const code = normalizeLangCode(codeRaw);
+    if (!code) return;
+    const existing = detected.get(code);
+    if (!existing) {
+      detected.set(code, {
+        code,
+        entryUrl: entryUrl ? normalizeCrawlUrl(entryUrl) : null,
+        label: label || code.toUpperCase(),
+        switchStrategy,
+      });
+    } else if (!existing.entryUrl && entryUrl) {
+      existing.entryUrl = normalizeCrawlUrl(entryUrl);
+    } else if (!existing.switchStrategy && switchStrategy) {
+      existing.switchStrategy = switchStrategy;
+    }
+  };
+
+  // 1) hreflang links
+  const hreflangs = await page.evaluate(() =>
+    Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map((el) => ({
+      hreflang: el.getAttribute('hreflang') || '',
+      href: el.href || el.getAttribute('href') || '',
+    }))
+  );
+  for (const h of hreflangs) {
+    if (!h.hreflang || h.hreflang.toLowerCase() === 'x-default') continue;
+    register(h.hreflang, h.href, h.hreflang.toUpperCase(), null);
+  }
+
+  // 2) <select> language picker
+  const selects = await page.evaluate(() => {
+    const out = [];
+    document.querySelectorAll('select').forEach((sel, idx) => {
+      const meta = `${sel.id} ${sel.name} ${sel.getAttribute('aria-label') || ''} ${sel.className || ''}`.toLowerCase();
+      const options = Array.from(sel.options).map((o) => ({
+        value: o.value,
+        text: (o.textContent || '').trim(),
+      }));
+      if (
+        /lang|locale|idioma|sprache|langue|lingua|γλώσσα/.test(meta) ||
+        options.filter((o) => /^[a-z]{2}(?:-[a-z]{2})?$/i.test(o.value)).length >= 2
+      ) {
+        out.push({ idx, options });
+      }
+    });
+    return out;
+  });
+  for (const s of selects) {
+    for (const opt of s.options) {
+      const code = normalizeLangCode(opt.value) || normalizeLangCode(opt.text);
+      if (code) {
+        register(code, null, opt.text || code.toUpperCase(), {
+          type: 'select',
+          selectIndex: s.idx,
+          value: opt.value,
+        });
+      }
+    }
+  }
+
+  // 3) Interactive dropdown language switchers
+  const switchers = await page.evaluate(() => {
+    const els = Array.from(
+      document.querySelectorAll(
+        'header button, nav button, footer button, [data-testid*="lang" i], [aria-label*="lang" i], [aria-label*="γλώσσα" i], [class*="lang" i] button, [role="combobox"]'
+      )
+    );
+    const out = [];
+    els.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const text = (el.innerText || '').trim();
+      const meta = `${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''} ${el.getAttribute('data-testid') || ''} ${el.className || ''}`.toLowerCase();
+      if (
+        /lang|locale|language|γλώσσ|sprache|langue|idioma|lingua/.test(meta) ||
+        /^[A-Z]{2}$/.test(text)
+      ) {
+        out.push({
+          text: text.slice(0, 40),
+          ariaLabel: el.getAttribute('aria-label') || '',
+          title: el.getAttribute('title') || '',
+        });
+      }
+    });
+    return out.slice(0, 6);
+  });
+
+  function guessCodeFromLabel(label) {
+    const clean = String(label || '').trim().toLowerCase();
+    if (!clean) return '';
+    const direct = normalizeLangCode(clean);
+    if (direct) return direct;
+    const shortMatch = clean.match(/\b([a-z]{2})\b/);
+    if (shortMatch && KNOWN_LANG_CODES.has(shortMatch[1]) && clean.length <= 8) return shortMatch[1];
+    for (const [name, code] of Object.entries(LANG_NAME_TO_CODE)) {
+      if (clean.includes(name)) return code;
+    }
+    return '';
+  }
+
+  for (const cand of switchers) {
+    try {
+      const locator = cand.ariaLabel
+        ? page.locator(`[aria-label="${cand.ariaLabel.replace(/"/g, '\\"')}"]`).first()
+        : cand.title
+          ? page.locator(`[title="${cand.title.replace(/"/g, '\\"')}"]`).first()
+          : page.locator('header button, nav button, footer button').filter({ hasText: cand.text }).first();
+      if ((await locator.count()) === 0) continue;
+      await locator.click({ timeout: 2500 }).catch(() => {});
+      await sleep(300);
+
+      const options = await page.evaluate(() =>
+        Array.from(
+          document.querySelectorAll(
+            '[role="menu"] a, [role="menu"] button, [role="listbox"] [role="option"], [class*="lang" i] a, [class*="lang" i] button, [class*="dropdown" i] a, [class*="dropdown" i] button'
+          )
+        )
+          .map((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return null;
+            return {
+              text: (el.innerText || '').trim().slice(0, 50),
+              href: el.tagName.toLowerCase() === 'a' ? el.href : '',
+              dataLang: el.getAttribute('data-lang') || el.getAttribute('lang') || el.getAttribute('hreflang') || '',
+            };
+          })
+          .filter(Boolean)
+      );
+
+      for (const opt of options) {
+        const code =
+          normalizeLangCode(opt.dataLang) ||
+          guessCodeFromLabel(opt.text) ||
+          (opt.href ? normalizeLangCode(new URL(opt.href, SITE_ORIGIN).pathname.split('/').filter(Boolean)[0]) : '');
+        if (!code) continue;
+        if (opt.href && opt.href.startsWith(SITE_ORIGIN)) {
+          register(code, opt.href, opt.text, null);
+        } else {
+          register(code, null, opt.text, {
+            type: 'dropdown',
+            triggerAriaLabel: cand.ariaLabel,
+            triggerTitle: cand.title,
+            triggerText: cand.text,
+            optionText: opt.text,
+          });
+        }
+      }
+      await page.keyboard.press('Escape').catch(() => {});
+      await sleep(200);
+    } catch {
+      await page.keyboard.press('Escape').catch(() => {});
+    }
+  }
+
+  // 4) Language prefix links
+  const navLinks = await page.evaluate((origin) => {
+    const out = [];
+    document.querySelectorAll('a[href]').forEach((a) => {
+      if (!a.href.startsWith(origin)) return;
+      const hreflang = a.getAttribute('hreflang') || '';
+      const dataLang = a.getAttribute('data-lang') || '';
+      const seg = new URL(a.href).pathname.split('/').filter(Boolean)[0] || '';
+      if (hreflang || dataLang || (/^[a-z]{2}(?:-[a-z]{2})?$/i.test(seg) && new URL(a.href).pathname.split('/').filter(Boolean).length === 1)) {
+        out.push({ href: a.href, hreflang, dataLang, seg, text: (a.innerText || '').trim() });
+      }
+    });
+    return out;
+  }, SITE_ORIGIN);
+  for (const l of navLinks) {
+    const code = normalizeLangCode(l.hreflang) || normalizeLangCode(l.dataLang) || normalizeLangCode(l.seg);
+    if (code) register(code, l.href, l.text || code.toUpperCase(), null);
+  }
+
+  // 5) Fallback to <html lang>
+  const htmlLang = await page.evaluate(() => document.documentElement.lang || '');
+  const currentCode = normalizeLangCode(htmlLang) || 'en';
+  if (!detected.has(currentCode)) {
+    register(currentCode, SITE_URL, currentCode.toUpperCase(), null);
+  } else if (!detected.get(currentCode).entryUrl) {
+    detected.get(currentCode).entryUrl = SITE_URL;
+  }
+
+  return [...detected.values()];
+}
+
+async function switchToLanguage(page, langObj) {
+  if (langObj.entryUrl) {
+    await page.goto(langObj.entryUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForSpaReady(page);
+    return langObj.entryUrl;
+  }
+  await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await waitForSpaReady(page);
+
+  const strat = langObj.switchStrategy;
+  if (!strat) return SITE_URL;
+
+  try {
+    if (strat.type === 'select') {
+      await page.locator('select').nth(strat.selectIndex).selectOption(strat.value);
+      await waitForSpaReady(page);
+    } else if (strat.type === 'dropdown') {
+      const trigger = strat.triggerAriaLabel
+        ? page.locator(`[aria-label="${strat.triggerAriaLabel.replace(/"/g, '\\"')}"]`).first()
+        : strat.triggerTitle
+          ? page.locator(`[title="${strat.triggerTitle.replace(/"/g, '\\"')}"]`).first()
+          : page.locator('header button, nav button, footer button').filter({ hasText: strat.triggerText }).first();
+      await trigger.click({ timeout: 4000 });
+      await sleep(300);
+      await page
+        .locator('[role="menu"] button, [role="listbox"] [role="option"], [class*="lang" i] button, [class*="dropdown" i] button')
+        .filter({ hasText: strat.optionText })
+        .first()
+        .click({ timeout: 4000 });
+      await waitForSpaReady(page);
+    }
+  } catch (err) {
+    console.warn(`Language switch warning (${langObj.code}): ${err?.message || err}`);
+  }
+  return normalizeCrawlUrl(page.url()) || SITE_URL;
+}
+
+async function extractImagesAndLinks(page, pageUrl, langCode) {
+  return page.evaluate(
+    ({ currentUrl, lang, siteHost }) => {
+      function cleanText(s) {
+        return String(s || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function extractBgUrl(el) {
+        const bg = window.getComputedStyle(el).backgroundImage || '';
+        const match = bg.match(/url\(["']?([^"')]+)["']?\)/i);
+        if (!match || !match[1]) return '';
+        const raw = match[1].trim();
+        if (raw.startsWith('data:') || raw.startsWith('#')) return raw;
+        try {
+          return new URL(raw, window.location.href).toString();
+        } catch {
+          return raw;
+        }
+      }
+
+      function findContainerBg(container) {
+        const direct = extractBgUrl(container);
+        if (direct) return direct;
+        const candidates = container.querySelectorAll('div, figure, section, span, a');
+        for (const child of candidates) {
+          const rect = child.getBoundingClientRect();
+          if (rect.width < 120 || rect.height < 80) continue;
+          const bg = extractBgUrl(child);
+          if (bg) return bg;
+        }
+        return '';
+      }
+
+      function isVisible(el) {
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return false;
+        const st = window.getComputedStyle(el);
+        return st.display !== 'none' && st.visibility !== 'hidden' && Number.parseFloat(st.opacity || '1') > 0;
+      }
+
+      // 1) Internal links
+      const internalLinks = new Set();
+      document.querySelectorAll('a[href]').forEach((a) => {
+        try {
+          const u = new URL(a.href, window.location.origin);
+          if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+          if (u.origin === window.location.origin) {
+            u.hash = '';
+            internalLinks.add(u.toString());
+          }
+        } catch {
+          // ignore
+        }
+      });
+
+      const pageHeading = cleanText(document.querySelector('h1')?.innerText || document.title || '');
+      const records = [];
+      const seenContainers = new Set();
+
+      // 2) Hero sections
+      const heroSelectors = [
+        '[class*="hero" i]',
+        '[data-hero]',
+        '[data-testid*="hero" i]',
+        'main > section:first-of-type',
+      ];
+      const heroEls = [];
+      for (const sel of heroSelectors) {
+        document.querySelectorAll(sel).forEach((el) => {
+          if (!isVisible(el)) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.height < 140 || rect.width < 300) return;
+          if (seenContainers.has(el)) return;
+          // Avoid nested hero wrappers duplicating the same section
+          if (heroEls.some((h) => h.contains(el) || el.contains(h))) return;
+          seenContainers.add(el);
+          heroEls.push(el);
+        });
+      }
+
+      heroEls.forEach((hero, heroIdx) => {
+        const title = cleanText(hero.querySelector('h1, h2')?.innerText || pageHeading);
+        const imgs = Array.from(hero.querySelectorAll('img')).filter((img) => {
+          const rect = img.getBoundingClientRect();
+          return rect.width >= 100 || rect.height >= 80 || img.getAttribute('src');
+        });
+        // Pick largest visible hero image if present
+        imgs.sort((a, b) => {
+          const ra = a.getBoundingClientRect();
+          const rb = b.getBoundingClientRect();
+          return rb.width * rb.height - ra.width * ra.height;
+        });
+        const img = imgs[0] || null;
+        const bgUrl = img ? '' : findContainerBg(hero);
+
+        if (img) {
+          const rawSrc = img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src') || '';
+          let absSrc = rawSrc;
+          if (rawSrc && !rawSrc.startsWith('data:')) {
+            try {
+              absSrc = new URL(rawSrc, window.location.href).toString();
+            } catch {
+              absSrc = rawSrc;
+            }
+          }
+          records.push({
+            kind: 'hero',
+            lang,
+            pageUrl: currentUrl,
+            pageHeading,
+            attractionTitle: title || pageHeading || 'Hero Section',
+            slotIndex: heroIdx,
+            slugKey: '',
+            hasMedia: Boolean(absSrc),
+            mediaType: 'img',
+            imageUrl: absSrc,
+            alt: cleanText(img.getAttribute('alt') || ''),
+            complete: img.complete,
+            naturalWidth: img.naturalWidth || 0,
+            naturalHeight: img.naturalHeight || 0,
+            ariaLabel: cleanText(img.getAttribute('aria-label') || ''),
+          });
+        } else if (bgUrl) {
+          records.push({
+            kind: 'hero',
+            lang,
+            pageUrl: currentUrl,
+            pageHeading,
+            attractionTitle: title || pageHeading || 'Hero Section',
+            slotIndex: heroIdx,
+            slugKey: '',
+            hasMedia: true,
+            mediaType: 'background-image',
+            imageUrl: bgUrl,
+            alt: cleanText(hero.getAttribute('aria-label') || ''),
+            complete: true,
+            naturalWidth: 999,
+            naturalHeight: 999,
+            ariaLabel: cleanText(hero.getAttribute('aria-label') || ''),
+          });
+        } else {
+          records.push({
+            kind: 'hero',
+            lang,
+            pageUrl: currentUrl,
+            pageHeading,
+            attractionTitle: title || pageHeading || 'Hero Section',
+            slotIndex: heroIdx,
+            slugKey: '',
+            hasMedia: false,
+            mediaType: 'none',
+            imageUrl: '',
+            alt: '',
+            complete: false,
+            naturalWidth: 0,
+            naturalHeight: 0,
+            ariaLabel: '',
+          });
+        }
+      });
+
+      // 3) Ticket / Attraction cards
+      const cardSelectors = [
+        'article',
+        '[data-ticket]',
+        '[data-attraction]',
+        '[data-testid*="card" i]',
+        '[data-testid*="ticket" i]',
+        '[class*="ticket-card" i]',
+        '[class*="attraction-card" i]',
+        '[class*="city-card" i]',
+        '[class*="offer-card" i]',
+        '[class*="product-card" i]',
+        '[class*="card" i]',
+      ];
+
+      const cardEls = [];
+      for (const sel of cardSelectors) {
+        document.querySelectorAll(sel).forEach((el) => {
+          if (seenContainers.has(el) || !isVisible(el)) return;
+          if (el.closest('header, nav, footer')) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.width < 150 || rect.height < 120) return;
+          const headingCount = el.querySelectorAll('h2, h3, h4, h5').length;
+          if (headingCount === 0 || headingCount > 3) return;
+          // Exclude giant container wrappers that hold multiple cards
+          if (el.querySelectorAll('article').length > 1) return;
+          // Must look like a ticket/attraction/city card (has a link or button)
+          const hasLink = el.querySelector('a[href]') !== null;
+          if (!hasLink) return;
+          // Skip if it wraps an already-chosen card
+          if (cardEls.some((c) => el.contains(c))) return;
+          // Skip if inside an already-chosen smaller card
+          if (cardEls.some((c) => c.contains(el))) return;
+
+          seenContainers.add(el);
+          cardEls.push(el);
+        });
+      }
+
+      cardEls.forEach((card, cardIdx) => {
+        const headingEl = card.querySelector('h2, h3, h4, h5, [class*="title" i], [class*="name" i]');
+        const attractionTitle = cleanText(headingEl?.innerText || '');
+        if (!attractionTitle) return;
+
+        // Extract identity clue (external affiliate link OR internal card link)
+        const links = Array.from(card.querySelectorAll('a[href]'));
+        const extLink = links.find((a) => {
+          try {
+            const u = new URL(a.href, window.location.href);
+            return (
+              (u.protocol === 'http:' || u.protocol === 'https:') &&
+              u.hostname.replace(/^www\./, '').toLowerCase() !== siteHost
+            );
+          } catch {
+            return false;
+          }
+        });
+        const intLink = links.find((a) => {
+          try {
+            const u = new URL(a.href, window.location.href);
+            return u.origin === window.location.origin;
+          } catch {
+            return false;
+          }
+        });
+
+        const dataId =
+          card.getAttribute('data-slug') ||
+          card.getAttribute('data-id') ||
+          card.getAttribute('data-attraction-id') ||
+          card.getAttribute('data-ticket-id') ||
+          '';
+
+        const imgs = Array.from(card.querySelectorAll('img')).filter((img) => {
+          const rect = img.getBoundingClientRect();
+          // Exclude tiny icons/badges/partner logos
+          return rect.width >= 60 || rect.height >= 60 || (!rect.width && img.getAttribute('src'));
+        });
+        imgs.sort((a, b) => {
+          const ra = a.getBoundingClientRect();
+          const rb = b.getBoundingClientRect();
+          return rb.width * rb.height - ra.width * ra.height;
+        });
+
+        const img = imgs[0] || null;
+        const bgUrl = img ? '' : findContainerBg(card);
+
+        if (img) {
+          const rawSrc = img.currentSrc || img.getAttribute('src') || img.getAttribute('data-src') || '';
+          let absSrc = rawSrc;
+          if (rawSrc && !rawSrc.startsWith('data:')) {
+            try {
+              absSrc = new URL(rawSrc, window.location.href).toString();
+            } catch {
+              absSrc = rawSrc;
+            }
+          }
+          records.push({
+            kind: 'card',
+            lang,
+            pageUrl: currentUrl,
+            pageHeading,
+            attractionTitle,
+            slotIndex: cardIdx,
+            dataId,
+            externalUrl: extLink ? extLink.href : '',
+            internalUrl: intLink ? intLink.href : '',
+            hasMedia: Boolean(absSrc),
+            mediaType: 'img',
+            imageUrl: absSrc,
+            alt: cleanText(img.getAttribute('alt') || ''),
+            complete: img.complete,
+            naturalWidth: img.naturalWidth || 0,
+            naturalHeight: img.naturalHeight || 0,
+            ariaLabel: cleanText(img.getAttribute('aria-label') || ''),
+          });
+        } else if (bgUrl) {
+          records.push({
+            kind: 'card',
+            lang,
+            pageUrl: currentUrl,
+            pageHeading,
+            attractionTitle,
+            slotIndex: cardIdx,
+            dataId,
+            externalUrl: extLink ? extLink.href : '',
+            internalUrl: intLink ? intLink.href : '',
+            hasMedia: true,
+            mediaType: 'background-image',
+            imageUrl: bgUrl,
+            alt: cleanText(card.getAttribute('aria-label') || ''),
+            complete: true,
+            naturalWidth: 999,
+            naturalHeight: 999,
+            ariaLabel: cleanText(card.getAttribute('aria-label') || ''),
+          });
+        } else {
+          records.push({
+            kind: 'card',
+            lang,
+            pageUrl: currentUrl,
+            pageHeading,
+            attractionTitle,
+            slotIndex: cardIdx,
+            dataId,
+            externalUrl: extLink ? extLink.href : '',
+            internalUrl: intLink ? intLink.href : '',
+            hasMedia: false,
+            mediaType: 'none',
+            imageUrl: '',
+            alt: '',
+            complete: false,
+            naturalWidth: 0,
+            naturalHeight: 0,
+            ariaLabel: '',
+          });
+        }
+      });
+
+      return {
+        internalLinks: [...internalLinks],
+        records,
+      };
+    },
+    {
+      currentUrl: pageUrl,
+      lang: langCode,
+      siteHost: SITE_HOST,
+    }
+  );
+}
+
+function computeCanonicalTicketKey(record) {
+  const basePath = stripLangFromPath(record.pageUrl);
+  if (record.kind === 'hero') {
+    return `hero::${basePath}::${record.slotIndex}`;
+  }
+  if (record.dataId) {
+    return `id::${String(record.dataId).toLowerCase().trim()}`;
+  }
+  if (record.externalUrl) {
+    const extKey = normalizeAffiliateSlugKey(record.externalUrl);
+    if (extKey) return `ext::${extKey}`;
+  }
+  if (record.internalUrl) {
+    const intSlug = stripLangFromPath(record.internalUrl);
+    if (intSlug && intSlug !== '/') return `int::${intSlug}`;
+  }
+  return `pos::${basePath}::${record.slotIndex}`;
+}
+
+function buildHtmlReport({ issues, stats }) {
+  const rows = issues
+    .map(
+      (i) => `
+      <tr>
+        <td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;white-space:nowrap;">${escapeHtml(i.lang.toUpperCase())}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;word-break:break-word;"><a href="${escapeHtml(i.pageUrl)}" style="color:#1d4ed8;">${escapeHtml(i.pageUrl)}</a></td>
+        <td style="padding:8px;border:1px solid #e2e8f0;">${escapeHtml(i.attraction || '—')}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;color:#b91c1c;font-weight:600;">${escapeHtml(i.issue)}</td>
+        <td style="padding:8px;border:1px solid #e2e8f0;word-break:break-all;">${
+          i.imageUrl
+            ? `<a href="${escapeHtml(i.imageUrl)}" style="color:#1d4ed8;">${escapeHtml(i.imageUrl)}</a>`
+            : '—'
+        }</td>
+      </tr>`
+    )
+    .join('');
+
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Biweekly Image Audit Report - BuySmartTickets.com</title>
+</head>
+<body style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;background:#f8fafc;margin:0;padding:24px;">
+  <div style="max-width:1100px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;">
+    <h1 style="margin:0 0 8px 0;font-size:22px;color:#0f172a;">🖼️ Biweekly Image Audit Report - BuySmartTickets.com</h1>
+    <p style="margin:0 0 18px 0;font-size:13px;color:#475569;">
+      Run time (UTC): <strong>${escapeHtml(stats.timestamp)}</strong> &nbsp;|&nbsp;
+      Languages: <strong>${escapeHtml(stats.languages.join(', ').toUpperCase())}</strong> &nbsp;|&nbsp;
+      Pages audited: <strong>${stats.pagesAudited}</strong> &nbsp;|&nbsp;
+      Hero &amp; card slots checked: <strong>${stats.slotsChecked}</strong> &nbsp;|&nbsp;
+      Unique image URLs verified: <strong>${stats.uniqueImageUrls}</strong> &nbsp;|&nbsp;
+      Total image issues: <strong style="color:#b91c1c;">${issues.length}</strong>
+    </p>
+
+    <table style="width:100%;border-collapse:collapse;font-size:12px;">
+      <thead>
+        <tr style="background:#f1f5f9;text-align:left;">
+          <th style="padding:8px;border:1px solid #e2e8f0;">Γλώσσα</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;">Σελίδα / Πόλη</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;">Αξιοθέατο</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;">Πρόβλημα Εικόνας</th>
+          <th style="padding:8px;border:1px solid #e2e8f0;">URL Εικόνας</th>
+        </tr>
+      </thead>
+      <tbody>${rows}</tbody>
+    </table>
+  </div>
+</body>
+</html>`;
+}
+
+function setGithubOutput(name, value) {
+  if (!GITHUB_OUTPUT) return;
+  fs.appendFileSync(GITHUB_OUTPUT, `${name}=${value}\n`, 'utf8');
+}
+
+async function main() {
+  fs.mkdirSync(REPORT_DIR, { recursive: true });
+  const timestamp = new Date().toISOString();
+  console.log(`Starting Biweekly Image Audit for ${SITE_URL} (concurrency=${CONCURRENCY})`);
+
+  const sitemapUrls = await fetchSitemapUrls();
+  console.log(`Discovered ${sitemapUrls.size} URL(s) from sitemap.xml.`);
+
+  const browser = await chromium.launch({ headless: true });
+  const context = await browser.newContext({
+    userAgent: USER_AGENT,
+    viewport: { width: 1440, height: 900 },
+  });
+
+  const allRecords = [];
+  const visitedGlobal = new Set();
+  let pagesAudited = 0;
+  let languages = [];
+
+  try {
+    const page = await context.newPage();
+    await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 35000 });
+    await waitForSpaReady(page);
+
+    languages = await detectLanguages(page);
+    console.log(`Detected languages (${languages.length}): ${languages.map((l) => l.code).join(', ')}`);
+
+    for (const langObj of languages) {
+      const lang = langObj.code;
+      const entryUrl = await switchToLanguage(page, langObj);
+      const queue = [entryUrl];
+      const queued = new Set([entryUrl]);
+
+      for (const sUrl of sitemapUrls) {
+        const seg = new URL(sUrl).pathname.split('/').filter(Boolean)[0] || '';
+        const segLang = normalizeLangCode(seg);
+        if (segLang === lang || (!segLang && lang === (languages[0]?.code || 'en'))) {
+          if (!queued.has(sUrl)) {
+            queued.add(sUrl);
+            queue.push(sUrl);
+          }
+        }
+      }
+
+      let langPageCount = 0;
+      while (queue.length > 0 && langPageCount < MAX_PAGES_PER_LANG) {
+        const targetUrl = queue.shift();
+        const visitKey = `${lang}::${targetUrl}`;
+        if (visitedGlobal.has(visitKey)) continue;
+        visitedGlobal.add(visitKey);
+        langPageCount++;
+        pagesAudited++;
+
+        console.log(`[${lang.toUpperCase()}] (${langPageCount}) Scanning images on ${targetUrl}`);
+        try {
+          if (normalizeCrawlUrl(page.url()) !== targetUrl) {
+            await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
+            await waitForSpaReady(page);
+          }
+
+          await scrollAndWaitForImages(page);
+
+          // Click safe tabs/accordions to reveal any lazy-mounted card images
+          const tabLocators = page.locator('[role="tab"]:visible, [data-tab]:visible');
+          const tabCount = Math.min(await tabLocators.count().catch(() => 0), 12);
+          const extracted = await extractImagesAndLinks(page, targetUrl, lang);
+          for (const rec of extracted.records) {
+            allRecords.push({ ...rec, canonicalKey: computeCanonicalTicketKey(rec) });
+          }
+          const discoveredLinks = new Set(extracted.internalLinks);
+
+          for (let t = 0; t < tabCount; t++) {
+            try {
+              const beforeUrl = page.url();
+              await tabLocators.nth(t).click({ timeout: 2000 }).catch(() => {});
+              await sleep(250);
+              if (normalizeCrawlUrl(page.url()) !== normalizeCrawlUrl(beforeUrl)) {
+                await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
+                await waitForSpaReady(page);
+                continue;
+              }
+              await scrollAndWaitForImages(page);
+              const delta = await extractImagesAndLinks(page, targetUrl, lang);
+              for (const l of delta.internalLinks) discoveredLinks.add(l);
+              for (const rec of delta.records) {
+                const cKey = computeCanonicalTicketKey(rec);
+                const exists = allRecords.some(
+                  (r) => r.lang === lang && r.pageUrl === targetUrl && r.attractionTitle === rec.attractionTitle && r.imageUrl === rec.imageUrl
+                );
+                if (!exists) allRecords.push({ ...rec, canonicalKey: cKey });
+              }
+            } catch {
+              // ignore transient tab errors
+            }
+          }
+
+          for (const rawLink of discoveredLinks) {
+            const norm = normalizeCrawlUrl(rawLink);
+            if (!norm || queued.has(norm)) continue;
+            const seg = new URL(norm).pathname.split('/').filter(Boolean)[0] || '';
+            const segLang = normalizeLangCode(seg);
+            if (segLang && segLang !== lang) continue;
+            queued.add(norm);
+            queue.push(norm);
+          }
+        } catch (err) {
+          console.warn(`[${lang.toUpperCase()}] Render error on ${targetUrl}: ${err?.message || err}`);
+        }
+      }
+    }
+  } finally {
+    await context.close().catch(() => {});
+    await browser.close().catch(() => {});
+  }
+
+  // Verify HTTP status of all unique image URLs with cache & concurrency
+  const uniqueImageUrls = [...new Set(allRecords.map((r) => r.imageUrl).filter(Boolean))];
+  const imageStatusCache = new Map();
+  console.log(`Checking HTTP status for ${uniqueImageUrls.length} unique image URL(s)...`);
+  await runPool(uniqueImageUrls, CONCURRENCY, async (url) => {
+    const status = await fetchImageStatus(url, IMG_TIMEOUT_MS);
+    imageStatusCache.set(url, status);
+  });
+
+  const issues = [];
+  const seenIssues = new Set();
+  const pushIssue = (lang, pageUrl, attraction, issue, imageUrl) => {
+    const key = `${lang}|${pageUrl}|${attraction}|${issue}|${imageUrl}`;
+    if (seenIssues.has(key)) return;
+    seenIssues.add(key);
+    issues.push({ lang, pageUrl, attraction, issue, imageUrl });
+  };
+
+  // CHECK 1: Missing / Broken / Low-Width Images + Placeholder detection
+  // CHECK 2: Image Relevance (alt text & filename/URL keyword match with attraction or city)
+  for (const rec of allRecords) {
+    const label = rec.kind === 'hero' ? `[Hero] ${rec.attractionTitle}` : rec.attractionTitle;
+
+    if (!rec.hasMedia || !rec.imageUrl) {
+      pushIssue(
+        rec.lang,
+        rec.pageUrl,
+        label,
+        rec.kind === 'hero' ? 'Missing hero image (no <img> or background-image).' : 'Missing ticket card image.',
+        ''
+      );
+      continue;
+    }
+
+    if (PLACEHOLDER_URL_RE.test(rec.imageUrl)) {
+      pushIssue(rec.lang, rec.pageUrl, label, 'Generic placeholder image detected in URL/filename.', rec.imageUrl);
+    }
+
+    if (rec.mediaType === 'img') {
+      if (!rec.complete || rec.naturalWidth <= 100) {
+        pushIssue(
+          rec.lang,
+          rec.pageUrl,
+          label,
+          `Image failed to load properly in browser (complete=${rec.complete}, naturalWidth=${rec.naturalWidth}px).`,
+          rec.imageUrl
+        );
+      }
+    }
+
+    const httpStatus = imageStatusCache.get(rec.imageUrl);
+    if (httpStatus && !httpStatus.ok) {
+      pushIssue(
+        rec.lang,
+        rec.pageUrl,
+        label,
+        `Image URL returned error (${httpStatus.error || `HTTP ${httpStatus.status}`}).`,
+        rec.imageUrl
+      );
+    }
+
+    // Alt text & relevance checks (for <img> elements)
+    if (rec.mediaType === 'img') {
+      if (!rec.alt) {
+        pushIssue(rec.lang, rec.pageUrl, label, 'Missing alt text on image.', rec.imageUrl);
+      } else if (GENERIC_ALT_RE.test(rec.alt)) {
+        pushIssue(rec.lang, rec.pageUrl, label, `Generic non-descriptive alt text: "${rec.alt}".`, rec.imageUrl);
+      }
+    }
+
+    const subjectKeywords = extractKeywords(`${rec.attractionTitle} ${rec.pageHeading} ${stripLangFromPath(rec.pageUrl)}`);
+    if (subjectKeywords.length > 0 && !/[\u0600-\u06FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(rec.attractionTitle)) {
+      const filenamePart = getImageFilenamePart(rec.imageUrl);
+      const filenameOpaque = isOpaqueImageFilename(filenamePart);
+      const filenameMatches = !filenameOpaque && hasKeywordOverlap(subjectKeywords, filenamePart);
+      const altMatches = rec.alt ? hasKeywordOverlap(subjectKeywords, rec.alt) : false;
+
+      if (!altMatches && !filenameMatches) {
+        if (!filenameOpaque && rec.alt) {
+          pushIssue(
+            rec.lang,
+            rec.pageUrl,
+            label,
+            `Image mismatch: neither alt ("${rec.alt.slice(0, 60)}") nor filename ("${filenamePart.slice(0, 60)}") match [${subjectKeywords.slice(0, 4).join(', ')}].`,
+            rec.imageUrl
+          );
+        } else if (rec.alt && rec.mediaType === 'img') {
+          pushIssue(
+            rec.lang,
+            rec.pageUrl,
+            label,
+            `Alt text mismatch: "${rec.alt.slice(0, 70)}" does not match attraction/city keywords [${subjectKeywords.slice(0, 4).join(', ')}].`,
+            rec.imageUrl
+          );
+        } else if (!filenameOpaque) {
+          pushIssue(
+            rec.lang,
+            rec.pageUrl,
+            label,
+            `Image filename mismatch: "${filenamePart.slice(0, 70)}" does not match attraction/city keywords [${subjectKeywords.slice(0, 4).join(', ')}].`,
+            rec.imageUrl
+          );
+        }
+      }
+    }
+  }
+
+  // CHECK 3: Cross-Language Image Consistency & Alt Translation
+  const byCanonicalKey = new Map();
+  for (const rec of allRecords) {
+    if (!rec.hasMedia || !rec.imageUrl) continue;
+    if (!byCanonicalKey.has(rec.canonicalKey)) byCanonicalKey.set(rec.canonicalKey, []);
+    byCanonicalKey.get(rec.canonicalKey).push(rec);
+  }
+
+  for (const [canonKey, group] of byCanonicalKey.entries()) {
+    const uniqueLangs = [...new Set(group.map((g) => g.lang))];
+    if (uniqueLangs.length < 2) continue;
+
+    // Pick majority (or English) image URL as reference
+    const freq = new Map();
+    for (const g of group) {
+      const normImg = normalizeImageUrlForCompare(g.imageUrl);
+      freq.set(normImg, (freq.get(normImg) || 0) + 1);
+    }
+    const enItem = group.find((g) => g.lang === 'en');
+    const referenceNorm =
+      [...freq.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ||
+      (enItem ? normalizeImageUrlForCompare(enItem.imageUrl) : '');
+
+    for (const g of group) {
+      const normImg = normalizeImageUrlForCompare(g.imageUrl);
+      const label = g.kind === 'hero' ? `[Hero] ${g.attractionTitle}` : g.attractionTitle;
+
+      if (normImg !== referenceNorm) {
+        pushIssue(
+          g.lang,
+          g.pageUrl,
+          label,
+          `Cross-language image mismatch for "${canonKey}": uses different image than other languages (expected: ${referenceNorm}).`,
+          g.imageUrl
+        );
+      }
+
+      if (g.mediaType === 'img' && g.alt) {
+        // Script mismatch inside alt text
+        const scriptIssue = hasOtherScriptMismatch(g.lang, g.alt);
+        if (scriptIssue) {
+          pushIssue(g.lang, g.pageUrl, label, `Alt translation issue: ${scriptIssue} ("${g.alt.slice(0, 70)}")`, g.imageUrl);
+        }
+
+        // Identical untranslated English alt text copied onto a non-English page
+        if (
+          g.lang !== 'en' &&
+          enItem &&
+          enItem.alt &&
+          g.alt.toLowerCase() === enItem.alt.toLowerCase() &&
+          g.alt.split(/\s+/).length >= 3 &&
+          ENGLISH_ALT_HINT_RE.test(g.alt)
+        ) {
+          pushIssue(
+            g.lang,
+            g.pageUrl,
+            label,
+            `Untranslated alt text (identical to EN): "${g.alt.slice(0, 80)}".`,
+            g.imageUrl
+          );
+        }
+      }
+    }
+  }
+
+  const hasIssues = issues.length > 0;
+  const stats = {
+    timestamp,
+    siteUrl: SITE_URL,
+    languages: languages.map((l) => l.code),
+    pagesAudited,
+    slotsChecked: allRecords.length,
+    uniqueImageUrls: uniqueImageUrls.length,
+    totalIssues: issues.length,
+  };
+
+  const jsonPath = path.join(REPORT_DIR, 'image-report.json');
+  const htmlPath = path.join(REPORT_DIR, 'image-report.html');
+  fs.writeFileSync(jsonPath, JSON.stringify({ stats, issues }, null, 2), 'utf8');
+  fs.writeFileSync(htmlPath, buildHtmlReport({ issues, stats }), 'utf8');
+
+  setGithubOutput('has_issues', hasIssues ? 'true' : 'false');
+  setGithubOutput('report_html', htmlPath);
+  setGithubOutput('report_json', jsonPath);
+
+  console.log(
+    `Image audit complete: pages=${pagesAudited}, slots=${allRecords.length}, unique_images=${uniqueImageUrls.length}, issues=${issues.length}, has_issues=${hasIssues}`
+  );
+}
+
+main().catch((err) => {
+  console.error('Fatal image audit error:', err);
+  process.exit(1);
+});
