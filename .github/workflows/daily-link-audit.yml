@@ -3,6 +3,7 @@ name: Daily Full Site Audit
 on:
   schedule:
     - cron: '0 2 * * *'
+    - cron: '30 2 * * 0'
   workflow_dispatch:
 
 permissions:
@@ -33,6 +34,7 @@ jobs:
           SITE_URL: https://buysmarttickets.com
           REPORT_DIR: ${{ runner.temp }}/daily-full-audit
           CONCURRENCY: '5'
+          RUN_LANGUAGE_AUDIT: ${{ (github.event.schedule == '30 2 * * 0' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
         run: node scripts/daily-full-audit.js
 
       - name: Send email alert only if issues were found

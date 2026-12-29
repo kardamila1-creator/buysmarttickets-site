@@ -13,6 +13,7 @@ const LT_ENDPOINT = process.env.LANGUAGETOOL_URL || 'https://api.languagetool.or
 const LT_DELAY_MS = Math.max(1500, Number.parseInt(process.env.LT_DELAY_MS || '3200', 10) || 3200);
 const LT_MAX_BATCHES_PER_LANG = Math.max(1, Number.parseInt(process.env.LT_MAX_BATCHES_PER_LANG || '18', 10) || 18);
 const LT_BATCH_MAX_CHARS = 3200;
+const RUN_LANGUAGE_AUDIT = process.env.RUN_LANGUAGE_AUDIT === 'true';
 const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT || '';
 
 const USER_AGENT =
@@ -1455,10 +1456,12 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
         .join('')
     : `<tr><td colspan="6" style="padding:12px;border:1px solid #e2e8f0;color:#15803d;">✅ No broken links or keyword mismatches found.</td></tr>`;
 
-  const languageRows = languageIssues.length
-    ? languageIssues
-        .map(
-          (i) => `
+  const languageRows = !stats.runLanguageAudit
+    ? `<tr><td colspan="6" style="padding:12px;border:1px solid #e2e8f0;color:#475569;">⏭️ Skipped on weekday fast run (runs every Sunday at 04:30 EET or on manual dispatch).</td></tr>`
+    : languageIssues.length
+      ? languageIssues
+          .map(
+            (i) => `
       <tr>
         <td style="padding:8px;border:1px solid #e2e8f0;">${escapeHtml(i.lang.toUpperCase())}</td>
         <td style="padding:8px;border:1px solid #e2e8f0;font-weight:600;">${escapeHtml(i.category)}</td>
@@ -1467,9 +1470,9 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
         <td style="padding:8px;border:1px solid #e2e8f0;">${escapeHtml(i.message)}</td>
         <td style="padding:8px;border:1px solid #e2e8f0;color:#0f766e;">${escapeHtml(i.suggestion)}</td>
       </tr>`
-        )
-        .join('')
-    : `<tr><td colspan="6" style="padding:12px;border:1px solid #e2e8f0;color:#15803d;">✅ No language, grammar, or terminology issues found.</td></tr>`;
+          )
+          .join('')
+      : `<tr><td colspan="6" style="padding:12px;border:1px solid #e2e8f0;color:#15803d;">✅ No language, grammar, or terminology issues found.</td></tr>`;
 
   const seoRows = seoIssues.length
     ? seoIssues
@@ -1500,7 +1503,7 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
       Languages: <strong>${escapeHtml(stats.languages.join(', ').toUpperCase())}</strong> &nbsp;|&nbsp;
       Pages audited: <strong>${stats.pagesAudited}</strong> &nbsp;|&nbsp;
       Unique affiliate destinations checked: <strong>${stats.uniqueAffiliateUrls}</strong> &nbsp;|&nbsp;
-      Unique text snippets checked: <strong>${stats.uniqueSnippets}</strong> &nbsp;|&nbsp;
+      Language audit: <strong>${stats.runLanguageAudit ? `ENABLED (${stats.uniqueSnippets} unique snippets)` : 'SKIPPED (Links + SEO fast mode)'}</strong> &nbsp;|&nbsp;
       Total issues: <strong style="color:#b91c1c;">${totalIssues}</strong>
     </p>
 
@@ -1560,7 +1563,9 @@ function setGithubOutput(name, value) {
 async function main() {
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   const timestamp = new Date().toISOString();
-  console.log(`Starting Daily Full Site Audit for ${SITE_URL} (concurrency=${CONCURRENCY})`);
+  console.log(
+    `Starting Daily Full Site Audit for ${SITE_URL} (concurrency=${CONCURRENCY}, runLanguageAudit=${RUN_LANGUAGE_AUDIT})`
+  );
 
   const sitemapUrls = await fetchSitemapUrls();
   console.log(`Discovered ${sitemapUrls.size} URL(s) from sitemap.xml.`);
@@ -1655,15 +1660,17 @@ async function main() {
             }
           }
 
-          // Deduplicate text snippets per language
-          for (const snip of pageSnippets) {
-            if (!langSnippetMap.has(snip.text)) {
-              langSnippetMap.set(snip.text, {
-                lang,
-                pageUrl: targetUrl,
-                tag: snip.tag,
-                text: snip.text,
-              });
+          // Deduplicate text snippets per language only when language audit is enabled
+          if (RUN_LANGUAGE_AUDIT) {
+            for (const snip of pageSnippets) {
+              if (!langSnippetMap.has(snip.text)) {
+                langSnippetMap.set(snip.text, {
+                  lang,
+                  pageUrl: targetUrl,
+                  tag: snip.tag,
+                  text: snip.text,
+                });
+              }
             }
           }
 
@@ -1765,26 +1772,30 @@ async function main() {
     }
   }
 
-  // 2) Language, Grammar, Syntax & Tourism Terminology checks
-  const snippetArraysByLang = new Map();
+  // 2) Language, Grammar, Syntax & Tourism Terminology checks (Sundays or manual dispatch only)
   let totalUniqueSnippets = 0;
-  for (const [lang, map] of uniqueSnippetsByLang.entries()) {
-    const arr = [...map.values()];
-    totalUniqueSnippets += arr.length;
-    snippetArraysByLang.set(lang, arr);
-  }
-
-  const localLangIssues = runLocalLinguisticChecks(snippetArraysByLang);
-  const ltIssues = await runLanguageToolChecks(snippetArraysByLang);
-
   const languageIssues = [];
-  const seenLangIssues = new Set();
-  for (const issue of [...localLangIssues, ...ltIssues]) {
-    const key = `${issue.lang}|${issue.category}|${issue.excerpt}|${issue.message}`;
-    if (!seenLangIssues.has(key)) {
-      seenLangIssues.add(key);
-      languageIssues.push(issue);
+  if (RUN_LANGUAGE_AUDIT) {
+    const snippetArraysByLang = new Map();
+    for (const [lang, map] of uniqueSnippetsByLang.entries()) {
+      const arr = [...map.values()];
+      totalUniqueSnippets += arr.length;
+      snippetArraysByLang.set(lang, arr);
     }
+
+    const localLangIssues = runLocalLinguisticChecks(snippetArraysByLang);
+    const ltIssues = await runLanguageToolChecks(snippetArraysByLang);
+
+    const seenLangIssues = new Set();
+    for (const issue of [...localLangIssues, ...ltIssues]) {
+      const key = `${issue.lang}|${issue.category}|${issue.excerpt}|${issue.message}`;
+      if (!seenLangIssues.has(key)) {
+        seenLangIssues.add(key);
+        languageIssues.push(issue);
+      }
+    }
+  } else {
+    console.log('RUN_LANGUAGE_AUDIT is false — skipping LanguageTool and linguistic checks.');
   }
 
   // Deduplicate SEO issues
@@ -1802,6 +1813,7 @@ async function main() {
   const stats = {
     timestamp,
     siteUrl: SITE_URL,
+    runLanguageAudit: RUN_LANGUAGE_AUDIT,
     languages: languages.map((l) => l.code),
     pagesAudited,
     uniqueAffiliateUrls: uniqueCacheKeys.length,
