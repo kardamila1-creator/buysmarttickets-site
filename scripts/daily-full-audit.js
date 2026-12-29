@@ -6,18 +6,28 @@ const SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace
 const SITE_ORIGIN = new URL(SITE_URL).origin;
 const SITE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
 const REPORT_DIR = path.resolve(process.env.REPORT_DIR || './audit-report');
-const CONCURRENCY = Math.min(5, Math.max(4, Number.parseInt(process.env.CONCURRENCY || '5', 10) || 5));
-const MAX_PAGES_PER_LANG = Math.max(10, Number.parseInt(process.env.MAX_PAGES_PER_LANG || '120', 10) || 120);
-const LINK_TIMEOUT_MS = Math.max(5000, Number.parseInt(process.env.LINK_TIMEOUT_MS || '15000', 10) || 15000);
+
+const PAGE_CONCURRENCY = Math.max(1, Number.parseInt(process.env.PAGE_CONCURRENCY || '6', 10) || 6);
+const LINK_CONCURRENCY = Math.max(4, Number.parseInt(process.env.LINK_CONCURRENCY || process.env.CONCURRENCY || '8', 10) || 8);
+const MAX_PAGES = Math.max(50, Number.parseInt(process.env.MAX_PAGES || '10000', 10) || 10000);
+const PAGE_TIMEOUT_MS = Math.max(6000, Number.parseInt(process.env.PAGE_TIMEOUT_MS || '15000', 10) || 15000);
+const LINK_TIMEOUT_MS = Math.max(4000, Number.parseInt(process.env.LINK_TIMEOUT_MS || '10000', 10) || 10000);
+
 const LT_ENDPOINT = process.env.LANGUAGETOOL_URL || 'https://api.languagetool.org/v2/check';
-const LT_DELAY_MS = Math.max(1500, Number.parseInt(process.env.LT_DELAY_MS || '3200', 10) || 3200);
-const LT_MAX_BATCHES_PER_LANG = Math.max(1, Number.parseInt(process.env.LT_MAX_BATCHES_PER_LANG || '18', 10) || 18);
-const LT_BATCH_MAX_CHARS = 3200;
+const LT_BATCH_MAX_CHARS = 1500;
+const LT_DELAY_MS = Math.max(1500, Number.parseInt(process.env.LT_DELAY_MS || '3100', 10) || 3100);
+const LT_MAX_BATCHES_PER_LANG = Math.max(1, Number.parseInt(process.env.LT_MAX_BATCHES_PER_LANG || '25', 10) || 25);
+
 const RUN_LANGUAGE_AUDIT = process.env.RUN_LANGUAGE_AUDIT === 'true';
 const GITHUB_OUTPUT = process.env.GITHUB_OUTPUT || '';
 
 const USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36';
+
+const BLOCKED_RESOURCE_TYPES = new Set(['image', 'media', 'font', 'stylesheet']);
+
+const BLOCKED_TRACKER_HOST_RE =
+  /(?:googletagmanager\.com|google-analytics\.com|doubleclick\.net|googlesyndication\.com|hotjar\.com|clarity\.ms|connect\.facebook\.net|analytics\.tiktok\.com|sentry\.io|intercom\.io|crisp\.chat)/i;
 
 const SKIP_EXTERNAL_HOSTS = new Set([
   'facebook.com',
@@ -91,12 +101,6 @@ const STATIC_EXT_RE =
 
 const GENERIC_CTA_RE =
   /^(?:book\s*now|buy\s*(?:now|tickets?)|check\s*availability|view\s*(?:tickets?|details?|more|all|offers?)|see\s*(?:tickets?|prices?|details?|more)|get\s*tickets?|reserve|learn\s*more|read\s*more|more\s*info|details|official\s*tickets?|select|continue|open|visit\s*site|κλείστε|αγοράστε|δείτε\s*(?:εισιτήρια|τιμές|λεπτομέρειες)|περισσότερα|λεπτομέρειες|réserver|acheter|voir|buchen|kaufen|mehr|reservar|comprar|ver|prenota|acquista|vedi|boeken|bekijk|rezerwuj|kup|забронировать|купить|подробнее)[!.\s→›»]*$/i;
-
-const INTERACTIVE_ALLOW_RE =
-  /(?:tips?|details?|faq|accordion|expand|more|info|guide|highlights?|itinerary|included|what'?s\s*included|know\s*before|good\s*to\s*know|opening\s*hours|directions?|tickets?\s*info|compare|show|read|view|overview|about|rules?|reviews?|συμβουλ|λεπτομέρ|ερωτήσ|πληροφορ|περισσότερ|δείτε|διαβάστε|οδηγ|ώρες|περιλαμβάν|conseil|détail|astuce|hinweis|tipp|detalle|consejo|consigli|dettagl|dica|detalhe|wstęp|wskazówk|совет|подробн|вопрос)/i;
-
-const INTERACTIVE_SKIP_RE =
-  /(?:accept|reject|decline|consent|cookie|privacy|close|dismiss|cancel|submit|send|subscribe|newsletter|sign\s*in|log\s*in|login|logout|share|copy|print|download|language|locale|currency|switch\s*lang|dark\s*mode|light\s*mode|theme|back\s*to\s*top|scroll\s*to|menu|hamburger|search|clear|reset|αποδοχ|απόρριψ|κλείσιμο|ακύρωση|αποστολή|σύνδεση|κοινοποίηση|αντιγραφή|γλώσσα|νόμισμα|αναζήτηση)/i;
 
 const KNOWN_LANG_CODES = new Set([
   'en', 'el', 'fr', 'de', 'es', 'it', 'pt', 'nl', 'pl', 'ru', 'tr', 'ar', 'ja', 'zh', 'ko',
@@ -179,8 +183,6 @@ const UNTRANSLATED_EN_PHRASES = [
   'refundable',
   'available daily',
   'wheelchair accessible',
-  'print voucher',
-  'flash your phone',
 ];
 
 const BAD_TOURISM_TRANSLATIONS = {
@@ -227,7 +229,8 @@ const BAD_TOURISM_TRANSLATIONS = {
   ],
 };
 
-const PLACEHOLDER_BUG_RE = /(?:\{\{[^}]+\}\}|\[\[[^\]]+\]\]|\bundefined\b|\bNaN\b|\[object\s+Object\]|\blorem\s+ipsum\b|\bTODO:|\bFIXME:)/i;
+const PLACEHOLDER_BUG_RE =
+  /(?:\{\{[^}]+\}\}|\[\[[^\]]+\]\]|\bundefined\b|\bNaN\b|\[object\s+Object\]|\blorem\s+ipsum\b|\bTODO:|\bFIXME:)/i;
 
 const BOT_BLOCK_RE =
   /(?:just\s+a\s+moment|attention\s+required|access\s+denied|verify\s+you\s+are\s+human|security\s+check|cloudflare|perimeterx|datadome|robot\s+or\s+human|captcha|enable\s+javascript\s+and\s+cookies)/i;
@@ -256,17 +259,14 @@ const ATTRACTIONS_SYNONYMS = {
   alhambra: ['alambra', 'alhambras'],
   versailles: ['versallies', 'versal', 'versalles', 'versaglia'],
   rijksmuseum: ['rijks', 'raiksmuseum'],
-  anne: ['frank'],
   vangogh: ['van', 'gogh', 'gkogk'],
   pompeii: ['pompiia', 'pompei', 'pompeya', 'pompeji'],
   doge: ['doges', 'ducale', 'dogen'],
   sainte: ['chapelle', 'ste'],
   notre: ['dame'],
   hermitage: ['ermitaz', 'ermitage'],
-  prado: ['pranto'],
   duomo: ['ntouomo', 'dom'],
-  tivoli: ['tivoli'],
-  topkap: ['topkapi'],
+  topkapi: ['topkap'],
   hagia: ['sophia', 'sofia', 'agia', 'ayasofya'],
 };
 
@@ -286,6 +286,20 @@ function normalizeLangCode(raw) {
   const cleaned = String(raw).trim().toLowerCase().replace('_', '-');
   const primary = cleaned.split('-')[0];
   return KNOWN_LANG_CODES.has(primary) ? primary : '';
+}
+
+function inferLangFromUrl(urlStr, fallback = 'en') {
+  try {
+    const u = new URL(urlStr);
+    const first = u.pathname.split('/').filter(Boolean)[0] || '';
+    const code = normalizeLangCode(first);
+    if (code) return code;
+    const qp = normalizeLangCode(u.searchParams.get('lang') || u.searchParams.get('locale'));
+    if (qp) return qp;
+  } catch {
+    // ignore
+  }
+  return fallback;
 }
 
 function normalizeCrawlUrl(rawUrl) {
@@ -320,7 +334,7 @@ function normalizeAffiliateCacheKey(rawUrl) {
         u.searchParams.delete(key);
       }
     }
-    const sorted = [...u.searchParams.entries()].sort(([a, b]) => a.localeCompare(b));
+    const sorted = [...u.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b));
     u.search = '';
     for (const [k, v] of sorted) u.searchParams.append(k, v);
     if (u.pathname.length > 1) {
@@ -338,7 +352,6 @@ function transliterateToLatin(input) {
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
 
-  // Greek digraphs before single letters
   out = out
     .replace(/ου/g, 'ou')
     .replace(/αι/g, 'e')
@@ -378,7 +391,6 @@ function containsNonLatinScript(text) {
 function checkKeywordMismatch(attractionTitle, finalUrl, destTitle) {
   if (!attractionTitle || attractionTitle.length < 4) return null;
   if (GENERIC_CTA_RE.test(attractionTitle.trim())) return null;
-  // Skip mismatch heuristic for scripts without Latin transliteration (Arabic, CJK, Thai, Hebrew)
   if (containsNonLatinScript(attractionTitle)) return null;
 
   const titleKeywords = extractKeywords(attractionTitle);
@@ -395,15 +407,12 @@ function checkKeywordMismatch(attractionTitle, finalUrl, destTitle) {
   const destHaystack = transliterateToLatin(`${urlPath} ${destTitle || ''}`).replace(/[^a-z0-9]+/g, ' ');
   const destCompact = destHaystack.replace(/\s+/g, '');
 
-  // If destination returned a generic homepage or affiliate search root with no product slug, check title carefully
   if (!destCompact || BOT_BLOCK_RE.test(destTitle || '')) return null;
 
   for (const kw of titleKeywords) {
     if (destHaystack.includes(kw) || destCompact.includes(kw)) return null;
-    // Check 4+ char prefix stem match for inflections/translations (e.g., acropoli/acropolis, colosseo/colosseum)
     const stem = kw.length >= 6 ? kw.slice(0, 5) : kw.slice(0, 4);
     if (stem.length >= 4 && destCompact.includes(stem)) return null;
-    // Check curated attraction synonym map
     for (const [canonical, variants] of Object.entries(ATTRACTIONS_SYNONYMS)) {
       const group = [canonical, ...variants];
       if (group.some((g) => kw.includes(g) || g.includes(kw))) {
@@ -454,10 +463,12 @@ async function fetchUrlCheck(url, timeoutMs = LINK_TIMEOUT_MS, readBody = true) 
       const contentType = res.headers.get('content-type') || '';
       if (contentType.includes('text/html') || contentType.includes('xhtml')) {
         const text = await res.text();
-        title = extractTitleFromHtml(text.slice(0, 200_000));
+        title = extractTitleFromHtml(text.slice(0, 180_000));
       } else {
         await res.body?.cancel?.().catch(() => {});
       }
+    } else {
+      await res.body?.cancel?.().catch(() => {});
     }
     return {
       ok: res.status >= 200 && res.status < 400,
@@ -481,349 +492,78 @@ async function fetchUrlCheck(url, timeoutMs = LINK_TIMEOUT_MS, readBody = true) 
 }
 
 async function runPool(items, concurrency, worker) {
-  const results = new Array(items.length);
   let nextIndex = 0;
-
-  async function runner() {
+  const workers = Array.from({ length: Math.min(concurrency, items.length) }, async () => {
     while (true) {
       const current = nextIndex++;
       if (current >= items.length) return;
-      results[current] = await worker(items[current], current);
+      await worker(items[current], current);
     }
-  }
-
-  const workers = Array.from({ length: Math.min(concurrency, items.length) }, () => runner());
+  });
   await Promise.all(workers);
-  return results;
 }
 
-async function waitForSpaReady(page) {
-  await page.waitForLoadState('domcontentloaded').catch(() => {});
-  await page.waitForLoadState('networkidle', { timeout: 12000 }).catch(() => {});
+async function fetchSitemapUrlsRecursive(entryUrl = `${SITE_URL}/sitemap.xml`, seenSitemaps = new Set(), outUrls = new Set()) {
+  if (seenSitemaps.has(entryUrl)) return outUrls;
+  seenSitemaps.add(entryUrl);
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  let xml = '';
+  try {
+    const res = await fetch(entryUrl, {
+      signal: controller.signal,
+      headers: { 'User-Agent': USER_AGENT },
+    });
+    if (!res.ok) return outUrls;
+    xml = await res.text();
+  } catch {
+    return outUrls;
+  } finally {
+    clearTimeout(timer);
+  }
+
+  // Handle sitemapindex recursively
+  if (/<sitemapindex/i.test(xml)) {
+    const subMatches = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)];
+    for (const m of subMatches) {
+      const subUrl = m[1].trim();
+      if (subUrl.startsWith(SITE_ORIGIN)) {
+        await fetchSitemapUrlsRecursive(subUrl, seenSitemaps, outUrls);
+      }
+    }
+    return outUrls;
+  }
+
+  for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
+    const norm = normalizeCrawlUrl(m[1].trim());
+    if (norm) outUrls.add(norm);
+  }
+  return outUrls;
+}
+
+async function createFastPage(context) {
+  const page = await context.newPage();
+  page.setDefaultTimeout(PAGE_TIMEOUT_MS);
+  return page;
+}
+
+async function waitForReactRender(page) {
   await page
     .waitForFunction(
       () => {
         const root = document.querySelector('#root') || document.querySelector('main') || document.body;
-        return root && (root.innerText || '').trim().length > 40;
+        return root && (root.innerText || '').trim().length > 20;
       },
-      { timeout: 15000 }
+      { timeout: 8000 }
     )
     .catch(() => {});
-  await sleep(600);
+  await sleep(80);
 }
 
-async function scrollFullPage(page) {
-  await page.evaluate(async () => {
-    const maxHeight = Math.min(document.body.scrollHeight || 0, 25000);
-    const step = Math.max(400, Math.floor(window.innerHeight * 0.8));
-    for (let y = 0; y <= maxHeight; y += step) {
-      window.scrollTo(0, y);
-      await new Promise((r) => setTimeout(r, 120));
-    }
-    window.scrollTo(0, 0);
-  });
-  await sleep(350);
-}
-
-async function fetchSitemapUrls() {
-  const urls = new Set();
-  const res = await fetchUrlCheck(`${SITE_URL}/sitemap.xml`, 10000, false);
-  if (!res.ok) return urls;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 10000);
-  try {
-    const xmlRes = await fetch(`${SITE_URL}/sitemap.xml`, { signal: controller.signal });
-    if (!xmlRes.ok) return urls;
-    const xml = await xmlRes.text();
-    const matches = xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi);
-    for (const m of matches) {
-      const normalized = normalizeCrawlUrl(m[1].trim());
-      if (normalized) urls.add(normalized);
-    }
-  } catch {
-    // Ignore sitemap read errors
-  } finally {
-    clearTimeout(timer);
-  }
-  return urls;
-}
-
-async function detectLanguages(page) {
-  const detected = new Map(); // code -> { code, entryUrl, label, switchStrategy }
-
-  const register = (codeRaw, entryUrl, label = '', switchStrategy = null) => {
-    const code = normalizeLangCode(codeRaw);
-    if (!code) return;
-    const existing = detected.get(code);
-    if (!existing) {
-      detected.set(code, {
-        code,
-        entryUrl: entryUrl ? normalizeCrawlUrl(entryUrl) : null,
-        label: label || code.toUpperCase(),
-        switchStrategy,
-      });
-    } else if (!existing.entryUrl && entryUrl) {
-      existing.entryUrl = normalizeCrawlUrl(entryUrl);
-    } else if (!existing.switchStrategy && switchStrategy) {
-      existing.switchStrategy = switchStrategy;
-    }
-  };
-
-  // 1) hreflang alternate tags
-  const hreflangs = await page.evaluate(() =>
-    Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map((el) => ({
-      hreflang: el.getAttribute('hreflang') || '',
-      href: el.href || el.getAttribute('href') || '',
-    }))
-  );
-  for (const h of hreflangs) {
-    if (!h.hreflang || h.hreflang.toLowerCase() === 'x-default') continue;
-    register(h.hreflang, h.href, h.hreflang.toUpperCase(), null);
-  }
-
-  // 2) <select> language selector
-  const selects = await page.evaluate(() => {
-    const list = [];
-    document.querySelectorAll('select').forEach((sel, idx) => {
-      const meta = `${sel.id} ${sel.name} ${sel.getAttribute('aria-label') || ''} ${sel.className || ''}`.toLowerCase();
-      const options = Array.from(sel.options).map((o) => ({
-        value: o.value,
-        text: (o.textContent || '').trim(),
-      }));
-      const looksLikeLang =
-        /lang|locale|idioma|sprache|langue|lingua|γλώσσα/.test(meta) ||
-        options.filter((o) => /^[a-z]{2}(?:-[a-z]{2})?$/i.test(o.value)).length >= 2;
-      if (looksLikeLang) {
-        list.push({ idx, options });
-      }
-    });
-    return list;
-  });
-  for (const s of selects) {
-    for (const opt of s.options) {
-      const code = normalizeLangCode(opt.value) || normalizeLangCode(opt.text);
-      if (code) {
-        register(code, null, opt.text || code.toUpperCase(), {
-          type: 'select',
-          selectIndex: s.idx,
-          value: opt.value,
-        });
-      }
-    }
-  }
-
-  // 3) Interactive language switcher dropdown/buttons in header/nav/footer
-  const switcherCandidates = await page.evaluate(() => {
-    const els = Array.from(
-      document.querySelectorAll(
-        'header button, nav button, footer button, [data-testid*="lang" i], [aria-label*="lang" i], [aria-label*="γλώσσα" i], [class*="lang" i] button, [role="combobox"]'
-      )
-    );
-    const out = [];
-    els.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.width === 0 || rect.height === 0) return;
-      const text = (el.innerText || '').trim();
-      const meta = `${el.getAttribute('aria-label') || ''} ${el.getAttribute('title') || ''} ${el.getAttribute('data-testid') || ''} ${el.className || ''}`.toLowerCase();
-      const looksLikeSwitcher =
-        /lang|locale|language|γλώσσ|sprache|langue|idioma|lingua/.test(meta) ||
-        /^[A-Z]{2}$/.test(text) ||
-        (text.length <= 24 && el.querySelector('svg') && /english|ελληνικά|français|deutsch|español|italiano|português|nederlands|polski|русский/i.test(text));
-      if (looksLikeSwitcher) {
-        out.push({
-          text: text.slice(0, 40),
-          ariaLabel: el.getAttribute('aria-label') || '',
-          title: el.getAttribute('title') || '',
-        });
-      }
-    });
-    return out.slice(0, 6);
-  });
-
-  const LANG_NAME_TO_CODE = {
-    english: 'en',
-    ελληνικά: 'el',
-    greek: 'el',
-    français: 'fr',
-    francais: 'fr',
-    french: 'fr',
-    deutsch: 'de',
-    german: 'de',
-    español: 'es',
-    espanol: 'es',
-    spanish: 'es',
-    italiano: 'it',
-    italian: 'it',
-    português: 'pt',
-    portugues: 'pt',
-    portuguese: 'pt',
-    nederlands: 'nl',
-    dutch: 'nl',
-    polski: 'pl',
-    polish: 'pl',
-    русский: 'ru',
-    russian: 'ru',
-    türkçe: 'tr',
-    turkish: 'tr',
-    العربية: 'ar',
-    arabic: 'ar',
-    日本語: 'ja',
-    chinese: 'zh',
-    中文: 'zh',
-    한국어: 'ko',
-    svenska: 'sv',
-    dansk: 'da',
-    norsk: 'no',
-    suomi: 'fi',
-    čeština: 'cs',
-    magyar: 'hu',
-    română: 'ro',
-  };
-
-  function guessCodeFromLabel(label) {
-    const clean = String(label || '').trim().toLowerCase();
-    if (!clean) return '';
-    const direct = normalizeLangCode(clean);
-    if (direct) return direct;
-    const tokenMatch = clean.match(/\b([a-z]{2})\b/);
-    if (tokenMatch && KNOWN_LANG_CODES.has(tokenMatch[1]) && clean.length <= 8) {
-      return tokenMatch[1];
-    }
-    for (const [name, code] of Object.entries(LANG_NAME_TO_CODE)) {
-      if (clean.includes(name)) return code;
-    }
-    return '';
-  }
-
-  for (const cand of switcherCandidates) {
-    try {
-      const locator = cand.ariaLabel
-        ? page.locator(`[aria-label="${cand.ariaLabel.replace(/"/g, '\\"')}"]`).first()
-        : cand.title
-          ? page.locator(`[title="${cand.title.replace(/"/g, '\\"')}"]`).first()
-          : page.locator('header button, nav button, footer button').filter({ hasText: cand.text }).first();
-      if ((await locator.count()) === 0) continue;
-      await locator.click({ timeout: 2500 }).catch(() => {});
-      await sleep(300);
-
-      const options = await page.evaluate(() => {
-        const items = Array.from(
-          document.querySelectorAll(
-            '[role="menu"] a, [role="menu"] button, [role="listbox"] [role="option"], [class*="lang" i] a, [class*="lang" i] button, [class*="dropdown" i] a, [class*="dropdown" i] button'
-          )
-        );
-        return items
-          .map((el) => {
-            const rect = el.getBoundingClientRect();
-            if (rect.width === 0 || rect.height === 0) return null;
-            return {
-              tag: el.tagName.toLowerCase(),
-              text: (el.innerText || '').trim().slice(0, 50),
-              href: el.tagName.toLowerCase() === 'a' ? el.href : '',
-              dataLang: el.getAttribute('data-lang') || el.getAttribute('lang') || el.getAttribute('hreflang') || '',
-            };
-          })
-          .filter(Boolean);
-      });
-
-      for (const opt of options) {
-        const code =
-          normalizeLangCode(opt.dataLang) ||
-          guessCodeFromLabel(opt.text) ||
-          (opt.href ? normalizeLangCode(new URL(opt.href, SITE_ORIGIN).pathname.split('/').filter(Boolean)[0]) : '');
-        if (!code) continue;
-        if (opt.href && opt.href.startsWith(SITE_ORIGIN)) {
-          register(code, opt.href, opt.text, null);
-        } else {
-          register(code, null, opt.text, {
-            type: 'dropdown',
-            triggerAriaLabel: cand.ariaLabel,
-            triggerTitle: cand.title,
-            triggerText: cand.text,
-            optionText: opt.text,
-          });
-        }
-      }
-
-      await page.keyboard.press('Escape').catch(() => {});
-      await sleep(200);
-    } catch {
-      await page.keyboard.press('Escape').catch(() => {});
-    }
-  }
-
-  // 4) Direct language links visible in header/nav/footer (e.g. /en, /el, /fr)
-  const navLangLinks = await page.evaluate((origin) => {
-    const out = [];
-    document.querySelectorAll('a[href]').forEach((a) => {
-      if (!a.href.startsWith(origin)) return;
-      const hreflang = a.getAttribute('hreflang') || '';
-      const dataLang = a.getAttribute('data-lang') || '';
-      const pathSeg = new URL(a.href).pathname.split('/').filter(Boolean)[0] || '';
-      const text = (a.innerText || '').trim();
-      if (hreflang || dataLang || (/^[a-z]{2}(?:-[a-z]{2})?$/i.test(pathSeg) && new URL(a.href).pathname.split('/').filter(Boolean).length === 1)) {
-        out.push({ href: a.href, hreflang, dataLang, pathSeg, text });
-      }
-    });
-    return out;
-  }, SITE_ORIGIN);
-  for (const link of navLangLinks) {
-    const code = normalizeLangCode(link.hreflang) || normalizeLangCode(link.dataLang) || normalizeLangCode(link.pathSeg);
-    if (code) register(code, link.href, link.text || code.toUpperCase(), null);
-  }
-
-  // 5) Fallback to current <html lang>
-  const htmlLang = await page.evaluate(() => document.documentElement.lang || '');
-  const currentCode = normalizeLangCode(htmlLang) || 'en';
-  if (!detected.has(currentCode)) {
-    register(currentCode, SITE_URL, currentCode.toUpperCase(), null);
-  } else if (!detected.get(currentCode).entryUrl) {
-    detected.get(currentCode).entryUrl = SITE_URL;
-  }
-
-  return [...detected.values()];
-}
-
-async function switchToLanguage(page, langObj) {
-  if (langObj.entryUrl) {
-    await page.goto(langObj.entryUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-    await waitForSpaReady(page);
-    return langObj.entryUrl;
-  }
-  await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
-  await waitForSpaReady(page);
-
-  const strat = langObj.switchStrategy;
-  if (!strat) return SITE_URL;
-
-  try {
-    if (strat.type === 'select') {
-      await page.locator('select').nth(strat.selectIndex).selectOption(strat.value);
-      await waitForSpaReady(page);
-    } else if (strat.type === 'dropdown') {
-      const trigger = strat.triggerAriaLabel
-        ? page.locator(`[aria-label="${strat.triggerAriaLabel.replace(/"/g, '\\"')}"]`).first()
-        : strat.triggerTitle
-          ? page.locator(`[title="${strat.triggerTitle.replace(/"/g, '\\"')}"]`).first()
-          : page.locator('header button, nav button, footer button').filter({ hasText: strat.triggerText }).first();
-      await trigger.click({ timeout: 4000 });
-      await sleep(300);
-      await page
-        .locator('[role="menu"] button, [role="listbox"] [role="option"], [class*="lang" i] button, [class*="dropdown" i] button')
-        .filter({ hasText: strat.optionText })
-        .first()
-        .click({ timeout: 4000 });
-      await waitForSpaReady(page);
-    }
-  } catch (err) {
-    console.warn(`Language switch warning (${langObj.code}): ${err?.message || err}`);
-  }
-  return normalizeCrawlUrl(page.url()) || SITE_URL;
-}
-
-async function extractPageData(page, pageUrl, langCode) {
+async function extractDomAuditData(page, pageUrl, collectSnippets) {
   return page.evaluate(
-    ({ currentUrl, lang, skipHostsArr, siteHost, genericCtaPattern }) => {
+    ({ currentUrl, skipHostsArr, siteHost, genericCtaPattern, wantSnippets }) => {
       const skipHosts = new Set(skipHostsArr);
       const genericCtaRe = new RegExp(genericCtaPattern, 'i');
 
@@ -831,24 +571,44 @@ async function extractPageData(page, pageUrl, langCode) {
         return String(s || '').replace(/\s+/g, ' ').trim();
       }
 
-      // 1) Internal links
-      const internalLinks = new Set();
+      // 1) SEO metadata
+      const title = (document.title || '').trim();
+      const descEl = document.querySelector('meta[name="description"]');
+      const description = descEl ? (descEl.getAttribute('content') || '').trim() : '';
+      const h1Els = Array.from(document.querySelectorAll('h1'));
+      const h1Text = h1Els.length === 1 ? cleanText(h1Els[0].innerText || '') : '';
+      const canonicalEls = Array.from(document.querySelectorAll('link[rel="canonical"]')).map((el) =>
+        (el.getAttribute('href') || '').trim()
+      );
+      const hreflangEls = Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map((el) => ({
+        hreflang: (el.getAttribute('hreflang') || '').trim(),
+        href: (el.getAttribute('href') || '').trim(),
+      }));
+      const htmlLang = (document.documentElement.lang || '').trim();
+
+      // 2) Internal links (for fallback discovery when sitemap is small/absent)
+      const internalLinks = [];
+      const seenInt = new Set();
       document.querySelectorAll('a[href]').forEach((a) => {
         try {
           const u = new URL(a.href, window.location.origin);
           if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
           if (u.origin === window.location.origin) {
             u.hash = '';
-            internalLinks.add(u.toString());
+            const s = u.toString();
+            if (!seenInt.has(s)) {
+              seenInt.add(s);
+              internalLinks.push(s);
+            }
           }
         } catch {
-          // ignore invalid URLs
+          // ignore
         }
       });
 
-      // 2) External / Affiliate ticket cards
+      // 3) Ticket / Affiliate links
       const ticketCards = [];
-      const seenLinks = new Set();
+      const seenExt = new Set();
       document.querySelectorAll('a[href]').forEach((a) => {
         let u;
         try {
@@ -863,12 +623,10 @@ async function extractPageData(page, pageUrl, langCode) {
         if (skipHosts.has(host) || skipHosts.has(bareHost)) return;
         if (host.endsWith('google.com') && u.pathname.startsWith('/maps')) return;
 
-        // Deduplicate per page extraction
         const key = u.toString();
-        if (seenLinks.has(key)) return;
-        seenLinks.add(key);
+        if (seenExt.has(key)) return;
+        seenExt.add(key);
 
-        // Locate closest card container
         let card = null;
         let node = a;
         for (let depth = 0; depth < 7 && node && node !== document.body; depth++) {
@@ -879,8 +637,7 @@ async function extractPageData(page, pageUrl, langCode) {
             tag === 'li' ||
             /card|ticket|tour|offer|product|attraction|experience|listing|item/.test(cls)
           ) {
-            const headingCount = node.querySelectorAll('h1, h2, h3, h4, h5').length;
-            if (headingCount <= 2) {
+            if (node.querySelectorAll('h1, h2, h3, h4, h5').length <= 2) {
               card = node;
               break;
             }
@@ -908,86 +665,88 @@ async function extractPageData(page, pageUrl, langCode) {
 
         ticketCards.push({
           pageUrl: currentUrl,
-          lang,
           rawUrl: key,
           attractionTitle,
-          linkText: linkText.slice(0, 80),
         });
       });
 
-      // 3) Unique visible text snippets for language/grammar/terminology checks
+      // 4) Text blocks (only when RUN_LANGUAGE_AUDIT is enabled)
       const snippets = [];
-      const seenText = new Set();
-      const selector = 'h1, h2, h3, h4, p, li, summary, button, a, dt, dd, blockquote, [role="tab"], [class*="tip" i], [class*="faq" i]';
-      document.querySelectorAll(selector).forEach((el) => {
-        if (el.closest('script, style, noscript, svg, code, pre')) return;
-        const style = window.getComputedStyle(el);
-        if (style.display === 'none' || style.visibility === 'hidden') return;
-        // Skip large wrapper containers whose text just aggregates children
-        if (el.children.length > 6 && el.tagName.toLowerCase() !== 'p') return;
-        const text = cleanText(el.innerText || '');
-        if (!text || text.length < 4 || text.length > 1200) return;
-        // Skip pure numbers, prices, symbols, URLs, emails
-        if (/^[\d€$£¥.,:;\-+%/\s()★☆•→›»|]+$/.test(text)) return;
-        if (/^https?:\/\//i.test(text) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return;
-        if (seenText.has(text)) return;
-        seenText.add(text);
-        snippets.push({
-          tag: el.tagName.toLowerCase(),
-          text,
+      if (wantSnippets) {
+        const seenText = new Set();
+        const selector =
+          'h1, h2, h3, h4, p, li, summary, button, dt, dd, blockquote, [role="tab"], [class*="tip" i], [class*="faq" i]';
+        document.querySelectorAll(selector).forEach((el) => {
+          if (el.closest('[hidden], script, style, noscript, svg, code, pre')) return;
+          if (el.children.length > 6 && el.tagName.toLowerCase() !== 'p') return;
+          const text = cleanText(el.innerText || '');
+          if (!text || text.length < 6 || text.length > 900) return;
+          if (/^[\d€$£¥.,:;\-+%/\s()★☆•→›»|]+$/.test(text)) return;
+          if (/^https?:\/\//i.test(text) || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)) return;
+          if (seenText.has(text)) return;
+          seenText.add(text);
+          snippets.push(text);
         });
-      });
+      }
 
       return {
-        internalLinks: [...internalLinks],
+        seo: {
+          title,
+          description,
+          h1Count: h1Els.length,
+          h1Text,
+          canonicalEls,
+          hreflangEls,
+          htmlLang,
+        },
+        internalLinks,
         ticketCards,
         snippets,
       };
     },
     {
       currentUrl: pageUrl,
-      lang: langCode,
       skipHostsArr: [...SKIP_EXTERNAL_HOSTS],
       siteHost: SITE_HOST,
       genericCtaPattern: GENERIC_CTA_RE.source,
+      wantSnippets: collectSnippets,
     }
   );
 }
 
-async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlStatusCache) {
-  const issues = [];
-  const meta = await page.evaluate(() => {
-    const title = (document.title || '').trim();
-    const descEl = document.querySelector('meta[name="description"]');
-    const description = descEl ? (descEl.getAttribute('content') || '').trim() : '';
-    const h1Els = Array.from(document.querySelectorAll('h1'));
-    const h1Texts = h1Els.map((el) => (el.innerText || '').trim());
-    const canonicalEls = Array.from(document.querySelectorAll('link[rel="canonical"]')).map((el) =>
-      (el.getAttribute('href') || '').trim()
+async function expandFastTabsAndTips(page) {
+  // Fast DOM expansion for hidden tab/accordion/FAQ/tip panels without slow scrolling
+  try {
+    const controls = page.locator(
+      'summary, [role="tab"][aria-selected="false"], button[aria-expanded="false"]'
     );
-    const hreflangEls = Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]')).map((el) => ({
-      hreflang: (el.getAttribute('hreflang') || '').trim(),
-      href: (el.getAttribute('href') || '').trim(),
-    }));
-    const htmlLang = (document.documentElement.lang || '').trim();
-    return { title, description, h1Count: h1Els.length, h1Texts, canonicalEls, hreflangEls, htmlLang };
-  });
+    const count = Math.min(await controls.count().catch(() => 0), 12);
+    for (let i = 0; i < count; i++) {
+      await controls.nth(i).click({ timeout: 500, force: true }).catch(() => {});
+    }
+    if (count > 0) await sleep(50);
+  } catch {
+    // ignore
+  }
+}
 
-  // <title> check (30-65 chars)
-  if (!meta.title) {
+function evaluateSeoIssues(pageUrl, langCode, seoMeta, detectedLangCodes) {
+  const issues = [];
+  const canonicalsToCheck = [];
+
+  if (!seoMeta.title) {
     issues.push({ lang: langCode, pageUrl, check: 'Title', severity: 'HIGH', details: 'Missing or empty <title>.' });
-  } else if (meta.title.length < 30 || meta.title.length > 65) {
+  } else if (seoMeta.title.length < 30 || seoMeta.title.length > 65) {
     issues.push({
       lang: langCode,
       pageUrl,
       check: 'Title Length',
       severity: 'MEDIUM',
-      details: `<title> length is ${meta.title.length} chars (expected 30-65): "${meta.title}"`,
+      details: `<title> length is ${seoMeta.title.length} chars (expected 30-65): "${seoMeta.title}"`,
     });
   }
 
-  // meta description check (70-160 chars)
-  if (!meta.description) {
+  if (!seoMeta.description) {
     issues.push({
       lang: langCode,
       pageUrl,
@@ -995,26 +754,25 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
       severity: 'HIGH',
       details: 'Missing or empty meta[name="description"].',
     });
-  } else if (meta.description.length < 70 || meta.description.length > 160) {
+  } else if (seoMeta.description.length < 70 || seoMeta.description.length > 160) {
     issues.push({
       lang: langCode,
       pageUrl,
       check: 'Meta Description Length',
       severity: 'MEDIUM',
-      details: `meta[name="description"] length is ${meta.description.length} chars (expected 70-160): "${meta.description.slice(0, 140)}"`,
+      details: `meta[name="description"] length is ${seoMeta.description.length} chars (expected 70-160): "${seoMeta.description.slice(0, 140)}"`,
     });
   }
 
-  // Exactly one <h1>
-  if (meta.h1Count !== 1) {
+  if (seoMeta.h1Count !== 1) {
     issues.push({
       lang: langCode,
       pageUrl,
       check: 'H1 Count',
       severity: 'HIGH',
-      details: `Found ${meta.h1Count} <h1> elements (expected exactly 1).`,
+      details: `Found ${seoMeta.h1Count} <h1> elements (expected exactly 1).`,
     });
-  } else if (!meta.h1Texts[0]) {
+  } else if (!seoMeta.h1Text) {
     issues.push({
       lang: langCode,
       pageUrl,
@@ -1024,8 +782,7 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
     });
   }
 
-  // Canonical check
-  if (meta.canonicalEls.length === 0) {
+  if (seoMeta.canonicalEls.length === 0) {
     issues.push({
       lang: langCode,
       pageUrl,
@@ -1033,24 +790,23 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
       severity: 'HIGH',
       details: 'Missing <link rel="canonical">.',
     });
-  } else if (meta.canonicalEls.length > 1) {
+  } else if (seoMeta.canonicalEls.length > 1) {
     issues.push({
       lang: langCode,
       pageUrl,
       check: 'Canonical',
       severity: 'HIGH',
-      details: `Multiple canonical tags found (${meta.canonicalEls.length}): ${meta.canonicalEls.join(', ')}`,
+      details: `Multiple canonical tags found (${seoMeta.canonicalEls.length}): ${seoMeta.canonicalEls.join(', ')}`,
     });
   } else {
-    const rawCanonical = meta.canonicalEls[0];
+    const rawCanonical = seoMeta.canonicalEls[0];
     if (!rawCanonical) {
       issues.push({ lang: langCode, pageUrl, check: 'Canonical', severity: 'HIGH', details: 'Canonical href is empty.' });
     } else {
-      let canonicalUrl = '';
       try {
         const parsed = new URL(rawCanonical);
         if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('Invalid protocol');
-        canonicalUrl = parsed.toString();
+        canonicalsToCheck.push(parsed.toString());
       } catch {
         issues.push({
           lang: langCode,
@@ -1060,30 +816,10 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
           details: `Canonical is not a valid absolute URL: "${rawCanonical}"`,
         });
       }
-      if (canonicalUrl) {
-        let statusEntry = urlStatusCache.get(canonicalUrl);
-        if (!statusEntry) {
-          statusEntry = await fetchUrlCheck(canonicalUrl, 10000, false);
-          if (statusEntry.status === 405 || statusEntry.status === 403) {
-            statusEntry = await fetchUrlCheck(canonicalUrl, 10000, true);
-          }
-          urlStatusCache.set(canonicalUrl, statusEntry);
-        }
-        if (!statusEntry.ok) {
-          issues.push({
-            lang: langCode,
-            pageUrl,
-            check: 'Canonical Broken',
-            severity: 'HIGH',
-            details: `Canonical URL returned ${statusEntry.status || statusEntry.error}: ${canonicalUrl}`,
-          });
-        }
-      }
     }
   }
 
-  // hreflang check
-  if (meta.hreflangEls.length === 0) {
+  if (seoMeta.hreflangEls.length === 0) {
     issues.push({
       lang: langCode,
       pageUrl,
@@ -1098,7 +834,7 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
     const normalizedCurrent = normalizeCrawlUrl(pageUrl);
     const coveredLangs = new Set();
 
-    for (const h of meta.hreflangEls) {
+    for (const h of seoMeta.hreflangEls) {
       const code = h.hreflang.toLowerCase();
       if (!code || (code !== 'x-default' && !/^[a-z]{2}(?:-[a-z0-9]{2,4})?$/.test(code))) {
         issues.push({
@@ -1128,9 +864,7 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
         const parsed = new URL(h.href);
         if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') throw new Error('Invalid protocol');
         const normalizedTarget = normalizeCrawlUrl(parsed.toString());
-        if (normalizedTarget && normalizedTarget === normalizedCurrent) {
-          hasSelf = true;
-        }
+        if (normalizedTarget && normalizedTarget === normalizedCurrent) hasSelf = true;
       } catch {
         issues.push({
           lang: langCode,
@@ -1173,83 +907,7 @@ async function auditSeoOnPage(page, pageUrl, langCode, detectedLangCodes, urlSta
     }
   }
 
-  return issues;
-}
-
-async function interactWithPageControls(page, pageUrl, langCode, collectedCards, collectedSnippets, collectedLinks) {
-  const candidates = await page.evaluate(
-    ({ allowPattern, skipPattern }) => {
-      const allowRe = new RegExp(allowPattern, 'i');
-      const skipRe = new RegExp(skipPattern, 'i');
-      const selector = 'button, summary, [role="tab"], [data-tab], [aria-expanded="false"], [data-accordion-trigger]';
-      const nodes = Array.from(document.querySelectorAll(selector));
-      const targets = [];
-      nodes.forEach((el, domIndex) => {
-        if (el.closest('a[href]')) return;
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return;
-        if (el.disabled || el.getAttribute('aria-disabled') === 'true') return;
-        const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
-        const aria = el.getAttribute('aria-label') || '';
-        const title = el.getAttribute('title') || '';
-        const cls = typeof el.className === 'string' ? el.className : '';
-        const combined = `${text} ${aria} ${title} ${cls}`.trim();
-        if (skipRe.test(`${text} ${aria} ${title}`)) return;
-        const isSemantic =
-          el.tagName.toLowerCase() === 'summary' ||
-          el.getAttribute('role') === 'tab' ||
-          el.getAttribute('aria-expanded') === 'false' ||
-          el.hasAttribute('data-tab') ||
-          el.hasAttribute('data-accordion-trigger');
-        if (isSemantic || allowRe.test(combined)) {
-          targets.push({ domIndex, key: `${el.tagName}:${text.slice(0, 60)}:${aria.slice(0, 40)}`, label: (text || aria || title).slice(0, 50) });
-        }
-      });
-      return targets.slice(0, 45);
-    },
-    {
-      allowPattern: INTERACTIVE_ALLOW_RE.source,
-      skipPattern: INTERACTIVE_SKIP_RE.source,
-    }
-  );
-
-  const clickedKeys = new Set();
-  for (const target of candidates) {
-    if (clickedKeys.has(target.key)) continue;
-    clickedKeys.add(target.key);
-    try {
-      const selector = 'button, summary, [role="tab"], [data-tab], [aria-expanded="false"], [data-accordion-trigger]';
-      const el = page.locator(selector).nth(target.domIndex);
-      if ((await el.count()) === 0) continue;
-      if (!(await el.isVisible().catch(() => false))) continue;
-
-      const beforeUrl = page.url();
-      await el.scrollIntoViewIfNeeded({ timeout: 2000 }).catch(() => {});
-      await el.click({ timeout: 2500 }).catch(() => {});
-      await sleep(260);
-
-      // If click triggered an unexpected navigation away from current page, restore
-      if (normalizeCrawlUrl(page.url()) !== normalizeCrawlUrl(beforeUrl)) {
-        await page.goto(pageUrl, { waitUntil: 'domcontentloaded', timeout: 20000 }).catch(() => {});
-        await waitForSpaReady(page);
-        continue;
-      }
-
-      const delta = await extractPageData(page, pageUrl, langCode);
-      for (const link of delta.internalLinks) collectedLinks.add(link);
-      for (const card of delta.ticketCards) collectedCards.push(card);
-      for (const snip of delta.snippets) collectedSnippets.push(snip);
-
-      // Close modal/dialog if one opened so remaining controls stay clickable
-      const hasDialog = (await page.locator('[role="dialog"]:visible').count().catch(() => 0)) > 0;
-      if (hasDialog) {
-        await page.keyboard.press('Escape').catch(() => {});
-        await sleep(150);
-      }
-    } catch {
-      // Ignore transient click errors on detached/animated elements
-    }
-  }
+  return { issues, canonicalsToCheck };
 }
 
 async function checkLanguageToolBatch(batchItems, ltLang) {
@@ -1266,7 +924,7 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
 
   for (let attempt = 1; attempt <= 3; attempt++) {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20000);
+    const timer = setTimeout(() => controller.abort(), 18000);
     try {
       const body = new URLSearchParams({
         text: combined,
@@ -1280,7 +938,7 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
         signal: controller.signal,
       });
       if (res.status === 429 || res.status >= 500) {
-        await sleep(LT_DELAY_MS * attempt * 1.5);
+        await sleep(LT_DELAY_MS * attempt * 1.4);
         continue;
       }
       if (!res.ok) {
@@ -1297,7 +955,6 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
 
         const localOffset = offset - range.start;
         const flagged = range.item.text.slice(localOffset, localOffset + length);
-        // Ignore allowlisted travel/brand tokens flagged as spelling errors
         if (
           (match.rule?.issueType === 'misspelling' || /MORFOLOGIK|HUNSPELL|SPELLER/i.test(match.rule?.id || '')) &&
           BRAND_ALLOWLIST_RE.test(flagged)
@@ -1307,7 +964,6 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
         }
         BRAND_ALLOWLIST_RE.lastIndex = 0;
 
-        // Ignore single capitalized proper nouns flagged as misspellings in non-English text if they look like foreign names
         const suggestions = (match.replacements || []).slice(0, 3).map((r) => r.value).join(', ');
         issues.push({
           lang: range.item.lang,
@@ -1336,7 +992,6 @@ function runLocalLinguisticChecks(uniqueSnippetsByLang) {
   for (const [lang, items] of uniqueSnippetsByLang.entries()) {
     for (const item of items) {
       const text = item.text;
-      // 1) Placeholder / broken interpolation tokens
       const phMatch = text.match(PLACEHOLDER_BUG_RE);
       if (phMatch) {
         issues.push({
@@ -1351,7 +1006,6 @@ function runLocalLinguisticChecks(uniqueSnippetsByLang) {
 
       if (lang === 'en') continue;
 
-      // 2) Untranslated English UI/tourism phrases on non-English pages
       const lower = text.toLowerCase();
       for (const phrase of UNTRANSLATED_EN_PHRASES) {
         const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -1368,7 +1022,6 @@ function runLocalLinguisticChecks(uniqueSnippetsByLang) {
         }
       }
 
-      // 3) Known awkward/literal tourism terminology translations
       const rules = BAD_TOURISM_TRANSLATIONS[lang] || [];
       for (const rule of rules) {
         const m = text.match(rule.pattern);
@@ -1397,7 +1050,6 @@ async function runLanguageToolChecks(uniqueSnippetsByLang) {
       continue;
     }
 
-    // Prioritize longer descriptive text, tips, FAQs, and headings first
     const ordered = [...items]
       .filter((it) => it.text.length >= 12)
       .sort((a, b) => b.text.length - a.text.length);
@@ -1406,30 +1058,31 @@ async function runLanguageToolChecks(uniqueSnippetsByLang) {
     let currentBatch = [];
     let currentLen = 0;
     for (const item of ordered) {
-      const addLen = item.text.length + 2;
+      const sliceText = item.text.slice(0, LT_BATCH_MAX_CHARS - 10);
+      const addLen = sliceText.length + 2;
       if (currentBatch.length > 0 && currentLen + addLen > LT_BATCH_MAX_CHARS) {
         batches.push(currentBatch);
         currentBatch = [];
         currentLen = 0;
       }
-      currentBatch.push(item);
-      currentLen += addLen;
       if (batches.length >= LT_MAX_BATCHES_PER_LANG) break;
+      currentBatch.push({ ...item, text: sliceText });
+      currentLen += addLen;
     }
     if (currentBatch.length > 0 && batches.length < LT_MAX_BATCHES_PER_LANG) {
       batches.push(currentBatch);
     }
 
-    console.log(`LanguageTool [${lang} -> ${ltLang}]: checking ${batches.length} batch(es)...`);
+    console.log(`LanguageTool [${lang} -> ${ltLang}]: checking ${batches.length} batch(es) (max ${LT_BATCH_MAX_CHARS} chars/req)...`);
     for (let i = 0; i < batches.length; i++) {
       if (i > 0) await sleep(LT_DELAY_MS);
       const res = await checkLanguageToolBatch(batches[i], ltLang);
       if (res.unsupported) {
-        console.warn(`LanguageTool rejected language code "${ltLang}"; skipping remaining batches.`);
+        console.warn(`LanguageTool rejected "${ltLang}"; skipping remaining batches.`);
         break;
       }
       if (res.error) {
-        console.warn(`LanguageTool batch warning (${lang} #${i + 1}): ${res.error}`);
+        console.warn(`LanguageTool warning (${lang} #${i + 1}): ${res.error}`);
       }
       issues.push(...res.issues);
     }
@@ -1500,6 +1153,7 @@ function buildHtmlReport({ linkIssues, languageIssues, seoIssues, stats }) {
     <h1 style="margin:0 0 8px 0;font-size:22px;color:#0f172a;">🚨 Daily Full Site Audit Report - BuySmartTickets.com</h1>
     <p style="margin:0 0 18px 0;font-size:13px;color:#475569;">
       Run time (UTC): <strong>${escapeHtml(stats.timestamp)}</strong> &nbsp;|&nbsp;
+      Duration: <strong>${escapeHtml(stats.durationSec)}s</strong> &nbsp;|&nbsp;
       Languages: <strong>${escapeHtml(stats.languages.join(', ').toUpperCase())}</strong> &nbsp;|&nbsp;
       Pages audited: <strong>${stats.pagesAudited}</strong> &nbsp;|&nbsp;
       Unique affiliate destinations checked: <strong>${stats.uniqueAffiliateUrls}</strong> &nbsp;|&nbsp;
@@ -1561,174 +1215,259 @@ function setGithubOutput(name, value) {
 }
 
 async function main() {
+  const startMs = Date.now();
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   const timestamp = new Date().toISOString();
+
   console.log(
-    `Starting Daily Full Site Audit for ${SITE_URL} (concurrency=${CONCURRENCY}, runLanguageAudit=${RUN_LANGUAGE_AUDIT})`
+    `Starting Fast Site Audit: ${SITE_URL} | pageTabs=${PAGE_CONCURRENCY} | linkConcurrency=${LINK_CONCURRENCY} | runLanguageAudit=${RUN_LANGUAGE_AUDIT}`
   );
 
-  const sitemapUrls = await fetchSitemapUrls();
-  console.log(`Discovered ${sitemapUrls.size} URL(s) from sitemap.xml.`);
+  // 1) Collect all sitemap URLs (including sitemapindex children if any)
+  const sitemapUrls = await fetchSitemapUrlsRecursive(`${SITE_URL}/sitemap.xml`);
+  console.log(`Loaded ${sitemapUrls.size} URL(s) from sitemap.xml.`);
 
-  const browser = await chromium.launch({ headless: true });
-  const context = await browser.newContext({
-    userAgent: USER_AGENT,
-    viewport: { width: 1440, height: 900 },
+  const urlQueue = [];
+  const queuedSet = new Set();
+  const enqueue = (raw) => {
+    if (queuedSet.size >= MAX_PAGES) return;
+    const norm = normalizeCrawlUrl(raw);
+    if (!norm || queuedSet.has(norm)) return;
+    queuedSet.add(norm);
+    urlQueue.push(norm);
+  };
+
+  enqueue(SITE_URL);
+  for (const sUrl of sitemapUrls) enqueue(sUrl);
+
+  const detectedLangs = new Set();
+  for (const u of urlQueue) {
+    const seg = new URL(u).pathname.split('/').filter(Boolean)[0] || '';
+    const code = normalizeLangCode(seg);
+    if (code) detectedLangs.add(code);
+  }
+
+  // Launch Chromium with heavy asset blocking across all tabs
+  const browser = await chromium.launch({
+    headless: true,
+    args: ['--disable-dev-shm-usage', '--no-sandbox', '--disable-gpu'],
   });
 
-  const urlStatusCache = new Map(); // canonical / SEO URL -> status entry
-  const affiliateCache = new Map(); // normalized affiliate URL -> check result
+  const context = await browser.newContext({
+    userAgent: USER_AGENT,
+    viewport: { width: 1280, height: 800 },
+  });
+
+  await context.route('**/*', (route) => {
+    const req = route.request();
+    const type = req.resourceType();
+    if (BLOCKED_RESOURCE_TYPES.has(type) || BLOCKED_TRACKER_HOST_RE.test(req.url())) {
+      return route.abort();
+    }
+    return route.continue();
+  });
+
+  const knownRenderedOk = new Set();
   const allTicketCards = [];
-  const uniqueSnippetsByLang = new Map(); // lang -> Map<text, snippetObj>
-  const seoIssues = [];
-  const visitedGlobal = new Set(); // `${lang}::${url}`
+  const seenCardKeys = new Set();
+  const uniqueSnippetsByLang = new Map();
+  const pageSeoEntries = [];
+  const pendingCanonicals = new Set();
+  const renderErrors = [];
+
   let pagesAudited = 0;
-  let languages = [];
+  let queueCursor = 0;
+  const useDiscoveryFallback = sitemapUrls.size < 20;
 
   try {
-    const page = await context.newPage();
-    await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 35000 });
-    await waitForSpaReady(page);
+    // Worker pool with PAGE_CONCURRENCY (6) parallel tabs
+    const workerCount = Math.min(PAGE_CONCURRENCY, Math.max(1, urlQueue.length));
+    const workers = Array.from({ length: workerCount }, async (_, workerId) => {
+      let page = await createFastPage(context);
+      try {
+        while (true) {
+          const idx = queueCursor++;
+          if (idx >= urlQueue.length) break;
+          const targetUrl = urlQueue[idx];
 
-    languages = await detectLanguages(page);
-    const detectedLangCodes = languages.map((l) => l.code);
-    console.log(`Detected languages (${languages.length}): ${detectedLangCodes.join(', ')}`);
-
-    for (const langObj of languages) {
-      const lang = langObj.code;
-      if (!uniqueSnippetsByLang.has(lang)) uniqueSnippetsByLang.set(lang, new Map());
-      const langSnippetMap = uniqueSnippetsByLang.get(lang);
-
-      const entryUrl = await switchToLanguage(page, langObj);
-      const queue = [entryUrl];
-      const queued = new Set([entryUrl]);
-
-      // Seed sitemap URLs matching this language prefix (or unprefixed default pages)
-      for (const sUrl of sitemapUrls) {
-        const seg = new URL(sUrl).pathname.split('/').filter(Boolean)[0] || '';
-        const segLang = normalizeLangCode(seg);
-        if (segLang === lang || (!segLang && lang === (languages[0]?.code || 'en'))) {
-          if (!queued.has(sUrl)) {
-            queued.add(sUrl);
-            queue.push(sUrl);
-          }
-        }
-      }
-
-      let langPageCount = 0;
-      while (queue.length > 0 && langPageCount < MAX_PAGES_PER_LANG) {
-        const targetUrl = queue.shift();
-        const visitKey = `${lang}::${targetUrl}`;
-        if (visitedGlobal.has(visitKey)) continue;
-        visitedGlobal.add(visitKey);
-        langPageCount++;
-        pagesAudited++;
-
-        console.log(`[${lang.toUpperCase()}] (${langPageCount}) Auditing ${targetUrl}`);
-        try {
-          if (normalizeCrawlUrl(page.url()) !== targetUrl) {
-            await page.goto(targetUrl, { waitUntil: 'domcontentloaded', timeout: 30000 });
-            await waitForSpaReady(page);
-          }
-
-          // 1) SEO Audit on rendered page
-          const pageSeoIssues = await auditSeoOnPage(page, targetUrl, lang, detectedLangCodes, urlStatusCache);
-          seoIssues.push(...pageSeoIssues);
-
-          // 2) Full scroll to trigger lazy-loaded sections
-          await scrollFullPage(page);
-
-          // 3) Collect baseline content & interactive content
-          const discoveredLinks = new Set();
-          const pageCards = [];
-          const pageSnippets = [];
-
-          const baseData = await extractPageData(page, targetUrl, lang);
-          for (const l of baseData.internalLinks) discoveredLinks.add(l);
-          pageCards.push(...baseData.ticketCards);
-          pageSnippets.push(...baseData.snippets);
-
-          await interactWithPageControls(page, targetUrl, lang, pageCards, pageSnippets, discoveredLinks);
-
-          // Deduplicate cards per page
-          const pageCardSeen = new Set();
-          for (const card of pageCards) {
-            const cKey = `${card.pageUrl}|${card.rawUrl}|${card.attractionTitle}`;
-            if (!pageCardSeen.has(cKey)) {
-              pageCardSeen.add(cKey);
-              allTicketCards.push(card);
+          try {
+            const resp = await page.goto(targetUrl, {
+              waitUntil: 'domcontentloaded',
+              timeout: PAGE_TIMEOUT_MS,
+            });
+            const status = resp?.status?.() || 0;
+            if (status >= 400) {
+              renderErrors.push({
+                lang: inferLangFromUrl(targetUrl, 'en'),
+                pageUrl: targetUrl,
+                check: 'Page HTTP Error',
+                severity: 'HIGH',
+                details: `Page returned HTTP ${status}.`,
+              });
+              continue;
             }
-          }
 
-          // Deduplicate text snippets per language only when language audit is enabled
-          if (RUN_LANGUAGE_AUDIT) {
-            for (const snip of pageSnippets) {
-              if (!langSnippetMap.has(snip.text)) {
-                langSnippetMap.set(snip.text, {
-                  lang,
+            await waitForReactRender(page);
+
+            // Fast interactive expansion only when language audit runs (captures hidden Tips/FAQs/Tabs)
+            if (RUN_LANGUAGE_AUDIT) {
+              await expandFastTabsAndTips(page);
+            }
+
+            const data = await extractDomAuditData(page, targetUrl, RUN_LANGUAGE_AUDIT);
+            const langCode = normalizeLangCode(data.seo.htmlLang) || inferLangFromUrl(targetUrl, 'en');
+            detectedLangs.add(langCode);
+            for (const h of data.seo.hreflangEls) {
+              const hc = normalizeLangCode(h.hreflang);
+              if (hc) detectedLangs.add(hc);
+            }
+
+            const normCurrent = normalizeCrawlUrl(targetUrl);
+            if (normCurrent) knownRenderedOk.add(normCurrent);
+
+            pageSeoEntries.push({
+              pageUrl: targetUrl,
+              lang: langCode,
+              seo: data.seo,
+            });
+
+            // Collect affiliate ticket cards deduplicated by normalized destination + page
+            for (const card of data.ticketCards) {
+              const cacheKey = normalizeAffiliateCacheKey(card.rawUrl);
+              const cardKey = `${langCode}|${cacheKey}|${card.attractionTitle}`;
+              if (!seenCardKeys.has(cardKey)) {
+                seenCardKeys.add(cardKey);
+                allTicketCards.push({
+                  lang: langCode,
                   pageUrl: targetUrl,
-                  tag: snip.tag,
-                  text: snip.text,
+                  rawUrl: card.rawUrl,
+                  cacheKey,
+                  attractionTitle: card.attractionTitle,
                 });
               }
             }
-          }
 
-          // Enqueue newly discovered internal links belonging to the same language scope
-          for (const rawLink of discoveredLinks) {
-            const norm = normalizeCrawlUrl(rawLink);
-            if (!norm || queued.has(norm)) continue;
-            const seg = new URL(norm).pathname.split('/').filter(Boolean)[0] || '';
-            const segLang = normalizeLangCode(seg);
-            if (segLang && segLang !== lang) continue;
-            queued.add(norm);
-            queue.push(norm);
+            // Collect unique text snippets per language when language audit is enabled
+            if (RUN_LANGUAGE_AUDIT && data.snippets.length > 0) {
+              let langMap = uniqueSnippetsByLang.get(langCode);
+              if (!langMap) {
+                langMap = new Map();
+                uniqueSnippetsByLang.set(langCode, langMap);
+              }
+              for (const text of data.snippets) {
+                if (!langMap.has(text)) {
+                  langMap.set(text, { lang: langCode, pageUrl: targetUrl, text });
+                }
+              }
+            }
+
+            // Fallback crawl if sitemap had very few URLs
+            if (useDiscoveryFallback) {
+              for (const intUrl of data.internalLinks) enqueue(intUrl);
+            }
+          } catch (err) {
+            renderErrors.push({
+              lang: inferLangFromUrl(targetUrl, 'en'),
+              pageUrl: targetUrl,
+              check: 'Page Render',
+              severity: 'HIGH',
+              details: `Worker ${workerId + 1} failed to render page: ${String(err?.message || err)}`,
+            });
+            // Recreate tab if it got closed or stuck
+            if (page.isClosed()) {
+              page = await createFastPage(context);
+            }
+          } finally {
+            pagesAudited++;
+            if (pagesAudited % 100 === 0 || pagesAudited === urlQueue.length) {
+              const elapsed = ((Date.now() - startMs) / 1000).toFixed(1);
+              console.log(`[Progress] ${pagesAudited}/${urlQueue.length} pages audited in ${elapsed}s`);
+            }
           }
-        } catch (err) {
-          console.warn(`[${lang.toUpperCase()}] Page error on ${targetUrl}: ${err?.message || err}`);
-          seoIssues.push({
-            lang,
-            pageUrl: targetUrl,
-            check: 'Page Render',
-            severity: 'HIGH',
-            details: `Failed to render page in headless Chromium: ${String(err?.message || err)}`,
-          });
         }
+      } finally {
+        await page.close().catch(() => {});
       }
-    }
+    });
+
+    await Promise.all(workers);
   } finally {
     await context.close().catch(() => {});
     await browser.close().catch(() => {});
   }
 
-  // 1) Affiliate / External Link Checks with normalized cache & concurrency 4-5
-  const uniqueCacheKeys = [];
-  const cacheKeyToSampleUrl = new Map();
-  for (const card of allTicketCards) {
-    const key = normalizeAffiliateCacheKey(card.rawUrl);
-    if (!cacheKeyToSampleUrl.has(key)) {
-      cacheKeyToSampleUrl.set(key, card.rawUrl);
-      uniqueCacheKeys.push(key);
+  // 2) Evaluate SEO rules across all audited pages & check only unverified canonical URLs
+  const detectedLangCodes = [...detectedLangs];
+  if (detectedLangCodes.length === 0) detectedLangCodes.push('en');
+
+  const seoIssues = [...renderErrors];
+  for (const entry of pageSeoEntries) {
+    const { issues, canonicalsToCheck } = evaluateSeoIssues(
+      entry.pageUrl,
+      entry.lang,
+      entry.seo,
+      detectedLangCodes
+    );
+    seoIssues.push(...issues);
+    for (const cUrl of canonicalsToCheck) {
+      const normC = normalizeCrawlUrl(cUrl);
+      if (normC && knownRenderedOk.has(normC)) continue;
+      pendingCanonicals.add(cUrl);
     }
   }
 
+  if (pendingCanonicals.size > 0) {
+    console.log(`Checking ${pendingCanonicals.size} unvisited canonical URL(s)...`);
+    const canonicalStatus = new Map();
+    await runPool([...pendingCanonicals], LINK_CONCURRENCY, async (cUrl) => {
+      let res = await fetchUrlCheck(cUrl, LINK_TIMEOUT_MS, false);
+      if (res.status === 405 || res.status === 403) {
+        res = await fetchUrlCheck(cUrl, LINK_TIMEOUT_MS, true);
+      }
+      canonicalStatus.set(cUrl, res);
+    });
+    for (const entry of pageSeoEntries) {
+      if (entry.seo.canonicalEls.length === 1) {
+        const cUrl = entry.seo.canonicalEls[0];
+        const st = canonicalStatus.get(cUrl);
+        if (st && !st.ok) {
+          seoIssues.push({
+            lang: entry.lang,
+            pageUrl: entry.pageUrl,
+            check: 'Canonical Broken',
+            severity: 'HIGH',
+            details: `Canonical URL returned ${st.status || st.error}: ${cUrl}`,
+          });
+        }
+      }
+    }
+  }
+
+  // 3) Check unique normalized affiliate destinations once (fast cache + concurrency)
+  const uniqueAffiliateMap = new Map();
+  for (const card of allTicketCards) {
+    if (!uniqueAffiliateMap.has(card.cacheKey)) {
+      uniqueAffiliateMap.set(card.cacheKey, card.rawUrl);
+    }
+  }
+  const uniqueCacheKeys = [...uniqueAffiliateMap.keys()];
+  const affiliateResults = new Map();
+
   console.log(
-    `Checking ${uniqueCacheKeys.length} unique normalized affiliate destination(s) from ${allTicketCards.length} card link(s) (concurrency=${CONCURRENCY})...`
+    `Checking ${uniqueCacheKeys.length} unique normalized affiliate destination(s) (from ${allTicketCards.length} unique card entries, concurrency=${LINK_CONCURRENCY})...`
   );
-  await runPool(uniqueCacheKeys, CONCURRENCY, async (cacheKey) => {
-    const sampleUrl = cacheKeyToSampleUrl.get(cacheKey);
+  await runPool(uniqueCacheKeys, LINK_CONCURRENCY, async (cacheKey) => {
+    const sampleUrl = uniqueAffiliateMap.get(cacheKey);
     const result = await fetchUrlCheck(sampleUrl, LINK_TIMEOUT_MS, true);
-    affiliateCache.set(cacheKey, result);
+    affiliateResults.set(cacheKey, result);
   });
 
   const linkIssues = [];
   const seenLinkIssues = new Set();
   for (const card of allTicketCards) {
-    const cacheKey = normalizeAffiliateCacheKey(card.rawUrl);
-    const res = affiliateCache.get(cacheKey);
+    const res = affiliateResults.get(card.cacheKey);
     if (!res) continue;
 
-    // Report hard failures (404, 410, 5xx, timeout, network error); skip benign 403/429 bot shields
     const isHardBroken =
       res.status === 404 ||
       res.status === 410 ||
@@ -1736,7 +1475,7 @@ async function main() {
       (res.status === 0 && Boolean(res.error));
 
     if (isHardBroken) {
-      const issueKey = `BROKEN|${card.lang}|${card.pageUrl}|${cacheKey}`;
+      const issueKey = `BROKEN|${card.lang}|${card.cacheKey}`;
       if (!seenLinkIssues.has(issueKey)) {
         seenLinkIssues.add(issueKey);
         linkIssues.push({
@@ -1755,7 +1494,7 @@ async function main() {
     if (res.ok) {
       const mismatch = checkKeywordMismatch(card.attractionTitle, res.finalUrl, res.title);
       if (mismatch) {
-        const issueKey = `MISMATCH|${card.lang}|${card.pageUrl}|${cacheKey}|${card.attractionTitle}`;
+        const issueKey = `MISMATCH|${card.lang}|${card.cacheKey}|${card.attractionTitle}`;
         if (!seenLinkIssues.has(issueKey)) {
           seenLinkIssues.add(issueKey);
           linkIssues.push({
@@ -1772,7 +1511,7 @@ async function main() {
     }
   }
 
-  // 2) Language, Grammar, Syntax & Tourism Terminology checks (Sundays or manual dispatch only)
+  // 4) Language, Grammar, Syntax & Tourism Terminology audit (Sundays or manual dispatch only)
   let totalUniqueSnippets = 0;
   const languageIssues = [];
   if (RUN_LANGUAGE_AUDIT) {
@@ -1809,12 +1548,14 @@ async function main() {
     }
   }
 
+  const durationSec = ((Date.now() - startMs) / 1000).toFixed(1);
   const hasIssues = linkIssues.length > 0 || languageIssues.length > 0 || uniqueSeoIssues.length > 0;
   const stats = {
     timestamp,
+    durationSec,
     siteUrl: SITE_URL,
     runLanguageAudit: RUN_LANGUAGE_AUDIT,
-    languages: languages.map((l) => l.code),
+    languages: detectedLangCodes,
     pagesAudited,
     uniqueAffiliateUrls: uniqueCacheKeys.length,
     uniqueSnippets: totalUniqueSnippets,
@@ -1843,7 +1584,7 @@ async function main() {
   setGithubOutput('report_json', jsonPath);
 
   console.log(
-    `Audit complete: pages=${pagesAudited}, links=${linkIssues.length}, language=${languageIssues.length}, seo=${uniqueSeoIssues.length}, has_issues=${hasIssues}`
+    `Audit complete in ${durationSec}s: pages=${pagesAudited}, affiliate_checked=${uniqueCacheKeys.length}, links=${linkIssues.length}, language=${languageIssues.length}, seo=${uniqueSeoIssues.length}, has_issues=${hasIssues}`
   );
 }
 
