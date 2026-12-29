@@ -538,14 +538,14 @@ function extractTitleFromHtml(html) {
 
 function detectNoResultsInHtml(html) {
   if (!html) return false;
-  // Strip script/style/noscript tags to avoid false positives from JS i18n bundles
+  // Strip script/style/noscript tags before slicing so large inline bundles don't push body text out of range
   const visible = html
-    .slice(0, 250_000)
     .replace(/<script[\s\S]*?<\/script>/gi, ' ')
     .replace(/<style[\s\S]*?<\/style>/gi, ' ')
     .replace(/<noscript[\s\S]*?<\/noscript>/gi, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .slice(0, 400_000);
   return NO_RESULTS_RE.test(visible);
 }
 
@@ -765,8 +765,26 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
           node = node.parentElement;
         }
 
+        // Derive real attraction name from page <h1> or URL slug (never CTA button text);
+        // only inspect card heading on listing/hub pages where multiple attractions appear on one page.
+        let pathParts = [];
+        try {
+          pathParts = new URL(currentUrl).pathname.split('/').filter(Boolean);
+        } catch {
+          pathParts = [];
+        }
+        const nonLangParts = pathParts.filter((seg, idx) => !(idx === 0 && /^[a-z]{2}(?:-[a-z]{2})?$/i.test(seg)));
+        const isAttractionDetailPage = nonLangParts.length >= 2;
+
         let attractionTitle = '';
-        if (card) {
+        if (isAttractionDetailPage) {
+          if (primaryH1 && !isCtaText(primaryH1)) {
+            attractionTitle = primaryH1;
+          } else if (fallbackSlug && !isCtaText(fallbackSlug)) {
+            attractionTitle = fallbackSlug;
+          }
+        }
+        if (!attractionTitle && card) {
           const heading = card.querySelector('h2, h3, h4, h5, [class*="title" i], [class*="name" i]');
           if (heading) {
             const candidate = cleanText(heading.innerText);
@@ -780,19 +798,18 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
             }
           }
         }
-        // Prefer page <h1>, then non-CTA link attributes, then URL slug — never CTA button text
         if (!attractionTitle) {
           if (primaryH1 && !isCtaText(primaryH1)) {
             attractionTitle = primaryH1;
+          } else if (fallbackSlug && !isCtaText(fallbackSlug)) {
+            attractionTitle = fallbackSlug;
           } else {
             const attrCandidates = [
               a.getAttribute('title') || '',
               a.getAttribute('aria-label') || '',
               a.querySelector('img[alt]')?.getAttribute('alt') || '',
             ].map(cleanText);
-            attractionTitle =
-              attrCandidates.find((c) => c && !isCtaText(c)) ||
-              (fallbackSlug && !isCtaText(fallbackSlug) ? fallbackSlug : '');
+            attractionTitle = attrCandidates.find((c) => c && !isCtaText(c)) || '';
           }
         }
 
@@ -1097,32 +1114,38 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
         const issueType = (match.rule?.issueType || '').toLowerCase();
         const categoryId = (match.rule?.category?.id || '').toUpperCase();
 
-        // Keep only real grammar/syntax/agreement/spelling issues (drop pure style/typography noise)
+        // Keep only real grammar/syntax/agreement/spelling issues (drop pure style/typography/casing noise)
         if (
           issueType === 'style' ||
           issueType === 'typographical' ||
           issueType === 'whitespace' ||
           issueType === 'inconsistency' ||
+          issueType === 'locale-violation' ||
           categoryId === 'TYPOGRAPHY' ||
           categoryId === 'STYLE' ||
-          categoryId === 'PUNCTUATION'
+          categoryId === 'PUNCTUATION' ||
+          categoryId === 'CASING'
         ) {
           continue;
         }
 
         const isTypoRule =
-          issueType === 'misspelling' || /MORFOLOGIK_RULE|HUNSPELL|SPELLER|TYPO/i.test(ruleId);
+          issueType === 'misspelling' ||
+          categoryId === 'TYPOS' ||
+          /MORFOLOGIK_RULE|HUNSPELL|SPELLER|TYPO/i.test(ruleId);
 
         if (isTypoRule) {
-          // Ignore proper nouns (capitalized words), allowlisted brands, or words present in page title/slug
-          if (!flaggedTrimmed) continue;
-          if (/^\p{Lu}/u.test(flaggedTrimmed)) continue;
-          if (BRAND_ALLOWLIST_RE.test(flaggedTrimmed)) continue;
+          // Ignore proper nouns (capitalized words, even inside quotes/brackets), allowlisted brands, or title/slug terms
+          const cleanedFlagged = flaggedTrimmed.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '');
+          if (!cleanedFlagged) continue;
+          if (/^\p{Lu}/u.test(cleanedFlagged)) continue;
+          if (BRAND_ALLOWLIST_RE.test(cleanedFlagged)) continue;
 
-          const normFlagged = flaggedTrimmed
+          const normFlagged = cleanedFlagged
             .toLowerCase()
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '');
+          const latinFlagged = transliterateToLatin(cleanedFlagged).replace(/[^a-z0-9]+/g, '');
           const normH1 = String(range.item.pageH1 || '')
             .toLowerCase()
             .normalize('NFD')
@@ -1135,10 +1158,14 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
             .toLowerCase()
             .normalize('NFD')
             .replace(/[\u0300-\u036f]/g, '');
+          const latinContext = transliterateToLatin(
+            `${range.item.pageH1 || ''} ${range.item.pageSlug || ''} ${range.item.pageUrl || ''}`
+          ).replace(/[^a-z0-9]+/g, '');
 
           if (
-            normFlagged.length >= 3 &&
-            (normH1.includes(normFlagged) || normSlug.includes(normFlagged) || slugUrl.includes(normFlagged))
+            (normFlagged.length >= 3 &&
+              (normH1.includes(normFlagged) || normSlug.includes(normFlagged) || slugUrl.includes(normFlagged))) ||
+            (latinFlagged.length >= 4 && latinContext.includes(latinFlagged))
           ) {
             continue;
           }
