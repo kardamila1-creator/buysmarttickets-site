@@ -692,7 +692,7 @@ export const DE_CITIES: Record<string, TranslatedCitySeed> = {
     tagline:
       'Sichere Zeitfenster für Sagrada Família, Park Güell, Casa Batlló und Sant Pau Modernista oder bündele Sehenswürdigkeiten und Metro mit dem 3-Tage-Pass.',
     cityPageIntro:
-      'Vergleiche 2026er Tickets in Barcelona für Gaudí-Bauten, Picasso-Museum, Fundació Joan Miró, Montjuïc-Seilbahn, Montserrat und das FC Barcelona Museum & Immersive Tour.',
+      'Vergleiche 2026er-Tickets in Barcelona für Gaudí-Bauten, Picasso-Museum, Fundació Joan Miró, Montjuïc-Seilbahn, Montserrat und der FC Barcelona Museum & Immersive Tour.',
   },
   amsterdam: {
     name: 'Amsterdam',

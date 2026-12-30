@@ -1204,13 +1204,21 @@ export function resolveFeverImpactUrl(
   }
 }
 
+const SUPPORTED_KLOOK_LOCALES = new Set(['en', 'el', 'es', 'de', 'fr', 'it']);
+
+function normalizeSupportedLocale(value?: string): string {
+  const base = (value || '').trim().split(/[-_]/)[0]?.toLowerCase() || '';
+  return SUPPORTED_KLOOK_LOCALES.has(base) ? base : 'en';
+}
+
 /**
  * Builds a dynamic monetized search URL for a partner using `itemTitle` and `cityName`.
  */
 export function buildTrackedSearchUrl(
   partner: AffiliatePartnerEntry,
   itemTitle = '',
-  cityName = ''
+  cityName = '',
+  language?: string
 ): string | null {
   if (partner.id === 'fever') {
     return resolveFeverImpactUrl(undefined, itemTitle, cityName);
@@ -1263,6 +1271,11 @@ export function buildTrackedSearchUrl(
     const resolvedTrackingId = getPartnerTrackingId(partner);
     if (partner.trackingParam && resolvedTrackingId) {
       url.searchParams.set(partner.trackingParam, resolvedTrackingId);
+    }
+
+    if (partner.id === 'klook') {
+      const langKey = partner.paramMapping?.language || 'lang';
+      url.searchParams.set(langKey, normalizeSupportedLocale(language));
     }
 
     if (partner.defaultPromoCode) {
@@ -1420,7 +1433,10 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
       const adultsKey = partner.paramMapping?.adults || 'adults';
       merged[adultsKey] = String(Math.min(Math.round(context.guests), 50));
     }
-    if (context?.language && context.language.trim()) {
+    if (partner.id === 'klook') {
+      const langKey = partner.paramMapping?.language || 'lang';
+      merged[langKey] = normalizeSupportedLocale(context?.language);
+    } else if (context?.language && context.language.trim()) {
       const baseLang = context.language.trim().split(/[-_]/)[0]?.toLowerCase() || '';
       if (/^[a-z]{2}$/.test(baseLang)) {
         const langKey = partner.paramMapping?.language || 'lang';
@@ -1483,7 +1499,7 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
             )
           : hasRawSearchUrl && rawUrl.startsWith('http')
             ? appendTrackingParams(rawUrl, buildPartnerEnrichmentParams(partner))
-            : buildTrackedSearchUrl(partner, itemTitle, cityName);
+            : buildTrackedSearchUrl(partner, itemTitle, cityName, context?.language);
     }
 
     if (!trackedUrl) continue;
@@ -1537,7 +1553,8 @@ export function resolveBestBookingOption<T extends TicketOptionCandidate>(
     const fallbackUrl = buildTrackedSearchUrl(
       fallbackPartner,
       itemTitle,
-      cityName
+      cityName,
+      context?.language
     );
     if (fallbackUrl) {
       const allFinitePrices = safeOptions

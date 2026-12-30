@@ -94,6 +94,13 @@ function resolveGetYourGuideLanguage(value?: string): string {
   return sanitizeLanguage(value) || 'en';
 }
 
+function resolveKlookLanguage(value?: string): string {
+  const lang = sanitizeLanguage(value);
+  return lang && Object.prototype.hasOwnProperty.call(SUPPORTED_LANGUAGE_MAP, lang)
+    ? SUPPORTED_LANGUAGE_MAP[lang]
+    : 'en';
+}
+
 function isKnownAffiliateHost(hostname: string): boolean {
   return isRegisteredAffiliateHost(hostname);
 }
@@ -640,7 +647,9 @@ function buildPartnerDirectEnrichmentEntries(
   const safeLang =
     partner.id === 'getyourguide'
       ? resolveGetYourGuideLanguage(params.language)
-      : sanitizeLanguage(params.language);
+      : partner.id === 'klook'
+        ? resolveKlookLanguage(params.language)
+        : sanitizeLanguage(params.language);
   if (safeLang && mapping.language) {
     entries.set(mapping.language, safeLang);
   }

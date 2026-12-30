@@ -54,13 +54,21 @@ export function buildCanonicalEnglishSearchQuery(
   return sanitizeShortAffiliateQuery(canonicalTitle, canonicalCity);
 }
 
+const SUPPORTED_KLOOK_LOCALES = new Set(['en', 'el', 'es', 'de', 'fr', 'it']);
+
+function resolveKlookLocale(locale?: string): string {
+  const base = (locale || '').trim().split(/[-_]/)[0]?.toLowerCase() || '';
+  return SUPPORTED_KLOOK_LOCALES.has(base) ? base : 'en';
+}
+
 /**
  * Always builds a canonical English affiliate search URL regardless of active UI locale.
  */
 export function buildCanonicalAffiliateSearchUrl(
   partnerId: string,
   canonicalEnglishQuery: string,
-  canonicalEnglishCity = ''
+  canonicalEnglishCity = '',
+  locale = 'en'
 ): string | null {
   const query = buildCanonicalEnglishSearchQuery(
     canonicalEnglishQuery,
@@ -76,7 +84,8 @@ export function buildCanonicalAffiliateSearchUrl(
     return `https://www.viator.com/searchResults/all?text=${encoded}&${VIATOR_TRACKING_PARAMS}`;
   }
   if (pid === 'klook') {
-    return `https://www.klook.com/search/result/?query=${encoded}&${KLOOK_TRACKING_PARAMS}`;
+    const lang = resolveKlookLocale(locale);
+    return `https://www.klook.com/search/result/?query=${encoded}&${KLOOK_TRACKING_PARAMS}&lang=${encodeURIComponent(lang)}`;
   }
   if (pid === 'tiqets') {
     return `${TIQETS_BASE_SEARCH_URL}?q=${encoded}`;

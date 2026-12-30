@@ -241,7 +241,7 @@ export const EL_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Περπατήστε στον γυάλινο διάδρομο του Address Sky View στο Ντουμπάι και κατεβείτε τη διάφανη τσουλήθρα με θέα τον Burj Khalifa. Ανοιχτό καθημερινά.',
   ],
   'dubai-dubai-marina-dhow-cruise': [
-    'Κρουαζιέρα Δείπνου με Παραδοσιακό Dhow στη Dubai Marina',
+    'Κρουαζιέρα Δείπνου με Παραδοσιακό Dhow στην Dubai Marina',
     'Βραδινή βόλτα 2 ωρών με μπουφέ και ζωντανό σόου',
     'Πλεύστε ανάμεσα στους φωτισμένους ουρανοξύστες της Marina και το Bluewaters Island με ξύλινο αραβικό dhow, διεθνή μπουφέ και χορό Tanoura. Κάθε βράδυ.',
   ],

@@ -523,7 +523,7 @@ export const DE_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Abfahrt ab Circular Quay oder Darling Harbour für ungestörte Hafen- und Skylinefotografie',
   ],
   'sydney-blue-mountains-day': [
-    'Blue Mountains, Three Sisters & Scenic World Tagestour',
+    'Blue Mountains Three Sisters & Scenic World Tagestour',
     'All-Inclusive-Busausflug ab Sydney CBD',
     'Fahren Sie mit der steilsten Eisenbahn der Welt und Schwebebahnen über endlose Eukalyptustäler',
   ],

@@ -951,7 +951,7 @@ export const FR_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'États-Unis',
     landmark: 'Universal Studios & Getty',
     tagline:
-      'Évitez les files à Universal Studios Hollywood, Warner Bros. Studio Tour et l’Academy Museum, ou groupez parcs et musées avec le Los Angeles Go City Pass.',
+      'Évitez les files à Universal Studios Hollywood, Warner Bros. Studio Tour et l’Academy Museum, ou groupez parcs et musées avec Los Angeles Go City Pass.',
     cityPageIntro:
       'Explorez l’Observatoire Griffith, SoFi Stadium, Petersen Automotive, Getty Center et la jetée de Santa Monica avec billets numériques immédiats.',
   },

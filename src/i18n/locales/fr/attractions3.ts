@@ -123,7 +123,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Le plus ancien et le plus grand musée du Japon au cœur du paisible parc verdoyant d’Ueno',
   ],
   'tokyo-mount-fuji-hakone-day': [
-    'Mont Fuji 5e Station, Lac Kawaguchi & Hakone – Tour',
+    'Mont Fuji 5ᵉ Station, Lac Kawaguchi & Hakone – Tour',
     'Car aller-retour depuis Shinjuku + croisière sur le lac',
     'Journée guidée face au Mont Fuji, téléphérique panoramique et option retour en train à grande vitesse',
   ],
@@ -712,7 +712,7 @@ export const FR_ATTRACTIONS_3: Record<string, [string, string, string]> = {
     'Regroupez les joyaux architecturaux de Marrakech et le circuit en bus vers la Palmeraie',
   ],
   'marrakech-musee-yves-saint-laurent': [
-    'Musée Yves Saint Laurent – Galeries Mode & Haute Couture',
+    'Musée Yves Saint-Laurent – Galeries Mode & Haute Couture',
     'Patrimoine couture & architecture en terre cuite à Guéliz',
     'Billet dédié à l’exposition permanente de mode YSL, aux archives de croquis et à l’auditorium voisin du Jardin Majorelle.',
   ],

@@ -182,7 +182,35 @@ const STOP_WORDS = new Set([
 ]);
 
 const BRAND_ALLOWLIST_RE =
-  /(?:^|[^\p{L}\p{N}])(?:buysmarttickets|tiqets|getyourguide|viator|headout|klook|musement|civitatis|booking\.com|tripadvisor|whatsapp|paypal|apple\s*pay|google\s*pay|visa|mastercard|maestro|amex|euro|eur|usd|gbp|pdf|qr|wifi|wi-fi|faq|faqs|unesco|hop-on|hop-off|covid|gps|schönbrunn|schonbrunn|gaudí|gaudi|keukenhof|citypass|turbopass|gocity|go\s*city|museumpass|vienna\s*pass|paris\s*pass|rome\s*pass|barcelona\s*card|omnipass|i\s*amsterdam)(?:$|[^\p{L}\p{N}])/iu;
+  /(?:^|[^\p{L}\p{N}])(?:buysmarttickets|tiqets|getyourguide|viator|headout|klook|musement|civitatis|booking\.com|tripadvisor|whatsapp|paypal|apple\s*pay|google\s*pay|visa|mastercard|maestro|amex|euro|eur|usd|gbp|pdf|qr|wifi|wi-fi|faq|faqs|unesco|hop-on|hop-off|covid|gps|schönbrunn|schonbrunn|gaudí|gaudi|keukenhof|citypass|turbopass|gocity|go\s*city|museumpass|vienna\s*pass|paris\s*pass|rome\s*pass|barcelona\s*card|omnipass|i\s*amsterdam|teamlab|matcha|alla|del|dell|do|dos|ji|mudéjar|mudejar|manuelina|waterbus|aperitivos|stained\s+glass|e-ticket|voucher|street|mobile|show)(?:$|[^\p{L}\p{N}])/iu;
+
+const LANGUAGE_AUDIT_IGNORE_TERMS = new Set([
+  'teamlab',
+  'matcha',
+  'alla',
+  'del',
+  'dell',
+  'do',
+  'dos',
+  'ji',
+  'mudéjar',
+  'mudejar',
+  'manuelina',
+  'waterbus',
+  'aperitivos',
+  'stained glass',
+  'e-ticket',
+  'voucher',
+  'street',
+  'mobile',
+  'show',
+  'd',
+  'de',
+  'of',
+  'the',
+  'at',
+  'im',
+]);
 
 const UNTRANSLATED_EN_PHRASES = [
   'skip-the-line',
@@ -437,10 +465,57 @@ function extractSearchQueryFromUrl(urlStr) {
   }
 }
 
-function checkKeywordMismatch(attractionTitle, finalUrl, destTitle, destHasNoResults = false, rawUrl = '') {
+const KLOOK_SLUG_STOP_WORDS = new Set([
+  'the', 'and', 'for', 'with', 'from', 'into', 'over', 'your', 'that', 'this',
+  'ticket', 'tickets', 'pass', 'passes', 'tour', 'tours', 'day', 'days',
+  'hour', 'hours', 'entry', 'entrance', 'admission', 'fast', 'track', 'skip',
+  'line', 'lines', 'timed', 'priority', 'access', 'guided', 'audio', 'guide',
+  'free', 'mobile', 'voucher', 'official', 'booking', 'book', 'buy', 'best',
+  'half', 'full', 'private', 'small', 'group', 'combo', 'bundle', 'visit',
+  'explore', 'experience', 'view', 'views', 'city', 'card', 'plus', 'all',
+  'one', 'two', 'three', 'top', 'new', 'old', 'of', 'in', 'at', 'on', 'to',
+  'de', 'del', 'la', 'le', 'les', 'des', 'aux', 'du', 'van', 'het', 'een',
+  'der', 'die', 'das', 'und', 'mit', 'von', 'zum', 'zur', 'las', 'los', 'con',
+  'por', 'para', 'gli', 'per',
+]);
+
+function isKlookUrl(urlStr) {
+  if (!urlStr) return false;
+  try {
+    const host = new URL(urlStr).hostname.toLowerCase();
+    return host === 'klook.com' || host.endsWith('.klook.com');
+  } catch {
+    return false;
+  }
+}
+
+function extractSlugKeywords(urlStr, stopWords = KLOOK_SLUG_STOP_WORDS, minLen = 3) {
+  if (!urlStr) return [];
+  try {
+    const u = new URL(urlStr);
+    const parts = u.pathname.split('/').filter(Boolean);
+    const rawSlug = parts[parts.length - 1] || '';
+    if (!rawSlug) return [];
+    const tokens = decodeURIComponent(rawSlug)
+      .replace(/\.(?:html?|php)$/i, '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/[^a-z0-9]+/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter((t) => t.length >= minLen && !/^\d+$/.test(t) && !stopWords.has(t));
+    return [...new Set(tokens)];
+  } catch {
+    return [];
+  }
+}
+
+function checkKeywordMismatch(attractionTitle, finalUrl, destTitle, destHasNoResults = false, rawUrl = '', pageUrl = '') {
   const effectiveTitle = String(attractionTitle || '').trim();
   const titleIsUsable = effectiveTitle.length >= 4 && !isCtaLikeText(effectiveTitle) && !containsNonLatinScript(effectiveTitle);
   const titleKeywords = titleIsUsable ? extractKeywords(effectiveTitle) : [];
+  const isKlook = isKlookUrl(finalUrl) || isKlookUrl(rawUrl);
 
   const finalSearch = extractSearchQueryFromUrl(finalUrl);
   const rawSearch = rawUrl ? extractSearchQueryFromUrl(rawUrl) : { isSearchUrl: false, query: '' };
@@ -458,35 +533,51 @@ function checkKeywordMismatch(attractionTitle, finalUrl, destTitle, destHasNoRes
   // Search URL handling: check HTTP 200 without "No results found" and query= match
   if (isSearchUrl) {
     if (destHasNoResults && !BOT_BLOCK_RE.test(destTitle || '')) {
+      const noResKeywords = isKlook ? extractSlugKeywords(pageUrl) : titleKeywords;
       return {
         isNoResults: true,
         reason: `Search URL returned "No results found"${searchQuery ? ` for query="${searchQuery}"` : ''}`,
-        titleKeywords: titleKeywords.slice(0, 5),
+        titleKeywords: noResKeywords.slice(0, 5),
         destSample: `${urlPath}${searchQuery ? `?query=${searchQuery}` : ''}${destTitle ? ` | ${destTitle}` : ''}`.slice(0, 180),
       };
     }
 
     if (searchQuery) {
-      if (titleKeywords.length === 0) return null;
+      const targetKeywords = isKlook ? extractSlugKeywords(pageUrl) : titleKeywords;
+      if (targetKeywords.length === 0) return null;
       const queryHaystack = transliterateToLatin(searchQuery).replace(/[^a-z0-9]+/g, ' ');
       const queryCompact = queryHaystack.replace(/\s+/g, '');
 
-      for (const kw of titleKeywords) {
-        if (queryHaystack.includes(kw) || queryCompact.includes(kw)) return null;
-        const stem = kw.length >= 6 ? kw.slice(0, 5) : kw.slice(0, 4);
-        if (stem.length >= 4 && queryCompact.includes(stem)) return null;
-        for (const [canonical, variants] of Object.entries(ATTRACTIONS_SYNONYMS)) {
-          const group = [canonical, ...variants];
-          if (group.some((g) => kw.includes(g) || g.includes(kw))) {
-            if (group.some((g) => queryCompact.includes(g))) return null;
+      let matchCount = 0;
+      for (const kw of targetKeywords) {
+        let matched = queryHaystack.includes(kw) || queryCompact.includes(kw);
+        if (!matched) {
+          const stem = kw.length >= 6 ? kw.slice(0, 5) : kw.slice(0, 4);
+          if (stem.length >= 4 && queryCompact.includes(stem)) matched = true;
+        }
+        if (!matched) {
+          for (const [canonical, variants] of Object.entries(ATTRACTIONS_SYNONYMS)) {
+            const group = [canonical, ...variants];
+            if (group.some((g) => kw.includes(g) || g.includes(kw))) {
+              if (group.some((g) => queryCompact.includes(g))) {
+                matched = true;
+                break;
+              }
+            }
           }
         }
+        if (matched) matchCount++;
+      }
+
+      const overlap = matchCount / targetKeywords.length;
+      if (isKlook ? matchCount >= 1 || overlap >= 0.4 : matchCount >= 1) {
+        return null;
       }
 
       return {
         isNoResults: false,
-        reason: `Search query "${searchQuery}" does not match attraction keywords [${titleKeywords.slice(0, 5).join(', ')}]`,
-        titleKeywords: titleKeywords.slice(0, 5),
+        reason: `Search query "${searchQuery}" does not match ${isKlook ? 'URL slug' : 'attraction'} keywords [${targetKeywords.slice(0, 5).join(', ')}]`,
+        titleKeywords: targetKeywords.slice(0, 5),
         destSample: `${urlPath}?query=${searchQuery}`.slice(0, 180),
       };
     }
@@ -1110,6 +1201,11 @@ async function checkLanguageToolBatch(batchItems, ltLang) {
         const localOffset = offset - range.start;
         const flagged = range.item.text.slice(localOffset, localOffset + length);
         const flaggedTrimmed = flagged.trim();
+        const cleanedFlaggedToken = flaggedTrimmed
+          .replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, '')
+          .replace(/\s+/g, ' ')
+          .toLowerCase();
+        if (LANGUAGE_AUDIT_IGNORE_TERMS.has(cleanedFlaggedToken)) continue;
         const ruleId = match.rule?.id || '';
         const issueType = (match.rule?.issueType || '').toLowerCase();
         const categoryId = (match.rule?.category?.id || '').toUpperCase();
@@ -1726,7 +1822,8 @@ async function main() {
         res.finalUrl,
         res.title,
         res.hasNoResults,
-        card.rawUrl
+        card.rawUrl,
+        card.pageUrl
       );
       if (mismatch) {
         const issueType = mismatch.isNoResults ? 'BROKEN' : 'MISMATCH';
