@@ -197,7 +197,7 @@ export const FR_UI: LocaleUi = {
     visitorInfoDurationLabel: 'Durée conseillée',
     visitorInfoTipLabel: 'Conseil visiteur',
     visitorInfoTipText:
-      'Présentez-vous 15 minutes avant votre créneau pour le contrôle de sécurité, préparez votre QR sur téléphone et munissez-vous d’une pièce d’identité si applicable.',
+      'Présentez-vous 15 à 20 minutes en avance pour le contrôle de sécurité, enregistrez votre QR hors ligne (luminosité 100 %), prévoyez un petit sac et une pièce d’identité pour les tarifs réduits.',
     timedHoursNote:
       'Les créneaux horaires disponibles en direct s’affichent à l’Étape 1 ci-dessus.',
     relatedHeading: 'Billets Populaires à {city}',

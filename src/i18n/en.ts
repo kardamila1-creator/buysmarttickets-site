@@ -198,7 +198,7 @@ export const EN_UI: LocaleUi = {
     visitorInfoDurationLabel: 'Suggested Duration',
     visitorInfoTipLabel: 'Visitor Tip',
     visitorInfoTipText:
-      'Arrive 15 minutes before your selected entry time for mandatory venue security screening, have your digital QR code ready on your phone, and carry photo ID if booking concessions.',
+      'Arrive 15–20 minutes early for security screening, save your mobile QR voucher offline at 100% brightness, carry a small daypack (no large luggage), and bring photo ID for reduced fares.',
     timedHoursNote:
       'Confirmed entry slots vary by date — live departure times are shown in Step 1 above.',
     relatedHeading: 'Popular Tickets in {city}',

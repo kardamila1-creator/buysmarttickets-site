@@ -197,7 +197,7 @@ export const ES_UI: LocaleUi = {
     visitorInfoDurationLabel: 'Duración Sugerida',
     visitorInfoTipLabel: 'Consejo de Visita',
     visitorInfoTipText:
-      'Llega 15 minutos antes de tu hora elegida para el control de seguridad y lleva tu código QR en el móvil junto con documento de identidad si aplica.',
+      'Llega 15–20 minutos antes para el control de seguridad, guarda tu código QR sin conexión al 100% de brillo, lleva mochila pequeña y porta documento de identidad para tarifas reducidas.',
     timedHoursNote:
       'Las franjas horarias disponibles aparecen en vivo en el Paso 1 arriba.',
     relatedHeading: 'Entradas Populares en {city}',

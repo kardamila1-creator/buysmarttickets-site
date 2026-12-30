@@ -197,7 +197,7 @@ export const DE_UI: LocaleUi = {
     visitorInfoDurationLabel: 'Empfohlene Dauer',
     visitorInfoTipLabel: 'Besuchertipp',
     visitorInfoTipText:
-      'Erscheinen Sie 15 Minuten vor Ihrer Einlasszeit für die Sicherheitskontrolle, halten Sie Ihren QR-Code bereit und führen Sie ggf. einen Ausweis für Ermäßigungen mit.',
+      'Erscheinen Sie 15–20 Minuten vorab zur Sicherheitskontrolle, speichern Sie den QR-Code offline (100 % Helligkeit), nehmen Sie nur einen kleinen Rucksack mit und führen Sie einen Ausweis für Ermäßigungen mit.',
     timedHoursNote:
       'Verfügbare Zeitfenster werden oben in Schritt 1 tagesaktuell angezeigt.',
     relatedHeading: 'Beliebte Tickets in {city}',

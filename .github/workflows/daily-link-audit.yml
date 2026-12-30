@@ -30,6 +30,9 @@ jobs:
       - name: Build and prerender static HTML
         run: npm run build
 
+      - name: Verify localized Tips & bidirectional links (all 6 locales)
+        run: npm run validate-tips -- --check-dist
+
       - name: Install Playwright temporarily
         run: |
           npm install --no-save --legacy-peer-deps playwright && npx playwright install chromium && npx playwright install-deps chromium

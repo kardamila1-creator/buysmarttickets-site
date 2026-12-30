@@ -37,6 +37,11 @@ import {
   getTrustMicroCopy,
 } from './AttractionBookingGuide';
 import { AttractionSeoEnrichment } from './AttractionSeoEnrichment';
+import { CityTipsSection } from './CityTipsSection';
+import {
+  buildAttractionVisitorNote,
+  getCityTipsGuideLinkLabel,
+} from '../data/cityTipsData';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
 import { LOCALE_META, type LocaleCode, type LocaleUi } from '../i18n/types';
@@ -455,6 +460,27 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
     onAttractionChange?.(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+
+  const openCityTipsGuide = () => {
+    setIsModalCalendarOpen(false);
+    setRedirectPending(null);
+    setActiveModalAttractionId(null);
+    onAttractionChange?.(null);
+    window.setTimeout(() => {
+      document
+        .getElementById('city-visitor-tips-heading')
+        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 60);
+  };
+
+  const cityPassAttraction = useMemo(
+    () =>
+      city.attractions.find((a) => a.category === 'City Passes') ?? null,
+    [city.attractions]
+  );
+
+  const cityTipsGuideHref = `${buildLocalizedPath(locale, city.id)}#city-visitor-tips-heading`;
+  const cityTipsGuideLabel = getCityTipsGuideLinkLabel(locale);
 
   const categoryCounts = useMemo(() => {
     const counts: Record<'All' | AttractionCategory, number> = {
@@ -1012,7 +1038,10 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
 
           <AttractionBookingGuide
             cityId={city.id}
+            cityName={city.name}
             attraction={attraction}
+            cityPassAttraction={cityPassAttraction}
+            onSelectAttraction={openAttractionModal}
             locale={locale}
             intlLocale={intlLocale}
             partnerCurrency={partnerCurrency}
@@ -1128,12 +1157,27 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                 </dd>
               </div>
             </dl>
-            <p className="mt-4 rounded-xl border border-blue-200/80 bg-white px-4 py-3 text-xs leading-relaxed text-slate-700 sm:text-sm">
-              <strong className="text-[#0F2B6B]">
-                {ui.cityDetail.visitorInfoTipLabel}:
-              </strong>{' '}
-              <SafeParenText text={ui.cityDetail.visitorInfoTipText} />
-            </p>
+            <div className="mt-4 flex flex-col gap-2 rounded-xl border border-blue-200/80 bg-white px-4 py-3 text-xs leading-relaxed text-slate-700 sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:text-sm">
+              <p className="min-w-0 flex-1">
+                <strong className="text-[#0F2B6B]">
+                  {ui.cityDetail.visitorInfoTipLabel}:
+                </strong>{' '}
+                <SafeParenText
+                  text={buildAttractionVisitorNote(attraction, city.name, locale)}
+                />
+              </p>
+              <a
+                href={cityTipsGuideHref}
+                onClick={(e) => {
+                  e.preventDefault();
+                  openCityTipsGuide();
+                }}
+                className="inline-flex shrink-0 items-center gap-1 font-bold text-[#0066FF] hover:text-[#0F2B6B] hover:underline sm:whitespace-nowrap"
+              >
+                <span>{cityTipsGuideLabel}</span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
         </section>
 
@@ -1502,6 +1546,19 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <Ticket className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
                   <span><SafeParenText text={ui.cityDetail.bulletInstantQr} /></span>
                 </div>
+                <a
+                  href="#city-visitor-tips-heading"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    document
+                      .getElementById('city-visitor-tips-heading')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }}
+                  className="inline-flex items-center gap-1.5 font-bold text-amber-300 underline decoration-amber-300/60 underline-offset-2 hover:text-white hover:decoration-white"
+                >
+                  <span>{cityTipsGuideLabel}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                </a>
               </div>
             </div>
 
@@ -1750,33 +1807,12 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
         </div>
       </section>
 
-      {/* City Visitor Information & Tips */}
-      <section
-        aria-labelledby="city-visitor-tips-heading"
-        className="mx-auto max-w-7xl px-4 py-4 sm:px-6 lg:px-8"
-      >
-        <div className="rounded-2xl border border-blue-200/80 bg-blue-50/55 p-5 sm:p-8">
-          <h2
-            id="city-visitor-tips-heading"
-            className="font-display text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl"
-          >
-            <SafeParenText
-              text={formatTemplate(ui.cityDetail.cityTipsHeading, {
-                city: city.name,
-              })}
-            />
-          </h2>
-          <p className="mt-3 max-w-4xl text-sm leading-relaxed text-slate-700 sm:text-base">
-            <SafeParenText
-              text={formatTemplate(ui.cityDetail.cityTipsBody, {
-                city: city.name,
-                landmark: city.landmark,
-                count: city.attractions.length,
-              })}
-            />
-          </p>
-        </div>
-      </section>
+      {/* City Visitor Information & Tips (2027 Bidirectional Internal Links) */}
+      <CityTipsSection
+        city={city}
+        locale={locale}
+        onSelectAttraction={openAttractionModal}
+      />
 
       <ProductFaq heading={ui.faq.heading} items={cityFaqItems} />
 

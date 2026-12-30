@@ -24,6 +24,13 @@ import { BARCELONA_INSIDER_TIPS } from '../data/barcelonaCuratedData';
 import { DUBAI_INSIDER_TIPS } from '../data/dubaiCuratedData';
 import { LONDON_INSIDER_TIPS } from '../data/londonCuratedData';
 import { PARIS_INSIDER_TIPS } from '../data/parisCuratedData';
+import {
+  buildAttractionSpecificTips,
+  CURATED_EXTRA_INSIDER_TIPS,
+  getCityTipsCopy,
+} from '../data/cityTipsData';
+import { formatTemplate } from '../i18n';
+import { buildLocalizedPath } from '../i18n/routing';
 import { CurrencyConverter } from './CurrencyConverter';
 import { RaynaPromoPill } from './RaynaPromoPill';
 
@@ -1279,19 +1286,30 @@ function resolveDurations(
 function resolveInsiderTips(
   attraction: AttractionItem,
   locale: LocaleCode,
-  copy: GuideCopy
+  copy: GuideCopy,
+  cityName?: string,
+  cityPassAttraction?: AttractionItem | null
 ): AttractionInsiderTip[] {
   if (attraction.insiderTips && attraction.insiderTips.length > 0) {
     return attraction.insiderTips.slice(0, 3);
   }
   const curated =
     CURATED_INSIDER_TIPS[attraction.id] ||
+    CURATED_EXTRA_INSIDER_TIPS[attraction.id] ||
     PARIS_INSIDER_TIPS[attraction.id] ||
     LONDON_INSIDER_TIPS[attraction.id] ||
     BARCELONA_INSIDER_TIPS[attraction.id] ||
     DUBAI_INSIDER_TIPS[attraction.id];
   if (curated) {
     return curated[locale] ?? curated.en;
+  }
+  if (cityName) {
+    return buildAttractionSpecificTips(
+      attraction,
+      cityName,
+      locale,
+      cityPassAttraction
+    );
   }
   return copy.defaultTips[attraction.category];
 }
@@ -1391,7 +1409,10 @@ export const AttractionCardBanner: React.FC<{
 
 interface AttractionBookingGuideProps {
   cityId: string;
+  cityName?: string;
   attraction: AttractionItem;
+  cityPassAttraction?: AttractionItem | null;
+  onSelectAttraction?: (attractionId: string) => void;
   locale: LocaleCode;
   intlLocale: string;
   partnerCurrency?: PartnerCurrency;
@@ -1404,7 +1425,10 @@ interface AttractionBookingGuideProps {
 
 export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
   cityId,
+  cityName,
   attraction,
+  cityPassAttraction,
+  onSelectAttraction,
   locale,
   intlLocale,
   partnerCurrency = 'EUR',
@@ -1415,9 +1439,16 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
   onPrimaryClick,
 }) => {
   const copy = getGuideCopy(locale);
+  const tipsCopy = getCityTipsCopy(locale);
   const mode = resolveGuideMode(attraction);
   const { selfDuration, guidedDuration } = resolveDurations(attraction, copy);
-  const tips = resolveInsiderTips(attraction, locale, copy);
+  const tips = resolveInsiderTips(
+    attraction,
+    locale,
+    copy,
+    cityName,
+    cityPassAttraction
+  );
 
   const option1Title =
     mode === 'pass'
@@ -1514,7 +1545,7 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
         <ul className="mt-2 grid grid-cols-1 gap-1.5 sm:grid-cols-3 sm:gap-3">
           {tips.map((tip) => (
             <li
-              key={tip.label}
+              key={`${tip.label}-${tip.text.slice(0, 16)}`}
               className="leading-snug text-emerald-950/95 wrap-break-word"
             >
               <strong className="font-bold text-emerald-900">
@@ -1524,6 +1555,28 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
             </li>
           ))}
         </ul>
+        {cityPassAttraction &&
+          cityPassAttraction.id !== attraction.id &&
+          cityName && (
+            <p className="mt-2 border-t border-emerald-200/70 pt-2 text-[11px] font-medium text-emerald-900">
+              {formatTemplate(tipsCopy.pocketPassHintPrefix, { city: cityName })}{' '}
+              <a
+                href={buildLocalizedPath(locale, cityId, cityPassAttraction.id)}
+                onClick={(e) => {
+                  if (onSelectAttraction) {
+                    e.preventDefault();
+                    onSelectAttraction(cityPassAttraction.id);
+                  }
+                }}
+                className="font-bold underline decoration-emerald-700/40 underline-offset-2 hover:text-emerald-950"
+              >
+                {formatTemplate(tipsCopy.pocketPassHintLink, {
+                  title: cityPassAttraction.title,
+                })}
+              </a>
+              .
+            </p>
+          )}
       </div>
 
       {/* Original Indicative Starting Price, Live ECB Converter & Official Partner CTA */}

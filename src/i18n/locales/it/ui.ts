@@ -197,7 +197,7 @@ export const IT_UI: LocaleUi = {
     visitorInfoDurationLabel: 'Durata Consigliata',
     visitorInfoTipLabel: 'Consiglio di Visita',
     visitorInfoTipText:
-      'Arriva 15 minuti prima della fascia oraria per i controlli di sicurezza, tieni pronto il codice QR sullo smartphone e porta un documento se applicabile.',
+      'Arriva 15–20 minuti prima per i controlli di sicurezza, salva il QR offline al 100% di luminosità, porta uno zaino piccolo e un documento d’identità per eventuali riduzioni.',
     timedHoursNote:
       'Le fasce orarie disponibili in tempo reale sono visibili al Passo 1 sopra.',
     relatedHeading: 'Biglietti Popolari – {city}',
