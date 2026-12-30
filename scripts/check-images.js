@@ -2,10 +2,46 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
-const SITE_ORIGIN = new URL(SITE_URL).origin;
-const SITE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const PUBLIC_SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const BASE_URL = (process.env.BASE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const BASE_ORIGIN = new URL(BASE_URL).origin;
+const BASE_HOST = new URL(BASE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const PUBLIC_ORIGIN = new URL(PUBLIC_SITE_URL).origin;
+const PUBLIC_HOST = new URL(PUBLIC_SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const IS_LOCAL_AUDIT = BASE_ORIGIN !== PUBLIC_ORIGIN;
 const REPORT_DIR = path.resolve(process.env.REPORT_DIR || './image-audit-report');
+
+function isSameSiteHost(hostname) {
+  const bare = String(hostname || '').replace(/^www\./, '').toLowerCase();
+  return bare === BASE_HOST || bare === PUBLIC_HOST;
+}
+
+function toLocalUrl(rawUrl) {
+  if (!rawUrl || !IS_LOCAL_AUDIT) return rawUrl;
+  try {
+    const u = new URL(rawUrl, BASE_ORIGIN);
+    if (isSameSiteHost(u.hostname)) {
+      return `${BASE_ORIGIN}${u.pathname}${u.search}${u.hash}`;
+    }
+    return rawUrl;
+  } catch {
+    return rawUrl;
+  }
+}
+
+function toDisplayUrl(rawUrl) {
+  if (!rawUrl || !IS_LOCAL_AUDIT) return rawUrl;
+  try {
+    const u = new URL(rawUrl);
+    const bare = u.hostname.replace(/^www\./, '').toLowerCase();
+    if (bare === BASE_HOST) {
+      return `${PUBLIC_ORIGIN}${u.pathname}${u.search}${u.hash}`;
+    }
+    return rawUrl;
+  } catch {
+    return String(rawUrl).replaceAll(BASE_ORIGIN, PUBLIC_ORIGIN);
+  }
+}
 const CONCURRENCY = Math.min(12, Math.max(1, Number.parseInt(process.env.CONCURRENCY || '6', 10) || 6));
 const MAX_PAGES_PER_LANG = Math.max(10, Number.parseInt(process.env.MAX_PAGES_PER_LANG || '120', 10) || 120);
 const IMG_TIMEOUT_MS = Math.max(5000, Number.parseInt(process.env.IMG_TIMEOUT_MS || '15000', 10) || 15000);
@@ -206,8 +242,8 @@ function normalizeLangCode(raw) {
 
 function normalizeCrawlUrl(rawUrl) {
   try {
-    const u = new URL(rawUrl, SITE_ORIGIN);
-    if (u.origin !== SITE_ORIGIN) return null;
+    const u = new URL(rawUrl, BASE_ORIGIN);
+    if (u.origin !== BASE_ORIGIN && !isSameSiteHost(u.hostname)) return null;
     if (STATIC_EXT_RE.test(u.pathname)) return null;
     u.hash = '';
     for (const key of [...u.searchParams.keys()]) {
@@ -221,7 +257,7 @@ function normalizeCrawlUrl(rawUrl) {
     if (u.pathname.length > 1) {
       u.pathname = u.pathname.replace(/\/+$/, '');
     }
-    return u.toString();
+    return `${BASE_ORIGIN}${u.pathname}${u.search}`;
   } catch {
     return null;
   }
@@ -231,7 +267,7 @@ function normalizeImageUrlForCompare(rawUrl) {
   if (!rawUrl) return '';
   if (rawUrl.startsWith('data:')) return rawUrl.slice(0, 64);
   try {
-    const u = new URL(rawUrl, SITE_ORIGIN);
+    const u = new URL(toLocalUrl(rawUrl), BASE_ORIGIN);
     u.hash = '';
     // Keep path & host consistent while ignoring ephemeral CDN cache-busting query params
     for (const key of [...u.searchParams.keys()]) {
@@ -250,7 +286,7 @@ function getImageCacheKey(rawUrl) {
   if (!rawUrl) return '';
   if (rawUrl.startsWith('data:')) return rawUrl;
   try {
-    const u = new URL(rawUrl, SITE_ORIGIN);
+    const u = new URL(toLocalUrl(rawUrl), BASE_ORIGIN);
     u.hash = '';
     for (const key of [...u.searchParams.keys()]) {
       if (/^(?:v|t|cb|cachebust|utm_.*|lang|locale)$/i.test(key)) {
@@ -374,7 +410,7 @@ function hasKeywordOverlap(subjectKeywords, haystackRaw) {
 function getImageFilenamePart(imgUrl) {
   if (!imgUrl || imgUrl.startsWith('data:')) return '';
   try {
-    const u = new URL(imgUrl, SITE_ORIGIN);
+    const u = new URL(imgUrl, BASE_ORIGIN);
     const decodedPath = decodeURIComponent(u.pathname);
     return decodedPath.replace(/[/._-]+/g, ' ').trim();
   } catch {
@@ -397,10 +433,11 @@ async function fetchImageStatus(url, timeoutMs = IMG_TIMEOUT_MS) {
     const isTinyData = !url || url.length < 200;
     return { ok: !isTinyData, status: isTinyData ? 0 : 200, error: isTinyData ? 'Tiny/placeholder data URI' : null };
   }
+  const targetUrl = toLocalUrl(url);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    let res = await fetch(url, {
+    let res = await fetch(targetUrl, {
       method: 'HEAD',
       redirect: 'follow',
       signal: controller.signal,
@@ -410,7 +447,7 @@ async function fetchImageStatus(url, timeoutMs = IMG_TIMEOUT_MS) {
       },
     });
     if (res.status === 405 || res.status === 403 || res.status === 400) {
-      res = await fetch(url, {
+      res = await fetch(targetUrl, {
         method: 'GET',
         redirect: 'follow',
         signal: controller.signal,
@@ -512,7 +549,7 @@ async function fetchSitemapUrls() {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 10000);
   try {
-    const res = await fetch(`${SITE_URL}/sitemap.xml`, { signal: controller.signal });
+    const res = await fetch(`${BASE_URL}/sitemap.xml`, { signal: controller.signal });
     if (!res.ok) return urls;
     const xml = await res.text();
     for (const m of xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)) {
@@ -664,9 +701,9 @@ async function detectLanguages(page) {
         const code =
           normalizeLangCode(opt.dataLang) ||
           guessCodeFromLabel(opt.text) ||
-          (opt.href ? normalizeLangCode(new URL(opt.href, SITE_ORIGIN).pathname.split('/').filter(Boolean)[0]) : '');
+          (opt.href ? normalizeLangCode(new URL(opt.href, BASE_ORIGIN).pathname.split('/').filter(Boolean)[0]) : '');
         if (!code) continue;
-        if (opt.href && opt.href.startsWith(SITE_ORIGIN)) {
+        if (opt.href && (opt.href.startsWith(BASE_ORIGIN) || opt.href.startsWith(PUBLIC_ORIGIN))) {
           register(code, opt.href, opt.text, null);
         } else {
           register(code, null, opt.text, {
@@ -686,19 +723,22 @@ async function detectLanguages(page) {
   }
 
   // 4) Language prefix links
-  const navLinks = await page.evaluate((origin) => {
-    const out = [];
-    document.querySelectorAll('a[href]').forEach((a) => {
-      if (!a.href.startsWith(origin)) return;
-      const hreflang = a.getAttribute('hreflang') || '';
-      const dataLang = a.getAttribute('data-lang') || '';
-      const seg = new URL(a.href).pathname.split('/').filter(Boolean)[0] || '';
-      if (hreflang || dataLang || (/^[a-z]{2}(?:-[a-z]{2})?$/i.test(seg) && new URL(a.href).pathname.split('/').filter(Boolean).length === 1)) {
-        out.push({ href: a.href, hreflang, dataLang, seg, text: (a.innerText || '').trim() });
-      }
-    });
-    return out;
-  }, SITE_ORIGIN);
+  const navLinks = await page.evaluate(
+    ({ baseOrigin, publicOrigin }) => {
+      const out = [];
+      document.querySelectorAll('a[href]').forEach((a) => {
+        if (!a.href.startsWith(baseOrigin) && !a.href.startsWith(publicOrigin)) return;
+        const hreflang = a.getAttribute('hreflang') || '';
+        const dataLang = a.getAttribute('data-lang') || '';
+        const seg = new URL(a.href).pathname.split('/').filter(Boolean)[0] || '';
+        if (hreflang || dataLang || (/^[a-z]{2}(?:-[a-z]{2})?$/i.test(seg) && new URL(a.href).pathname.split('/').filter(Boolean).length === 1)) {
+          out.push({ href: a.href, hreflang, dataLang, seg, text: (a.innerText || '').trim() });
+        }
+      });
+      return out;
+    },
+    { baseOrigin: BASE_ORIGIN, publicOrigin: PUBLIC_ORIGIN }
+  );
   for (const l of navLinks) {
     const code = normalizeLangCode(l.hreflang) || normalizeLangCode(l.dataLang) || normalizeLangCode(l.seg);
     if (code) register(code, l.href, l.text || code.toUpperCase(), null);
@@ -708,9 +748,9 @@ async function detectLanguages(page) {
   const htmlLang = await page.evaluate(() => document.documentElement.lang || '');
   const currentCode = normalizeLangCode(htmlLang) || 'en';
   if (!detected.has(currentCode)) {
-    register(currentCode, SITE_URL, currentCode.toUpperCase(), null);
+    register(currentCode, BASE_URL, currentCode.toUpperCase(), null);
   } else if (!detected.get(currentCode).entryUrl) {
-    detected.get(currentCode).entryUrl = SITE_URL;
+    detected.get(currentCode).entryUrl = BASE_URL;
   }
 
   return [...detected.values()];
@@ -722,11 +762,11 @@ async function switchToLanguage(page, langObj) {
     await waitForSpaReady(page);
     return langObj.entryUrl;
   }
-  await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 30000 });
   await waitForSpaReady(page);
 
   const strat = langObj.switchStrategy;
-  if (!strat) return SITE_URL;
+  if (!strat) return BASE_URL;
 
   try {
     if (strat.type === 'select') {
@@ -750,12 +790,12 @@ async function switchToLanguage(page, langObj) {
   } catch (err) {
     console.warn(`Language switch warning (${langObj.code}): ${err?.message || err}`);
   }
-  return normalizeCrawlUrl(page.url()) || SITE_URL;
+  return normalizeCrawlUrl(page.url()) || BASE_URL;
 }
 
 async function extractImagesAndLinks(page, pageUrl, langCode) {
   return page.evaluate(
-    ({ currentUrl, lang, siteHost }) => {
+    ({ currentUrl, lang, siteHost, publicHost }) => {
       function cleanText(s) {
         return String(s || '').replace(/\s+/g, ' ').trim();
       }
@@ -963,9 +1003,11 @@ async function extractImagesAndLinks(page, pageUrl, langCode) {
         const extLink = links.find((a) => {
           try {
             const u = new URL(a.href, window.location.href);
+            const bareHost = u.hostname.replace(/^www\./, '').toLowerCase();
             return (
               (u.protocol === 'http:' || u.protocol === 'https:') &&
-              u.hostname.replace(/^www\./, '').toLowerCase() !== siteHost
+              bareHost !== siteHost &&
+              bareHost !== publicHost
             );
           } catch {
             return false;
@@ -974,7 +1016,8 @@ async function extractImagesAndLinks(page, pageUrl, langCode) {
         const intLink = links.find((a) => {
           try {
             const u = new URL(a.href, window.location.href);
-            return u.origin === window.location.origin;
+            const bareHost = u.hostname.replace(/^www\./, '').toLowerCase();
+            return u.origin === window.location.origin || bareHost === siteHost || bareHost === publicHost;
           } catch {
             return false;
           }
@@ -1081,7 +1124,8 @@ async function extractImagesAndLinks(page, pageUrl, langCode) {
     {
       currentUrl: pageUrl,
       lang: langCode,
-      siteHost: SITE_HOST,
+      siteHost: BASE_HOST,
+      publicHost: PUBLIC_HOST,
     }
   );
 }
@@ -1166,7 +1210,9 @@ function setGithubOutput(name, value) {
 async function main() {
   fs.mkdirSync(REPORT_DIR, { recursive: true });
   const timestamp = new Date().toISOString();
-  console.log(`Starting Biweekly Image Audit for ${SITE_URL} (concurrency=${CONCURRENCY})`);
+  console.log(
+    `Starting Biweekly Image Audit for ${BASE_URL}${IS_LOCAL_AUDIT ? ` (reporting as ${PUBLIC_SITE_URL})` : ''} (concurrency=${CONCURRENCY})`
+  );
 
   const sitemapUrls = await fetchSitemapUrls();
   console.log(`Discovered ${sitemapUrls.size} URL(s) from sitemap.xml.`);
@@ -1262,14 +1308,14 @@ async function main() {
   };
 
   // Intercept already-verified image URLs across all worker tabs so subsequent languages skip re-downloading
-  await context.route('**/*', (route) => {
+  await context.route('**/*', async (route) => {
     const req = route.request();
     const resType = req.resourceType();
+    const url = req.url();
     if (resType === 'media') {
       return route.abort().catch(() => {});
     }
     if (resType === 'image') {
-      const url = req.url();
       if (!url.startsWith('data:')) {
         const cached = imageCache.get(getImageCacheKey(url));
         if (cached) {
@@ -1288,6 +1334,17 @@ async function main() {
             return route.abort('failed').catch(() => {});
           }
         }
+      }
+    }
+    if (IS_LOCAL_AUDIT) {
+      try {
+        const parsed = new URL(url);
+        if (parsed.origin !== BASE_ORIGIN && isSameSiteHost(parsed.hostname)) {
+          const response = await route.fetch({ url: toLocalUrl(url) });
+          return route.fulfill({ response }).catch(() => {});
+        }
+      } catch {
+        // ignore invalid or non-http URLs
       }
     }
     return route.continue().catch(() => {});
@@ -1343,7 +1400,7 @@ async function main() {
 
   const crawlLanguageWithPool = async (workerPages, langObj, isPrimaryLang) => {
     const lang = langObj.code;
-    let entryUrl = langObj.entryUrl || SITE_URL;
+    let entryUrl = langObj.entryUrl || BASE_URL;
     let firstPagePreloaded = false;
 
     if (!langObj.entryUrl) {
@@ -1421,7 +1478,7 @@ async function main() {
   try {
     const bootPage = await context.newPage();
     workerPages.push(bootPage);
-    await bootPage.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: 35000 });
+    await bootPage.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: 35000 });
     await waitForSpaReady(bootPage);
 
     languages = await detectLanguages(bootPage);
@@ -1622,21 +1679,27 @@ async function main() {
     }
   }
 
-  const hasIssues = issues.length > 0;
+  const displayIssues = issues.map((i) => ({
+    ...i,
+    pageUrl: toDisplayUrl(i.pageUrl),
+    imageUrl: i.imageUrl ? toDisplayUrl(i.imageUrl) : i.imageUrl,
+  }));
+
+  const hasIssues = displayIssues.length > 0;
   const stats = {
     timestamp,
-    siteUrl: SITE_URL,
+    siteUrl: PUBLIC_SITE_URL,
     languages: languages.map((l) => l.code),
     pagesAudited,
     slotsChecked: allRecords.length,
     uniqueImageUrls: uniqueImageUrls.length,
-    totalIssues: issues.length,
+    totalIssues: displayIssues.length,
   };
 
   const jsonPath = path.join(REPORT_DIR, 'image-report.json');
   const htmlPath = path.join(REPORT_DIR, 'image-report.html');
-  fs.writeFileSync(jsonPath, JSON.stringify({ stats, issues }, null, 2), 'utf8');
-  fs.writeFileSync(htmlPath, buildHtmlReport({ issues, stats }), 'utf8');
+  fs.writeFileSync(jsonPath, JSON.stringify({ stats, issues: displayIssues }, null, 2), 'utf8');
+  fs.writeFileSync(htmlPath, buildHtmlReport({ issues: displayIssues, stats }), 'utf8');
 
   setGithubOutput('has_issues', hasIssues ? 'true' : 'false');
   setGithubOutput('report_html', htmlPath);

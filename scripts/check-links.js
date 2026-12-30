@@ -4,8 +4,31 @@ import path from 'node:path';
 import process from 'node:process';
 import { chromium } from 'playwright';
 
-const SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const PUBLIC_SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const BASE_URL = (process.env.BASE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const BASE_ORIGIN = new URL(BASE_URL).origin;
+const BASE_HOST = new URL(BASE_URL).hostname.replace(/^www\./i, '').toLowerCase();
+const PUBLIC_HOST = new URL(PUBLIC_SITE_URL).hostname.replace(/^www\./i, '').toLowerCase();
+const IS_LOCAL_AUDIT = BASE_ORIGIN !== new URL(PUBLIC_SITE_URL).origin;
 const REPORT_DIR = process.env.REPORT_DIR || path.join(os.tmpdir(), 'buysmart-link-audit');
+
+function isSameSiteHost(hostname) {
+  const bare = String(hostname || '').replace(/^www\./i, '').toLowerCase();
+  return bare === BASE_HOST || bare === PUBLIC_HOST;
+}
+
+function toLocalUrl(rawUrl) {
+  if (!rawUrl || !IS_LOCAL_AUDIT) return rawUrl;
+  try {
+    const u = new URL(rawUrl, BASE_ORIGIN);
+    if (isSameSiteHost(u.hostname)) {
+      return `${BASE_ORIGIN}${u.pathname}${u.search}${u.hash}`;
+    }
+    return rawUrl;
+  } catch {
+    return rawUrl;
+  }
+}
 const NAV_TIMEOUT_MS = Number(process.env.NAV_TIMEOUT_MS || 30000);
 const FETCH_TIMEOUT_MS = Number(process.env.FETCH_TIMEOUT_MS || 20000);
 const CONCURRENCY = Math.max(1, Number(process.env.CONCURRENCY || 4));
@@ -149,9 +172,7 @@ function isAffiliateUrl(rawUrl) {
   try {
     const parsed = new URL(rawUrl);
     if (!/^https?:$/i.test(parsed.protocol)) return false;
-    const siteHost = new URL(SITE_URL).hostname.replace(/^www\./i, '');
-    const targetHost = parsed.hostname.replace(/^www\./i, '');
-    if (targetHost === siteHost) return false;
+    if (isSameSiteHost(parsed.hostname)) return false;
     return AFFILIATE_HOST_RE.test(parsed.hostname);
   } catch {
     return false;
@@ -173,70 +194,73 @@ async function waitForSpa(page, selector, timeoutMs = NAV_TIMEOUT_MS) {
 }
 
 async function discoverLanguages(page) {
-  await page.goto(SITE_URL, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
+  await page.goto(BASE_URL, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
   await page.waitForLoadState('networkidle', { timeout: 10000 }).catch(() => null);
   await waitForSpa(page, 'a[href]', NAV_TIMEOUT_MS);
 
-  const detected = await page.evaluate((origin) => {
-    const langs = new Map();
-    const addLang = (codeRaw, urlRaw) => {
-      const code = String(codeRaw || '').toLowerCase().trim();
-      if (!code || code === 'x-default' || !/^[a-z]{2}(?:-[a-z]{2})?$/.test(code)) return;
-      try {
-        const parsed = new URL(urlRaw, origin);
-        if (parsed.origin !== origin) return;
-        const cleanPath = parsed.pathname.replace(/\/+$/, '') || '/';
-        if (!langs.has(code)) {
-          langs.set(code, { code, path: cleanPath });
+  const detected = await page.evaluate(
+    ({ baseOrigin, publicOrigin }) => {
+      const langs = new Map();
+      const addLang = (codeRaw, urlRaw) => {
+        const code = String(codeRaw || '').toLowerCase().trim();
+        if (!code || code === 'x-default' || !/^[a-z]{2}(?:-[a-z]{2})?$/.test(code)) return;
+        try {
+          const parsed = new URL(urlRaw, baseOrigin);
+          if (parsed.origin !== baseOrigin && parsed.origin !== publicOrigin) return;
+          const cleanPath = parsed.pathname.replace(/\/+$/, '') || '/';
+          if (!langs.has(code)) {
+            langs.set(code, { code, path: cleanPath });
+          }
+        } catch {
+          // Ignore malformed URLs
         }
-      } catch {
-        // Ignore malformed URLs
+      };
+
+      // 1. From <link rel="alternate" hreflang="...">
+      for (const el of Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]'))) {
+        addLang(el.getAttribute('hreflang'), el.getAttribute('href'));
       }
-    };
 
-    // 1. From <link rel="alternate" hreflang="...">
-    for (const el of Array.from(document.querySelectorAll('link[rel="alternate"][hreflang]'))) {
-      addLang(el.getAttribute('hreflang'), el.getAttribute('href'));
-    }
-
-    // 2. From header/nav language switcher links
-    const switcherContainers = Array.from(
-      document.querySelectorAll('header, nav, [aria-label*="lang" i], [data-testid*="lang" i]')
-    );
-    for (const container of switcherContainers) {
-      for (const a of Array.from(container.querySelectorAll('a[href]'))) {
-        const href = a.getAttribute('href') || '';
-        const hreflang = a.getAttribute('hreflang') || '';
-        if (hreflang) {
-          addLang(hreflang, href);
-          continue;
-        }
-        const m = href.match(/^\/([a-z]{2})(?:\/)?$/i);
-        if (m) {
-          addLang(m[1], href);
-        }
-      }
-    }
-
-    // 3. From <select> language selector options if present
-    for (const select of Array.from(document.querySelectorAll('select'))) {
-      const meta = `${select.name} ${select.id} ${select.getAttribute('aria-label') || ''}`.toLowerCase();
-      if (!/lang|locale|γλώσσ/.test(meta)) continue;
-      for (const opt of Array.from(select.options)) {
-        const val = (opt.value || '').trim().toLowerCase();
-        if (/^[a-z]{2}$/.test(val)) {
-          const pathGuess = val === 'en' ? '/' : `/${val}`;
-          addLang(val, pathGuess);
+      // 2. From header/nav language switcher links
+      const switcherContainers = Array.from(
+        document.querySelectorAll('header, nav, [aria-label*="lang" i], [data-testid*="lang" i]')
+      );
+      for (const container of switcherContainers) {
+        for (const a of Array.from(container.querySelectorAll('a[href]'))) {
+          const href = a.getAttribute('href') || '';
+          const hreflang = a.getAttribute('hreflang') || '';
+          if (hreflang) {
+            addLang(hreflang, href);
+            continue;
+          }
+          const m = href.match(/^\/([a-z]{2})(?:\/)?$/i);
+          if (m) {
+            addLang(m[1], href);
+          }
         }
       }
-    }
 
-    // Ensure current document language is always included
-    const currentLang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
-    addLang(currentLang, window.location.pathname || '/');
+      // 3. From <select> language selector options if present
+      for (const select of Array.from(document.querySelectorAll('select'))) {
+        const meta = `${select.name} ${select.id} ${select.getAttribute('aria-label') || ''}`.toLowerCase();
+        if (!/lang|locale|γλώσσ/.test(meta)) continue;
+        for (const opt of Array.from(select.options)) {
+          const val = (opt.value || '').trim().toLowerCase();
+          if (/^[a-z]{2}$/.test(val)) {
+            const pathGuess = val === 'en' ? '/' : `/${val}`;
+            addLang(val, pathGuess);
+          }
+        }
+      }
 
-    return Array.from(langs.values());
-  }, SITE_URL);
+      // Ensure current document language is always included
+      const currentLang = (document.documentElement.lang || 'en').toLowerCase().slice(0, 2);
+      addLang(currentLang, window.location.pathname || '/');
+
+      return Array.from(langs.values());
+    },
+    { baseOrigin: BASE_ORIGIN, publicOrigin: new URL(PUBLIC_SITE_URL).origin }
+  );
 
   if (detected.length === 0) {
     return [{ code: 'en', path: '/' }];
@@ -245,7 +269,7 @@ async function discoverLanguages(page) {
 }
 
 async function discoverCitiesForLanguage(page, lang) {
-  const homeUrl = `${SITE_URL}${lang.path}`;
+  const homeUrl = `${BASE_URL}${lang.path}`;
   await page.goto(homeUrl, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
   await page.waitForLoadState('networkidle', { timeout: 8000 }).catch(() => null);
   await waitForSpa(page, 'a[href*="/city/"]', NAV_TIMEOUT_MS);
@@ -284,7 +308,7 @@ async function discoverCitiesForLanguage(page, lang) {
 }
 
 async function extractCityCards(page, city) {
-  const cityUrl = `${SITE_URL}${city.path}`;
+  const cityUrl = `${BASE_URL}${city.path}`;
   await page.goto(cityUrl, { waitUntil: 'domcontentloaded', timeout: NAV_TIMEOUT_MS });
   await page.waitForLoadState('networkidle', { timeout: 6000 }).catch(() => null);
   await waitForSpa(page, 'article[id^="attraction-"], a[href*="/city/"]', NAV_TIMEOUT_MS);
@@ -349,7 +373,7 @@ async function extractCityCards(page, city) {
 }
 
 async function extractAttractionLinks(page, card) {
-  await page.goto(`${SITE_URL}${card.detailPath}`, {
+  await page.goto(`${BASE_URL}${card.detailPath}`, {
     waitUntil: 'domcontentloaded',
     timeout: NAV_TIMEOUT_MS,
   });
@@ -525,6 +549,22 @@ async function main() {
       viewport: { width: 1280, height: 800 },
     });
 
+    if (IS_LOCAL_AUDIT) {
+      await context.route('**/*', async (route) => {
+        const reqUrl = route.request().url();
+        try {
+          const parsed = new URL(reqUrl);
+          if (parsed.origin !== BASE_ORIGIN && isSameSiteHost(parsed.hostname)) {
+            const response = await route.fetch({ url: toLocalUrl(reqUrl) });
+            return route.fulfill({ response }).catch(() => {});
+          }
+        } catch {
+          // ignore invalid or non-http URLs
+        }
+        return route.continue().catch(() => {});
+      });
+    }
+
     const discoveryPage = await context.newPage();
     const languages = await discoverLanguages(discoveryPage);
     languagesChecked = languages.length;
@@ -580,7 +620,7 @@ async function main() {
               city: city.cityName,
               attraction: card.title || card.id,
               problem: `Timeout / Page Error: ${err?.message || 'navigation error'}`,
-              link: `${SITE_URL}${card.detailPath}`,
+              link: `${PUBLIC_SITE_URL}${card.detailPath}`,
               destination: '—',
             });
           }

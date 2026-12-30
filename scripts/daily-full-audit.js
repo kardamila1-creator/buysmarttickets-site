@@ -2,10 +2,51 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 
-const SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
-const SITE_ORIGIN = new URL(SITE_URL).origin;
-const SITE_HOST = new URL(SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const PUBLIC_SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const BASE_URL = (process.env.BASE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
+const BASE_ORIGIN = new URL(BASE_URL).origin;
+const BASE_HOST = new URL(BASE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const PUBLIC_ORIGIN = new URL(PUBLIC_SITE_URL).origin;
+const PUBLIC_HOST = new URL(PUBLIC_SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
+const IS_LOCAL_AUDIT = BASE_ORIGIN !== PUBLIC_ORIGIN;
 const REPORT_DIR = path.resolve(process.env.REPORT_DIR || './audit-report');
+
+function isSameSiteHost(hostname) {
+  const bare = String(hostname || '').replace(/^www\./, '').toLowerCase();
+  return bare === BASE_HOST || bare === PUBLIC_HOST;
+}
+
+function toLocalUrl(rawUrl) {
+  if (!rawUrl || !IS_LOCAL_AUDIT) return rawUrl;
+  try {
+    const u = new URL(rawUrl, BASE_ORIGIN);
+    if (isSameSiteHost(u.hostname)) {
+      return `${BASE_ORIGIN}${u.pathname}${u.search}${u.hash}`;
+    }
+    return rawUrl;
+  } catch {
+    return rawUrl;
+  }
+}
+
+function toDisplayUrl(rawUrl) {
+  if (!rawUrl || !IS_LOCAL_AUDIT) return rawUrl;
+  try {
+    const u = new URL(rawUrl);
+    const bare = u.hostname.replace(/^www\./, '').toLowerCase();
+    if (bare === BASE_HOST) {
+      return `${PUBLIC_ORIGIN}${u.pathname}${u.search}${u.hash}`;
+    }
+    return rawUrl;
+  } catch {
+    return String(rawUrl).replaceAll(BASE_ORIGIN, PUBLIC_ORIGIN);
+  }
+}
+
+function toDisplayText(text) {
+  if (!text || !IS_LOCAL_AUDIT) return text;
+  return String(text).replaceAll(BASE_ORIGIN, PUBLIC_ORIGIN);
+}
 
 const PAGE_CONCURRENCY = Math.max(1, Number.parseInt(process.env.PAGE_CONCURRENCY || '6', 10) || 6);
 const LINK_CONCURRENCY = Math.max(4, Number.parseInt(process.env.LINK_CONCURRENCY || process.env.CONCURRENCY || '8', 10) || 8);
@@ -363,8 +404,8 @@ function inferLangFromUrl(urlStr, fallback = 'en') {
 
 function normalizeCrawlUrl(rawUrl) {
   try {
-    const u = new URL(rawUrl, SITE_ORIGIN);
-    if (u.origin !== SITE_ORIGIN) return null;
+    const u = new URL(rawUrl, BASE_ORIGIN);
+    if (u.origin !== BASE_ORIGIN && !isSameSiteHost(u.hostname)) return null;
     if (STATIC_EXT_RE.test(u.pathname)) return null;
     u.hash = '';
     for (const key of [...u.searchParams.keys()]) {
@@ -378,7 +419,7 @@ function normalizeCrawlUrl(rawUrl) {
     if (u.pathname.length > 1) {
       u.pathname = u.pathname.replace(/\/+$/, '');
     }
-    return u.toString();
+    return `${BASE_ORIGIN}${u.pathname}${u.search}`;
   } catch {
     return null;
   }
@@ -703,15 +744,16 @@ async function runPool(items, concurrency, worker) {
   await Promise.all(workers);
 }
 
-async function fetchSitemapUrlsRecursive(entryUrl = `${SITE_URL}/sitemap.xml`, seenSitemaps = new Set(), outUrls = new Set()) {
-  if (seenSitemaps.has(entryUrl)) return outUrls;
-  seenSitemaps.add(entryUrl);
+async function fetchSitemapUrlsRecursive(entryUrl = `${BASE_URL}/sitemap.xml`, seenSitemaps = new Set(), outUrls = new Set()) {
+  const localEntryUrl = toLocalUrl(entryUrl);
+  if (seenSitemaps.has(localEntryUrl)) return outUrls;
+  seenSitemaps.add(localEntryUrl);
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 15000);
   let xml = '';
   try {
-    const res = await fetch(entryUrl, {
+    const res = await fetch(localEntryUrl, {
       signal: controller.signal,
       headers: { 'User-Agent': USER_AGENT },
     });
@@ -728,8 +770,12 @@ async function fetchSitemapUrlsRecursive(entryUrl = `${SITE_URL}/sitemap.xml`, s
     const subMatches = [...xml.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/gi)];
     for (const m of subMatches) {
       const subUrl = m[1].trim();
-      if (subUrl.startsWith(SITE_ORIGIN)) {
-        await fetchSitemapUrlsRecursive(subUrl, seenSitemaps, outUrls);
+      try {
+        if (isSameSiteHost(new URL(subUrl, BASE_ORIGIN).hostname)) {
+          await fetchSitemapUrlsRecursive(toLocalUrl(subUrl), seenSitemaps, outUrls);
+        }
+      } catch {
+        // ignore malformed sub-sitemap URL
       }
     }
     return outUrls;
@@ -764,7 +810,7 @@ async function waitForReactRender(page) {
 async function extractDomAuditData(page, pageUrl, collectSnippets) {
   const pageSlug = slugToHumanTitle(pageUrl);
   return page.evaluate(
-    ({ currentUrl, skipHostsArr, siteHost, genericCtaPattern, ctaSubstringPattern, fallbackSlug, wantSnippets }) => {
+    ({ currentUrl, skipHostsArr, siteHost, publicHost, genericCtaPattern, ctaSubstringPattern, fallbackSlug, wantSnippets }) => {
       const skipHosts = new Set(skipHostsArr);
       const genericCtaRe = new RegExp(genericCtaPattern, 'i');
       const ctaSubstringRe = new RegExp(ctaSubstringPattern, 'i');
@@ -804,9 +850,10 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
         try {
           const u = new URL(a.href, window.location.origin);
           if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
-          if (u.origin === window.location.origin) {
+          const bareHost = u.hostname.replace(/^www\./, '').toLowerCase();
+          if (u.origin === window.location.origin || bareHost === siteHost || bareHost === publicHost) {
             u.hash = '';
-            const s = u.toString();
+            const s = `${window.location.origin}${u.pathname}${u.search}`;
             if (!seenInt.has(s)) {
               seenInt.add(s);
               internalLinks.push(s);
@@ -830,7 +877,7 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
         if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
         const host = u.hostname.toLowerCase();
         const bareHost = host.replace(/^www\./, '');
-        if (bareHost === siteHost || host === window.location.hostname.toLowerCase()) return;
+        if (bareHost === siteHost || bareHost === publicHost || host === window.location.hostname.toLowerCase()) return;
         if (skipHosts.has(host) || skipHosts.has(bareHost)) return;
         if (host.endsWith('google.com') && u.pathname.startsWith('/maps')) return;
 
@@ -950,7 +997,8 @@ async function extractDomAuditData(page, pageUrl, collectSnippets) {
     {
       currentUrl: pageUrl,
       skipHostsArr: [...SKIP_EXTERNAL_HOSTS],
-      siteHost: SITE_HOST,
+      siteHost: BASE_HOST,
+      publicHost: PUBLIC_HOST,
       genericCtaPattern: GENERIC_CTA_RE.source,
       ctaSubstringPattern: CTA_SUBSTRING_RE.source,
       fallbackSlug: pageSlug,
@@ -1539,11 +1587,11 @@ async function main() {
   const timestamp = new Date().toISOString();
 
   console.log(
-    `Starting Fast Site Audit: ${SITE_URL} | pageTabs=${PAGE_CONCURRENCY} | linkConcurrency=${LINK_CONCURRENCY} | runLanguageAudit=${RUN_LANGUAGE_AUDIT}`
+    `Starting Fast Site Audit: ${BASE_URL}${IS_LOCAL_AUDIT ? ` (reporting as ${PUBLIC_SITE_URL})` : ''} | pageTabs=${PAGE_CONCURRENCY} | linkConcurrency=${LINK_CONCURRENCY} | runLanguageAudit=${RUN_LANGUAGE_AUDIT}`
   );
 
   // 1) Collect all sitemap URLs (including sitemapindex children if any)
-  const sitemapUrls = await fetchSitemapUrlsRecursive(`${SITE_URL}/sitemap.xml`);
+  const sitemapUrls = await fetchSitemapUrlsRecursive(`${BASE_URL}/sitemap.xml`);
   console.log(`Loaded ${sitemapUrls.size} URL(s) from sitemap.xml.`);
 
   const urlQueue = [];
@@ -1556,7 +1604,7 @@ async function main() {
     urlQueue.push(norm);
   };
 
-  enqueue(SITE_URL);
+  enqueue(BASE_URL);
   for (const sUrl of sitemapUrls) enqueue(sUrl);
 
   const detectedLangs = new Set();
@@ -1577,11 +1625,23 @@ async function main() {
     viewport: { width: 1280, height: 800 },
   });
 
-  await context.route('**/*', (route) => {
+  await context.route('**/*', async (route) => {
     const req = route.request();
     const type = req.resourceType();
-    if (BLOCKED_RESOURCE_TYPES.has(type) || BLOCKED_TRACKER_HOST_RE.test(req.url())) {
+    const reqUrl = req.url();
+    if (BLOCKED_RESOURCE_TYPES.has(type) || BLOCKED_TRACKER_HOST_RE.test(reqUrl)) {
       return route.abort();
+    }
+    if (IS_LOCAL_AUDIT) {
+      try {
+        const parsed = new URL(reqUrl);
+        if (parsed.origin !== BASE_ORIGIN && isSameSiteHost(parsed.hostname)) {
+          const response = await route.fetch({ url: toLocalUrl(reqUrl) });
+          return route.fulfill({ response });
+        }
+      } catch {
+        // ignore invalid or non-http URLs
+      }
     }
     return route.continue();
   });
@@ -1745,9 +1805,10 @@ async function main() {
     console.log(`Checking ${pendingCanonicals.size} unvisited canonical URL(s)...`);
     const canonicalStatus = new Map();
     await runPool([...pendingCanonicals], LINK_CONCURRENCY, async (cUrl) => {
-      let res = await fetchUrlCheck(cUrl, LINK_TIMEOUT_MS, false);
+      const localCanonicalUrl = toLocalUrl(cUrl);
+      let res = await fetchUrlCheck(localCanonicalUrl, LINK_TIMEOUT_MS, false);
       if (res.status === 405 || res.status === 403) {
-        res = await fetchUrlCheck(cUrl, LINK_TIMEOUT_MS, true);
+        res = await fetchUrlCheck(localCanonicalUrl, LINK_TIMEOUT_MS, true);
       }
       canonicalStatus.set(cUrl, res);
     });
@@ -1924,19 +1985,33 @@ async function main() {
 
   const durationSec = ((Date.now() - startMs) / 1000).toFixed(1);
   const hasIssues = linkIssues.length > 0 || languageIssues.length > 0 || groupedSeoIssues.length > 0;
+  const displayLinkIssues = linkIssues.map((i) => ({
+    ...i,
+    pageUrl: toDisplayUrl(i.pageUrl),
+  }));
+  const displayLanguageIssues = languageIssues.map((i) => ({
+    ...i,
+    pageUrl: toDisplayUrl(i.pageUrl),
+  }));
+  const displayGroupedSeoIssues = groupedSeoIssues.map((g) => ({
+    ...g,
+    sampleDetails: toDisplayText(g.sampleDetails),
+    exampleUrls: (g.exampleUrls || []).map(toDisplayUrl),
+  }));
+
   const stats = {
     timestamp,
     durationSec,
-    siteUrl: SITE_URL,
+    siteUrl: PUBLIC_SITE_URL,
     runLanguageAudit: RUN_LANGUAGE_AUDIT,
     languages: detectedLangCodes,
     pagesAudited,
     uniqueAffiliateUrls: uniqueCacheKeys.length,
     uniqueSnippets: totalUniqueSnippets,
     counts: {
-      links: linkIssues.length,
-      language: languageIssues.length,
-      seo: groupedSeoIssues.length,
+      links: displayLinkIssues.length,
+      language: displayLanguageIssues.length,
+      seo: displayGroupedSeoIssues.length,
       seoTotal: uniqueSeoIssues.length,
     },
   };
@@ -1945,12 +2020,26 @@ async function main() {
   const htmlPath = path.join(REPORT_DIR, 'report.html');
   fs.writeFileSync(
     jsonPath,
-    JSON.stringify({ stats, linkIssues, languageIssues, seoIssues: groupedSeoIssues }, null, 2),
+    JSON.stringify(
+      {
+        stats,
+        linkIssues: displayLinkIssues,
+        languageIssues: displayLanguageIssues,
+        seoIssues: displayGroupedSeoIssues,
+      },
+      null,
+      2
+    ),
     'utf8'
   );
   fs.writeFileSync(
     htmlPath,
-    buildHtmlReport({ linkIssues, languageIssues, seoIssues: groupedSeoIssues, stats }),
+    buildHtmlReport({
+      linkIssues: displayLinkIssues,
+      languageIssues: displayLanguageIssues,
+      seoIssues: displayGroupedSeoIssues,
+      stats,
+    }),
     'utf8'
   );
 

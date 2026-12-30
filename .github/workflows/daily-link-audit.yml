@@ -24,6 +24,12 @@ jobs:
         with:
           node-version: '22'
 
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+
+      - name: Build and prerender static HTML
+        run: npm run build
+
       - name: Install Playwright temporarily
         run: |
           npm install --no-save --legacy-peer-deps playwright && npx playwright install chromium && npx playwright install-deps chromium
@@ -31,12 +37,28 @@ jobs:
       - name: Run daily full site audit
         id: full_audit
         env:
+          BASE_URL: http://localhost:4173
           SITE_URL: https://buysmarttickets.com
           REPORT_DIR: ${{ runner.temp }}/daily-full-audit
           PAGE_CONCURRENCY: '6'
           LINK_CONCURRENCY: '8'
           RUN_LANGUAGE_AUDIT: ${{ (github.event.schedule == '30 2 * * 0' || github.event_name == 'workflow_dispatch') && 'true' || 'false' }}
-        run: node scripts/daily-full-audit.js
+        run: |
+          npx vite preview --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill $SERVER_PID 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf http://localhost:4173 >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          if ! curl -sf http://localhost:4173 >/dev/null; then
+            echo "Local preview server failed to start:"
+            cat /tmp/vite-preview.log
+            exit 1
+          fi
+          node scripts/daily-full-audit.js
 
       - name: Send email alert only if issues were found
         if: steps.full_audit.outputs.has_issues == 'true'
