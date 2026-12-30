@@ -5,15 +5,15 @@ export const DE_UI: LocaleUi = {
     homeTitle:
       'Museumstickets Ohne Anstehen & Top City-Pässe ({year})',
     homeDescription:
-      'Museumstickets ohne Anstehen, Top-Wahrzeichen & City-Pässe in 36 Städten ({year}) buchen. Offizielle Preise vergleichen & sofort per QR einchecken.',
+      'Museumstickets ohne Anstehen & City-Pässe in 36 Städten ({year}): offizielle Partnerbuchung und sofortige mobile Bestätigung direkt als QR-Ticket online.',
     cityTitleTemplate:
       '{city} Tickets Ohne Anstehen & Pässe ({year})',
     cityDescriptionTemplate:
-      '{city} Tickets online buchen ({year}). Ohne Anstehen bei {topSpots}, offizielle Partnerpreise vergleichen & sofort per mobilem QR-Ticket eintreten.',
+      '{city} Tickets ({year}) ohne Anstehen für {topSpots}: offizielle Partnerbuchung & sofortige mobile Bestätigung direkt als QR-Ticket.',
     attractionTitleTemplate:
-      '{attraction} Tickets ({year}) – Ohne Anstehen',
+      '{attraction} Tickets ({year}) – Ohne Anstehen & Direkt-Ticket',
     attractionDescriptionTemplate:
-      '{attraction} Tickets in {city} buchen ({year}). Ohne Anstehen, offizielle Partnerpreise vergleichen & sofortiges mobiles QR-Ticket sichern.',
+      '{attraction} Tickets in {city} ({year}): Einlass ohne Anstehen, offizielle Partnerbuchung & sofortige mobile Bestätigung als QR-Ticket.',
     cityItemListTemplate:
       '{city} Museumstickets Ohne Anstehen & Attraktionspässe',
     homeItemListName:
@@ -200,7 +200,7 @@ export const DE_UI: LocaleUi = {
       'Erscheinen Sie 15 Minuten vor Ihrer Einlasszeit für die Sicherheitskontrolle, halten Sie Ihren QR-Code bereit und führen Sie ggf. einen Ausweis für Ermäßigungen mit.',
     timedHoursNote:
       'Verfügbare Zeitfenster werden oben in Schritt 1 tagesaktuell angezeigt.',
-    relatedHeading: 'Weitere Attraktionen in {city}',
+    relatedHeading: 'Beliebte Tickets in {city}',
     cityTipsHeading: '{city} Besucherinformationen & Tipps',
     cityTipsBody:
       'Planen Sie Ihren Besuch in {city} rund um Highlights wie {landmark} und buchen Sie aus {count} verifizierten Museen, Touren und Pässen mit direktem QR-Einlass.',

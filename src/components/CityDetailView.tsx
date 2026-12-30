@@ -31,9 +31,12 @@ import {
 import {
   AttractionBookingGuide,
   AttractionCardBanner,
+  getBookTicketsCta,
   getNextDestinationHeading,
   getStickyLiveRatesCta,
+  getTrustMicroCopy,
 } from './AttractionBookingGuide';
+import { AttractionSeoEnrichment } from './AttractionSeoEnrichment';
 import { EN_UI, formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
 import { LOCALE_META, type LocaleCode, type LocaleUi } from '../i18n/types';
@@ -698,20 +701,38 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
       city,
       attraction,
     });
+    const currentIndex = city.attractions.findIndex(
+      (item) => item.id === attraction.id
+    );
+    const rotatedSiblings =
+      currentIndex >= 0
+        ? [
+            ...city.attractions.slice(currentIndex + 1),
+            ...city.attractions.slice(0, currentIndex),
+          ]
+        : city.attractions.filter((item) => item.id !== attraction.id);
     const relatedAttractions = [
-      ...city.attractions.filter(
-        (item) => item.id !== attraction.id && item.category === attraction.category
+      ...rotatedSiblings.filter(
+        (item) => item.category === attraction.category
       ),
-      ...city.attractions.filter(
-        (item) => item.id !== attraction.id && item.category !== attraction.category
+      ...rotatedSiblings.filter(
+        (item) => item.category !== attraction.category
       ),
     ].slice(0, 6);
 
     const homeHref = buildLocalizedPath(locale);
     const cityHref = buildLocalizedPath(locale, city.id);
+    const primaryBookingUrl = winner.affiliateDeepLink?.trim() || '';
+    const hasPrimaryBookingUrl = Boolean(
+      primaryBookingUrl && /^https?:\/\//i.test(primaryBookingUrl)
+    );
+    const heroMinPrice = getAttractionMinPrice(attraction);
+    const trustMicroCopy = getTrustMicroCopy(locale);
+    const primaryCtaLabel = getStickyLiveRatesCta(locale);
+    const bookTicketsLabel = getBookTicketsCta(locale);
 
     return (
-      <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9]">
+      <main className="min-h-screen w-full max-w-full overflow-x-clip bg-[#FAFAF9] pb-24 md:pb-0">
         <SeoHead
           activeCity={city}
           activeAttraction={attraction}
@@ -851,7 +872,46 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <SafeParenText text={attraction.description} />
                 </p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2.5 text-xs font-semibold text-white/95 sm:mt-5 sm:text-sm">
+                {hasPrimaryBookingUrl && (
+                  <div className="mt-5 flex w-full max-w-xl flex-col gap-2">
+                    <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
+                      <a
+                        href={primaryBookingUrl}
+                        target="_blank"
+                        rel="sponsored noopener noreferrer"
+                        onClick={() =>
+                          handleAffiliateClick(
+                            attraction,
+                            winner,
+                            activeOption,
+                            cardGuestCount,
+                            activeDate
+                          )
+                        }
+                        className="inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-xl bg-[#FF5A1F] px-6 py-3.5 text-center text-sm font-extrabold text-white shadow-lg ring-2 ring-white/25 transition-all hover:bg-[#E04812] hover:shadow-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300 sm:w-auto sm:text-base"
+                      >
+                        <Ticket className="h-5 w-5 shrink-0" aria-hidden="true" />
+                        <span>{primaryCtaLabel}</span>
+                        <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                      </a>
+                      {heroMinPrice !== null && (
+                        <div className="flex items-baseline gap-1.5 px-1 sm:flex-col sm:gap-0">
+                          <span className="font-display text-lg font-extrabold leading-tight text-amber-300 sm:text-xl">
+                            {formatStartingPrice(locale, heroMinPrice, partnerCurrency)}
+                          </span>
+                          <span className="text-[11px] font-medium text-white/80">
+                            {getStartingPriceDisclaimer(locale)}
+                          </span>
+                        </div>
+                      )}
+                    </div>
+                    <p className="text-[11px] font-semibold leading-snug text-white/95 sm:text-xs">
+                      {trustMicroCopy}
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold text-white/90 sm:text-sm">
                   <span className="flex items-center gap-1.5">
                     <Smartphone className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={ui.modal.trustInstantTicket} />
@@ -863,10 +923,6 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                   <span className="flex items-center gap-1.5">
                     <CheckCircle2 className="h-4 w-4 text-emerald-300 shrink-0" aria-hidden="true" />
                     <SafeParenText text={ui.modal.trustFreeCancellation} />
-                  </span>
-                  <span className="flex items-center gap-1.5 text-amber-200">
-                    <ShieldCheck className="h-4 w-4 text-amber-300 shrink-0" aria-hidden="true" />
-                    <SafeParenText text={ui.hero.lowestVerified} />
                   </span>
                 </div>
               </div>
@@ -1048,6 +1104,9 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
           </div>
         </section>
 
+        {/* SECTION 3B: Visitor Tips & Ticket Comparison (2027) for High-Impression Attractions */}
+        <AttractionSeoEnrichment attractionId={attraction.id} locale={locale} />
+
         {/* SECTION 4: Dynamic Attraction FAQ Accordion (matches FAQPage JSON-LD 1:1) */}
         <ProductFaq heading={ui.faq.heading} items={attractionFaqs} />
 
@@ -1057,16 +1116,35 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             aria-labelledby="related-attractions-heading"
             className="mx-auto max-w-7xl px-4 pb-14 sm:px-6 lg:px-8 lg:pb-16"
           >
-            <h2
-              id="related-attractions-heading"
-              className="font-display mb-5 text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl"
-            >
-              <SafeParenText
-                text={formatTemplate(ui.cityDetail.relatedHeading, {
-                  city: city.name,
-                })}
-              />
-            </h2>
+            <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+              <h2
+                id="related-attractions-heading"
+                className="font-display text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl"
+              >
+                <SafeParenText
+                  text={formatTemplate(ui.cityDetail.relatedHeading, {
+                    city: city.name,
+                  })}
+                />
+              </h2>
+              <a
+                href={cityHref}
+                onClick={(e) => {
+                  e.preventDefault();
+                  closeAttractionModal();
+                }}
+                className="inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[#0066FF] hover:text-[#0F2B6B] hover:underline sm:text-sm"
+              >
+                <span>
+                  <SafeParenText
+                    text={formatTemplate(ui.cityDetail.backToCityBtn, {
+                      city: city.name,
+                    })}
+                  />
+                </span>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {relatedAttractions.map((rel) => {
                 const relHref = buildLocalizedPath(locale, city.id, rel.id);
@@ -1216,46 +1294,50 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
             </div>
           </div>
         )}
-        {/* Sticky Mobile & Tablet CTA Bar (<1024px) */}
-        <div
-          role="region"
-          aria-label={ui.popular.bookTickets}
-          className="fixed inset-x-0 bottom-0 z-40 box-border w-full overflow-visible border-t border-slate-200 bg-white/95 px-4 py-2.5 shadow-[0_-6px_24px_rgba(15,43,107,0.12)] backdrop-blur-md sm:px-6 lg:hidden"
-        >
-          <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-center gap-1.5 overflow-visible sm:flex-row sm:justify-between sm:gap-3">
-            {(() => {
-              const stickyMinPrice = getAttractionMinPrice(attraction);
-              if (stickyMinPrice !== null) {
-                return (
-                  <div className="flex flex-col items-center sm:items-start">
-                    <span className="font-display text-sm font-extrabold text-[#0F2B6B] leading-tight sm:text-base">
-                      {formatStartingPrice(locale, stickyMinPrice, partnerCurrency)}
-                    </span>
-                    <span className="text-[10px] font-medium text-slate-500 leading-tight">
-                      {ui.hero.lowestVerified}
-                    </span>
-                  </div>
-                );
-              }
-              return (
-                <span className="text-center text-[11px] font-bold text-emerald-700 leading-tight sm:text-left sm:text-xs">
-                  {ui.hero.lowestVerified}
-                </span>
-              );
-            })()}
-            <button
-              type="button"
-              onClick={() => {
-                document
-                  .getElementById('ticket-options')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="inline-flex min-h-[44px] w-full shrink-0 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-5 py-2.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap sm:w-auto"
-            >
-              <span>{getStickyLiveRatesCta(locale)}</span>
-            </button>
+        {/* Sticky Bottom Booking Bar on Mobile (< 768px) */}
+        {hasPrimaryBookingUrl && (
+          <div
+            role="region"
+            aria-label={bookTicketsLabel}
+            className="fixed inset-x-0 bottom-0 z-40 box-border w-full border-t border-slate-200/90 bg-white/98 px-3.5 py-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,43,107,0.14)] backdrop-blur-md md:hidden"
+          >
+            <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-display text-xs font-extrabold leading-tight text-[#0B132B]">
+                  <SafeParenText text={coreAttractionName} />
+                </p>
+                {heroMinPrice !== null ? (
+                  <p className="mt-0.5 truncate text-[11px] font-bold leading-tight text-[#0F2B6B]">
+                    {formatStartingPrice(locale, heroMinPrice, partnerCurrency)}
+                  </p>
+                ) : (
+                  <p className="mt-0.5 truncate text-[10px] font-semibold leading-tight text-emerald-700">
+                    {ui.hero.lowestVerified}
+                  </p>
+                )}
+              </div>
+              <a
+                href={primaryBookingUrl}
+                target="_blank"
+                rel="sponsored noopener noreferrer"
+                onClick={() =>
+                  handleAffiliateClick(
+                    attraction,
+                    winner,
+                    activeOption,
+                    cardGuestCount,
+                    activeDate
+                  )
+                }
+                className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-[#FF5A1F] px-4 py-2.5 text-center text-xs font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] whitespace-nowrap"
+              >
+                <Ticket className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span>{bookTicketsLabel}</span>
+                <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              </a>
+            </div>
           </div>
-        </div>
+        )}
       </main>
     );
   };

@@ -21,6 +21,10 @@ import { SeoHead } from './components/SeoHead';
 import { getTomorrowDateKey } from './components/VisitCalendar';
 import { CITIES } from './data/cities';
 import {
+  TRENDING_SECTION_COPY,
+  TRENDING_TICKET_REFS,
+} from './data/trendingSeoContent';
+import {
   EN_UI,
   formatTemplate,
   getCachedLocaleBundle,
@@ -567,6 +571,21 @@ export function App() {
     }).filter((item): item is NonNullable<typeof item> => item !== null);
   }, [routingConfigLoaded, localizedCities, locale]);
 
+  const trendingAttractions = useMemo(() => {
+    return TRENDING_TICKET_REFS.map((ref) => {
+      const city = localizedCities.find((c) => c.id === ref.cityId);
+      if (!city) return null;
+      const attraction = city.attractions.find(
+        (a) => a.id === ref.attractionId
+      );
+      if (!attraction) return null;
+      const label = locale === 'en' ? ref.fallbackLabel : attraction.title;
+      return { city, attraction, label };
+    }).filter((item): item is NonNullable<typeof item> => item !== null);
+  }, [localizedCities, locale]);
+  const trendingCopy =
+    TRENDING_SECTION_COPY[locale] ?? TRENDING_SECTION_COPY.en;
+
   if (ownerViewOpen) {
     return (
       <OwnerDashboard
@@ -1099,6 +1118,63 @@ export function App() {
               ))}
             </div>
           </section>
+
+          {/* Trending & Most-Booked Tickets (2027) High-Impression Internal Links */}
+          {trendingAttractions.length > 0 && (
+            <section
+              id="trending-tickets-2027"
+              aria-labelledby="trending-tickets-heading"
+              className="mx-auto max-w-7xl scroll-mt-24 px-4 pt-2 pb-12 sm:px-6 lg:px-8 lg:pb-14"
+            >
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs sm:p-8">
+                <div className="border-b border-slate-100 pb-4">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#FF5A1F]">
+                    {trendingCopy.kicker}
+                  </p>
+                  <h2
+                    id="trending-tickets-heading"
+                    className="font-display mt-1.5 text-xl font-extrabold tracking-tight text-[#0B132B] sm:text-2xl lg:text-3xl"
+                    style={{ textWrap: 'balance' }}
+                  >
+                    {trendingCopy.heading}
+                  </h2>
+                  <p className="mt-1.5 max-w-3xl text-xs text-slate-600 sm:text-sm">
+                    {trendingCopy.subheading}
+                  </p>
+                </div>
+
+                <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                  {trendingAttractions.map(({ city, attraction, label }) => {
+                    const href = buildLocalizedPath(locale, city.id, attraction.id);
+                    return (
+                      <a
+                        key={attraction.id}
+                        href={href}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          openCity(city.id, attraction.id);
+                        }}
+                        className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-[#FAFAF9] p-4 transition-all hover:border-[#0066FF]/60 hover:bg-blue-50/40 hover:shadow-sm"
+                      >
+                        <div className="min-w-0">
+                          <span className="text-[11px] font-bold uppercase tracking-wide text-[#0066FF]">
+                            {city.name}
+                          </span>
+                          <h3 className="font-display mt-1 line-clamp-2 text-sm font-extrabold leading-snug text-[#0B132B] group-hover:text-[#0F2B6B]">
+                            <SafeParenText text={label} />
+                          </h3>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-1 text-xs font-bold text-[#FF5A1F] group-hover:text-[#0F2B6B]">
+                          <span>{trendingCopy.viewTicketLabel}</span>
+                          <ArrowRight className="h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
+                        </span>
+                      </a>
+                    );
+                  })}
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* How It Works Customer Section */}
           <section

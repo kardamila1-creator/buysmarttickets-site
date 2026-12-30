@@ -5,15 +5,15 @@ export const ES_UI: LocaleUi = {
     homeTitle:
       'Entradas Sin Colas a Museos y Pases Turísticos ({year})',
     homeDescription:
-      'Reserva entradas sin colas para museos, monumentos y pases en 36 ciudades top ({year}). Compara precios oficiales y accede al instante con QR móvil.',
+      'Reserva entradas sin colas para museos y pases en 36 ciudades ({year}): socio oficial autorizado y confirmación móvil instantánea con código QR hoy.',
     cityTitleTemplate:
       'Entradas {city} Sin Colas y Pases ({year})',
     cityDescriptionTemplate:
-      'Reserva entradas en {city} online ({year}). Evita colas en {topSpots}, compara precios oficiales de socios y obtén entrada móvil QR inmediata.',
+      'Reserva entradas en {city} ({year}) sin colas para {topSpots}. Reserva con socio oficial y confirmación móvil instantánea con código QR.',
     attractionTitleTemplate:
-      'Entradas {attraction} ({year}) – Sin Colas',
+      'Entradas {attraction} ({year}) – Sin Colas y Acceso Móvil',
     attractionDescriptionTemplate:
-      'Reserva entradas para {attraction} en {city} ({year}). Salta la fila, compara precios oficiales y accede al instante con QR móvil y cambio flexible.',
+      'Reserva entradas {attraction} en {city} ({year}). Acceso sin colas, reserva con socio oficial y confirmación móvil instantánea con código QR.',
     cityItemListTemplate:
       '{city}: Entradas Sin Colas a Museos y Pases Turísticos',
     homeItemListName:
@@ -200,7 +200,7 @@ export const ES_UI: LocaleUi = {
       'Llega 15 minutos antes de tu hora elegida para el control de seguridad y lleva tu código QR en el móvil junto con documento de identidad si aplica.',
     timedHoursNote:
       'Las franjas horarias disponibles aparecen en vivo en el Paso 1 arriba.',
-    relatedHeading: 'Más Atracciones en {city}',
+    relatedHeading: 'Entradas Populares en {city}',
     cityTipsHeading: 'Información y Consejos para Visitar {city}',
     cityTipsBody:
       'Planifica tu visita a {city} alrededor de lugares como {landmark} reservando entradas con hora fija y pases sin colas entre {count} experiencias verificadas con acceso QR móvil.',

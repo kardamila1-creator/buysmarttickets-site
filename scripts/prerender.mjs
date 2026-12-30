@@ -213,7 +213,15 @@ async function waitForRouteDom(page, route) {
       if (expectedType === 'city' || expectedType === 'attraction') {
         const breadcrumb = graph.find((node) => node?.['@type'] === 'BreadcrumbList');
         const faq = graph.find((node) => node?.['@type'] === 'FAQPage');
-        if (!breadcrumb || !faq || faq.url !== expectedCanonical) return false;
+        if (
+          !breadcrumb ||
+          !faq ||
+          faq.url !== expectedCanonical ||
+          !Array.isArray(faq.mainEntity) ||
+          faq.mainEntity.length < 4
+        ) {
+          return false;
+        }
       }
 
       if (expectedType === 'attraction') {

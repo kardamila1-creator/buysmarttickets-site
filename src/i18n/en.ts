@@ -6,15 +6,15 @@ export const EN_UI: LocaleUi = {
     homeTitle:
       'Skip-the-Line Museum Tickets & Attraction Passes ({year})',
     homeDescription:
-      'Book skip-the-line museum tickets, top landmarks & city passes across 36 global destinations ({year}). Compare official rates with instant QR mobile entry.',
+      'Book skip-the-line museum tickets & city passes in 36 global cities ({year}). Official partner booking with instant mobile confirmation and QR entry today.',
     cityTitleTemplate:
       '{city} Tickets & Skip-the-Line Passes ({year})',
     cityDescriptionTemplate:
-      'Book {city} attraction tickets online ({year}). Skip the line at {topSpots}, compare official partner rates & get instant mobile QR entry today.',
+      'Book {city} tickets ({year}) with skip-the-line access at {topSpots}. Official partner booking and instant mobile confirmation with QR entry.',
     attractionTitleTemplate:
-      '{attraction} Tickets ({year}) – Skip the Line',
+      '{attraction} Tickets ({year}) – Skip the Line & Mobile Entry',
     attractionDescriptionTemplate:
-      'Book {attraction} tickets in {city} ({year}). Skip the line, compare official partner prices & get instant mobile QR entry with flexible terms.',
+      'Book {attraction} tickets in {city} ({year}). Skip-the-line access, official partner booking & instant mobile confirmation with QR entry.',
     cityItemListTemplate:
       '{city} Skip-the-Line Museum Tickets & Attraction Passes',
     homeItemListName:
@@ -201,7 +201,7 @@ export const EN_UI: LocaleUi = {
       'Arrive 15 minutes before your selected entry time for mandatory venue security screening, have your digital QR code ready on your phone, and carry photo ID if booking concessions.',
     timedHoursNote:
       'Confirmed entry slots vary by date — live departure times are shown in Step 1 above.',
-    relatedHeading: 'More Attractions in {city}',
+    relatedHeading: 'Popular Tickets in {city}',
     cityTipsHeading: '{city} Visitor Information & Tips',
     cityTipsBody:
       'Plan your visit to {city} around top sights like {landmark} by booking timed-entry museums and skip-the-line passes online across {count} verified experiences. Mobile QR tickets work straight from your smartphone, and multi-attraction passes help bundle major landmarks.',

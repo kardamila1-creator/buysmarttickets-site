@@ -45,6 +45,8 @@ interface GuideCopy {
   primaryBadge: string;
   primaryCta: string;
   stickyCta: string;
+  bookTicketsCta: string;
+  trustMicroCopy: string;
   trustMobile: string;
   trustCancel: string;
   unavailableBadge: string;
@@ -96,8 +98,11 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Pair key entries with commentary or guided tours for deeper context.',
     insiderTipsHeading: 'Pocket Insider Tips',
     primaryBadge: 'Official Partner',
-    primaryCta: 'View Live Rates & Availability →',
-    stickyCta: 'View Live Rates →',
+    primaryCta: 'Check Availability & Prices',
+    stickyCta: 'Check Availability & Prices',
+    bookTicketsCta: 'Book Tickets',
+    trustMicroCopy:
+      '✓ Instant Mobile Ticket • ✓ Official Booking Partner • ✓ Free Cancellation (where eligible)',
     trustMobile: 'Instant mobile QR',
     trustCancel: 'Free cancellation options',
     unavailableBadge: 'Temporarily Unavailable',
@@ -210,8 +215,11 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Συνδυάστε βασικές εισόδους με ξενάγηση για πιο ολοκληρωμένη εικόνα.',
     insiderTipsHeading: 'Χρήσιμα Tips για την Επίσκεψη',
     primaryBadge: 'Επίσημος συνεργάτης κρατήσεων',
-    primaryCta: 'Έλεγχος Live Τιμής & Διαθεσιμότητας →',
-    stickyCta: 'Δείτε Live Τιμές →',
+    primaryCta: 'Έλεγχος Διαθεσιμότητας & Τιμών',
+    stickyCta: 'Έλεγχος Διαθεσιμότητας & Τιμών',
+    bookTicketsCta: 'Κράτηση Εισιτηρίων',
+    trustMicroCopy:
+      '✓ Άμεσο Εισιτήριο στο Κινητό • ✓ Επίσημος Συνεργάτης • ✓ Δωρεάν Ακύρωση (όπου ισχύει)',
     trustMobile: 'Άμεσο mobile QR',
     trustCancel: 'Επιλογές δωρεάν ακύρωσης',
     unavailableBadge: 'Προσωρινά Μη Διαθέσιμο',
@@ -324,8 +332,11 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Suma entradas clave con explicaciones guiadas para aprovechar mejor la visita.',
     insiderTipsHeading: 'Consejos de Bolsillo',
     primaryBadge: 'Socio Oficial',
-    primaryCta: 'Ver Precios y Disponibilidad en Vivo →',
-    stickyCta: 'Ver Precios en Vivo →',
+    primaryCta: 'Ver Disponibilidad y Precios',
+    stickyCta: 'Ver Disponibilidad y Precios',
+    bookTicketsCta: 'Reservar Entradas',
+    trustMicroCopy:
+      '✓ Entrada Móvil Instantánea • ✓ Socio Oficial • ✓ Cancelación Gratuita (según tarifa)',
     trustMobile: 'QR móvil al instante',
     trustCancel: 'Opciones con cancelación gratuita',
     unavailableBadge: 'No Disponible Temporalmente',
@@ -438,8 +449,11 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Kombiniere wichtige Eintritte mit einer Führung für mehr Tiefgang.',
     insiderTipsHeading: 'Praktische Insider-Tipps',
     primaryBadge: 'Offizieller Partner',
-    primaryCta: 'Live-Preise & Verfügbarkeit prüfen →',
-    stickyCta: 'Live-Preise prüfen →',
+    primaryCta: 'Verfügbarkeit & Preise prüfen',
+    stickyCta: 'Verfügbarkeit & Preise prüfen',
+    bookTicketsCta: 'Tickets buchen',
+    trustMicroCopy:
+      '✓ Sofortiges Mobile-Ticket • ✓ Offizieller Partner • ✓ Kostenlose Stornierung (falls verfügbar)',
     trustMobile: 'Sofortiges Mobile-QR',
     trustCancel: 'Kostenlose Stornierungsoptionen',
     unavailableBadge: 'Derzeit Nicht Verfügbar',
@@ -552,8 +566,11 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Associez vos entrées principales à une visite commentée plus complète.',
     insiderTipsHeading: 'Astuces de Visite',
     primaryBadge: 'Partenaire de réservation officiel',
-    primaryCta: 'Voir Tarifs & Disponibilités en Direct →',
-    stickyCta: 'Voir Tarifs en Direct →',
+    primaryCta: 'Voir Disponibilités et Prix',
+    stickyCta: 'Voir Disponibilités et Prix',
+    bookTicketsCta: 'Réserver',
+    trustMicroCopy:
+      '✓ E-Billet Immédiat • ✓ Partenaire Officiel • ✓ Annulation Gratuite (selon option)',
     trustMobile: 'QR mobile instantané',
     trustCancel: 'Options d’annulation gratuite',
     unavailableBadge: 'Temporairement Indisponible',
@@ -666,8 +683,11 @@ const GUIDE_COPY: Record<LocaleCode, GuideCopy> = {
       'Abbina gli ingressi principali a un tour guidato per vivere di più.',
     insiderTipsHeading: 'Consigli Furbi',
     primaryBadge: 'Partner Ufficiale',
-    primaryCta: 'Verifica Prezzi e Disponibilità Live →',
-    stickyCta: 'Vedi Prezzi Live →',
+    primaryCta: 'Verifica Disponibilità e Prezzi',
+    stickyCta: 'Verifica Disponibilità e Prezzi',
+    bookTicketsCta: 'Prenota Biglietti',
+    trustMicroCopy:
+      '✓ Biglietto Mobile Immediato • ✓ Partner Ufficiale • ✓ Cancellazione Gratuita (ove prevista)',
     trustMobile: 'QR mobile immediato',
     trustCancel: 'Opzioni con cancellazione gratuita',
     unavailableBadge: 'Temporaneamente Non Disponibile',
@@ -1175,6 +1195,14 @@ export function getStickyLiveRatesCta(locale: LocaleCode): string {
   return getGuideCopy(locale).stickyCta;
 }
 
+export function getBookTicketsCta(locale: LocaleCode): string {
+  return getGuideCopy(locale).bookTicketsCta;
+}
+
+export function getTrustMicroCopy(locale: LocaleCode): string {
+  return getGuideCopy(locale).trustMicroCopy;
+}
+
 export function getNextDestinationHeading(locale: LocaleCode): string {
   return getGuideCopy(locale).nextDestinationHeading;
 }
@@ -1554,20 +1582,26 @@ export const AttractionBookingGuide: React.FC<AttractionBookingGuideProps> = ({
             )}
           </div>
 
-          <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:min-w-[260px]">
+          <div className="flex w-full shrink-0 flex-col gap-2 sm:w-auto sm:min-w-[280px] sm:max-w-[360px]">
             {hasPrimaryUrl ? (
-              <a
-                href={cleanPrimaryUrl}
-                target="_blank"
-                rel="sponsored noopener noreferrer"
-                onClick={() =>
-                  onPrimaryClick?.(cleanPrimaryUrl, primaryPartnerId)
-                }
-                className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3.5 text-center text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#E04812] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2B6B]"
-              >
-                <span>{copy.primaryCta}</span>
-                <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
-              </a>
+              <>
+                <a
+                  href={cleanPrimaryUrl}
+                  target="_blank"
+                  rel="sponsored noopener noreferrer"
+                  onClick={() =>
+                    onPrimaryClick?.(cleanPrimaryUrl, primaryPartnerId)
+                  }
+                  className="inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#FF5A1F] px-6 py-3.5 text-center text-sm font-extrabold text-white shadow-md transition-colors hover:bg-[#E04812] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0F2B6B]"
+                >
+                  <Ticket className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  <span>{copy.primaryCta}</span>
+                  <ExternalLink className="h-4 w-4 shrink-0" aria-hidden="true" />
+                </a>
+                <p className="text-center text-[11px] font-semibold leading-snug text-slate-600">
+                  {copy.trustMicroCopy}
+                </p>
+              </>
             ) : (
               <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-xs text-amber-900">
                 <div className="font-extrabold">{copy.unavailableBadge}</div>

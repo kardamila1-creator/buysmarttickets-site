@@ -5,15 +5,15 @@ export const IT_UI: LocaleUi = {
     homeTitle:
       'Biglietti Salta la Fila Musei & Pass Turistici ({year})',
     homeDescription:
-      'Prenota biglietti salta la fila per musei, monumenti e city pass in 36 città ({year}). Confronta prezzi ufficiali e ottieni ingresso QR mobile.',
+      'Prenota biglietti salta la fila per musei e city pass in 36 città ({year}): prenotazione partner ufficiale e conferma mobile immediata con QR code.',
     cityTitleTemplate:
       'Biglietti {city} Salta la Fila e Pass ({year})',
     cityDescriptionTemplate:
-      'Prenota biglietti a {city} online ({year}). Salta la fila per {topSpots}, confronta prezzi ufficiali dei partner e accedi subito con QR mobile.',
+      'Prenota biglietti a {city} ({year}) salta la fila per {topSpots}. Prenotazione partner ufficiale e conferma mobile immediata con QR code.',
     attractionTitleTemplate:
-      'Biglietti {attraction} ({year}) – Salta la Fila',
+      'Biglietti {attraction} ({year}) – Salta la Fila e Ingresso Rapido',
     attractionDescriptionTemplate:
-      'Prenota biglietti {attraction} a {city} ({year}). Salta la fila, confronta prezzi ufficiali dei partner e accedi subito con biglietto QR mobile.',
+      'Prenota biglietti {attraction} a {city} ({year}): ingresso salta la fila, prenotazione partner ufficiale e conferma mobile immediata con QR.',
     cityItemListTemplate:
       '{city} Biglietti Salta la Fila Musei & Pass Attrazioni',
     homeItemListName:
@@ -200,7 +200,7 @@ export const IT_UI: LocaleUi = {
       'Arriva 15 minuti prima della fascia oraria per i controlli di sicurezza, tieni pronto il codice QR sullo smartphone e porta un documento se applicabile.',
     timedHoursNote:
       'Le fasce orarie disponibili in tempo reale sono visibili al Passo 1 sopra.',
-    relatedHeading: 'Altre Attrazioni a {city}',
+    relatedHeading: 'Biglietti Popolari – {city}',
     cityTipsHeading: 'Informazioni Utili e Consigli per {city}',
     cityTipsBody:
       'Organizza la visita a {city} tra i luoghi iconici come {landmark}, prenotando biglietti orari e pass salta la fila tra {count} esperienze verificate con QR mobile.',

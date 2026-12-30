@@ -167,7 +167,7 @@ const DUPLICATE_SKIP_RE =
 const NON_ASCII_RE = /[^\x00-\x7F]/;
 const NON_ENGLISH_SCRIPT_RE = /[\u0370-\u03FF\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u3040-\u30FF\u4E00-\u9FFF]/;
 const RAW_HRS_RE = /\bhrs\b/i;
-const MAX_DESCRIPTION_LENGTH = 158;
+const MAX_DESCRIPTION_LENGTH = 160;
 
 const GREEK_CITY_LOCATIVE = {
   'Αθήνα': 'στην Αθήνα',
@@ -259,30 +259,34 @@ const buildMetaDescription = (locale, title, cityName, year) => {
   const elCity = GREEK_CITY_LOCATIVE[cityName] || `σε ${cityName}`;
   const candidatesByLocale = {
     en: [
-      `Book ${coreName} tickets online (${year}). Skip the line, compare official & guided tour prices & get instant mobile entry in ${cityName}.`,
-      `Book ${shortSeg} tickets online (${year}). Skip the line, compare official rates & get instant mobile QR entry in ${cityName}.`,
-      `Book ${shortSeg} tickets (${year}) in ${cityName}. Skip the line & get instant mobile QR entry.`,
+      `Book ${coreName} tickets in ${cityName} (${year}). Skip-the-line access, official partner booking & instant mobile confirmation with QR entry.`,
+      `Book ${shortSeg} tickets in ${cityName} (${year}). Skip-the-line access, official partner booking & instant mobile confirmation with QR entry.`,
+      `Book ${shortSeg} tickets (${year}) in ${cityName}: skip-the-line access, official partner booking & instant mobile confirmation.`,
     ],
     el: [
-      `Κλείστε εισιτήρια ${coreName} online (${year}). Χωρίς ουρά, συγκρίνετε επίσημες τιμές & μπείτε άμεσα με QR ${elCity}.`,
-      `Εισιτήρια ${shortSeg} (${year}) ${elCity}: χωρίς ουρά, επίσημες τιμές & άμεση είσοδος QR στο κινητό.`,
-      `Εισιτήρια ${shortSeg} (${year}) ${elCity}. Άμεση είσοδος QR χωρίς αναμονή στις επίσημες τιμές.`,
+      `Κλείστε εισιτήρια ${coreName} ${elCity} (${year}). Είσοδος χωρίς αναμονή, επίσημη κράτηση συνεργάτη & άμεση επιβεβαίωση στο κινητό με QR.`,
+      `Κλείστε εισιτήρια ${shortSeg} ${elCity} (${year}). Είσοδος χωρίς αναμονή, επίσημη κράτηση συνεργάτη & άμεση επιβεβαίωση στο κινητό με QR.`,
+      `Εισιτήρια ${shortSeg} (${year}) ${elCity}: χωρίς αναμονή, επίσημη κράτηση συνεργάτη & άμεση επιβεβαίωση στο κινητό.`,
     ],
     es: [
-      `Reserva entradas de ${coreName} (${year}). Evita colas, compara precios oficiales y entra al instante con QR en ${cityName}.`,
-      `Entradas ${shortSeg} (${year}) en ${cityName}: sin colas, precios oficiales y acceso QR instantáneo.`,
+      `Reserva entradas ${coreName} en ${cityName} (${year}). Acceso sin colas, reserva con socio oficial y confirmación móvil instantánea con código QR.`,
+      `Reserva entradas ${shortSeg} en ${cityName} (${year}). Acceso sin colas, reserva con socio oficial y confirmación móvil instantánea con código QR.`,
+      `Entradas ${shortSeg} (${year}) en ${cityName}: acceso sin colas, socio oficial y confirmación móvil instantánea con QR.`,
     ],
     de: [
-      `${coreName} Tickets online buchen (${year}). Ohne Anstehen, offizielle Preise vergleichen & per QR in ${cityName} einchecken.`,
-      `${shortSeg} Tickets (${year}) in ${cityName}: ohne Anstehen, offizielle Preise & sofortiger QR-Einlass.`,
+      `${coreName} Tickets in ${cityName} (${year}): Einlass ohne Anstehen, offizielle Partnerbuchung & sofortige mobile Bestätigung als QR-Ticket.`,
+      `${shortSeg} Tickets in ${cityName} (${year}): Einlass ohne Anstehen, offizielle Partnerbuchung & sofortige mobile Bestätigung als QR-Ticket.`,
+      `${shortSeg} Tickets (${year}) in ${cityName}: ohne Anstehen, offizielle Partnerbuchung & sofortige mobile Bestätigung.`,
     ],
     fr: [
-      `Réservez vos billets ${coreName} (${year}). Coupe-file, tarifs officiels comparés et accès QR immédiat à ${cityName}.`,
-      `Billets ${shortSeg} (${year}) à ${cityName} : coupe-file, tarifs officiels et billet QR instantané.`,
+      `Réservez ${coreName} à ${cityName} (${year}) : accès coupe-file, réservation partenaire officiel et confirmation mobile immédiate par billet QR.`,
+      `Réservez ${shortSeg} à ${cityName} (${year}) : accès coupe-file, réservation partenaire officiel et confirmation mobile immédiate par billet QR.`,
+      `Billets ${shortSeg} (${year}) à ${cityName} : accès coupe-file, partenaire officiel et confirmation mobile immédiate.`,
     ],
     it: [
-      `Prenota biglietti ${coreName} (${year}). Salta la fila, confronta prezzi ufficiali e accedi con QR a ${cityName}.`,
-      `Biglietti ${shortSeg} (${year}) a ${cityName}: salta la fila, prezzi ufficiali e ingresso QR immediato.`,
+      `Prenota biglietti ${coreName} a ${cityName} (${year}): ingresso salta la fila, prenotazione partner ufficiale e conferma mobile immediata con QR.`,
+      `Prenota biglietti ${shortSeg} a ${cityName} (${year}): ingresso salta la fila, prenotazione partner ufficiale e conferma mobile immediata con QR.`,
+      `Biglietti ${shortSeg} (${year}) a ${cityName}: salta la fila, partner ufficiale e conferma mobile immediata su smartphone.`,
     ],
   };
   for (const candidate of candidatesByLocale[locale] || candidatesByLocale.en) {
@@ -456,7 +460,7 @@ const addFinding = (severity, category, city, attractionId, locale, detail) => {
 
 const reportDate = getCyprusDate();
 const reportTimestamp = getCyprusTimestamp();
-const seoYear = reportDate.slice(0, 4);
+const seoYear = String(Math.max(2027, Number(reportDate.slice(0, 4)) || 2027));
 
 const parsedTickets = JSON.parse(fs.readFileSync(TICKETS_PATH, 'utf8'));
 const rawTickets =

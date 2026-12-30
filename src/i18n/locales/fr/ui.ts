@@ -5,15 +5,15 @@ export const FR_UI: LocaleUi = {
     homeTitle:
       'Billets Coupe-File Musées & Pass Touristiques ({year})',
     homeDescription:
-      'Réservez billets coupe-file musées, monuments et city pass dans 36 villes ({year}). Comparez les tarifs officiels avec billet QR mobile immédiat.',
+      'Réservez billets coupe-file musées et city pass dans 36 villes ({year}) : partenaire officiel agréé et confirmation mobile immédiate par billet QR.',
     cityTitleTemplate:
       'Billets {city} Coupe-File & City Pass ({year})',
     cityDescriptionTemplate:
-      'Réservez vos billets à {city} ({year}). Coupe-file pour {topSpots}, tarifs officiels comparés et billet QR mobile immédiat pour vos visites.',
+      'Réservez vos billets à {city} ({year}) coupe-file pour {topSpots}. Partenaire officiel agréé et confirmation mobile immédiate par QR.',
     attractionTitleTemplate:
-      'Billets {attraction} ({year}) – Coupe-File',
+      'Billets {attraction} ({year}) – Coupe-File & E-Billet Immédiat',
     attractionDescriptionTemplate:
-      'Réservez vos billets {attraction} à {city} ({year}). Accès coupe-file, tarifs officiels comparés et billet QR mobile immédiat avec annulation.',
+      'Réservez {attraction} à {city} ({year}) : accès coupe-file, réservation partenaire officiel et confirmation mobile immédiate par billet QR.',
     cityItemListTemplate:
       '{city} Billets Coupe-File Musées & Pass Attractions',
     homeItemListName:
@@ -200,7 +200,7 @@ export const FR_UI: LocaleUi = {
       'Présentez-vous 15 minutes avant votre créneau pour le contrôle de sécurité, préparez votre QR sur téléphone et munissez-vous d’une pièce d’identité si applicable.',
     timedHoursNote:
       'Les créneaux horaires disponibles en direct s’affichent à l’Étape 1 ci-dessus.',
-    relatedHeading: 'Autres Attractions à {city}',
+    relatedHeading: 'Billets Populaires à {city}',
     cityTipsHeading: 'Informations Pratiques & Conseils pour {city}',
     cityTipsBody:
       'Organisez votre séjour à {city} autour de sites phares comme {landmark} en réservant vos billets coupe-file parmi {count} expériences vérifiées avec QR mobile.',
