@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   biweekly-image-audit:
@@ -16,7 +16,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          persist-credentials: true
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -40,6 +40,8 @@ jobs:
           SITE_URL: https://buysmarttickets.com
           REPORT_DIR: ${{ runner.temp }}/biweekly-image-audit
           CONCURRENCY: '6'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          VISION_CACHE_PATH: scripts/.image-vision-cache.json
         run: |
           npx vite preview --port 4173 --strictPort > /tmp/vite-preview.log 2>&1 &
           SERVER_PID=$!
@@ -70,3 +72,17 @@ jobs:
           from: ${{ secrets.SMTP_USERNAME }}
           content_type: text/html
           html_body: file://${{ steps.image_audit.outputs.report_html }}
+
+      - name: Commit updated Gemini Vision cache
+        if: always() && github.event_name != 'pull_request'
+        run: |
+          if [ -f scripts/.image-vision-cache.json ] && [ -n "$(git status --porcelain scripts/.image-vision-cache.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add scripts/.image-vision-cache.json
+            git commit -m "chore: update biweekly image vision cache [skip ci]"
+            git pull --rebase --autostash origin "${{ github.ref_name }}" || true
+            git push origin "HEAD:${{ github.ref_name }}" || echo "::warning::Failed to push updated vision cache"
+          else
+            echo "No changes to scripts/.image-vision-cache.json — skipping commit."
+          fi

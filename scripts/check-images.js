@@ -1,5 +1,7 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { GoogleGenAI } from '@google/genai';
 import { chromium } from 'playwright';
 
 const PUBLIC_SITE_URL = (process.env.SITE_URL || 'https://buysmarttickets.com').replace(/\/+$/, '');
@@ -10,6 +12,12 @@ const PUBLIC_ORIGIN = new URL(PUBLIC_SITE_URL).origin;
 const PUBLIC_HOST = new URL(PUBLIC_SITE_URL).hostname.replace(/^www\./, '').toLowerCase();
 const IS_LOCAL_AUDIT = BASE_ORIGIN !== PUBLIC_ORIGIN;
 const REPORT_DIR = path.resolve(process.env.REPORT_DIR || './image-audit-report');
+const VISION_CACHE_PATH = path.resolve(
+  process.env.VISION_CACHE_PATH || path.join('scripts', '.image-vision-cache.json')
+);
+const GEMINI_API_KEY = (process.env.GEMINI_API_KEY || '').trim();
+const VISION_MODEL = process.env.GEMINI_VISION_MODEL || 'gemini-2.5-flash';
+const VISION_CONCURRENCY = Math.min(4, Math.max(1, Number.parseInt(process.env.VISION_CONCURRENCY || '2', 10) || 2));
 
 function isSameSiteHost(hostname) {
   const bare = String(hostname || '').replace(/^www\./, '').toLowerCase();
@@ -1160,7 +1168,246 @@ function computeCanonicalTicketKey(record) {
   return `pos::${basePath}::${record.slotIndex}`;
 }
 
+function loadVisionCache() {
+  try {
+    if (!fs.existsSync(VISION_CACHE_PATH)) return {};
+    const raw = fs.readFileSync(VISION_CACHE_PATH, 'utf8').trim();
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+  } catch (err) {
+    console.warn(`Warning: Failed to read vision cache at ${VISION_CACHE_PATH}: ${err?.message || err}`);
+    return {};
+  }
+}
+
+function saveVisionCache(cache) {
+  try {
+    const sorted = {};
+    for (const key of Object.keys(cache).sort((a, b) => a.localeCompare(b))) {
+      sorted[key] = cache[key];
+    }
+    fs.mkdirSync(path.dirname(VISION_CACHE_PATH), { recursive: true });
+    fs.writeFileSync(VISION_CACHE_PATH, `${JSON.stringify(sorted, null, 2)}\n`, 'utf8');
+  } catch (err) {
+    console.warn(`Warning: Failed to save vision cache at ${VISION_CACHE_PATH}: ${err?.message || err}`);
+  }
+}
+
+function getMimeTypeFromExt(filePath) {
+  const ext = path.extname(filePath).toLowerCase();
+  switch (ext) {
+    case '.webp':
+      return 'image/webp';
+    case '.jpg':
+    case '.jpeg':
+      return 'image/jpeg';
+    case '.png':
+      return 'image/png';
+    case '.gif':
+      return 'image/gif';
+    case '.avif':
+      return 'image/avif';
+    default:
+      return 'image/webp';
+  }
+}
+
+function resolveLocalImageFile(imageUrl) {
+  if (!imageUrl || imageUrl.startsWith('data:')) return null;
+  let pathname = '';
+  try {
+    const u = new URL(imageUrl, BASE_ORIGIN);
+    if (!isSameSiteHost(u.hostname)) return null;
+    pathname = decodeURIComponent(u.pathname).replace(/^\/+/, '');
+  } catch {
+    pathname = String(imageUrl).replace(/^\/+/, '');
+  }
+  if (!pathname) return null;
+
+  const baseName = path.basename(pathname);
+  const candidates = [
+    path.resolve('.', pathname),
+    path.resolve('dist', pathname),
+    path.resolve('public', pathname),
+    path.resolve('src/assets/images', baseName),
+  ];
+
+  for (const candidate of candidates) {
+    if (fs.existsSync(candidate) && fs.statSync(candidate).isFile()) {
+      return {
+        filePath: candidate,
+        filename: baseName,
+        mimeType: getMimeTypeFromExt(candidate),
+      };
+    }
+  }
+  return null;
+}
+
+function computeFileHash(filePath) {
+  const buffer = fs.readFileSync(filePath);
+  return {
+    hash: crypto.createHash('sha256').update(buffer).digest('hex').slice(0, 16),
+    buffer,
+  };
+}
+
+function slugifyToken(value) {
+  return String(value || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 80);
+}
+
+function extractAttractionSlug(record) {
+  if (record.dataId) {
+    const slug = slugifyToken(record.dataId);
+    if (slug) return slug;
+  }
+  if (record.internalUrl) {
+    const intPath = stripLangFromPath(record.internalUrl);
+    const parts = intPath.split('/').filter(Boolean);
+    if (parts.length >= 2) return parts.join('/').toLowerCase();
+  }
+  const pagePath = stripLangFromPath(record.pageUrl);
+  const pageParts = pagePath.split('/').filter(Boolean);
+  if (pageParts.length >= 2) return pageParts.join('/').toLowerCase();
+  return slugifyToken(record.attractionTitle) || 'unknown-attraction';
+}
+
+function isSpecificAttractionSlot(record) {
+  if (!record.hasMedia || !record.imageUrl || record.mediaType !== 'img') return false;
+  const basePath = stripLangFromPath(record.pageUrl);
+  const pathParts = basePath.split('/').filter(Boolean);
+
+  // Attraction detail page hero image (e.g. /paris/louvre-priority)
+  if (record.kind === 'hero') {
+    return pathParts.length >= 2;
+  }
+
+  // Specific attraction card image (skip city-only links like /rome or /paris)
+  if (record.kind === 'card') {
+    if (record.dataId) return true;
+    if (record.internalUrl) {
+      const intParts = stripLangFromPath(record.internalUrl).split('/').filter(Boolean);
+      return intParts.length >= 2;
+    }
+    return pathParts.length >= 1;
+  }
+
+  return false;
+}
+
+function parseJsonResponseText(rawText) {
+  const trimmed = String(rawText || '').trim();
+  if (!trimmed) throw new Error('Empty JSON response from Gemini Vision');
+  const unfenced = trimmed
+    .replace(/^```(?:json)?\s*/i, '')
+    .replace(/\s*```$/i, '')
+    .trim();
+  return JSON.parse(unfenced);
+}
+
+async function verifyAttractionImageWithGemini(ai, { buffer, mimeType, attractionTitle, attractionSlug, pageUrl }) {
+  const citySlug = attractionSlug.includes('/') ? attractionSlug.split('/')[0] : '';
+  const promptText = [
+    `Inspect this image used for the travel ticket listing below:`,
+    `- Attraction: "${attractionTitle}"`,
+    `- Attraction slug: "${attractionSlug}"`,
+    citySlug ? `- City: "${citySlug}"` : '',
+    `- Page URL: "${toDisplayUrl(pageUrl)}"`,
+    '',
+    'Determine whether this image visually depicts THIS specific attraction (or its museum interior/exterior, tour activity, food walk, or pass-relevant collage/landmark highlight).',
+    'Mark isGenericCityFallback=true if it only shows a generic city skyline, random street, or broad city overview instead of the specific named attraction (unless the attraction itself IS a city pass, hop-on hop-off bus, or skyline observation deck).',
+    'Mark matches=false if it shows a clearly wrong landmark, unrelated subject, or wrong city.',
+    'Return strictly valid JSON matching the schema.',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const maxAttempts = 3;
+  let lastError = null;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    try {
+      const interaction = await ai.interactions.create({
+        model: VISION_MODEL,
+        store: false,
+        system_instruction:
+          'You are a strict travel catalog QA inspector. Judge only what is visually shown in the image against the named attraction. Keep reason concise and actionable.',
+        input: [
+          {
+            type: 'image',
+            mime_type: mimeType,
+            data: buffer.toString('base64'),
+          },
+          {
+            type: 'text',
+            text: promptText,
+          },
+        ],
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: {
+            type: 'object',
+            properties: {
+              matches: {
+                type: 'boolean',
+                description: 'True if the image visually depicts the specified attraction, tour, or pass.',
+              },
+              isGenericCityFallback: {
+                type: 'boolean',
+                description: 'True if the image is only a generic city skyline or overview instead of the specific attraction.',
+              },
+              detectedSubject: {
+                type: 'string',
+                description: 'Concise description of what landmark or scene is actually visible.',
+              },
+              confidence: {
+                type: 'string',
+                enum: ['high', 'medium', 'low'],
+              },
+              reason: {
+                type: 'string',
+                description: 'Brief explanation of why the image matches, is generic, or mismatches.',
+              },
+            },
+            required: ['matches', 'isGenericCityFallback', 'detectedSubject', 'confidence', 'reason'],
+          },
+        },
+      });
+
+      const parsed = parseJsonResponseText(interaction.output_text);
+      return {
+        matches: Boolean(parsed.matches),
+        isGenericCityFallback: Boolean(parsed.isGenericCityFallback),
+        detectedSubject: String(parsed.detectedSubject || '').trim(),
+        confidence: ['high', 'medium', 'low'].includes(parsed.confidence) ? parsed.confidence : 'medium',
+        reason: String(parsed.reason || '').trim(),
+        model: VISION_MODEL,
+        checkedAt: new Date().toISOString(),
+      };
+    } catch (err) {
+      lastError = err;
+      const msg = String(err?.message || err);
+      const isRetryable = /\b(?:429|500|502|503|504|RESOURCE_EXHAUSTED|UNAVAILABLE|deadline|timeout)\b/i.test(msg);
+      if (!isRetryable || attempt === maxAttempts) break;
+      const backoffMs = 1500 * Math.pow(2, attempt - 1);
+      await sleep(backoffMs);
+    }
+  }
+  throw lastError;
+}
+
 function buildHtmlReport({ issues, stats }) {
+  const visionSummary = stats.visionEnabled
+    ? `Vision (${escapeHtml(stats.visionModel)}): <strong>${stats.visionApiCalls} new</strong> / <strong>${stats.visionCacheHits} cached</strong> / <strong style="color:${stats.visionIssues > 0 ? '#b91c1c' : '#15803d'};">${stats.visionIssues} visual mismatches</strong>`
+    : `Vision: <strong>skipped (GEMINI_API_KEY not set)</strong>${stats.visionCacheHits > 0 ? ` (${stats.visionCacheHits} cached checked)` : ''}`;
+
   const rows = issues
     .map(
       (i) => `
@@ -1187,12 +1434,13 @@ function buildHtmlReport({ issues, stats }) {
 <body style="font-family:Arial,Helvetica,sans-serif;color:#0f172a;background:#f8fafc;margin:0;padding:24px;">
   <div style="max-width:1100px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:10px;padding:24px;">
     <h1 style="margin:0 0 8px 0;font-size:22px;color:#0f172a;">🖼️ Biweekly Image Audit Report - BuySmartTickets.com</h1>
-    <p style="margin:0 0 18px 0;font-size:13px;color:#475569;">
+    <p style="margin:0 0 18px 0;font-size:13px;color:#475569;line-height:1.6;">
       Run time (UTC): <strong>${escapeHtml(stats.timestamp)}</strong> &nbsp;|&nbsp;
       Languages: <strong>${escapeHtml(stats.languages.join(', ').toUpperCase())}</strong> &nbsp;|&nbsp;
       Pages audited: <strong>${stats.pagesAudited}</strong> &nbsp;|&nbsp;
       Hero &amp; card slots checked: <strong>${stats.slotsChecked}</strong> &nbsp;|&nbsp;
       Unique image URLs verified: <strong>${stats.uniqueImageUrls}</strong> &nbsp;|&nbsp;
+      ${visionSummary} &nbsp;|&nbsp;
       Total image issues: <strong style="color:#b91c1c;">${issues.length}</strong>
     </p>
 
@@ -1695,6 +1943,124 @@ async function main() {
     }
   }
 
+  // CHECK 4: Automated Gemini Vision Verification (with persistent JSON cache)
+  const visionCache = loadVisionCache();
+  let visionCacheDirty = false;
+  let visionCacheHits = 0;
+  let visionApiCalls = 0;
+  let visionIssues = 0;
+  let visionErrors = 0;
+
+  const visionTargetsByKey = new Map();
+  const fileHashCache = new Map();
+  for (const rec of allRecords) {
+    if (!isSpecificAttractionSlot(rec)) continue;
+    const localFile = resolveLocalImageFile(rec.imageUrl);
+    if (!localFile) continue;
+
+    let fileInfo = fileHashCache.get(localFile.filePath);
+    if (!fileInfo) {
+      fileInfo = computeFileHash(localFile.filePath);
+      fileHashCache.set(localFile.filePath, fileInfo);
+    }
+
+    const attractionSlug = extractAttractionSlug(rec);
+    const cacheKey = `${localFile.filename}::${fileInfo.hash}::${attractionSlug}`;
+    const existing = visionTargetsByKey.get(cacheKey);
+    if (!existing) {
+      visionTargetsByKey.set(cacheKey, {
+        cacheKey,
+        localFile,
+        buffer: fileInfo.buffer,
+        attractionSlug,
+        record: rec,
+      });
+    } else if (existing.record.lang !== 'en' && rec.lang === 'en') {
+      existing.record = rec;
+    } else if (existing.record.kind !== 'hero' && rec.kind === 'hero' && rec.lang === existing.record.lang) {
+      existing.record = rec;
+    }
+  }
+
+  const visionTargets = [...visionTargetsByKey.values()];
+  const uncachedTargets = [];
+
+  for (const target of visionTargets) {
+    const cached = visionCache[target.cacheKey];
+    if (cached && typeof cached.matches === 'boolean') {
+      visionCacheHits++;
+      target.verdict = cached;
+    } else {
+      uncachedTargets.push(target);
+    }
+  }
+
+  if (uncachedTargets.length > 0 && !GEMINI_API_KEY) {
+    console.log(
+      `GEMINI_API_KEY not set — skipping Gemini Vision verification for ${uncachedTargets.length} uncached image/attraction pair(s) (reused ${visionCacheHits} cached verdict(s)).`
+    );
+  } else if (uncachedTargets.length > 0) {
+    console.log(
+      `Running Gemini Vision (${VISION_MODEL}) on ${uncachedTargets.length} uncached attraction image(s) (${visionCacheHits} cache hit(s), concurrency=${VISION_CONCURRENCY})...`
+    );
+    const ai = new GoogleGenAI({
+      apiKey: GEMINI_API_KEY,
+      httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+    });
+
+    await runPool(uncachedTargets, VISION_CONCURRENCY, async (target) => {
+      try {
+        const verdict = await verifyAttractionImageWithGemini(ai, {
+          buffer: target.buffer,
+          mimeType: target.localFile.mimeType,
+          attractionTitle: target.record.attractionTitle,
+          attractionSlug: target.attractionSlug,
+          pageUrl: target.record.pageUrl,
+        });
+        visionCache[target.cacheKey] = verdict;
+        target.verdict = verdict;
+        visionCacheDirty = true;
+        visionApiCalls++;
+        if (visionApiCalls % 10 === 0) {
+          saveVisionCache(visionCache);
+        }
+      } catch (err) {
+        visionErrors++;
+        console.warn(
+          `Gemini Vision error for ${target.cacheKey}: ${err?.message || err}`
+        );
+      }
+    });
+  } else {
+    console.log(
+      `Gemini Vision cache covered all ${visionCacheHits} attraction image pair(s) — 0 API calls needed.`
+    );
+  }
+
+  if (visionCacheDirty) {
+    saveVisionCache(visionCache);
+    console.log(`Updated vision cache saved to ${VISION_CACHE_PATH}.`);
+  }
+
+  for (const target of visionTargets) {
+    const verdict = target.verdict;
+    if (!verdict) continue;
+    if (verdict.matches && !verdict.isGenericCityFallback) continue;
+
+    visionIssues++;
+    const rec = target.record;
+    const label = rec.kind === 'hero' ? `[Hero] ${rec.attractionTitle}` : rec.attractionTitle;
+    const mismatchKind = verdict.isGenericCityFallback
+      ? 'Generic city skyline/fallback detected'
+      : 'Visual attraction mismatch detected';
+    const actionHint = `Action: Replace "${target.localFile.filename}" with a verified photo of "${rec.attractionTitle}".`;
+    const details = `${mismatchKind} (${verdict.confidence} confidence): Image depicts "${verdict.detectedSubject || 'unknown subject'}". ${verdict.reason || ''} ${actionHint}`.replace(
+      /\s+/g,
+      ' '
+    );
+    pushIssue(rec.lang, rec.pageUrl, label, `[Vision AI] ${details}`, rec.imageUrl);
+  }
+
   const displayIssues = issues.map((i) => ({
     ...i,
     pageUrl: toDisplayUrl(i.pageUrl),
@@ -1709,6 +2075,13 @@ async function main() {
     pagesAudited,
     slotsChecked: allRecords.length,
     uniqueImageUrls: uniqueImageUrls.length,
+    visionEnabled: Boolean(GEMINI_API_KEY),
+    visionModel: VISION_MODEL,
+    visionPairsTotal: visionTargets.length,
+    visionCacheHits,
+    visionApiCalls,
+    visionErrors,
+    visionIssues,
     totalIssues: displayIssues.length,
   };
 
@@ -1722,7 +2095,7 @@ async function main() {
   setGithubOutput('report_json', jsonPath);
 
   console.log(
-    `Image audit complete: pages=${pagesAudited}, slots=${allRecords.length}, unique_images=${uniqueImageUrls.length}, issues=${issues.length}, has_issues=${hasIssues}`
+    `Image audit complete: pages=${pagesAudited}, slots=${allRecords.length}, unique_images=${uniqueImageUrls.length}, vision_new=${visionApiCalls}, vision_cached=${visionCacheHits}, vision_issues=${visionIssues}, vision_errors=${visionErrors}, issues=${issues.length}, has_issues=${hasIssues}`
   );
 }
 
