@@ -789,7 +789,7 @@ export const IT_ATTRACTIONS_1: Record<string, [string, string, string]> = {
     'Percorso scoperto in autobus tra le grandi piazze e i musei di Madrid con audioguida inclusa.',
   ],
   'madrid-madrid-art-pass': [
-    'Pass 3 Musei Paseo del Arte di Madrid',
+    'Pass 3 Musei Paseo dell\'Arte di Madrid',
     'Prado + Reina Sofía + Thyssen-Bornemisza',
     'Visita tutti e tre i grandi musei di Madrid con un unico pass digitale scontato.',
   ],

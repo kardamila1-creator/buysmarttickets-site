@@ -620,8 +620,7 @@ export function App() {
             <div className="absolute inset-0">
               <img
                 src="/src/assets/images/hero_europe_travel_1796381221040.webp"
-                alt=""
-                aria-hidden="true"
+                alt={ui.hero.heroImageAlt}
                 referrerPolicy="no-referrer"
                 decoding="async"
                 fetchPriority="high"

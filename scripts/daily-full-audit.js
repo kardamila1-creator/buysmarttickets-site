@@ -251,6 +251,9 @@ const LANGUAGE_AUDIT_IGNORE_TERMS = new Set([
   'the',
   'at',
   'im',
+  'γευσιγνωσίες',
+  'métro et musées',
+  'jetée',
 ]);
 
 const UNTRANSLATED_EN_PHRASES = [

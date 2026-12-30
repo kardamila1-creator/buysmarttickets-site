@@ -42,6 +42,8 @@ export const EN_UI: LocaleUi = {
     lowestVerified: 'Official Partner Rates',
     headline:
       'Skip-the-Line Museum Tickets & Worldwide Attraction Passes with Instant Entry.',
+    heroImageAlt:
+      'Skip-the-Line Museum Tickets & Worldwide Attraction Passes',
     subheadline:
       'Pick your destination city first. Explore our researched, curated selection of skip-the-line museum tickets, top landmarks, live events, and worldwide attraction passes — with Fast-Track Entry, Audio Guide, or Guided Tour options at official partner rates.',
     searchPlaceholder:
@@ -202,7 +204,7 @@ export const EN_UI: LocaleUi = {
     relatedHeading: 'More Attractions in {city}',
     cityTipsHeading: '{city} Visitor Information & Tips',
     cityTipsBody:
-      'Plan your {city} visit around top sights like {landmark} by booking timed-entry museums and skip-the-line passes online across {count} verified experiences. Mobile QR tickets work straight from your smartphone, and multi-attraction passes help bundle major landmarks.',
+      'Plan your visit to {city} around top sights like {landmark} by booking timed-entry museums and skip-the-line passes online across {count} verified experiences. Mobile QR tickets work straight from your smartphone, and multi-attraction passes help bundle major landmarks.',
     exploreOtherCitiesHeading: 'Explore Other Popular Cities',
     categories: {
       All: 'All',

@@ -41,6 +41,8 @@ export const DE_UI: LocaleUi = {
     lowestVerified: 'Offizielle Partnertarife',
     headline:
       'Museumstickets Ohne Anstehen & weltweite Attraktionspässe mit Sofort-Einlass.',
+    heroImageAlt:
+      'Museumstickets Ohne Anstehen & Weltweite Attraktionspässe',
     subheadline:
       'Wählen Sie zuerst Ihr Reiseziel. Entdecken Sie unsere sorgfältig geprüfte Auswahl an Museumstickets ohne Anstehen, Top-Wahrzeichen, Events und weltweiten Pässen — als Schnelleinlass, Audioguide oder geführte Tour zu offiziellen Partnertarifen.',
     searchPlaceholder:

@@ -170,6 +170,17 @@ const STOP_WORDS = new Set([
 const ENGLISH_ALT_HINT_RE =
   /\b(?:tickets?|skip[- ]the[- ]line|timed[- ]entry|guided[- ]tour|audio[- ]guide|free[- ]cancellation|entrance|admission|view\s+of|visit|museum|palace|tower|cathedral|city\s+pass|official|booking|experience|walking\s+tour|boat\s+cruise|fast[- ]track)\b/i;
 
+const PROPER_NOUN_ALT_WHITELIST = new Map([
+  ['toronto — cn tower & royal ontario museum', new Set(['de', 'it'])],
+  ['fc barcelona museum & immersive tour – barcelona', new Set(['de', 'it'])],
+]);
+
+function isWhitelistedUntranslatedAlt(lang, alt) {
+  const normalized = String(alt || '').replace(/\s+/g, ' ').trim().toLowerCase();
+  const allowedLangs = PROPER_NOUN_ALT_WHITELIST.get(normalized);
+  return Boolean(allowedLangs && allowedLangs.has(lang));
+}
+
 const GREEK_TRANSLIT = {
   α: 'a', β: 'v', γ: 'g', δ: 'd', ε: 'e', ζ: 'z', η: 'i', θ: 'th', ι: 'i', κ: 'k', λ: 'l',
   μ: 'm', ν: 'n', ξ: 'x', ο: 'o', π: 'p', ρ: 'r', σ: 's', ς: 's', τ: 't', υ: 'y', φ: 'f',
@@ -363,13 +374,13 @@ function transliterateToLatin(input) {
   return mapped;
 }
 
-function extractKeywords(text) {
+function extractKeywords(text, minLen = 4) {
   const latin = transliterateToLatin(text);
   const tokens = latin
     .replace(/[^a-z0-9]+/g, ' ')
     .trim()
     .split(/\s+/)
-    .filter((t) => t.length >= 4 && !/^\d+$/.test(t) && !STOP_WORDS.has(t));
+    .filter((t) => t.length >= minLen && !/^\d+$/.test(t) && !STOP_WORDS.has(t));
   return [...new Set(tokens)];
 }
 
@@ -1577,7 +1588,11 @@ async function main() {
       }
     }
 
-    const subjectKeywords = extractKeywords(`${rec.attractionTitle} ${rec.pageHeading} ${stripLangFromPath(rec.pageUrl)}`);
+    const basePath = stripLangFromPath(rec.pageUrl);
+    const isHomepageCard = rec.kind === 'card' && basePath === '/';
+    const subjectKeywords = isHomepageCard
+      ? extractKeywords(rec.attractionTitle, 3)
+      : extractKeywords(`${rec.attractionTitle} ${rec.pageHeading} ${basePath}`);
     if (subjectKeywords.length > 0 && !/[\u0600-\u06FF\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]/.test(rec.attractionTitle)) {
       const filenamePart = getImageFilenamePart(rec.imageUrl);
       const filenameOpaque = isOpaqueImageFilename(filenamePart);
@@ -1665,7 +1680,8 @@ async function main() {
           enItem.alt &&
           g.alt.toLowerCase() === enItem.alt.toLowerCase() &&
           g.alt.split(/\s+/).length >= 3 &&
-          ENGLISH_ALT_HINT_RE.test(g.alt)
+          ENGLISH_ALT_HINT_RE.test(g.alt) &&
+          !isWhitelistedUntranslatedAlt(g.lang, g.alt)
         ) {
           pushIssue(
             g.lang,

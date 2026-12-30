@@ -41,6 +41,8 @@ export const IT_UI: LocaleUi = {
     lowestVerified: 'Tariffe Ufficiali dei Partner',
     headline:
       'Biglietti Salta la Fila per Musei & Pass Attrazioni nel Mondo con Ingresso Immediato.',
+    heroImageAlt:
+      'Biglietti Salta la Fila per Musei & Pass Attrazioni nel Mondo',
     subheadline:
       'Scegli prima la tua città di destinazione. Esplora la nostra selezione verificata di biglietti salta la fila per musei, monumenti iconici, eventi dal vivo e pass cittadini — con Ingresso Rapido, Audioguida o Tour Guidato a tariffe ufficiali dei partner.',
     searchPlaceholder:
@@ -726,7 +728,7 @@ export const IT_CITIES: Record<string, TranslatedCitySeed> = {
     country: 'Spagna',
     landmark: 'Museo del Prado & Palazzo Reale',
     tagline:
-      'Salta le code al Museo del Prado, Palazzo Reale e Reina Sofía, o esplora il Triangolo d’Oro dell’Arte con il Pass Paseo del Arte di Madrid.',
+      'Salta le code al Museo del Prado, Palazzo Reale e Reina Sofía, o esplora il Triangolo d’Oro dell’Arte con il Pass Paseo dell\'Arte di Madrid.',
     cityPageIntro:
       'Abbina capolavori di Goya, Velázquez e Picasso al tour dello Stadio Bernabéu, spettacoli di flamenco ed escursioni guidate a Toledo e Segovia.',
   },

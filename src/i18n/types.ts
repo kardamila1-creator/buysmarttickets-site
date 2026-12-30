@@ -118,6 +118,7 @@ export interface LocaleUi {
     includesAttractions: string;
     lowestVerified: string;
     headline: string;
+    heroImageAlt: string;
     subheadline: string;
     searchPlaceholder: string;
     searchAriaLabel: string;

@@ -41,6 +41,8 @@ export const ES_UI: LocaleUi = {
     lowestVerified: 'Tarifas Oficiales de Socios',
     headline:
       'Entradas Sin Colas a Museos y Pases Turísticos Mundiales con Entrada Instantánea.',
+    heroImageAlt:
+      'Entradas Sin Colas a Museos y Pases Turísticos Mundiales',
     subheadline:
       'Elige primero tu ciudad de destino. Explora nuestra selección curada de entradas sin colas para museos, grandes monumentos, eventos y pases urbanos — con Acceso Rápido, Audioguía o Visita Guiada a tarifas oficiales de socios.',
     searchPlaceholder:

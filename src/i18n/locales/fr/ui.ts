@@ -41,6 +41,8 @@ export const FR_UI: LocaleUi = {
     lowestVerified: 'Tarifs Partenaires Officiels',
     headline:
       'Billets Coupe-File Musées & Pass Attractions Mondiaux avec Entrée Immédiate.',
+    heroImageAlt:
+      'Billets Coupe-File Musées & Pass Attractions Mondiaux',
     subheadline:
       'Choisissez d’abord votre ville de destination. Parcourez notre sélection rigoureuse de billets coupe-file pour musées, monuments phares, spectacles et pass urbains — en Accès Rapide, Audioguide ou Visite Guidée aux tarifs partenaires officiels.',
     searchPlaceholder:
