@@ -284,6 +284,17 @@ async function renderRoute(page, origin, route, useClientTransition) {
 async function main() {
   const startedAt = Date.now();
   const templateHtml = await fs.readFile(path.join(DIST_DIR, 'index.html'), 'utf8');
+  const cssLinks = [...templateHtml.matchAll(/<link[^>]+rel=["']stylesheet["'][^>]*href=["']([^"']+)["']/gi)].map(
+    (m) => m[1]
+  );
+  for (const href of cssLinks) {
+    if (/^https?:\/\//i.test(href) || href.startsWith('data:')) continue;
+    if (!href.startsWith('/assets/')) {
+      throw new Error(
+        `[prerender] Non-root-relative stylesheet path detected in dist/index.html: "${href}". Expected "/assets/...".`
+      );
+    }
+  }
   const routes = await buildRoutesFromSitemap();
   const groups = groupRoutesByCity(routes);
 

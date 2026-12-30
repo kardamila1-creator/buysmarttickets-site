@@ -1321,9 +1321,11 @@ async function verifyAttractionImageWithGemini(ai, { buffer, mimeType, attractio
     citySlug ? `- City: "${citySlug}"` : '',
     `- Page URL: "${toDisplayUrl(pageUrl)}"`,
     '',
-    'Determine whether this image visually depicts THIS specific attraction (or its museum interior/exterior, tour activity, food walk, or pass-relevant collage/landmark highlight).',
-    'Mark isGenericCityFallback=true if it only shows a generic city skyline, random street, or broad city overview instead of the specific named attraction (unless the attraction itself IS a city pass, hop-on hop-off bus, or skyline observation deck).',
-    'Mark matches=false if it shows a clearly wrong landmark, unrelated subject, or wrong city.',
+    'STRICT VISUAL MATCH RULES:',
+    '1. Mark matches=true ONLY if this image unambiguously depicts THIS exact named attraction (e.g., actual roller coasters/park plaza for a theme park like Parque Warner Madrid, actual stadium facade/interior for a stadium tour like Santiago Bernabeu, exact named ruins/monument/museum for landmarks and museums).',
+    '2. Mark matches=false AND isGenericCityFallback=true if the image only shows a generic city skyline, random street, or broad city panorama instead of the specific named attraction (allow skyline views ONLY if the attraction itself IS a city pass, hop-on hop-off bus, or skyline observation deck).',
+    '3. Mark matches=false immediately if the image shows a DIFFERENT landmark in the same city or wrong city (for example: REJECT Madrid Royal Palace on Parque Warner Madrid, REJECT Colosseum on Baths of Caracalla, REJECT Eiffel Tower on Louvre Museum).',
+    '4. When in doubt between a generic/wrong landmark and the exact named attraction, be strict and mark matches=false.',
     'Return strictly valid JSON matching the schema.',
   ]
     .filter(Boolean)
@@ -1337,7 +1339,7 @@ async function verifyAttractionImageWithGemini(ai, { buffer, mimeType, attractio
         model: VISION_MODEL,
         store: false,
         system_instruction:
-          'You are a strict travel catalog QA inspector. Judge only what is visually shown in the image against the named attraction. Keep reason concise and actionable.',
+          'You are a zero-tolerance travel catalog QA inspector. Strictly reject any image showing a generic city skyline, unrelated attraction, or a DIFFERENT landmark than the exact attraction title (e.g. reject Madrid Royal Palace on Parque Warner Madrid). Keep reason concise and actionable.',
         input: [
           {
             type: 'image',

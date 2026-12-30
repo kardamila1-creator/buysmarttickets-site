@@ -633,18 +633,31 @@ for (const city of allCityIds) {
     totalChecked++;
     if (isCore) coreTotal++;
     const issues = [];
+    const imgPath = String(data.image || '').trim();
+    if (imgPath && !isCore) {
+      const baseName = path.basename(imgPath);
+      if (/^city_/i.test(baseName)) {
+        issues.push(`generic city hero fallback forbidden (${imgPath})`);
+      } else if (!/^ticket_.*\.webp$/i.test(baseName)) {
+        issues.push(`non-ticket_*.webp image forbidden (${imgPath})`);
+      } else if (!fs.existsSync(path.join(ROOT, imgPath.replace(/^\//, '')))) {
+        issues.push(`image file missing on disk (${imgPath})`);
+      }
+    }
     if (isCore) {
       coreImagesTotal++;
-      const imgPath = String(data.image || '').trim();
       const imgIssues = [];
       if (!imgPath) {
         imgIssues.push('missing dedicated image');
       } else {
+        const baseName = path.basename(imgPath);
         if (!imgPath.endsWith('.webp')) {
           imgIssues.push(`non-.webp image (${imgPath})`);
         }
-        if (/(?:^|\/)city_[^/]*$/i.test(imgPath)) {
+        if (/^city_/i.test(baseName)) {
           imgIssues.push(`generic city hero fallback forbidden (${imgPath})`);
+        } else if (!/^ticket_.*\.webp$/i.test(baseName)) {
+          imgIssues.push(`non-ticket_*.webp image forbidden (${imgPath})`);
         }
         const absImg = path.join(ROOT, imgPath.replace(/^\//, ''));
         if (!fs.existsSync(absImg)) {

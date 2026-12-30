@@ -1087,7 +1087,9 @@
       ],
       "directProductUrl": "/istanbul-l56/istanbul-hagia-sophia-skip-the-line-entry-ticket-with-audio-guide-t450200/",
       "blockedSince": "2026-12-23T02:45:53.204Z",
-      "searchQuery": "Hagia Sophia Upper Istanbul"
+      "searchQuery": "Hagia Sophia Upper Istanbul",
+      "image": "/src/assets/images/ticket_istanbul_hagia_sophia_1798635606068.webp",
+      "imageAlt": "Hagia Sophia Istanbul – Iconic Byzantine dome and minarets at golden hour"
     },
     "istanbul-basilica-cistern": {
       "cityId": "istanbul",
@@ -5264,7 +5266,7 @@
         "viator",
         "gyg"
       ],
-      "image": "/src/assets/images/sant_pau_modernista_1798119071704.webp",
+      "image": "/src/assets/images/ticket_barcelona_sant_pau_modernista_1798119071704.webp",
       "imageAlt": "Recinte Modernista de Sant Pau brick Art Nouveau pavilions, tiled domes, and palm gardens in Barcelona",
       "offers": [
         {
@@ -6373,7 +6375,9 @@
       ],
       "directProductUrl": "/venice-l35/venice-doge-s-palace-reserved-entry-ticket-t65664/",
       "blockedSince": "2026-12-23T02:48:10.195Z",
-      "searchQuery": "Doges Palace Venice"
+      "searchQuery": "Doges Palace Venice",
+      "image": "/src/assets/images/ticket_venice_doges_palace_1798635605273.webp",
+      "imageAlt": "Doge’s Palace Venice – Venetian Gothic waterfront facade and gondolas on the Grand Canal"
     },
     "venice-st-marks-basilica": {
       "cityId": "venice",
@@ -7397,7 +7401,9 @@
       ],
       "directProductUrl": "/florence-l32/florence-accademia-gallery-timed-entrance-ticket-t395827/",
       "blockedSince": "2026-12-23T02:48:27.999Z",
-      "searchQuery": "Accademia Gallery Michelangelo Florence"
+      "searchQuery": "Accademia Gallery Michelangelo Florence",
+      "image": "/src/assets/images/ticket_florence_accademia_david_1798635605855.webp",
+      "imageAlt": "Galleria dell’Accademia Florence – Michelangelo’s David inside the sunlit Tribune gallery"
     },
     "florence-brunelleschi-dome": {
       "cityId": "florence",
@@ -8542,7 +8548,9 @@
       ],
       "directProductUrl": "/madrid-l46/madrid-bernabeu-stadium-tour-entry-ticket-t66801/",
       "blockedSince": "2026-12-23T02:48:52.203Z",
-      "searchQuery": "Santiago Bernabeu Stadium Madrid"
+      "searchQuery": "Santiago Bernabeu Stadium Madrid",
+      "image": "/src/assets/images/ticket_madrid_bernabeu_stadium_1798635604227.webp",
+      "imageAlt": "Santiago Bernabéu Stadium Tour – Modern metallic facade in Madrid"
     },
     "madrid-flamenco-corral": {
       "cityId": "madrid",
@@ -8720,7 +8728,9 @@
         }
       ],
       "directProductUrl": "",
-      "searchQuery": "Parque Warner Madrid"
+      "searchQuery": "Parque Warner Madrid",
+      "image": "/src/assets/images/ticket_madrid_warner_park_1798635604128.webp",
+      "imageAlt": "Parque Warner Madrid – Superhero roller coaster and Hollywood boulevard entrance plaza"
     },
     "madrid-toledo-segovia-day": {
       "cityId": "madrid",
@@ -13996,7 +14006,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift%20Milan",
+          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -14036,7 +14046,7 @@
       ],
       "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/",
       "blockedSince": "2026-12-23T02:50:11.708Z",
-      "searchQuery": "Duomo Milano Lift Milan"
+      "searchQuery": "Duomo Milano Lift"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",
@@ -23068,7 +23078,9 @@
           "availability": "Available"
         }
       ],
-      "searchQuery": "New York CityPASS"
+      "searchQuery": "New York CityPASS",
+      "image": "/src/assets/images/ticket_new_york_citypass_1798635605191.webp",
+      "imageAlt": "New York CityPASS – Golden hour Manhattan skyline featuring the Empire State Building"
     },
     "new-york-met-museum-pass": {
       "cityId": "new-york",

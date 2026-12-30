@@ -928,21 +928,54 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
               </div>
 
               <div className="lg:col-span-5">
-                <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/25 shadow-xl bg-slate-900/20">
-                  {attraction.image ? (
-                    <img
-                      src={attraction.image}
-                      alt={attraction.imageAlt || `${attraction.title} – ${city.name}`}
-                      loading="eager"
-                      decoding="async"
-                      fetchPriority="high"
-                      referrerPolicy="no-referrer"
-                      className="h-full w-full object-cover"
-                    />
-                  ) : (
-                    <LandmarkVisual city={city} className="h-full w-full" priority />
-                  )}
-                </div>
+                {hasPrimaryBookingUrl ? (
+                  <a
+                    href={primaryBookingUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener"
+                    aria-label={`${primaryCtaLabel} – ${attraction.title}`}
+                    onClick={() =>
+                      handleAffiliateClick(
+                        attraction,
+                        winner,
+                        activeOption,
+                        cardGuestCount,
+                        activeDate
+                      )
+                    }
+                    className="group block aspect-video w-full overflow-hidden rounded-2xl border border-white/25 bg-slate-900/20 shadow-xl transition-transform duration-200 hover:scale-[1.01] focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-300"
+                  >
+                    {attraction.image ? (
+                      <img
+                        src={attraction.image}
+                        alt={attraction.imageAlt || `${attraction.title} – ${city.name}`}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      />
+                    ) : (
+                      <LandmarkVisual city={city} className="h-full w-full" priority />
+                    )}
+                  </a>
+                ) : (
+                  <div className="aspect-video w-full overflow-hidden rounded-2xl border border-white/25 bg-slate-900/20 shadow-xl">
+                    {attraction.image ? (
+                      <img
+                        src={attraction.image}
+                        alt={attraction.imageAlt || `${attraction.title} – ${city.name}`}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        referrerPolicy="no-referrer"
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <LandmarkVisual city={city} className="h-full w-full" priority />
+                    )}
+                  </div>
+                )}
               </div>
             </div>
           </div>

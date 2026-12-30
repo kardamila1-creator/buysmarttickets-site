@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
     "prebuild": "node scripts/auto-heal-catalog.mjs",
-    "build": "node scripts/optimize-images.mjs && npm run sitemap && vite build && node scripts/prerender.mjs",
+    "build": "node scripts/optimize-images.mjs && node scripts/validate-ticket-images.mjs && npm run sitemap && vite build && node scripts/prerender.mjs",
     "postbuild": "node scripts/export-qa-snapshot.mjs",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js",

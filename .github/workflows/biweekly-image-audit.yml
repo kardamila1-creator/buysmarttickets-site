@@ -1,6 +1,16 @@
-name: Biweekly Image Audit
+name: Image Audit (Push & Biweekly)
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'src/data/**'
+      - 'public/images/**'
+      - 'src/assets/images/**'
+      - 'src/i18n/**'
+      - 'scripts/check-images.js'
+      - 'scripts/validate-ticket-images.mjs'
   schedule:
     - cron: '0 3 1,15 * *'
   workflow_dispatch:
@@ -26,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: npm install --legacy-peer-deps
 
+      - name: Validate dedicated ticket_*.webp images
+        run: node scripts/validate-ticket-images.mjs
+
       - name: Build and prerender static HTML
         run: npm run build
 
@@ -33,7 +46,7 @@ jobs:
         run: |
           npm install --no-save --legacy-peer-deps playwright && npx playwright install chromium && npx playwright install-deps chromium
 
-      - name: Run biweekly image audit
+      - name: Run AI Vision image audit
         id: image_audit
         env:
           BASE_URL: http://localhost:4173
@@ -59,15 +72,15 @@ jobs:
           fi
           node scripts/check-images.js
 
-      - name: Send email alert only if image issues were found
-        if: steps.image_audit.outputs.has_issues == 'true'
+      - name: Send immediate email alert if any image fails
+        if: always() && steps.image_audit.outputs.has_issues == 'true'
         uses: dawidd6/action-send-mail@v3
         with:
           server_address: ${{ secrets.SMTP_SERVER }}
           server_port: ${{ secrets.SMTP_PORT }}
           username: ${{ secrets.SMTP_USERNAME }}
           password: ${{ secrets.SMTP_PASSWORD }}
-          subject: '🖼️ Biweekly Image Audit Report - BuySmartTickets.com'
+          subject: '🚨 Image Audit Failure - BuySmartTickets.com (${{ github.event_name }})'
           to: support@buysmarttickets.com
           from: ${{ secrets.SMTP_USERNAME }}
           content_type: text/html
@@ -86,3 +99,9 @@ jobs:
           else
             echo "No changes to scripts/.image-vision-cache.json — skipping commit."
           fi
+
+      - name: Fail job if any image audit issues were detected
+        if: steps.image_audit.outputs.has_issues == 'true'
+        run: |
+          echo "::error::Image audit detected one or more invalid, generic, or mismatched images. See email alert and report."
+          exit 1
