@@ -32,11 +32,11 @@ async function readSitemapXml() {
 
 function buildRouteEntry(urlString) {
   const parsed = new URL(urlString);
-  const rawPathname = parsed.pathname || '/';
+  const collapsedPathname = (parsed.pathname || '/').replace(/\/{2,}/g, '/');
   const pathname =
-    rawPathname.length > 1 && rawPathname.endsWith('/')
-      ? rawPathname.slice(0, -1)
-      : rawPathname;
+    collapsedPathname.length > 1
+      ? collapsedPathname.replace(/\/+$/, '') || '/'
+      : '/';
 
   const matchedLocale = NON_DEFAULT_LOCALES.find(
     (code) => pathname === `/${code}` || pathname.startsWith(`/${code}/`)
@@ -159,14 +159,105 @@ function startStaticServer(templateHtml) {
   });
 }
 
-async function waitForRouteDom(page, route) {
+function buildExpectedHreflangMap(route) {
+  const basePath =
+    route.type === 'attraction' && route.cityId && route.attractionId
+      ? `/city/${encodeURIComponent(route.cityId)}/${encodeURIComponent(route.attractionId)}`
+      : route.type === 'city' && route.cityId
+        ? `/city/${encodeURIComponent(route.cityId)}`
+        : '/';
+
+  const map = {};
+  for (const code of EXPECTED_HREFLANGS) {
+    if (code === 'x-default' || code === 'en') {
+      map[code] = `${CANONICAL_ORIGIN}${basePath}`;
+    } else {
+      map[code] =
+        basePath === '/'
+          ? `${CANONICAL_ORIGIN}/${code}`
+          : `${CANONICAL_ORIGIN}/${code}${basePath}`;
+    }
+  }
+  map[route.lang] = route.canonical;
+  return map;
+}
+
+function escapeHtmlAttr(value) {
+  return String(value)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function ensureSelfReferencingHreflang(html, route, expectedHreflangMap) {
+  const canonicalRegex = /<link\b[^>]*\brel=["']canonical["'][^>]*>/i;
+  const canonicalMatch = html.match(canonicalRegex);
+  const canonicalHrefMatch = canonicalMatch?.[0].match(/\bhref=["']([^"']+)["']/i);
+  const exactCanonical = canonicalHrefMatch?.[1] || route.canonical;
+
+  if (exactCanonical !== route.canonical) {
+    throw new Error(
+      `[prerender] Canonical mismatch for ${route.urlPath}: got "${exactCanonical}", expected "${route.canonical}"`
+    );
+  }
+
+  const alternateRegex =
+    /<link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhreflang\b)[^>]*>/gi;
+  const existingAlternates = new Map();
+  let totalAlternateTags = 0;
+  let hasInvalidOrDuplicate = false;
+  let match;
+  while ((match = alternateRegex.exec(html)) !== null) {
+    totalAlternateTags += 1;
+    const tag = match[0];
+    const langMatch = tag.match(/\bhreflang=["']([^"']+)["']/i);
+    const hrefMatch = tag.match(/\bhref=["']([^"']+)["']/i);
+    if (!langMatch || !hrefMatch) {
+      hasInvalidOrDuplicate = true;
+      continue;
+    }
+    const code = langMatch[1];
+    if (existingAlternates.has(code)) {
+      hasInvalidOrDuplicate = true;
+    }
+    existingAlternates.set(code, hrefMatch[1]);
+  }
+
+  const allValid =
+    !hasInvalidOrDuplicate &&
+    totalAlternateTags === EXPECTED_HREFLANGS.length &&
+    existingAlternates.size === EXPECTED_HREFLANGS.length &&
+    EXPECTED_HREFLANGS.every((code) => {
+      const expectedHref = code === route.lang ? exactCanonical : expectedHreflangMap[code];
+      return existingAlternates.get(code) === expectedHref;
+    });
+
+  if (allValid) {
+    return html;
+  }
+
+  const rebuiltTags = EXPECTED_HREFLANGS.map((code) => {
+    const href = code === route.lang ? exactCanonical : expectedHreflangMap[code];
+    return `<link rel="alternate" hreflang="${escapeHtmlAttr(code)}" href="${escapeHtmlAttr(href)}" data-buysmart-hreflang="true">`;
+  }).join('');
+
+  const withoutAlternates = html.replace(alternateRegex, '');
+  if (canonicalRegex.test(withoutAlternates)) {
+    return withoutAlternates.replace(canonicalRegex, (canonicalTag) => `${canonicalTag}${rebuiltTags}`);
+  }
+  return withoutAlternates.replace(/<\/head>/i, `${rebuiltTags}</head>`);
+}
+
+async function waitForRouteDom(page, route, expectedHreflangMap) {
   await page.waitForFunction(
     (
       expectedLang,
       expectedCanonical,
       expectedType,
       expectedAttractionId,
-      expectedHreflangs
+      expectedHreflangs,
+      expectedHreflangMap
     ) => {
       if (document.documentElement.lang !== expectedLang) return false;
       if (document.documentElement.getAttribute('data-seo-locale') !== expectedLang) {
@@ -183,11 +274,17 @@ async function waitForRouteDom(page, route) {
         document.querySelectorAll('link[rel="alternate"][hreflang]')
       );
       if (alternateEls.length !== expectedHreflangs.length) return false;
-      const presentLangs = new Set(
-        alternateEls.map((el) => el.getAttribute('hreflang'))
-      );
+      const presentAlternates = new Map();
+      for (const el of alternateEls) {
+        const code = el.getAttribute('hreflang');
+        const href = el.getAttribute('href');
+        if (!code || !href || presentAlternates.has(code)) return false;
+        presentAlternates.set(code, href);
+      }
       for (const code of expectedHreflangs) {
-        if (!presentLangs.has(code)) return false;
+        const expectedHref =
+          code === expectedLang ? expectedCanonical : expectedHreflangMap[code];
+        if (presentAlternates.get(code) !== expectedHref) return false;
       }
 
       const h1s = document.querySelectorAll('h1');
@@ -241,7 +338,8 @@ async function waitForRouteDom(page, route) {
     route.canonical,
     route.type,
     route.attractionId,
-    EXPECTED_HREFLANGS
+    EXPECTED_HREFLANGS,
+    expectedHreflangMap
   );
 }
 
@@ -258,15 +356,17 @@ async function renderRoute(page, origin, route, useClientTransition) {
     });
   }
 
+  const expectedHreflangMap = buildExpectedHreflangMap(route);
+
   try {
-    await waitForRouteDom(page, route);
+    await waitForRouteDom(page, route, expectedHreflangMap);
   } catch (err) {
     if (!useClientTransition) throw err;
     await page.goto(`${origin}${route.urlPath}`, {
       waitUntil: 'domcontentloaded',
       timeout: 30000,
     });
-    await waitForRouteDom(page, route);
+    await waitForRouteDom(page, route, expectedHreflangMap);
   }
 
   await page.evaluate(
@@ -276,7 +376,8 @@ async function renderRoute(page, origin, route, useClientTransition) {
       })
   );
 
-  const html = await page.content();
+  const rawHtml = await page.content();
+  const html = ensureSelfReferencingHreflang(rawHtml, route, expectedHreflangMap);
   await fs.mkdir(path.dirname(route.outputFile), { recursive: true });
   await fs.writeFile(route.outputFile, html, 'utf8');
 }
