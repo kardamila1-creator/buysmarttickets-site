@@ -42,6 +42,9 @@ export function buildAttractionImageAlt(params: {
       ticketWord.charAt(0).toUpperCase() + ticketWord.slice(1);
     return `${capitalizedWord} ${subject} ${year}`;
   }
+  if (locale === 'de') {
+    return `${subject} Eintrittskarten ${year}`;
+  }
   return `${subject} ${ticketWord} ${year}`;
 }
 
