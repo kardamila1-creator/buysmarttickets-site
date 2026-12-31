@@ -15,6 +15,7 @@ import { buildLocalizedPath } from '../i18n/routing';
 import type { LocaleCode } from '../i18n/types';
 import type { CityData } from '../types';
 import { formatTemplate } from '../i18n';
+import { buildAttractionTicketAnchor } from '../utils/seo';
 import { SafeParenText } from './SafeParenText';
 
 interface CityTipsSectionProps {
@@ -42,18 +43,13 @@ export const CityTipsSection: React.FC<CityTipsSectionProps> = ({
   locale,
   onSelectAttraction,
 }) => {
-  const copy = getCityTipsCopy(locale);
+  const copy = getCityTipsCopy(locale, city.name);
   const { cards, extraLinks } = pickCityTipsBundle(city, locale);
   const cityHubHref = buildLocalizedPath(locale, city.id);
 
-  const renderLinkedTipBody = (
-    template: string,
-    attractionId: string,
-    attractionTitle: string
-  ) => {
+  const renderTipBody = (template: string, attractionTitle: string) => {
     const withCity = formatTemplate(template, { city: city.name });
     const parts = withCity.split('{attraction}');
-    const href = buildLocalizedPath(locale, city.id, attractionId);
 
     if (parts.length < 2) {
       return <SafeParenText text={withCity} />;
@@ -62,16 +58,9 @@ export const CityTipsSection: React.FC<CityTipsSectionProps> = ({
     return (
       <>
         <SafeParenText text={parts[0]} />
-        <a
-          href={href}
-          onClick={(e) => {
-            e.preventDefault();
-            onSelectAttraction(attractionId);
-          }}
-          className="font-bold text-[#0066FF] underline decoration-[#0066FF]/40 underline-offset-2 hover:text-[#0F2B6B] hover:decoration-[#0F2B6B]"
-        >
+        <strong className="font-bold text-[#0F2B6B]">
           <SafeParenText text={attractionTitle} />
-        </a>
+        </strong>
         <SafeParenText text={parts.slice(1).join(attractionTitle)} />
       </>
     );
@@ -131,26 +120,39 @@ export const CityTipsSection: React.FC<CityTipsSectionProps> = ({
                     </h3>
                   </div>
                   <p className="mt-2 text-xs leading-relaxed text-slate-700 sm:text-sm">
-                    {renderLinkedTipBody(card.body, card.target.id, card.target.title)}
+                    {renderTipBody(card.body, card.target.title)}
                   </p>
                 </div>
 
-                <a
-                  href={href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    onSelectAttraction(card.target.id);
-                  }}
-                  className="mt-3 inline-flex w-full items-center justify-between gap-2 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2 text-xs font-bold text-[#0F2B6B] transition-colors hover:border-[#0066FF]/50 hover:bg-blue-100/70"
+                <div
+                  onClick={() => onSelectAttraction(card.target.id)}
+                  className="mt-3 flex w-full cursor-pointer items-center justify-between gap-2 rounded-lg border border-blue-100 bg-blue-50/70 px-3 py-2 text-xs font-bold text-[#0F2B6B] transition-colors hover:border-[#0066FF]/50 hover:bg-blue-100/70"
                 >
-                  <span className="truncate">
-                    <SafeParenText text={card.target.title} />
-                  </span>
-                  <span className="inline-flex shrink-0 items-center gap-1 text-[#0066FF] whitespace-nowrap">
+                  <a
+                    href={href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      onSelectAttraction(card.target.id);
+                    }}
+                    className="min-w-0 truncate hover:text-[#0066FF]"
+                  >
+                    <SafeParenText
+                      text={buildAttractionTicketAnchor({
+                        title: card.target.title,
+                        cityName: city.name,
+                        locale,
+                      })}
+                    />
+                  </a>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex shrink-0 items-center gap-1 text-[#0066FF] whitespace-nowrap"
+                  >
                     {copy.viewTicketCta}
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                   </span>
-                </a>
+                </div>
               </div>
             );
           })}
@@ -173,7 +175,13 @@ export const CityTipsSection: React.FC<CityTipsSectionProps> = ({
                   className="inline-flex items-center gap-1 rounded-lg border border-blue-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-[#0B132B] transition-colors hover:border-[#0066FF] hover:text-[#0066FF]"
                 >
                   <span>
-                    <SafeParenText text={item.title} />
+                    <SafeParenText
+                      text={buildAttractionTicketAnchor({
+                        title: item.title,
+                        cityName: city.name,
+                        locale,
+                      })}
+                    />
                   </span>
                   <ArrowRight className="h-3 w-3 shrink-0 text-[#0066FF]" aria-hidden="true" />
                 </a>

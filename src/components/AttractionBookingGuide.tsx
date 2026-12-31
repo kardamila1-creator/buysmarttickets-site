@@ -33,6 +33,7 @@ import { formatTemplate } from '../i18n';
 import { buildLocalizedPath } from '../i18n/routing';
 import { CurrencyConverter } from './CurrencyConverter';
 import { RaynaPromoPill } from './RaynaPromoPill';
+import { buildAttractionImageAlt } from '../utils/seo';
 
 interface GuideCopy {
   planHeading: string;
@@ -1359,9 +1360,11 @@ export const AttractionCardBanner: React.FC<{
   const safeFallback = fallbackImage?.trim() || '';
   const resolvedSrc =
     primarySrc && primarySrc !== failedSrc ? primarySrc : safeFallback;
-  const resolvedAlt =
-    attraction.imageAlt ||
-    (cityName ? `${attraction.title} – ${cityName}` : attraction.title);
+  const resolvedAlt = buildAttractionImageAlt({
+    title: attraction.title,
+    cityName,
+    locale,
+  });
 
   if (resolvedSrc) {
     return (

@@ -1,5 +1,6 @@
 import type { LocaleCode } from '../i18n/types';
 import type { AttractionInsiderTip, AttractionItem, CityData } from '../types';
+import { formatGreekInCity } from '../utils/seo';
 
 export interface CityTipsCopy {
   guideLinkLabel: string;
@@ -78,7 +79,7 @@ const CITY_TIPS_COPY: Record<LocaleCode, CityTipsCopy> = {
     cardComboTitle: 'Εξοικονόμηση με Combo Pass (2027)',
     cardComboBody:
       'Θα δείτε 2–3+ βασικά αξιοθέατα σε {city}; Συγκρίνετε μεμονωμένα εισιτήρια με το {attraction} για καλύτερη τιμή και ενιαίο mobile pass.',
-    pocketPassHintPrefix: 'Εξοικονομήστε σε {city}: δείτε και',
+    pocketPassHintPrefix: 'Εξοικονομήστε ({city}): δείτε και',
     pocketPassHintLink: '{title}',
     bestTimeLabel: 'Ιδανική Ώρα:',
     mobileLabel: 'Mobile Είσοδος:',
@@ -203,8 +204,24 @@ const CITY_TIPS_COPY: Record<LocaleCode, CityTipsCopy> = {
   },
 };
 
-export function getCityTipsCopy(locale: LocaleCode): CityTipsCopy {
-  return CITY_TIPS_COPY[locale] ?? CITY_TIPS_COPY.en;
+export function getCityTipsCopy(
+  locale: LocaleCode,
+  cityName?: string
+): CityTipsCopy {
+  const base = CITY_TIPS_COPY[locale] ?? CITY_TIPS_COPY.en;
+  if (locale !== 'el' || !cityName) {
+    return base;
+  }
+  const locative = formatGreekInCity(cityName);
+  return {
+    ...base,
+    moreLinksHeading: base.moreLinksHeading.replace('σε {city}', locative),
+    allTicketsLinkLabel: base.allTicketsLinkLabel.replace('σε {city}', locative),
+    cardComboBody: base.cardComboBody.replace('σε {city}', locative),
+    pocketPassHintPrefix: base.pocketPassHintPrefix
+      .replace('σε {city}', locative)
+      .replace('({city})', locative),
+  };
 }
 
 export function getCityTipsGuideLinkLabel(locale: LocaleCode): string {
@@ -597,8 +614,8 @@ export function buildAttractionSpecificTips(
       ? `Visit ${name} right after opening or late afternoon on weekdays for calmer galleries in ${cityName}.`
       : `Choose the first morning slot or post-15:30 entry for ${name} to skip peak 2027 tour-group lines in ${cityName}.`,
     el: isFlexible
-      ? `Επισκεφθείτε το ${name} νωρίς το πρωί ή αργά το απόγευμα τις καθημερινές για πιο ήσυχη εμπειρία σε ${cityName}.`
-      : `Επιλέξτε το πρώτο πρωινό slot ή μετά τις 15:30 για το ${name} ώστε να αποφύγετε τις ουρές αιχμής σε ${cityName}.`,
+      ? `Επισκεφθείτε το ${name} νωρίς το πρωί ή αργά το απόγευμα τις καθημερινές για πιο ήσυχη εμπειρία ${formatGreekInCity(cityName)}.`
+      : `Επιλέξτε το πρώτο πρωινό slot ή μετά τις 15:30 για το ${name} ώστε να αποφύγετε τις ουρές αιχμής ${formatGreekInCity(cityName)}.`,
     es: isFlexible
       ? `Visita ${name} a primera hora o a última de la tarde entre semana para menos afluencia en ${cityName}.`
       : `Elige el primer turno o después de las 15:30 en ${name} para evitar grupos grandes en ${cityName}.`,
@@ -668,8 +685,8 @@ export function buildAttractionVisitorNote(
       ? `Save your ${name} mobile QR voucher offline and carry a small bag for fast security screening in ${cityName}. Plan roughly ${durationHint || '1.5–2 hrs'} and bring photo ID for reduced fares.`
       : `Arrive 15–20 minutes before your reserved ${name} slot for mandatory security checks in ${cityName}, with your offline QR ticket at 100% brightness and photo ID if claiming concessions.`,
     el: isFlexible
-      ? `Αποθηκεύστε το mobile QR του ${name} offline και κρατήστε μικρή τσάντα για γρήγορο έλεγχο σε ${cityName}. Υπολογίστε περίπου ${durationHint || '1,5–2 ώρες'} και φέρτε ταυτότητα για εκπτώσεις.`
-      : `Προσέλθετε 15–20 λεπτά πριν την κλεισμένη ώρα για το ${name} σε ${cityName}, με το offline QR σε μέγιστη φωτεινότητα και ταυτότητα για τυχόν μειωμένο εισιτήριο.`,
+      ? `Αποθηκεύστε το mobile QR του ${name} offline και κρατήστε μικρή τσάντα για γρήγορο έλεγχο ${formatGreekInCity(cityName)}. Υπολογίστε περίπου ${durationHint || '1,5–2 ώρες'} και φέρτε ταυτότητα για εκπτώσεις.`
+      : `Προσέλθετε 15–20 λεπτά πριν την κλεισμένη ώρα για το ${name} ${formatGreekInCity(cityName)}, με το offline QR σε μέγιστη φωτεινότητα και ταυτότητα για τυχόν μειωμένο εισιτήριο.`,
     es: isFlexible
       ? `Guarda el QR móvil de ${name} sin conexión y lleva mochila pequeña para pasar rápido en ${cityName}. Calcula ${durationHint || '1,5–2 h'} y porta documento de identidad si aplica descuento.`
       : `Llega 15–20 minutos antes de tu franja reservada en ${name} (${cityName}) con el QR sin conexión al 100% de brillo y documento de identidad para tarifas reducidas.`,

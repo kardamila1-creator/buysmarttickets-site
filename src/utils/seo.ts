@@ -1,11 +1,74 @@
 import type { FaqItem } from '../components/ProductFaq';
 import { DEFAULT_FLEXIBLE_HOURS } from '../data/cityHelpers';
+import { ATTRACTION_SEO_ENRICHMENT } from '../data/trendingSeoContent';
 import { formatTemplate } from '../i18n';
 import type { LocaleCode, LocaleUi } from '../i18n/types';
 import type { AttractionItem, CityData } from '../types';
+import { getPartnerCurrency } from './currency';
+import { getCurrencySymbol } from './pricing';
 
 export function getCurrentSeoYear(): number {
   return Math.max(2027, new Date().getFullYear());
+}
+
+const IMAGE_ALT_TICKETS_LABEL: Record<LocaleCode, string> = {
+  en: 'tickets',
+  el: 'εισιτήρια',
+  es: 'entradas',
+  de: 'Tickets',
+  fr: 'billets',
+  it: 'biglietti',
+};
+
+export function buildAttractionImageAlt(params: {
+  title: string;
+  cityName?: string;
+  locale: LocaleCode;
+}): string {
+  const { title, cityName, locale } = params;
+  const year = getCurrentSeoYear();
+  const coreName = stripLeadingTicketWord(
+    stripTrailingAttractionModifiers(title)
+  );
+  const ticketWord = IMAGE_ALT_TICKETS_LABEL[locale] ?? IMAGE_ALT_TICKETS_LABEL.en;
+  const trimmedCity = cityName?.trim() || '';
+  const hasCity =
+    trimmedCity.length > 0 && includesNormalized(coreName, trimmedCity);
+  const subject =
+    trimmedCity && !hasCity ? `${coreName}, ${trimmedCity}` : coreName;
+
+  if (locale === 'el' || locale === 'es' || locale === 'fr' || locale === 'it') {
+    const capitalizedWord =
+      ticketWord.charAt(0).toUpperCase() + ticketWord.slice(1);
+    return `${capitalizedWord} ${subject} ${year}`;
+  }
+  return `${subject} ${ticketWord} ${year}`;
+}
+
+export function buildAttractionTicketAnchor(params: {
+  title: string;
+  cityName?: string;
+  locale: LocaleCode;
+}): string {
+  const { title, cityName, locale } = params;
+  const year = getCurrentSeoYear();
+  const coreName = stripLeadingTicketWord(
+    stripTrailingAttractionModifiers(title)
+  );
+  const ticketWord = IMAGE_ALT_TICKETS_LABEL[locale] ?? IMAGE_ALT_TICKETS_LABEL.en;
+  const trimmedCity = cityName?.trim() || '';
+  const hasCity =
+    trimmedCity.length > 0 && includesNormalized(coreName, trimmedCity);
+
+  if (locale === 'el' || locale === 'es' || locale === 'fr' || locale === 'it') {
+    const capitalizedWord =
+      ticketWord.charAt(0).toUpperCase() + ticketWord.slice(1);
+    const cityPart = trimmedCity && !hasCity ? ` (${trimmedCity})` : '';
+    return `${capitalizedWord} ${coreName}${cityPart} ${year}`;
+  }
+
+  const cityPart = trimmedCity && !hasCity ? ` – ${trimmedCity}` : '';
+  return `${coreName}${cityPart} ${ticketWord.charAt(0).toUpperCase() + ticketWord.slice(1)} ${year}`;
 }
 
 const MIN_TITLE_LENGTH = 45;
@@ -364,7 +427,7 @@ export function buildHighCtrTitle(params: {
   );
 }
 
-const GREEK_CITY_LOCATIVE: Record<string, string> = {
+export const GREEK_CITY_LOCATIVE: Record<string, string> = {
   'Αθήνα': 'στην Αθήνα',
   'Κωνσταντινούπολη': 'στην Κωνσταντινούπολη',
   'Λονδίνο': 'στο Λονδίνο',
@@ -403,7 +466,7 @@ const GREEK_CITY_LOCATIVE: Record<string, string> = {
   'Τορόντο': 'στο Τορόντο',
 };
 
-function formatGreekInCity(cityName: string): string {
+export function formatGreekInCity(cityName: string): string {
   return GREEK_CITY_LOCATIVE[cityName] || `σε ${cityName}`;
 }
 
@@ -583,169 +646,381 @@ export function buildHighCtrDescription(params: {
   );
 }
 
+function getValidOfferPrices(attractions: AttractionItem[]): number[] {
+  const prices: number[] = [];
+  for (const attraction of attractions) {
+    for (const offer of attraction.offers || []) {
+      if (
+        typeof offer.priceEur === 'number' &&
+        Number.isFinite(offer.priceEur) &&
+        offer.priceEur > 0
+      ) {
+        prices.push(offer.priceEur);
+      }
+    }
+  }
+  return prices;
+}
+
+function formatPriceRangeText(prices: number[], symbol: string): string | null {
+  if (prices.length === 0) return null;
+  const min = Math.round(Math.min(...prices));
+  const max = Math.round(Math.max(...prices));
+  return min === max ? `${min} ${symbol}` : `${min}–${max} ${symbol}`;
+}
+
 export function buildAttractionFaqItems(params: {
   locale: LocaleCode;
   city: CityData;
   attraction: AttractionItem;
 }): FaqItem[] {
   const { locale, city, attraction } = params;
+  const year = String(getCurrentSeoYear());
   const name = stripTrailingAttractionModifiers(attraction.title);
   const cityName = city.name;
+  const grCity = formatGreekInCity(cityName);
+  const itCity = formatItalianInCity(cityName);
   const isFlexible = attraction.entryMode === 'flexible';
-  const hasFreeCancel = attraction.offers.some((o) => o.freeCancellation);
+  const hasFreeCancel = (attraction.offers || []).some((o) => o.freeCancellation);
+  const hasOpeningHours = Boolean(
+    attraction.openingHours?.openUntil || attraction.openingHours?.lastEntry
+  );
   const lastEntry =
     attraction.openingHours?.lastEntry ?? DEFAULT_FLEXIBLE_HOURS.lastEntry;
   const openUntil =
     attraction.openingHours?.openUntil ?? DEFAULT_FLEXIBLE_HOURS.openUntil;
+  const symbol = getCurrencySymbol(getPartnerCurrency(city.region));
+  const priceRange = formatPriceRangeText(
+    getValidOfferPrices([attraction]),
+    symbol
+  );
+  const enrichedBestTime =
+    ATTRACTION_SEO_ENRICHMENT[attraction.id]?.[locale]?.bestTime ??
+    ATTRACTION_SEO_ENRICHMENT[attraction.id]?.en?.bestTime;
+  const durationText = attraction.duration?.trim() || '';
 
   if (locale === 'el') {
-    return [
+    const items: FaqItem[] = [
       {
-        question: `Πώς αποφεύγω την αναμονή στην ουρά στο ${name};`,
+        question: `Πώς αποφεύγω την αναμονή στην ουρά στο ${name} (${year});`,
         answer: isFlexible
           ? `Κάνοντας κράτηση online για το ${name} (${attraction.entryType}), παρακάμπτετε τα εκδοτήρια και εισέρχεστε απευθείας έως τις ${lastEntry} (ανοιχτά έως ${openUntil}) με το QR εισιτήριό σας. Όλοι οι επισκέπτες περνούν από τον τυπικό έλεγχο ασφαλείας.`
           : `Επιλέγοντας προκαθορισμένη ώρα εισόδου (${attraction.entryType}) online για το ${name}, προσπερνάτε τις ουρές των εκδοτηρίων και κατευθύνεστε στην πύλη προτεραιότητας με το QR εισιτήριο στο κινητό. Εφαρμόζεται τυπικός έλεγχος ασφαλείας.`,
       },
+    ];
+    if (priceRange) {
+      items.push({
+        question: `Πόσο κοστίζουν τα εισιτήρια για το ${name} το ${year};`,
+        answer: `Οι ενδεικτικές επίσημες τιμές συνεργατών για το ${name} ${grCity} το ${year} κυμαίνονται περίπου σε ${priceRange} ανά ενήλικα, ανάλογα με την ημερομηνία και την επιλογή εισόδου (απλή είσοδος, ηχητική ή ζωντανή ξενάγηση). Οι τελικές ζωντανές τιμές επιβεβαιώνονται στο ταμείο του συνεργάτη.`,
+      });
+    }
+    items.push({
+      question: `Ποια είναι η καλύτερη ώρα επίσκεψης για το ${name} (${year});`,
+      answer:
+        enrichedBestTime ||
+        (isFlexible
+          ? `Για λιγότερο κόσμο στο ${name} ${grCity}, προτιμήστε τις πρώτες πρωινές ώρες αμέσως μετά το άνοιγμα ή αργά το απόγευμα τις καθημερινές.`
+          : `Επιλέξτε το πρώτο πρωινό slot ή απογευματινή είσοδο μετά τις 15:30 τις καθημερινές για το ${name} ${grCity}, ώστε να αποφύγετε τις ουρές αιχμής.`),
+    });
+    if (hasOpeningHours) {
+      items.push({
+        question: `Ποιο είναι το ωράριο λειτουργίας και η τελευταία είσοδος στο ${name};`,
+        answer: `Βάσει των διαθέσιμων στοιχείων εισόδου, το ${name} παραμένει ανοιχτό έως τις ${openUntil} με τελευταία είσοδο στις ${lastEntry}. Ελέγξτε τις ζωντανές ώρες για την ημερομηνία σας πριν την κράτηση.`,
+      });
+    }
+    if (durationText) {
+      items.push({
+        question: `Πόση διάρκεια χρειάζεται για την επίσκεψη στο ${name};`,
+        answer: `Η προτεινόμενη διάρκεια επίσκεψης για το ${name} ${grCity} είναι περίπου ${durationText}. Φτάστε 15–20 λεπτά νωρίτερα για τον έλεγχο ασφαλείας.`,
+      });
+    }
+    items.push(
       {
-        question: `Γίνονται δεκτά τα εισιτήρια από κινητό στο ${name};`,
-        answer: `Ναι. Όλα τα ψηφιακά εισιτήρια (QR/PDF) για το ${name} ${formatGreekInCity(cityName)} γίνονται δεκτά απευθείας από την οθόνη του κινητού σας — δεν χρειάζεται εκτύπωση. Η προτεινόμενη διάρκεια επίσκεψης είναι ${attraction.duration}.`,
+        question: `Υπάρχει δωρεάν είσοδος ή μειωμένα εισιτήρια για το ${name};`,
+        answer: `Οι online τιμές αφορούν τυπικά εισιτήρια ενηλίκων. Όπου το ${name} προσφέρει δωρεάν ή μειωμένη είσοδο (παιδιά, φοιτητές, νέοι ΕΕ <25, ΑμεΑ ή ηλικιωμένοι), απαιτείται έγκυρη ταυτότητα ή πιστοποιητικό στην είσοδο.`,
       },
       {
-        question: `Ποια είναι η πολιτική ακύρωσης για τα εισιτήρια ${name};`,
+        question: `Γίνονται δεκτά τα εισιτήρια από κινητό στο ${name};`,
+        answer: `Ναι. Όλα τα ψηφιακά εισιτήρια (QR/PDF) για το ${name} ${grCity} το ${year} γίνονται δεκτά απευθείας από την οθόνη του κινητού σας — δεν χρειάζεται εκτύπωση.`,
+      },
+      {
+        question: `Ποια είναι η πολιτική ακύρωσης για τα εισιτήρια ${name} (${year});`,
         answer: hasFreeCancel
           ? `Οι περισσότερες επιλογές για το ${name} περιλαμβάνουν δωρεάν ακύρωση έως και 24 ώρες πριν την ημερομηνία επίσκεψης. Οι ακριβείς όροι ακύρωσης και αλλαγής εμφαίνονται καθαρά στο ταμείο του επίσημου συνεργάτη πριν την πληρωμή.`
           : `Οι όροι ακύρωσης και επαναπρογραμματισμού καθορίζονται από τον επίσημο πάροχο του ${name} και προβάλλονται αναλυτικά πριν την ολοκλήρωση πληρωμής.`,
-      },
-      {
-        question: `Ποιες επιλογές εισιτηρίων υπάρχουν για το ${name};`,
-        answer: `Επίσημες τιμές συνεργατών με ζωντανή διαθεσιμότητα. Μπορείτε να επιλέξετε είσοδο χωρίς αναμονή, ηχητική ξενάγηση ή ζωντανή ξενάγηση από εξουσιοδοτημένους συνεργάτες με άμεση επιβεβαίωση.`,
-      },
-    ];
+      }
+    );
+    return items;
   }
 
   if (locale === 'es') {
-    return [
+    const items: FaqItem[] = [
       {
-        question: `¿Cómo evito las colas en ${name}?`,
+        question: `¿Cómo evito las colas en ${name} (${year})?`,
         answer: isFlexible
           ? `Reservando tu entrada móvil (${attraction.entryType}) online evitas las taquillas y accedes directamente hasta las ${lastEntry} en ${cityName}. Todos los visitantes pasan el control de seguridad habitual.`
           : `Al reservar una franja horaria (${attraction.entryType}) para ${name}, evitas la cola de taquilla y accedes por la entrada prioritaria mostrando tu código QR móvil.`,
       },
+    ];
+    if (priceRange) {
+      items.push({
+        question: `¿Cuánto cuestan las entradas para ${name} en ${year}?`,
+        answer: `Las tarifas orientativas de socios oficiales para ${name} en ${cityName} (${year}) rondan los ${priceRange} por adulto, según la fecha y la modalidad (entrada estándar, audioguía o tour guiado). El precio final en vivo se confirma antes de pagar.`,
+      });
+    }
+    items.push({
+      question: `¿Cuál es la mejor hora para visitar ${name} en ${year}?`,
+      answer:
+        enrichedBestTime ||
+        (isFlexible
+          ? `Para evitar multitudes en ${name} (${cityName}), visita a primera hora de apertura o a última de la tarde entre semana.`
+          : `Reserva el primer turno de la mañana o después de las 15:30 entre semana en ${name} para evitar las horas pico de grupos en ${cityName}.`),
+    });
+    if (hasOpeningHours) {
+      items.push({
+        question: `¿Cuál es el horario y la última entrada en ${name}?`,
+        answer: `Según los datos de acceso disponibles, ${name} abre hasta las ${openUntil} con última entrada a las ${lastEntry}. Confirma los horarios exactos de tu fecha al reservar.`,
+      });
+    }
+    if (durationText) {
+      items.push({
+        question: `¿Cuánto dura la visita a ${name}?`,
+        answer: `La duración recomendada para recorrer ${name} en ${cityName} es de aproximadamente ${durationText}. Llega 15–20 minutos antes para el control de seguridad.`,
+      });
+    }
+    items.push(
       {
-        question: `¿Se aceptan entradas en el móvil para ${name}?`,
-        answer: `Sí, las entradas digitales QR en tu smartphone son válidas para ${name} sin necesidad de imprimir. Duración recomendada: ${attraction.duration}.`,
+        question: `¿Hay entrada gratuita o descuentos en ${name}?`,
+        answer: `Las tarifas online cubren entradas estándar de adulto. Donde ${name} ofrece entrada gratuita o reducida (niños, estudiantes, jóvenes UE <25 o personas con discapacidad), es obligatorio presentar identificación válida en la entrada.`,
       },
       {
-        question: `¿Cuál es la política de cancelación de ${name}?`,
+        question: `¿Se aceptan entradas en el móvil para ${name}?`,
+        answer: `Sí, las entradas digitales QR/PDF en tu smartphone son válidas para ${name} en ${year} sin necesidad de imprimir.`,
+      },
+      {
+        question: `¿Cuál es la política de cancelación de ${name} (${year})?`,
         answer: hasFreeCancel
           ? `La mayoría de opciones para ${name} ofrecen cancelación gratuita hasta 24 horas antes. Las condiciones exactas se muestran antes de pagar en el sitio oficial del socio.`
           : `Las normas de cancelación se indican claramente antes del pago en el checkout del proveedor autorizado.`,
-      },
-      {
-        question: `¿Qué tipos de entrada hay para ${name}?`,
-        answer: `Tarifas oficiales de socios con disponibilidad en vivo. Puedes elegir entre acceso estándar sin colas, audioguía digital o visita guiada en vivo con confirmación inmediata.`,
-      },
-    ];
+      }
+    );
+    return items;
   }
 
   if (locale === 'de') {
-    return [
+    const items: FaqItem[] = [
       {
-        question: `Wie vermeide ich Warteschlangen bei ${name}?`,
+        question: `Wie vermeide ich Warteschlangen bei ${name} (${year})?`,
         answer: isFlexible
           ? `Mit einem Online-Ticket (${attraction.entryType}) umgehen Sie die Tageskasse und treten in ${cityName} bis ${lastEntry} direkt ein. Eine reguläre Sicherheitskontrolle findet statt.`
           : `Mit einem vorab gebuchten Zeitfenster-Ticket (${attraction.entryType}) für ${name} überspringen Sie die Kassenschlange und nutzen den bevorzugten Mobile-QR-Einlass.`,
       },
+    ];
+    if (priceRange) {
+      items.push({
+        question: `Was kosten Tickets für ${name} im Jahr ${year}?`,
+        answer: `Die Richtpreise offizieller Partner für ${name} in ${cityName} (${year}) liegen bei ca. ${priceRange} pro Erwachsenem, abhängig von Datum und Ticketart (Standard, Audioguide oder Führung). Live-Preise werden beim Partner bestätigt.`,
+      });
+    }
+    items.push({
+      question: `Was ist die beste Besuchszeit für ${name} (${year})?`,
+      answer:
+        enrichedBestTime ||
+        (isFlexible
+          ? `Besuchen Sie ${name} in ${cityName} werktags direkt nach Öffnung oder am späten Nachmittag für weniger Andrang.`
+          : `Wählen Sie für ${name} in ${cityName} den ersten Morgen-Slot oder nach 15:30 Uhr unter der Woche, um Stoßzeiten zu umgehen.`),
+    });
+    if (hasOpeningHours) {
+      items.push({
+        question: `Wie sind die Öffnungszeiten und der letzte Einlass bei ${name}?`,
+        answer: `Laut verfügbaren Zugangsdaten ist ${name} bis ${openUntil} Uhr geöffnet (letzter Einlass: ${lastEntry} Uhr). Prüfen Sie die Live-Zeiten für Ihr Wunschdatum im Buchungsschritt.`,
+      });
+    }
+    if (durationText) {
+      items.push({
+        question: `Wie viel Zeit sollte ich für ${name} einplanen?`,
+        answer: `Die empfohlene Besuchsdauer für ${name} in ${cityName} beträgt etwa ${durationText}. Bitte erscheinen Sie 15–20 Minuten vorab zur Sicherheitskontrolle.`,
+      });
+    }
+    items.push(
       {
-        question: `Werden mobile Tickets bei ${name} akzeptiert?`,
-        answer: `Ja, digitale QR-Tickets auf dem Smartphone werden direkt am Eingang von ${name} akzeptiert — kein Ausdrucken nötig. Empfohlene Dauer: ${attraction.duration}.`,
+        question: `Gibt es freien Eintritt oder Ermäßigungen für ${name}?`,
+        answer: `Die Online-Tarife gelten für reguläre Erwachsenentickets. Sofern ${name} freien oder ermäßigten Eintritt anbietet (Kinder, Studierende, EU-Jugendliche unter 25, Schwerbehinderte), ist ein gültiger Nachweis am Einlass erforderlich.`,
       },
       {
-        question: `Wie lautet die Stornierungsrichtlinie für ${name}?`,
+        question: `Werden mobile Tickets bei ${name} akzeptiert?`,
+        answer: `Ja, digitale QR-Tickets auf dem Smartphone werden ${year} direkt am Eingang von ${name} akzeptiert — kein Ausdrucken nötig.`,
+      },
+      {
+        question: `Wie lautet die Stornierungsrichtlinie für ${name} (${year})?`,
         answer: hasFreeCancel
           ? `Viele Optionen für ${name} bieten kostenlose Stornierung bis 24 Stunden vor dem Besuch. Die genauen Bedingungen sehen Sie vor dem Kauf beim offiziellen Partner.`
           : `Die jeweiligen Stornierungs- und Umbuchungsbedingungen werden Ihnen vor dem Bezahlvorgang beim autorisierten Ticketpartner transparent angezeigt.`,
-      },
-      {
-        question: `Welche Ticketoptionen gibt es für ${name}?`,
-        answer: `Offizielle Partnertarife mit Live-Verfügbarkeit. Wählen Sie zwischen Standard-Einlass ohne Anstehen, Audioguide-Paketen und geführten Touren mit sofortiger Bestätigung.`,
-      },
-    ];
+      }
+    );
+    return items;
   }
 
   if (locale === 'fr') {
-    return [
+    const items: FaqItem[] = [
       {
-        question: `Comment éviter la file d’attente à ${name} ?`,
+        question: `Comment éviter la file d’attente à ${name} (${year}) ?`,
         answer: isFlexible
           ? `En réservant votre billet mobile (${attraction.entryType}) en ligne, vous évitez les guichets et accédez directement jusqu’à ${lastEntry} à ${cityName} (hors contrôle de sécurité standard).`
           : `Avec un créneau horodaté (${attraction.entryType}) pour ${name}, vous passez la file des caisses et présentez directement votre billet QR sur smartphone.`,
       },
+    ];
+    if (priceRange) {
+      items.push({
+        question: `Quel est le prix des billets pour ${name} en ${year} ?`,
+        answer: `Les tarifs indicatifs des partenaires officiels pour ${name} à ${cityName} (${year}) se situent autour de ${priceRange} par adulte selon la date et la formule (coupe-file, audioguide ou visite guidée). Le tarif en direct est confirmé au paiement.`,
+      });
+    }
+    items.push({
+      question: `Quel est le meilleur moment pour visiter ${name} en ${year} ?`,
+      answer:
+        enrichedBestTime ||
+        (isFlexible
+          ? `Pour éviter la foule à ${name} (${cityName}), privilégiez l’ouverture ou la fin d’après-midi en semaine.`
+          : `Choisissez le premier créneau du matin ou après 15h30 en semaine pour visiter ${name} à ${cityName} plus tranquillement.`),
+    });
+    if (hasOpeningHours) {
+      items.push({
+        question: `Quels sont les horaires et la dernière entrée à ${name} ?`,
+        answer: `Selon les données d’accès disponibles, ${name} ouvre jusqu’à ${openUntil} avec une dernière entrée à ${lastEntry}. Vérifiez les créneaux en direct pour votre date lors de la réservation.`,
+      });
+    }
+    if (durationText) {
+      items.push({
+        question: `Combien de temps prévoir pour visiter ${name} ?`,
+        answer: `La durée conseillée pour ${name} à ${cityName} est d’environ ${durationText}. Arrivez 15 à 20 minutes en avance pour le contrôle de sécurité.`,
+      });
+    }
+    items.push(
       {
-        question: `Les billets sur mobile sont-ils acceptés à ${name} ?`,
-        answer: `Oui, les billets numériques QR sur smartphone sont acceptés à l’entrée de ${name} sans impression papier. Durée conseillée : ${attraction.duration}.`,
+        question: `Existe-t-il des tarifs réduits ou la gratuité à ${name} ?`,
+        answer: `Les tarifs en ligne couvrent les billets adultes standard. Lorsque ${name} propose des réductions ou la gratuité (enfants, étudiants, jeunes UE <25 ans, visiteurs en situation de handicap), un justificatif valide est exigé à l’entrée.`,
       },
       {
-        question: `Quelle est la politique d’annulation pour ${name} ?`,
+        question: `Les billets sur mobile sont-ils acceptés à ${name} ?`,
+        answer: `Oui, les billets numériques QR sur smartphone sont acceptés en ${year} à l’entrée de ${name} sans impression papier.`,
+      },
+      {
+        question: `Quelle est la politique d’annulation pour ${name} (${year}) ?`,
         answer: hasFreeCancel
           ? `La plupart des formules pour ${name} incluent l’annulation gratuite jusqu’à 24 h avant la visite. Les conditions exactes sont affichées avant le paiement partenaire.`
           : `Les modalités d’annulation sont détaillées clairement avant le paiement sur la page du partenaire agréé.`,
-      },
-      {
-        question: `Quelles options de billets sont disponibles pour ${name} ?`,
-        answer: `Tarifs partenaires officiels avec disponibilités en direct. Choisissez entre accès coupe-file standard, audioguide ou visite guidée avec confirmation immédiate.`,
-      },
-    ];
+      }
+    );
+    return items;
   }
 
   if (locale === 'it') {
-    return [
+    const items: FaqItem[] = [
       {
-        question: `Come saltare la fila per ${name}?`,
+        question: `Come saltare la fila per ${name} (${year})?`,
         answer: isFlexible
           ? `Prenotando online (${attraction.entryType}) eviti le biglietterie a ${cityName} e accedi fino alle ${lastEntry} con biglietto QR mobile. I controlli di sicurezza restano obbligatori.`
           : `Con un ingresso orario prenotato (${attraction.entryType}) per ${name}, salti la coda alle casse e accedi direttamente con il tuo biglietto QR su smartphone.`,
       },
+    ];
+    if (priceRange) {
+      items.push({
+        question: `Quanto costano i biglietti per ${name} nel ${year}?`,
+        answer: `Le tariffe indicative dei partner ufficiali per ${name} ${itCity} (${year}) variano indicativamente intorno a ${priceRange} per adulto in base a data e opzione (ingresso rapido, audioguida o tour guidato). Il prezzo finale live viene confermato al checkout.`,
+      });
+    }
+    items.push({
+      question: `Qual è l’orario migliore per visitare ${name} nel ${year}?`,
+      answer:
+        enrichedBestTime ||
+        (isFlexible
+          ? `Per evitare la folla a ${name} ${itCity}, scegli l’apertura mattutina o il tardo pomeriggio nei giorni feriali.`
+          : `Prenota il primo turno del mattino o dopo le 15:30 nei feriali per visitare ${name} ${itCity} con meno attesa.`),
+    });
+    if (hasOpeningHours) {
+      items.push({
+        question: `Quali sono gli orari di apertura e l’ultimo ingresso a ${name}?`,
+        answer: `In base ai dati disponibili, ${name} resta aperto fino alle ${openUntil} con ultimo ingresso alle ${lastEntry}. Verifica sempre le fasce orarie live per la data scelta.`,
+      });
+    }
+    if (durationText) {
+      items.push({
+        question: `Quanto dura la visita a ${name}?`,
+        answer: `La durata consigliata per visitare ${name} ${itCity} è di circa ${durationText}. Arriva 15–20 minuti prima per i controlli di sicurezza.`,
+      });
+    }
+    items.push(
       {
-        question: `I biglietti su smartphone sono accettati a ${name}?`,
-        answer: `Sì, i biglietti digitali QR/PDF sono accettati all’ingresso di ${name} senza stampare nulla. Durata consigliata: ${attraction.duration}.`,
+        question: `Sono previsti ingressi gratuiti o riduzioni per ${name}?`,
+        answer: `I prezzi online riguardano biglietti interi per adulti. Dove ${name} offre gratuità o riduzioni (bambini, studenti, giovani UE <25 o disabili), è necessario presentare un documento valido all’ingresso.`,
       },
       {
-        question: `Qual è la politica di cancellazione per ${name}?`,
+        question: `I biglietti su smartphone sono accettati a ${name}?`,
+        answer: `Sì, i biglietti digitali QR/PDF sono accettati nel ${year} all’ingresso di ${name} senza stampare nulla.`,
+      },
+      {
+        question: `Qual è la politica di cancellazione per ${name} (${year})?`,
         answer: hasFreeCancel
           ? `La maggior parte delle opzioni per ${name} include cancellazione gratuita fino a 24 ore prima. I termini esatti sono mostrati prima del pagamento sul sito del partner.`
           : `Le condizioni di cancellazione e modifica vengono mostrate chiaramente prima del pagamento nella pagina ufficiale del partner.`,
-      },
-      {
-        question: `Quali opzioni di biglietto sono disponibili per ${name}?`,
-        answer: `Tariffe ufficiali dei partner con disponibilità in tempo reale. Scegli tra ingresso salta la fila, audioguida o tour guidato con conferma immediata.`,
-      },
-    ];
+      }
+    );
+    return items;
   }
 
   // Default English
-  return [
+  const items: FaqItem[] = [
     {
-      question: `How do I skip the line at ${name}?`,
+      question: `How do I skip the line at ${name} (${year})?`,
       answer: isFlexible
         ? `Booking ${name} online (${attraction.entryType}) lets you bypass the on-site ticket counters in ${cityName} and scan your mobile voucher until ${lastEntry} (open until ${openUntil}). Standard venue security checks apply to all visitors.`
         : `Reserve a confirmed timed-entry slot (${attraction.entryType}) for ${name} online to bypass the main ticket-booth queues in ${cityName} and head directly to the priority entrance with your mobile QR pass. Standard security screening still applies.`,
     },
+  ];
+  if (priceRange) {
+    items.push({
+      question: `How much are ${name} tickets in ${year}?`,
+      answer: `Indicative ${year} official partner prices for ${name} in ${cityName} range around ${priceRange} per adult depending on visit date and option (standard entry, audio guide, or guided tour). Final live rates are confirmed at partner checkout.`,
+    });
+  }
+  items.push({
+    question: `What is the best time to visit ${name} in ${year}?`,
+    answer:
+      enrichedBestTime ||
+      (isFlexible
+        ? `Visit ${name} in ${cityName} right after opening or in the late afternoon on weekdays to avoid peak tour-group crowds.`
+        : `Book the first morning entry slot or go after 15:30 on weekdays for shorter security lines at ${name} in ${cityName}.`),
+  });
+  if (hasOpeningHours) {
+    items.push({
+      question: `What are the opening hours and last entry for ${name}?`,
+      answer: `Based on available entry details, ${name} operates until ${openUntil} with last entry at ${lastEntry}. Confirm live entry slots for your specific date before completing checkout.`,
+    });
+  }
+  if (durationText) {
+    items.push({
+      question: `How long should I spend at ${name}?`,
+      answer: `Most visitors spend around ${durationText} exploring ${name} in ${cityName}. Plan to arrive 15–20 minutes early for security screening.`,
+    });
+  }
+  items.push(
     {
-      question: `Are mobile tickets accepted at ${name}?`,
-      answer: `Yes. Digital QR and PDF tickets are accepted directly on your smartphone screen for ${name} in ${cityName} — no printing required. Most visitors spend around ${attraction.duration} inside.`,
+      question: `Are free entry or reduced concessions available for ${name}?`,
+      answer: `Online partner links cover Standard Adult Tickets. Where ${name} offers free admission or reduced rates (children, students, EU youth under 25, seniors, or visitors with disabilities), valid photo ID or proof of eligibility is required at the gate.`,
     },
     {
-      question: `What is the cancellation policy for ${name} tickets?`,
+      question: `Are mobile tickets accepted at ${name}?`,
+      answer: `Yes. Digital QR and PDF tickets are accepted directly on your smartphone screen for ${name} in ${cityName} in ${year} — no printing required.`,
+    },
+    {
+      question: `What is the cancellation policy for ${name} tickets (${year})?`,
       answer: hasFreeCancel
         ? `Most partner ticket options for ${name} include free cancellation up to 24 hours before your visit date. Exact cancellation and rescheduling rules are displayed clearly before you pay at official partner checkout.`
         : `Cancellation and rescheduling rules depend on the selected ${name} ticket tier and are displayed transparently on the official partner checkout page prior to payment.`,
-    },
-    {
-      question: `What ticket options are available for ${name}?`,
-      answer: `Official partner rates with live availability. Choose between Standard / Skip-the-Line entry, Digital Audio Guide bundles, and Live Guided Tours from authorized partners with instant confirmation.`,
-    },
-  ];
+    }
+  );
+  return items;
 }
 
 export function buildCityFaqItems(params: {
@@ -753,6 +1028,7 @@ export function buildCityFaqItems(params: {
   city: CityData;
 }): FaqItem[] {
   const { locale, city } = params;
+  const year = String(getCurrentSeoYear());
   const top1 = stripTrailingAttractionModifiers(
     city.attractions[0]?.title || city.landmark
   );
@@ -760,24 +1036,41 @@ export function buildCityFaqItems(params: {
     ? stripTrailingAttractionModifiers(city.attractions[1].title)
     : '';
   const topMention = top2 ? `${top1} and ${top2}` : top1;
+  const grCity = formatGreekInCity(city.name);
+  const itCity = formatItalianInCity(city.name);
+  const symbol = getCurrencySymbol(getPartnerCurrency(city.region));
+  const cityPriceRange = formatPriceRangeText(
+    getValidOfferPrices(city.attractions),
+    symbol
+  );
 
   if (locale === 'el') {
     return [
       {
-        question: `Πώς αποφεύγω τις ουρές στα κορυφαία αξιοθέατα ${formatGreekInCity(city.name)};`,
+        question: `Πώς αποφεύγω τις ουρές στα κορυφαία αξιοθέατα ${grCity} (${year});`,
         answer: `Κλείνοντας εισιτήρια με προκαθορισμένη ώρα ή προτεραιότητα online για μνημεία όπως ${top1}, παρακάμπτετε τα εκδοτήρια και εισέρχεστε με άμεσο κωδικό QR στο κινητό.`,
       },
       {
-        question: `Πώς καθορίζονται οι τιμές για τα εισιτήρια ${formatGreekInCity(city.name)};`,
-        answer: `Οι ενδεικτικές τιμές εκκίνησης βασίζονται σε επίσημες τιμές συνεργατών. Μπορείτε να δείτε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων απευθείας στις σελίδες των επίσημων συνεργατών.`,
+        question: `Πόσο κοστίζουν τα εισιτήρια αξιοθεάτων ${grCity} το ${year};`,
+        answer: cityPriceRange
+          ? `Οι ενδεικτικές επίσημες τιμές συνεργατών για τα ${city.attractions.length} αξιοθέατα, μουσεία, tours και κάρτες πόλης ${grCity} το ${year} κυμαίνονται περίπου σε ${cityPriceRange}, με επιβεβαίωση ζωντανής τιμής στο ταμείο του συνεργάτη.`
+          : `Οι ενδεικτικές τιμές εκκίνησης βασίζονται σε επίσημες τιμές συνεργατών. Μπορείτε να δείτε μεμονωμένα εισιτήρια, ξεναγήσεις και κάρτες πολλαπλών αξιοθέατων απευθείας στις σελίδες των επίσημων συνεργατών.`,
       },
       {
-        question: `Γίνονται δεκτά τα ψηφιακά εισιτήρια QR ${formatGreekInCity(city.name)};`,
-        answer: `Ναι, τα περισσότερα μουσεία και αξιοθέατα ${formatGreekInCity(city.name)} δέχονται απευθείας το ψηφιακό QR εισιτήριο στην οθόνη του κινητού σας χωρίς εκτύπωση.`,
+        question: `Ποια είναι η καλύτερη ώρα για επίσκεψη στα αξιοθέατα ${grCity} (${year});`,
+        answer: `Επιλέξτε τις πρώτες πρωινές ώρες (άνοιγμα) ή μετά τις 15:30 τις καθημερινές για μνημεία όπως ${top1}, ώστε να αποφύγετε τα μεσημεριανά πλήθη και τα μεγάλα γκρουπ.`,
       },
       {
-        question: `Ποια είναι η πολιτική ακύρωσης για κρατήσεις ${formatGreekInCity(city.name)};`,
-        answer: `Πολλά εισιτήρια ${formatGreekInCity(city.name)} προσφέρουν δωρεάν ακύρωση έως 24 ώρες πριν. Οι ακριβείς όροι εμφανίζονται καθαρά πριν την πληρωμή στη σελίδα του εξουσιοδοτημένου συνεργάτη.`,
+        question: `Υπάρχει δωρεάν είσοδος ή εκπτώσεις στα μουσεία ${grCity};`,
+        answer: `Οι online τιμές καλύπτουν τυπικά εισιτήρια ενηλίκων. Όπου προσφέρεται δωρεάν ή μειωμένη είσοδος (παιδιά, φοιτητές, νέοι ΕΕ <25, ΑμεΑ), απαιτείται έγκυρο αποδεικτικό στην είσοδο κάθε χώρου.`,
+      },
+      {
+        question: `Γίνονται δεκτά τα ψηφιακά εισιτήρια QR ${grCity};`,
+        answer: `Ναι, το ${year} τα περισσότερα μουσεία και αξιοθέατα ${grCity} δέχονται απευθείας το ψηφιακό QR εισιτήριο στην οθόνη του κινητού σας χωρίς εκτύπωση.`,
+      },
+      {
+        question: `Ποια είναι η πολιτική ακύρωσης για κρατήσεις ${grCity} (${year});`,
+        answer: `Πολλά εισιτήρια ${grCity} προσφέρουν δωρεάν ακύρωση έως 24 ώρες πριν. Οι ακριβείς όροι εμφανίζονται καθαρά πριν την πληρωμή στη σελίδα του εξουσιοδοτημένου συνεργάτη.`,
       },
     ];
   }
@@ -785,19 +1078,29 @@ export function buildCityFaqItems(params: {
   if (locale === 'es') {
     return [
       {
-        question: `¿Cómo evito las colas en las atracciones de ${city.name}?`,
+        question: `¿Cómo evito las colas en las atracciones de ${city.name} (${year})?`,
         answer: `Al reservar entradas con hora programada o acceso prioritario online para monumentos como ${top1}, evitas las taquillas y entras directamente con tu código QR en el móvil.`,
       },
       {
-        question: `¿Cómo se determinan los precios en ${city.name}?`,
-        answer: `Las tarifas orientativas reflejan precios oficiales de socios en ${city.attractions.length} monumentos, museos, tours y pases combinados en ${city.name}, confirmados directamente en el sitio de cada socio.`,
+        question: `¿Cuánto cuestan las entradas en ${city.name} en ${year}?`,
+        answer: cityPriceRange
+          ? `Las tarifas orientativas de socios oficiales en ${city.attractions.length} monumentos, museos, tours y pases en ${city.name} (${year}) van de aproximadamente ${cityPriceRange}, confirmadas en vivo en el sitio de cada socio.`
+          : `Las tarifas orientativas reflejan precios oficiales de socios en ${city.attractions.length} monumentos, museos, tours y pases combinados en ${city.name}, confirmados directamente en el sitio de cada socio.`,
+      },
+      {
+        question: `¿Cuál es la mejor hora para visitar monumentos en ${city.name} (${year})?`,
+        answer: `Reserva los primeros turnos de apertura o después de las 15:30 entre semana en sitios clave como ${top1} para evitar aglomeraciones y colas de fin de semana.`,
+      },
+      {
+        question: `¿Hay entradas gratuitas o reducidas en ${city.name}?`,
+        answer: `Las reservas online cubren tarifas estándar de adulto. Cuando un museo o monumento en ${city.name} ofrece entrada gratuita o descuento (niños, estudiantes, jóvenes UE <25 o discapacidad), se exige documento válido al acceder.`,
       },
       {
         question: `¿Se aceptan entradas QR en el móvil en ${city.name}?`,
-        answer: `Sí. La mayoría de museos y monumentos en ${city.name} aceptan entradas digitales QR o PDF directamente en la pantalla de tu smartphone sin imprimir.`,
+        answer: `Sí. En ${year}, la mayoría de museos y monumentos en ${city.name} aceptan entradas digitales QR o PDF directamente en la pantalla de tu smartphone sin imprimir.`,
       },
       {
-        question: `¿Puedo cancelar o modificar mis entradas en ${city.name}?`,
+        question: `¿Puedo cancelar o modificar mis entradas en ${city.name} (${year})?`,
         answer: `Muchas opciones de socios en ${city.name} incluyen cancelación gratuita hasta 24 horas antes de la visita. Las condiciones exactas se muestran antes de pagar.`,
       },
     ];
@@ -806,19 +1109,29 @@ export function buildCityFaqItems(params: {
   if (locale === 'de') {
     return [
       {
-        question: `Wie buche ich Tickets ohne Anstehen in ${city.name}?`,
+        question: `Wie buche ich Tickets ohne Anstehen in ${city.name} (${year})?`,
         answer: `Wählen Sie oben eine Sehenswürdigkeit wie ${top1}, legen Sie Besuchsdatum und Zeitfenster fest und buchen Sie direkt beim Partner mit sofortigem QR-Ticket.`,
       },
       {
-        question: `Wie gelten die Preise für Sehenswürdigkeiten in ${city.name}?`,
-        answer: `Die Richtpreise basieren auf offiziellen Partnertarifen für ${city.attractions.length} kuratierte Museen, Touren und City-Pässe in ${city.name}, direkt beim jeweiligen Partner bestätigt.`,
+        question: `Was kosten Sehenswürdigkeiten-Tickets in ${city.name} (${year})?`,
+        answer: cityPriceRange
+          ? `Die Richtpreise offizieller Partner für ${city.attractions.length} kuratierte Museen, Touren und City-Pässe in ${city.name} (${year}) bewegen sich im Bereich von ca. ${cityPriceRange} und werden live beim Partner bestätigt.`
+          : `Die Richtpreise basieren auf offiziellen Partnertarifen für ${city.attractions.length} kuratierte Museen, Touren und City-Pässe in ${city.name}, direkt beim jeweiligen Partner bestätigt.`,
+      },
+      {
+        question: `Was ist die beste Besuchszeit für Attraktionen in ${city.name} (${year})?`,
+        answer: `Werktags direkt zur Öffnung oder ab 15:30 Uhr sind die Wartezeiten bei Top-Spots wie ${top1} meist am kürzesten.`,
+      },
+      {
+        question: `Gibt es freien Eintritt oder Ermäßigungen in ${city.name}?`,
+        answer: `Die Online-Links gelten für reguläre Erwachsenentickets. Bei ermäßigtem oder freiem Eintritt (Kinder, Studierende, EU-Jugendliche unter 25, Schwerbehinderte) ist ein gültiger Nachweis am Eingang vorzulegen.`,
       },
       {
         question: `Werden mobile QR-Tickets in ${city.name} akzeptiert?`,
-        answer: `Ja. Fast alle Attraktionen in ${city.name} akzeptieren digitale QR- oder PDF-Tickets direkt auf Ihrem Smartphone ohne Ausdruck.`,
+        answer: `Ja. Auch ${year} akzeptieren fast alle Attraktionen in ${city.name} digitale QR- oder PDF-Tickets direkt auf Ihrem Smartphone ohne Ausdruck.`,
       },
       {
-        question: `Kann ich Tickets in ${city.name} stornieren oder umbuchen?`,
+        question: `Kann ich Tickets in ${city.name} stornieren oder umbuchen (${year})?`,
         answer: `Viele Partnerangebote in ${city.name} beinhalten kostenlose Stornierung bis 24 Stunden vorab. Die genauen Bedingungen sehen Sie vor der Zahlung.`,
       },
     ];
@@ -827,19 +1140,29 @@ export function buildCityFaqItems(params: {
   if (locale === 'fr') {
     return [
       {
-        question: `Comment réserver des billets coupe-file à ${city.name} ?`,
+        question: `Comment réserver des billets coupe-file à ${city.name} (${year}) ?`,
         answer: `Sélectionnez un monument ci-dessus comme ${top1}, choisissez votre date et créneau horaire, puis réservez directement auprès d’un partenaire agréé avec billet QR immédiat.`,
       },
       {
-        question: `Comment fonctionnent les tarifs des attractions à ${city.name} ?`,
-        answer: `Les tarifs indicatifs reposent sur les tarifs partenaires officiels pour ${city.attractions.length} monuments, musées, visites et pass à ${city.name}, confirmés directement chez le partenaire.`,
+        question: `Quel est le prix des billets d’attractions à ${city.name} en ${year} ?`,
+        answer: cityPriceRange
+          ? `Les tarifs indicatifs des partenaires officiels pour ${city.attractions.length} monuments, musées, visites et pass à ${city.name} (${year}) s’échelonnent autour de ${cityPriceRange}, confirmés en direct chez le partenaire.`
+          : `Les tarifs indicatifs reposent sur les tarifs partenaires officiels pour ${city.attractions.length} monuments, musées, visites et pass à ${city.name}, confirmés directement chez le partenaire.`,
+      },
+      {
+        question: `Quel est le meilleur moment pour visiter ${city.name} (${year}) ?`,
+        answer: `Privilégiez l’ouverture matinale ou la fin d’après-midi après 15h30 en semaine pour les sites majeurs comme ${top1} afin d’éviter l’affluence.`,
+      },
+      {
+        question: `Y a-t-il des entrées gratuites ou tarifs réduits à ${city.name} ?`,
+        answer: `Les tarifs en ligne concernent les billets adultes standard. Lorsque la gratuité ou un tarif réduit s’applique (enfants, étudiants, jeunes UE <25 ans, handicap), un justificatif valide est requis sur place.`,
       },
       {
         question: `Les billets QR sur mobile sont-ils acceptés à ${city.name} ?`,
-        answer: `Oui. La quasi-totalité des sites à ${city.name} acceptent les billets numériques QR ou PDF directement sur smartphone, sans impression papier.`,
+        answer: `Oui. En ${year}, la quasi-totalité des sites à ${city.name} acceptent les billets numériques QR ou PDF directement sur smartphone, sans impression papier.`,
       },
       {
-        question: `Puis-je annuler ou modifier mes billets à ${city.name} ?`,
+        question: `Puis-je annuler ou modifier mes billets à ${city.name} (${year}) ?`,
         answer: `De nombreuses offres à ${city.name} incluent l’annulation gratuite jusqu’à 24 h avant la visite. Les conditions exactes s’affichent avant le paiement.`,
       },
     ];
@@ -848,39 +1171,59 @@ export function buildCityFaqItems(params: {
   if (locale === 'it') {
     return [
       {
-        question: `Come prenotare biglietti salta la fila a ${city.name}?`,
+        question: `Come prenotare biglietti salta la fila a ${city.name} (${year})?`,
         answer: `Seleziona un’attrazione sopra come ${top1}, scegli data e fascia oraria e prenota direttamente con i partner ufficiali ricevendo subito il biglietto QR.`,
       },
       {
-        question: `Come funzionano i prezzi per le attrazioni a ${city.name}?`,
-        answer: `I prezzi indicativi riflettono le tariffe ufficiali dei partner su ${city.attractions.length} monumenti, musei, tour e pass cittadini a ${city.name}, confermati direttamente sul sito del partner.`,
+        question: `Quanto costano i biglietti per le attrazioni ${itCity} nel ${year}?`,
+        answer: cityPriceRange
+          ? `I prezzi indicativi dei partner ufficiali per ${city.attractions.length} monumenti, musei, tour e pass ${itCity} (${year}) partono e spaziano intorno a ${cityPriceRange}, confermati live sul sito del partner.`
+          : `I prezzi indicativi riflettono le tariffe ufficiali dei partner su ${city.attractions.length} monumenti, musei, tour e pass cittadini ${itCity}, confermati direttamente sul sito del partner.`,
       },
       {
-        question: `I biglietti QR su smartphone sono accettati a ${city.name}?`,
-        answer: `Sì. Quasi tutte le attrazioni a ${city.name} accettano biglietti digitali QR o PDF direttamente sullo schermo del telefono senza stampa cartacea.`,
+        question: `Qual è l’orario migliore per visitare le attrazioni ${itCity} (${year})?`,
+        answer: `Scegli la prima apertura del mattino o dopo le 15:30 nei giorni feriali per attrazioni iconiche come ${top1} così da ridurre le code.`,
       },
       {
-        question: `Posso cancellare o modificare i biglietti a ${city.name}?`,
-        answer: `Molte opzioni partner a ${city.name} offrono cancellazione gratuita fino a 24 ore prima della visita. I termini esatti sono mostrati prima del pagamento.`,
+        question: `Ci sono ingressi gratuiti o biglietti ridotti ${itCity}?`,
+        answer: `Le tariffe online si riferiscono a biglietti interi adulti. Dove sono previsti ingressi gratuiti o ridotti (bambini, studenti, giovani UE <25 o disabili), serve un documento valido in ingresso.`,
+      },
+      {
+        question: `I biglietti QR su smartphone sono accettati ${itCity}?`,
+        answer: `Sì. Nel ${year} quasi tutte le attrazioni ${itCity} accettano biglietti digitali QR o PDF direttamente sullo schermo del telefono senza stampa cartacea.`,
+      },
+      {
+        question: `Posso cancellare o modificare i biglietti ${itCity} (${year})?`,
+        answer: `Molte opzioni partner ${itCity} offrono cancellazione gratuita fino a 24 ore prima della visita. I termini esatti sono mostrati prima del pagamento.`,
       },
     ];
   }
 
   return [
     {
-      question: `How do I book skip-the-line tickets in ${city.name}?`,
+      question: `How do I book skip-the-line tickets in ${city.name} (${year})?`,
       answer: `Select any landmark above — such as ${topMention} — pick your visit date and entry time, and book directly with authorized partners to bypass the main ticket-buying lines with instant QR confirmation.`,
     },
     {
-      question: `How does pricing work for ${city.name} attraction tickets?`,
-      answer: `Indicative starting prices reflect official partner rates across ${city.attractions.length} curated landmarks, museums, tours, and multi-attraction city passes in ${city.name}, confirmed directly on each official partner site.`,
+      question: `How much do ${city.name} attraction tickets cost in ${year}?`,
+      answer: cityPriceRange
+        ? `Indicative ${year} official partner prices across ${city.attractions.length} curated landmarks, museums, tours, and city passes in ${city.name} range around ${cityPriceRange}, confirmed live on each partner checkout page.`
+        : `Indicative starting prices reflect official partner rates across ${city.attractions.length} curated landmarks, museums, tours, and multi-attraction city passes in ${city.name}, confirmed directly on each official partner site.`,
+    },
+    {
+      question: `What is the best time to visit top attractions in ${city.name} (${year})?`,
+      answer: `Book early-morning opening slots or weekday visits after 15:30 for busy landmarks like ${top1} to beat peak midday crowds.`,
+    },
+    {
+      question: `Are free entry or reduced concessions offered in ${city.name}?`,
+      answer: `Online rates cover verified Standard Adult Tickets. Where museums or monuments in ${city.name} offer free admission or reduced concessions (children, students, EU youth under 25, or visitors with disabilities), valid ID is required at the entrance.`,
     },
     {
       question: `Are mobile QR tickets accepted across ${city.name} attractions?`,
-      answer: `Yes. Almost all attractions in ${city.name} accept digital QR or PDF tickets shown directly on your smartphone screen, with no paper printing required.`,
+      answer: `Yes. In ${year}, almost all attractions in ${city.name} accept digital QR or PDF tickets shown directly on your smartphone screen, with no paper printing required.`,
     },
     {
-      question: `Can I cancel or reschedule my ${city.name} tickets?`,
+      question: `Can I cancel or reschedule my ${city.name} tickets (${year})?`,
       answer: `Many partner options in ${city.name} include free 24-hour cancellation before your visit date. Exact cancellation terms are shown clearly on the partner checkout page before you pay.`,
     },
   ];

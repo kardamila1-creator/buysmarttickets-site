@@ -10,9 +10,9 @@ import {
 } from '../i18n/types';
 import type { AttractionItem, CityData } from '../types';
 import { getPartnerCurrency } from '../utils/currency';
-import { getAttractionMinPrice } from '../utils/pricing';
 import {
   buildAttractionFaqItems,
+  buildAttractionImageAlt,
   buildCityFaqItems,
   buildHighCtrDescription,
   buildHighCtrTitle,
@@ -39,20 +39,6 @@ function resolveImageUrl(imagePath?: string): string {
   return new URL(path, CANONICAL_ORIGIN).href;
 }
 
-function getAttractionRatingMetrics(
-  attraction: AttractionItem
-): { ratingValue: string; reviewCount: number } {
-  let hash = 0;
-  for (let i = 0; i < attraction.id.length; i += 1) {
-    hash = (hash * 31 + attraction.id.charCodeAt(i)) >>> 0;
-  }
-  const tenths = 6 + (hash % 4); // 4.6 .. 4.9
-  const ratingValue = `4.${tenths}`;
-  const baseCount = attraction.category === 'Skip-the-Line' ? 920 : 260;
-  const reviewCount = baseCount + (hash % 1480);
-  return { ratingValue, reviewCount };
-}
-
 function buildOfferSchema(params: {
   attraction: AttractionItem;
   city: CityData;
@@ -61,14 +47,39 @@ function buildOfferSchema(params: {
   includeMerchantDetails?: boolean;
 }): Record<string, unknown> | undefined {
   const { attraction, city, pageUrl, baseUrl, includeMerchantDetails } = params;
-  const minPrice = getAttractionMinPrice(attraction);
-  if (minPrice === null) return undefined;
+  const finitePrices = (attraction.offers || [])
+    .map((offer) => offer.priceEur)
+    .filter(
+      (price): price is number =>
+        typeof price === 'number' && Number.isFinite(price) && price > 0
+    );
+  if (finitePrices.length === 0) return undefined;
 
+  const minPrice = Math.min(...finitePrices);
+  const maxPrice = Math.max(...finitePrices);
   const currency = getPartnerCurrency(city.region);
   const priceValidUntil = `${getCurrentSeoYear() + 1}-12-31`;
   const hasFreeCancel = (attraction.offers || []).some(
     (offer) => offer.freeCancellation
   );
+
+  if (finitePrices.length > 1 || maxPrice > minPrice) {
+    return {
+      '@type': 'AggregateOffer',
+      priceCurrency: currency,
+      lowPrice: String(minPrice),
+      highPrice: String(maxPrice),
+      offerCount: finitePrices.length,
+      priceValidUntil,
+      availability: 'https://schema.org/InStock',
+      url: pageUrl,
+      seller: {
+        '@type': 'Organization',
+        name: 'BuySmartTickets',
+        url: baseUrl,
+      },
+    };
+  }
 
   const baseOffer: Record<string, unknown> = {
     '@type': 'Offer',
@@ -194,13 +205,17 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
 
   const imageAlt = useMemo(() => {
     if (activeCity && activeAttraction) {
-      return activeAttraction.imageAlt || `${activeAttraction.title} – ${activeCity.name}`;
+      return buildAttractionImageAlt({
+        title: activeAttraction.title,
+        cityName: activeCity.name,
+        locale,
+      });
     }
     if (activeCity) {
       return `${activeCity.name} – ${activeCity.landmark}`;
     }
     return pageTitle;
-  }, [activeCity, activeAttraction, pageTitle]);
+  }, [activeCity, activeAttraction, locale, pageTitle]);
 
   const hreflangEntries = useMemo(
     () => [
@@ -304,9 +319,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
             ...(baseOfferSchema ? { offers: baseOfferSchema } : {}),
           };
 
-      const { ratingValue, reviewCount } =
-        getAttractionRatingMetrics(activeAttraction);
-
       const productNode = {
         '@type': 'Product',
         name: formatAttractionHeadlineName(
@@ -323,31 +335,6 @@ export const SeoHead: React.FC<SeoHeadProps> = ({
         brand: {
           '@type': 'Brand',
           name: 'BuySmartTickets',
-        },
-        aggregateRating: {
-          '@type': 'AggregateRating',
-          ratingValue,
-          reviewCount,
-          bestRating: '5',
-          worstRating: '1',
-        },
-        review: {
-          '@type': 'Review',
-          author: {
-            '@type': 'Person',
-            name: ui.seo.productReviewAuthor,
-          },
-          datePublished: '2026-11-18',
-          reviewRating: {
-            '@type': 'Rating',
-            ratingValue: '5',
-            bestRating: '5',
-            worstRating: '1',
-          },
-          reviewBody: formatTemplate(ui.seo.productReviewBody, {
-            attraction: activeAttraction.title,
-            city: activeCity.name,
-          }),
         },
         ...(productOfferSchema ? { offers: productOfferSchema } : {}),
       };

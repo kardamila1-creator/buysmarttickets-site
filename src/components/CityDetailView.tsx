@@ -64,6 +64,7 @@ import {
 } from '../utils/routing';
 import {
   buildAttractionFaqItems,
+  buildAttractionImageAlt,
   buildCityFaqItems,
   formatAttractionHeadlineName,
   stripTrailingAttractionModifiers,
@@ -974,7 +975,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {attraction.image ? (
                       <img
                         src={attraction.image}
-                        alt={attraction.imageAlt || `${attraction.title} – ${city.name}`}
+                        alt={buildAttractionImageAlt({
+                          title: attraction.title,
+                          cityName: city.name,
+                          locale,
+                        })}
                         loading="eager"
                         decoding="async"
                         fetchPriority="high"
@@ -990,7 +995,11 @@ export const CityDetailView: React.FC<CityDetailViewProps> = ({
                     {attraction.image ? (
                       <img
                         src={attraction.image}
-                        alt={attraction.imageAlt || `${attraction.title} – ${city.name}`}
+                        alt={buildAttractionImageAlt({
+                          title: attraction.title,
+                          cityName: city.name,
+                          locale,
+                        })}
                         loading="eager"
                         decoding="async"
                         fetchPriority="high"
