@@ -736,6 +736,91 @@ export const ES_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Espectáculo musical interactivo con rotura de platos',
     'Velada en terraza al aire libre con bouzouki en vivo, danzas tradicionales griegas y cena de meze',
   ],
+  'santorini-akrotiri-site-audio': [
+    'Yacimiento de Akrotiri – Entrada y Audioguía',
+    'Ciudad minoica cubierta con audioguía multilingüe',
+    'Recorre pasarelas elevadas sobre calles pavimentadas y casas con frescos conservadas bajo ceniza volcánica',
+  ],
+  'santorini-prehistoric-thera-entry': [
+    'Entrada al Museo de Thera Prehistórica',
+    'Frescos originales de Akrotiri y el Íbice de Oro',
+    'Contempla los célebres frescos de los Monos Azules y figuras cicládicas en pleno centro de Fira',
+  ],
+  'santorini-ancient-thera-entry': [
+    'Entrada al Yacimiento de la Antigua Thera',
+    'Ruinas helenísticas en lo alto sobre Kamari y Perissa',
+    'Explora templos antiguos, ágoras y un teatro en la cima de Mesa Vouno con vistas al mar Egeo',
+  ],
+  'santorini-archaeological-combo-pass': [
+    'Combo Akrotiri + Volcán y Aguas Termales',
+    'Yacimiento de Akrotiri y crucero por la caldera',
+    'Combina la excavación minoica de Akrotiri con el paseo en barco al volcán Nea Kameni y las aguas termales',
+  ],
+  'santorini-koutsogiannopoulos-wine-museum': [
+    'Museo del Vino Koutsogiannopoulos y Cata',
+    'Museo subterráneo en cueva con cata de 4 vinos',
+    'Recorre un laberinto excavado a ocho metros bajo los viñedos y prueba Assyrtiko, Nykteri y Vinsanto',
+  ],
+  'santorini-santorini-of-the-past': [
+    'Museo Lost Atlantis Experience y Santorini del Pasado (Megalochori)',
+    'Experiencia interactiva 9D y diorama volcánico',
+    'Descubre el mito de la Atlántida en Megalochori con el gran diorama de la caldera y cine 9D de la erupción',
+  ],
+  'santorini-volcano-springs-thirassia-cruise': [
+    'Crucero Volcán, Aguas Termales y Thirassia',
+    'Caminata en Nea Kameni, baño termal y Thirassia',
+    'Navega por la caldera en barco clásico con senderismo por el cráter de lava y parada en Thirassia',
+  ],
+  'santorini-volcano-oia-sunset-cruise': [
+    'Crucero Volcán, Aguas Termales y Atardecer en Oia',
+    'Aventura completa por la caldera frente a Oia',
+    'Combina la visita al volcán Nea Kameni y las aguas termales con vistas privilegiadas del atardecer en Oia',
+  ],
+  'santorini-luxury-catamaran-day-bbq': [
+    'Catamarán de Lujo Diurno con BBQ y Bebidas',
+    'Playa Roja, Playa Blanca y parrilla griega a bordo',
+    'Relájate en cubiertas soleadas con equipo de snorkel, barbacoa recién hecha y vino cicládico ilimitado',
+  ],
+  'santorini-luxury-catamaran-sunset-dinner': [
+    'Catamarán de Lujo al Atardecer con Cena y Barra Libre',
+    'Travesía crepuscular premium con cena mediterránea',
+    'Nada en bahías volcánicas y disfruta de una cena recién cocinada con barra libre al ponerse el sol en Oia',
+  ],
+  'santorini-semi-private-red-white-beach-sail': [
+    'Velero Semiprivado a Playa Roja y Playa Blanca',
+    'Grupo reducido por acantilados, calas y termas',
+    'Navega por la costa sur en grupo pequeño con paradas para nadar en aguas turquesas junto a acantilados',
+  ],
+  'santorini-wine-tasting-3-wineries': [
+    'Tour de Cata de Vinos en 3 Bodegas de Santorini',
+    'Visita guiada con 12 vinos volcánicos y tapas',
+    'Descubre viñas centenarias en forma de cesta en tres bodegas premiadas catando Assyrtiko y quesos locales',
+  ],
+  'santorini-sunset-wine-tasting-caldera': [
+    'Cata de Vinos al Atardecer (Santo Wines)',
+    'Terrazas panorámicas sobre la caldera y el volcán',
+    'Saborea añadas volcánicas en Santo Wines y terrazas con vistas a la caldera acompañadas de meze al ocaso',
+  ],
+  'santorini-villages-bus-oia-sunset': [
+    'Tour en Bus por Pueblos de Santorini y Oia',
+    'Profitis Ilias, Pyrgos, Megalochori y ocaso en Oia',
+    'Recorre los pueblos blancos más icónicos, cúpulas azules y playas negras en autocar climatizado hasta Oia',
+  ],
+  'santorini-akrotiri-red-beach-oia-tour': [
+    'Tour Playa Roja, Megalochori y Atardecer en Oia',
+    'Acantilados volcánicos, pueblo tradicional y ocaso',
+    'Combina los acantilados de Playa Roja, los callejones blancos de Megalochori y el atardecer de Oia',
+  ],
+  'santorini-traditional-cooking-class-wine': [
+    'Clase de Cocina de Santorini y Cata de Vinos',
+    'Recetas cicládicas con chef local y maridaje',
+    'Prepara buñuelos de tomate, fava y platos del Egeo junto a un chef local antes de brindar con vino volcánico',
+  ],
+  'santorini-greek-wedding-show-ticket-fira': [
+    'Entrada a The Greek Wedding Show (White Door Theatro, Fira)',
+    'Teatro musical al aire libre, baile y meze',
+    'Participa en una alegre boda griega en White Door Theatro con bouzouki en vivo, danzas, platos rotos y vino',
+  ],
 
   // Dubrovnik
   'dubrovnik-dubrovnik-walls-pass': [

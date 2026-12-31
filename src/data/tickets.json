@@ -14006,7 +14006,7 @@
           "partnerId": "tiqets",
           "priceEur": 26,
           "originalPriceEur": 32,
-          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift",
+          "url": "https://www.tiqets.com/en/search/?q=Duomo%20Milano%20Lift%20Milan",
           "skipTheLine": true,
           "instantMobile": true,
           "freeCancellation": true,
@@ -14046,7 +14046,7 @@
       ],
       "directProductUrl": "/milan-l139/milan-cathedral-and-rooftop-terraces-entry-ticket-t65666/",
       "blockedSince": "2026-12-23T02:50:11.708Z",
-      "searchQuery": "Duomo Milano Lift"
+      "searchQuery": "Duomo Milano Lift Milan"
     },
     "milan-last-supper-guaranteed": {
       "cityId": "milan",
@@ -33569,6 +33569,950 @@
           "availability": "Available"
         }
       ]
+    },
+    "santorini-akrotiri-site-audio": {
+      "cityId": "santorini",
+      "slug": "akrotiri-site-audio",
+      "currency": "EUR",
+      "lowestPrice": 25,
+      "originalPrice": 28,
+      "entryMode": "timed",
+      "openingHours": {
+        "openUntil": "19:30",
+        "lastEntry": "18:30"
+      },
+      "timeSlots": [
+        "08:30",
+        "10:00",
+        "12:00",
+        "14:00",
+        "16:00"
+      ],
+      "searchQuery": "Akrotiri Site Santorini",
+      "image": "/src/assets/images/ticket_santorini_akrotiri_site_audio.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Book the 08:30–09:30 slot or late afternoon after 16:00 to beat midday cruise-ship arrivals."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Download your QR ticket and audio guide offline before entering the covered excavation canopy."
+        },
+        {
+          "label": "Savings Tip:",
+          "text": "Planning a caldera boat tour too? Compare against the Akrotiri + Volcano & Hot Springs combo."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 25,
+          "originalPriceEur": 28,
+          "url": "https://www.getyourguide.com/fira-l9797/santorini-entry-to-ruins-of-akrotiri-with-an-audio-guide-t426805/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-entry-to-ruins-of-akrotiri-with-an-audio-guide-t426805/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 28,
+          "originalPriceEur": 32,
+          "url": "https://www.tiqets.com/en/fira-attractions-c187711/tickets-for-akrotiri-entry-ticket-digital-hellenic-heritage-guide-p1042861/",
+          "directProductUrl": "https://www.tiqets.com/en/fira-attractions-c187711/tickets-for-akrotiri-entry-ticket-digital-hellenic-heritage-guide-p1042861/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-entry-to-ruins-of-akrotiri-with-an-audio-guide-t426805/?partner_id=JZDJSIG"
+    },
+    "santorini-prehistoric-thera-entry": {
+      "cityId": "santorini",
+      "slug": "prehistoric-thera-entry",
+      "currency": "EUR",
+      "lowestPrice": 45,
+      "originalPrice": 52,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "15:30",
+        "lastEntry": "15:00"
+      },
+      "timeSlots": [],
+      "closedWeekdays": [
+        2
+      ],
+      "closedNotice": "Closed on Tuesdays",
+      "searchQuery": "History Archeology Prehistoric Thera Santorini",
+      "image": "/src/assets/images/ticket_santorini_prehistoric_thera_entry.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Arrive right at 08:30 opening or after 13:30 for calm viewing of the Blue Monkeys frescoes; closed Tuesdays."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Keep your QR barcode offline at full brightness and head straight to the ground-floor scan desk in Fira."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Flash photography is prohibited; large backpacks must be placed in the free lobby lockers."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 45,
+          "originalPriceEur": 52,
+          "url": "https://www.getyourguide.com/fira-l9797/santorini-history-archeology-tour-t479572/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-history-archeology-tour-t479572/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 175,
+          "originalPriceEur": 195,
+          "url": "https://www.getyourguide.com/fira-l9797/santorini-history-archeology-tour-t479572/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-history-archeology-tour-t479572/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-history-archeology-tour-t479572/?partner_id=JZDJSIG"
+    },
+    "santorini-ancient-thera-entry": {
+      "cityId": "santorini",
+      "slug": "ancient-thera-entry",
+      "currency": "EUR",
+      "lowestPrice": 10,
+      "originalPrice": 14,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "15:30",
+        "lastEntry": "15:00"
+      },
+      "timeSlots": [],
+      "closedWeekdays": [
+        2
+      ],
+      "closedNotice": "Closed on Tuesdays",
+      "searchQuery": "Ancient Thera Ruins Santorini",
+      "image": "/src/assets/images/ticket_santorini_ancient_thera_entry.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Start before 10:00 in summer for cooler ridge breezes and crisp Aegean visibility; closed Tuesdays."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Save your QR code offline before ascending the Mesa Vouno switchbacks where mobile signal can dip."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Wear sturdy walking shoes, bring water and sun protection—shade is minimal across the hilltop ruins."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "viator",
+          "priceEur": 10,
+          "originalPriceEur": 14,
+          "url": "https://www.viator.com/Santorini-attractions/Ancient-Thera/d959-a5074?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/Santorini-attractions/Ancient-Thera/d959-a5074?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": false,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 25,
+          "originalPriceEur": 29,
+          "url": "https://www.viator.com/Santorini-attractions/Ancient-Thera/d959-a5074?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/Santorini-attractions/Ancient-Thera/d959-a5074?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "viator",
+      "directProductUrl": "https://www.viator.com/Santorini-attractions/Ancient-Thera/d959-a5074?pid=P00337266&mcid=42383&medium=link"
+    },
+    "santorini-archaeological-combo-pass": {
+      "cityId": "santorini",
+      "slug": "archaeological-combo-pass",
+      "currency": "EUR",
+      "lowestPrice": 55,
+      "originalPrice": 62,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "18:00",
+        "lastEntry": "17:00"
+      },
+      "timeSlots": [],
+      "searchQuery": "Akrotiri Volcano Hot Springs Santorini",
+      "image": "/src/assets/images/ticket_santorini_archaeological_combo_pass.webp",
+      "insiderTips": [
+        {
+          "label": "Savings Tip:",
+          "text": "Combines the Akrotiri archaeological excavation with the caldera volcano boat & hot springs tour."
+        },
+        {
+          "label": "Best Time:",
+          "text": "Visit Akrotiri in the cooler morning hours, then cool off swimming in the Palea Kameni springs."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Wear sneakers for the volcano trail and pack a dark swimsuit for the sulfur thermal waters."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "tiqets",
+          "priceEur": 55,
+          "originalPriceEur": 62,
+          "url": "https://www.tiqets.com/en/day-tour-to-akrotiri-from-santorini-with-sunset-in-oia-santorini-volcano-and-hot-springs-tour-b256673/",
+          "directProductUrl": "https://www.tiqets.com/en/day-tour-to-akrotiri-from-santorini-with-sunset-in-oia-santorini-volcano-and-hot-springs-tour-b256673/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "tiqets",
+          "priceEur": 65,
+          "originalPriceEur": 72,
+          "url": "https://www.tiqets.com/en/day-tour-to-akrotiri-from-santorini-with-sunset-in-oia-santorini-volcano-and-hot-springs-tour-b256673/",
+          "directProductUrl": "https://www.tiqets.com/en/day-tour-to-akrotiri-from-santorini-with-sunset-in-oia-santorini-volcano-and-hot-springs-tour-b256673/",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "tiqets",
+      "directProductUrl": "https://www.tiqets.com/en/day-tour-to-akrotiri-from-santorini-with-sunset-in-oia-santorini-volcano-and-hot-springs-tour-b256673/"
+    },
+    "santorini-koutsogiannopoulos-wine-museum": {
+      "cityId": "santorini",
+      "slug": "koutsogiannopoulos-wine-museum",
+      "currency": "EUR",
+      "lowestPrice": 20,
+      "originalPrice": 24,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "19:00",
+        "lastEntry": "18:00"
+      },
+      "timeSlots": [],
+      "searchQuery": "Koutsogiannopoulos Wine Museum Santorini",
+      "image": "/src/assets/images/ticket_santorini_koutsogiannopoulos_wine_museum.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Visit between 12:30 and 15:00 on hot days—the cave sits 8 meters underground and stays naturally cool."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Show your QR voucher at the main cellar reception to collect your complimentary audio-guide headset."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "The guided tasting typically includes Assyrtiko, Nykteri, and aged Vinsanto with an option to upgrade pours."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "viator",
+          "priceEur": 20,
+          "originalPriceEur": 24,
+          "url": "https://www.viator.com/tours/Santorini/Santorini-Visit-Cave-Wine-Museum/d959-116941P83?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/tours/Santorini/Santorini-Visit-Cave-Wine-Museum/d959-116941P83?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 35,
+          "originalPriceEur": 40,
+          "url": "https://www.viator.com/tours/Santorini/Santorini-the-history-of-wine-Visit-to-a-museum-and-tasting/d959-116941P97?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/tours/Santorini/Santorini-the-history-of-wine-Visit-to-a-museum-and-tasting/d959-116941P97?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        }
+      ],
+      "preferredPartnerId": "viator",
+      "directProductUrl": "https://www.viator.com/tours/Santorini/Santorini-Visit-Cave-Wine-Museum/d959-116941P83?pid=P00337266&mcid=42383&medium=link"
+    },
+    "santorini-santorini-of-the-past": {
+      "cityId": "santorini",
+      "slug": "santorini-of-the-past",
+      "currency": "EUR",
+      "lowestPrice": 14,
+      "originalPrice": 18,
+      "entryMode": "flexible",
+      "openingHours": {
+        "openUntil": "18:00",
+        "lastEntry": "17:15"
+      },
+      "timeSlots": [],
+      "searchQuery": "Lost Atlantis Experience Museum Megalochori Santorini",
+      "image": "/src/assets/images/ticket_santorini_santorini_of_the_past.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Midday is ideal—the air-conditioned Megalochori museum offers cool relief from summer heat."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Show your mobile QR code directly at the Lost Atlantis Experience desk—no printing required."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Allow ~45–60 minutes for the interactive caldera diorama and the 9D volcanic eruption film."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "viator",
+          "priceEur": 14,
+          "originalPriceEur": 18,
+          "url": "https://www.viator.com/tours/Santorini/Lost-Atlantis-Experience-Ticket/d959-178740P1?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/tours/Santorini/Lost-Atlantis-Experience-Ticket/d959-178740P1?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 16,
+          "originalPriceEur": 20,
+          "url": "https://www.viator.com/tours/Santorini/Lost-Atlantis-Experience-Ticket/d959-178740P1?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/tours/Santorini/Lost-Atlantis-Experience-Ticket/d959-178740P1?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        }
+      ],
+      "preferredPartnerId": "viator",
+      "directProductUrl": "https://www.viator.com/tours/Santorini/Lost-Atlantis-Experience-Ticket/d959-178740P1?pid=P00337266&mcid=42383&medium=link"
+    },
+    "santorini-volcano-springs-thirassia-cruise": {
+      "cityId": "santorini",
+      "slug": "volcano-springs-thirassia-cruise",
+      "currency": "EUR",
+      "lowestPrice": 26,
+      "originalPrice": 30,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:30",
+        "10:30",
+        "11:00"
+      ],
+      "searchQuery": "Caldera Boat Volcano Hot Springs Thirassia Santorini",
+      "image": "/src/assets/images/ticket_santorini_volcano_springs_thirassia_cruise.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Morning departures leave calmer seas for the Nea Kameni crater hike and plenty of lunch time on Thirassia."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Wear a dark swimsuit for the iron-rich sulfur springs and pack closed sneakers for rough volcanic gravel."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Bring a few euros in cash for the optional Nea Kameni volcanic park entry fee and seaside tavernas."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 26,
+          "originalPriceEur": 30,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-caldera-and-oia-with-king-thiras-boat-t209820/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-caldera-and-oia-with-king-thiras-boat-t209820/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 32,
+          "originalPriceEur": 38,
+          "url": "https://www.getyourguide.com/fira-l9797/santorini-volcano-hot-springs-adventure-t801775/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-volcano-hot-springs-adventure-t801775/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-caldera-and-oia-with-king-thiras-boat-t209820/?partner_id=JZDJSIG"
+    },
+    "santorini-volcano-oia-sunset-cruise": {
+      "cityId": "santorini",
+      "slug": "volcano-oia-sunset-cruise",
+      "currency": "EUR",
+      "lowestPrice": 32,
+      "originalPrice": 39,
+      "entryMode": "timed",
+      "timeSlots": [
+        "11:00",
+        "14:00"
+      ],
+      "searchQuery": "Volcano Oia Sunset Santorini",
+      "image": "/src/assets/images/ticket_santorini_volcano_oia_sunset_cruise.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Check exact departure adjustments for your month—sunset timing shifts from ~19:15 in spring to ~20:40 in June."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Pack a light windbreaker for the twilight cruise back below Oia and sneakers for the lava trail."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Arrive at the designated port pickup point (Athinios or Fira Old Port) 20 minutes before boarding."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 32,
+          "originalPriceEur": 39,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-volcano-cruise-with-oia-sunset-t684557/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-volcano-cruise-with-oia-sunset-t684557/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 55,
+          "originalPriceEur": 64,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-caldera-and-oia-with-king-thiras-boat-t209820/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-caldera-and-oia-with-king-thiras-boat-t209820/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-volcano-cruise-with-oia-sunset-t684557/?partner_id=JZDJSIG"
+    },
+    "santorini-luxury-catamaran-day-bbq": {
+      "cityId": "santorini",
+      "slug": "luxury-catamaran-day-bbq",
+      "currency": "EUR",
+      "lowestPrice": 80,
+      "originalPrice": 95,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:30",
+        "10:00",
+        "10:30"
+      ],
+      "searchQuery": "Luxury Catamaran BBQ Santorini",
+      "image": "/src/assets/images/ticket_santorini_luxury_catamaran_day_bbq.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Daytime cruises offer brighter turquoise water clarity for snorkeling along Red Beach and White Beach."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Bring reef-safe sunscreen, sunglasses, and a spare dark swimsuit for the warm Palea Kameni springs."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Reconfirm your hotel pickup location and vegetarian/seafood BBQ preference at least 24 hours ahead."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 80,
+          "originalPriceEur": 95,
+          "url": "https://www.getyourguide.com/vlichada-l143684/santorini-catamaran-day-cruise-lagoon-450-t483959/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/vlichada-l143684/santorini-catamaran-day-cruise-lagoon-450-t483959/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 115,
+          "originalPriceEur": 130,
+          "url": "https://www.getyourguide.com/vlichada-l143684/santorini-catamaran-day-cruise-lagoon-450-t483959/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/vlichada-l143684/santorini-catamaran-day-cruise-lagoon-450-t483959/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/vlichada-l143684/santorini-catamaran-day-cruise-lagoon-450-t483959/?partner_id=JZDJSIG"
+    },
+    "santorini-luxury-catamaran-sunset-dinner": {
+      "cityId": "santorini",
+      "slug": "luxury-catamaran-sunset-dinner",
+      "currency": "EUR",
+      "lowestPrice": 105,
+      "originalPrice": 120,
+      "entryMode": "timed",
+      "timeSlots": [
+        "14:30",
+        "15:00",
+        "15:30"
+      ],
+      "searchQuery": "Sunset Catamaran Dinner Santorini",
+      "image": "/src/assets/images/ticket_santorini_luxury_catamaran_sunset_dinner.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Reserve 2–3 weeks ahead for peak May–September dates—sunset catamaran decks sell out fastest in 2027."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Pack a light sweater or linen shirt as caldera breezes cool sharply once the sun drops below the horizon."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Shoes are collected in a deck basket upon boarding, so wear easy slip-on sandals and keep your QR handy."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 105,
+          "originalPriceEur": 120,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-luxury-sunset-cruise-t185994/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-luxury-sunset-cruise-t185994/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 135,
+          "originalPriceEur": 155,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-catamaran-cruise-with-meals-and-drinks-t105460/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-catamaran-cruise-with-meals-and-drinks-t105460/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-luxury-sunset-cruise-t185994/?partner_id=JZDJSIG"
+    },
+    "santorini-semi-private-red-white-beach-sail": {
+      "cityId": "santorini",
+      "slug": "semi-private-red-white-beach-sail",
+      "currency": "EUR",
+      "lowestPrice": 85,
+      "originalPrice": 99,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:30",
+        "10:15",
+        "15:00"
+      ],
+      "searchQuery": "Catamaran Cruise Red White Beach Santorini",
+      "image": "/src/assets/images/ticket_santorini_semi_private_red_white_beach_sail.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Morning sails enjoy glassy south-coast coves and uncrowded anchor points beneath the Red Beach cliffs."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Keep valuables in a dry pouch when swimming ashore; snorkeling masks and deck towels are usually provided."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Semi-private groups stay capped for quieter lounging and faster service around the caldera stops."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 85,
+          "originalPriceEur": 99,
+          "url": "https://www.getyourguide.com/fira-l9797/santorini-catamaran-cruise-with-bbq-and-drinks-t624793/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-catamaran-cruise-with-bbq-and-drinks-t624793/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 125,
+          "originalPriceEur": 142,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-catamaran-cruise-with-meals-and-drinks-t105460/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-catamaran-cruise-with-meals-and-drinks-t105460/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/fira-l9797/santorini-catamaran-cruise-with-bbq-and-drinks-t624793/?partner_id=JZDJSIG"
+    },
+    "santorini-wine-tasting-3-wineries": {
+      "cityId": "santorini",
+      "slug": "wine-tasting-3-wineries",
+      "currency": "EUR",
+      "lowestPrice": 120,
+      "originalPrice": 135,
+      "entryMode": "timed",
+      "timeSlots": [
+        "10:00",
+        "14:00",
+        "15:30"
+      ],
+      "searchQuery": "Guided Wine Tour 3 Wineries Santorini",
+      "image": "/src/assets/images/ticket_santorini_wine_tasting_3_wineries.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Afternoon departures end with glowing hillside vineyard light while morning slots keep cellar temps cooler."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Eat a light meal beforehand—three wineries typically pour 12 distinct volcanic tastings including aged Vinsanto."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Share dietary notes (gluten-free or vegetarian cheese plates) and your hotel address when confirming pickup."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 120,
+          "originalPriceEur": 135,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-guided-wine-tour-with-pickup-and-snacks-t415991/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-guided-wine-tour-with-pickup-and-snacks-t415991/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 145,
+          "originalPriceEur": 165,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-guided-wine-tour-with-pickup-and-snacks-t415991/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-guided-wine-tour-with-pickup-and-snacks-t415991/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-guided-wine-tour-with-pickup-and-snacks-t415991/?partner_id=JZDJSIG"
+    },
+    "santorini-sunset-wine-tasting-caldera": {
+      "cityId": "santorini",
+      "slug": "sunset-wine-tasting-caldera",
+      "currency": "EUR",
+      "lowestPrice": 140,
+      "originalPrice": 158,
+      "entryMode": "timed",
+      "timeSlots": [
+        "15:30",
+        "16:00",
+        "16:30"
+      ],
+      "searchQuery": "Sunset Wine Tasting Santo Wines Caldera Santorini",
+      "image": "/src/assets/images/ticket_santorini_sunset_wine_tasting_caldera.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Book front-row caldera sunset slots early for May–October; arrive right on time for golden-hour seating."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Avoid driving afterward—hotel pickup and drop-off let you savor full Assyrtiko and Mavrotragano flights safely."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Bring a light scarf or wrap for breezy clifftop terraces after sundown."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 140,
+          "originalPriceEur": 158,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-sunset-wine-tour-t47106/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-sunset-wine-tour-t47106/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 170,
+          "originalPriceEur": 190,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-sunset-wine-tour-t47106/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-sunset-wine-tour-t47106/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-sunset-wine-tour-t47106/?partner_id=JZDJSIG"
+    },
+    "santorini-villages-bus-oia-sunset": {
+      "cityId": "santorini",
+      "slug": "villages-bus-oia-sunset",
+      "currency": "EUR",
+      "lowestPrice": 45,
+      "originalPrice": 52,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:30",
+        "10:30",
+        "11:30"
+      ],
+      "searchQuery": "Villages Oia Sunset Santorini",
+      "image": "/src/assets/images/ticket_santorini_villages_bus_oia_sunset.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Walk toward Oia Castle at least 45 minutes before sunset to claim a clear view above the windmills."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Wear cushioned sandals or sneakers for steep polished marble steps in Pyrgos, Megalochori, and Oia."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Save your pickup pin and coach plate photo so rejoining the bus after dark in Oia stays effortless."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 45,
+          "originalPriceEur": 52,
+          "url": "https://www.getyourguide.com/santorini-l753/oia-sunset-and-traditional-villages-tour-in-santorini-t57352/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/oia-sunset-and-traditional-villages-tour-in-santorini-t57352/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 60,
+          "originalPriceEur": 69,
+          "url": "https://www.getyourguide.com/santorini-l753/oia-sunset-and-traditional-villages-tour-in-santorini-t57352/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/oia-sunset-and-traditional-villages-tour-in-santorini-t57352/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/oia-sunset-and-traditional-villages-tour-in-santorini-t57352/?partner_id=JZDJSIG"
+    },
+    "santorini-akrotiri-red-beach-oia-tour": {
+      "cityId": "santorini",
+      "slug": "akrotiri-red-beach-oia-tour",
+      "currency": "EUR",
+      "lowestPrice": 50,
+      "originalPrice": 58,
+      "entryMode": "timed",
+      "timeSlots": [
+        "09:00",
+        "10:00"
+      ],
+      "searchQuery": "Red Beach Megalochori Oia Sunset Santorini",
+      "image": "/src/assets/images/ticket_santorini_akrotiri_red_beach_oia_tour.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Full-day pacing hits Akrotiri before peak heat, Red Beach at midday, and Oia right as the cliffs turn gold."
+        },
+        {
+          "label": "Bags & Rules:",
+          "text": "Pack swimwear, towel, water, and a sun hat—note that Akrotiri site tickets may be paid separately on some options."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Confirm your hotel pickup time via WhatsApp/email the evening prior to departure."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 50,
+          "originalPriceEur": 58,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-red-beach-megalochori-and-oia-sunset-tour-t1239623/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-red-beach-megalochori-and-oia-sunset-tour-t1239623/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 65,
+          "originalPriceEur": 74,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-red-beach-megalochori-and-oia-sunset-tour-t1239623/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-red-beach-megalochori-and-oia-sunset-tour-t1239623/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-red-beach-megalochori-and-oia-sunset-tour-t1239623/?partner_id=JZDJSIG"
+    },
+    "santorini-traditional-cooking-class-wine": {
+      "cityId": "santorini",
+      "slug": "traditional-cooking-class-wine",
+      "currency": "EUR",
+      "lowestPrice": 110,
+      "originalPrice": 126,
+      "entryMode": "timed",
+      "timeSlots": [
+        "10:00",
+        "15:00"
+      ],
+      "searchQuery": "Cooking Class Wine Santorini",
+      "image": "/src/assets/images/ticket_santorini_traditional_cooking_class_wine.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Morning classes finish with a relaxed terrace lunch; afternoon classes end with sunset wine tastings."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Come hungry—you will cook Santorini tomato fritters, fava dip, and Aegean mains paired with local wines."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Notify the host 24 hours ahead of any allergies or vegetarian preferences so ingredients are prepped fresh."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 110,
+          "originalPriceEur": 126,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-cooking-class-with-lunch-and-wine-tasting-t616684/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-cooking-class-with-lunch-and-wine-tasting-t616684/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "getyourguide",
+          "priceEur": 155,
+          "originalPriceEur": 175,
+          "url": "https://www.getyourguide.com/santorini-l753/santorini-cooking-class-with-lunch-and-wine-tasting-t616684/?partner_id=JZDJSIG",
+          "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-cooking-class-with-lunch-and-wine-tasting-t616684/?partner_id=JZDJSIG",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "getyourguide",
+      "directProductUrl": "https://www.getyourguide.com/santorini-l753/santorini-cooking-class-with-lunch-and-wine-tasting-t616684/?partner_id=JZDJSIG"
+    },
+    "santorini-greek-wedding-show-ticket-fira": {
+      "cityId": "santorini",
+      "slug": "greek-wedding-show-ticket-fira",
+      "currency": "EUR",
+      "lowestPrice": 85,
+      "originalPrice": 98,
+      "entryMode": "timed",
+      "timeSlots": [
+        "20:30"
+      ],
+      "searchQuery": "White Door Theatro Greek Wedding Show Fira Santorini",
+      "image": "/src/assets/images/ticket_santorini_greek_wedding_show_ticket_fira.webp",
+      "insiderTips": [
+        {
+          "label": "Best Time:",
+          "text": "Arrive 25–30 minutes before curtain to choose front-courtyard terrace tables in Fira."
+        },
+        {
+          "label": "Mobile Entry:",
+          "text": "Keep your QR ticket downloaded offline for instant check-in at the White Door Theater entrance."
+        },
+        {
+          "label": "Good to Know:",
+          "text": "Wear comfortable shoes—guests are warmly invited onstage for traditional circle dances and plate smashing."
+        }
+      ],
+      "offers": [
+        {
+          "partnerId": "viator",
+          "priceEur": 85,
+          "originalPriceEur": 98,
+          "url": "https://www.viator.com/tours/Santorini/The-White-Door-Theatro-The-Greek-Wedding-Show/d959-69815P1?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/tours/Santorini/The-White-Door-Theatro-The-Greek-Wedding-Show/d959-69815P1?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Selling Fast"
+        },
+        {
+          "partnerId": "viator",
+          "priceEur": 95,
+          "originalPriceEur": 108,
+          "url": "https://www.viator.com/tours/Santorini/Santorini-Greek-Wedding-Show-White-Door-Theatro/d959-103214P44?pid=P00337266&mcid=42383&medium=link",
+          "directProductUrl": "https://www.viator.com/tours/Santorini/Santorini-Greek-Wedding-Show-White-Door-Theatro/d959-103214P44?pid=P00337266&mcid=42383&medium=link",
+          "skipTheLine": true,
+          "instantMobile": true,
+          "freeCancellation": true,
+          "availability": "Available"
+        }
+      ],
+      "preferredPartnerId": "viator",
+      "directProductUrl": "https://www.viator.com/tours/Santorini/The-White-Door-Theatro-The-Greek-Wedding-Show/d959-69815P1?pid=P00337266&mcid=42383&medium=link"
     }
   }
 }

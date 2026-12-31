@@ -625,8 +625,9 @@ for (const city of allCityIds) {
   const items = Object.entries(tickets).filter(
     ([id, data]) => (data.cityId || id.split('-')[0]) === city
   );
-  if (items.length !== 16) {
-    failures.push(`${city}: expected 16 cards, got ${items.length}`);
+  const expectedCount = city === 'santorini' ? 33 : 16;
+  if (items.length !== expectedCount) {
+    failures.push(`${city}: expected ${expectedCount} cards, got ${items.length}`);
   }
   const isCore = CORE_CITIES.includes(city);
   for (const [id, data] of items) {

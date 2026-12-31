@@ -588,6 +588,550 @@ export const CURATED_EXTRA_INSIDER_TIPS: Record<
       { label: 'Da Sapere:', text: 'Considera almeno 2–2,5 ore partendo dalle sale micenee al piano terra.' },
     ],
   },
+  'santorini-akrotiri-site-audio': {
+    en: [
+      { label: 'Best Time:', text: 'Book 08:30–09:30 or after 16:00 to avoid midday cruise-ship crowds inside the covered ruins.' },
+      { label: 'Mobile Entry:', text: 'Download your QR ticket and audio guide offline before stepping onto the elevated wooden walkways.' },
+      { label: 'Savings Tip:', text: 'Planning a caldera boat tour too? Compare against the Akrotiri + Volcano & Hot Springs combo.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Επιλέξτε 08:30–09:30 ή μετά τις 16:00 για να αποφύγετε τα γκρουπ κρουαζιέρας στον στεγασμένο χώρο.' },
+      { label: 'Mobile Είσοδος:', text: 'Κατεβάστε το QR και τον ηχητικό οδηγό offline πριν ανεβείτε στους ξύλινους διαδρόμους.' },
+      { label: 'Οικονομία:', text: 'Θέλετε και κρουαζιέρα; Συγκρίνετε με το Combo Ακρωτήρι + Ηφαίστειο & Θερμές Πηγές.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Reserva de 08:30 a 09:30 o después de las 16:00 para evitar grupos de cruceros.' },
+      { label: 'Acceso Móvil:', text: 'Descarga el QR y la audioguía sin conexión antes de entrar al recinto cubierto.' },
+      { label: 'Ahorro:', text: '¿Harás también barco por la caldera? Compara con el Combo Akrotiri + Volcán y Aguas Termales.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: '08:30–09:30 Uhr oder nach 16:00 Uhr buchen, um Kreuzfahrtgruppen im Schutzbau zu umgehen.' },
+      { label: 'Mobile-Einlass:', text: 'QR-Ticket und Audioguide offline laden, bevor Sie die Holzstege betreten.' },
+      { label: 'Spar-Tipp:', text: 'Bootstour geplant? Vergleichen Sie mit der Kombi Akrotiri + Vulkan & Heiße Quellen.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Réservez 08h30–09h30 ou après 16h00 pour éviter les groupes de croisiéristes.' },
+      { label: 'E-Billet QR :', text: 'Téléchargez le QR et l’audioguide hors ligne avant de parcourir les passerelles.' },
+      { label: 'Bon Plan :', text: 'Croisière prévue ? Comparez avec le Combo Akrotiri + Volcan & Sources Chaudes.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Prenota 08:30–09:30 o dopo le 16:00 per evitare i gruppi delle crociere.' },
+      { label: 'Ingresso QR:', text: 'Scarica offline biglietto QR e audioguida prima di salire sulle passerelle.' },
+      { label: 'Risparmio:', text: 'Fai anche la barca in caldera? Confronta con il Combo Akrotiri + Vulcano e Sorgenti Calde.' },
+    ],
+  },
+  'santorini-prehistoric-thera-entry': {
+    en: [
+      { label: 'Best Time:', text: 'Visit at 08:30 opening or after 13:30 for quiet views of the Blue Monkeys frescoes; closed Tuesdays.' },
+      { label: 'Mobile Entry:', text: 'Show your offline QR at full brightness directly at the Fira reception scan point.' },
+      { label: 'Bags & Rules:', text: 'No flash photography; store large backpacks in the free ground-floor lockers.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Επισκεφθείτε στις 08:30 ή μετά τις 13:30 για ήσυχη θέα στις τοιχογραφίες· κλειστά Τρίτη.' },
+      { label: 'Mobile Είσοδος:', text: 'Δείξτε το offline QR σε μέγιστη φωτεινότητα στη ρεσεψιόν στα Φηρά.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Απαγορεύεται το φλας· αφήστε μεγάλα σακίδια στα δωρεάν ντουλάπια της εισόδου.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Ve a las 08:30 o tras las 13:30 para ver los frescos sin prisas; cierra los martes.' },
+      { label: 'Acceso Móvil:', text: 'Muestra el QR sin conexión con brillo máximo en la recepción de Fira.' },
+      { label: 'Seguridad:', text: 'Fotos sin flash; mochilas grandes en las taquillas gratuitas del vestíbulo.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Um 08:30 Uhr oder nach 13:30 Uhr für ruhigen Blick auf die Fresken; dienstags geschlossen.' },
+      { label: 'Mobile-Einlass:', text: 'QR-Code offline bei voller Helligkeit direkt an der Kasse in Fira scannen.' },
+      { label: 'Taschen & Regeln:', text: 'Fotografieren ohne Blitz; große Rucksäcke kostenfrei in den Schließfächern abgeben.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'À 08h30 ou après 13h30 pour admirer les fresques au calme ; fermé le mardi.' },
+      { label: 'E-Billet QR :', text: 'Présentez le QR hors ligne luminosité à 100 % à l’accueil de Fira.' },
+      { label: 'Sacs & Sécurité :', text: 'Photos sans flash ; grands sacs aux casiers gratuits du rez-de-chaussée.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Alle 08:30 o dopo le 13:30 per gli affreschi senza folla; chiuso il martedì.' },
+      { label: 'Ingresso QR:', text: 'Mostra il QR offline a massima luminosità alla reception di Fira.' },
+      { label: 'Borse e Regole:', text: 'Vietato il flash; zaini grandi negli armadietti gratuiti all’ingresso.' },
+    ],
+  },
+  'santorini-ancient-thera-entry': {
+    en: [
+      { label: 'Best Time:', text: 'Head up before 10:00 for cooler mountain breezes and crisp Aegean visibility; closed Tuesdays.' },
+      { label: 'Mobile Entry:', text: 'Cache your QR code offline before driving up Mesa Vouno where signal fluctuates.' },
+      { label: 'Bags & Rules:', text: 'Wear grippy shoes, a hat, and bring drinking water—there is little shade on the summit ridge.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Ανεβείτε πριν τις 10:00 για δροσιά και καθαρή θέα στο Αιγαίο· κλειστά κάθε Τρίτη.' },
+      { label: 'Mobile Είσοδος:', text: 'Αποθηκεύστε το QR offline πριν την ανάβαση στο Μέσα Βουνό λόγω χαμηλού σήματος.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Φορέστε σταθερά παπούτσια, καπέλο και φέρτε νερό—η κορυφή έχει ελάχιστη σκιά.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Sube antes de las 10:00 para brisa fresca y vistas despejadas; cierra los martes.' },
+      { label: 'Acceso Móvil:', text: 'Guarda el QR sin conexión antes de subir a Mesa Vouno donde cae la cobertura.' },
+      { label: 'Seguridad:', text: 'Calzado firme, gorra y agua abundante: apenas hay sombra en la cima.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Vor 10:00 Uhr aufbrechen für kühle Bergbrise und Fernsicht; dienstags geschlossen.' },
+      { label: 'Mobile-Einlass:', text: 'QR-Code vor der Auffahrt zum Mesa Vouno offline speichern.' },
+      { label: 'Taschen & Regeln:', text: 'Festes Schuhwerk, Hut und Wasser mitnehmen – oben gibt es kaum Schatten.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Montez avant 10h00 pour profiter de la fraîcheur et de la vue ; fermé le mardi.' },
+      { label: 'E-Billet QR :', text: 'Enregistrez le QR hors ligne avant l’ascension du Mesa Vouno.' },
+      { label: 'Sacs & Sécurité :', text: 'Chaussures antidérapantes, chapeau et eau : très peu d’ombre au sommet.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Sali prima delle 10:00 per brezza fresca e panorami nitidi; chiuso il martedì.' },
+      { label: 'Ingresso QR:', text: 'Salva il QR offline prima di salire su Mesa Vouno dove il segnale cala.' },
+      { label: 'Borse e Regole:', text: 'Scarpe comode, cappello e acqua: poca ombra lungo le rovine.' },
+    ],
+  },
+  'santorini-archaeological-combo-pass': {
+    en: [
+      { label: 'Savings Tip:', text: 'Combines the Akrotiri archaeological excavation with the caldera volcano boat & hot springs tour.' },
+      { label: 'Best Time:', text: 'Start at Akrotiri in the cooler morning hours, then swim at the Palea Kameni thermal springs.' },
+      { label: 'Good to Know:', text: 'Bring sneakers for the volcano trail and a dark swimsuit for the sulfur-rich waters.' },
+    ],
+    el: [
+      { label: 'Οικονομία:', text: 'Συνδυάζει τον αρχαιολογικό χώρο Ακρωτηρίου με κρουαζιέρα στο ηφαίστειο και τις θερμές πηγές.' },
+      { label: 'Ιδανική Ώρα:', text: 'Ξεκινήστε πρωί στο Ακρωτήρι και συνεχίστε με βουτιά στις θερμές πηγές Παλαιάς Καμένης.' },
+      { label: 'Να Ξέρετε:', text: 'Φέρτε αθλητικά για το ηφαίστειο και σκούρο μαγιό για τα θειούχα νερά.' },
+    ],
+    es: [
+      { label: 'Ahorro:', text: 'Combina la excavación de Akrotiri con el barco al volcán de la caldera y las aguas termales.' },
+      { label: 'Mejor Hora:', text: 'Empieza temprano en Akrotiri y refréscate después en las termas de Palea Kameni.' },
+      { label: 'Consejo:', text: 'Lleva zapatillas para el sendero volcánico y bañador oscuro para las aguas sulfurosas.' },
+    ],
+    de: [
+      { label: 'Spar-Tipp:', text: 'Verbindet die Ausgrabung Akrotiri mit der Caldera-Bootstour zu Vulkan und heißen Quellen.' },
+      { label: 'Beste Zeit:', text: 'Morgens Akrotiri besichtigen und danach in den Thermalquellen von Palea Kameni schwimmen.' },
+      { label: 'Gut zu wissen:', text: 'Turnschuhe für den Vulkanpfad und dunkle Badesachen für das Schwefelwasser mitnehmen.' },
+    ],
+    fr: [
+      { label: 'Bon Plan :', text: 'Associe le site archéologique d’Akrotiri à la croisière vers le volcan et les sources chaudes.' },
+      { label: 'Meilleur Horaire :', text: 'Visitez Akrotiri le matin puis nagez dans les eaux thermales de Paléa Kaméni.' },
+      { label: 'À Savoir :', text: 'Prévoyez des baskets pour le sentier du volcan et un maillot sombre pour le soufre.' },
+    ],
+    it: [
+      { label: 'Risparmio:', text: 'Abbina gli scavi di Akrotiri alla barca per il vulcano nella caldera e le sorgenti calde.' },
+      { label: 'Orario Ideale:', text: 'Inizia la mattina ad Akrotiri e poi tuffati nelle terme di Palea Kameni.' },
+      { label: 'Da Sapere:', text: 'Porta scarpe sportive per il sentiero vulcanico e costume scuro per lo zolfo.' },
+    ],
+  },
+  'santorini-koutsogiannopoulos-wine-museum': {
+    en: [
+      { label: 'Best Time:', text: 'Visit between 12:30 and 15:00—the cave museum sits 8 meters underground and stays refreshingly cool.' },
+      { label: 'Mobile Entry:', text: 'Scan your QR voucher at the cellar desk to pick up your included audio-guide headset.' },
+      { label: 'Good to Know:', text: 'Expect Assyrtiko, Nykteri, and sweet Vinsanto tastings at the end of the winding gallery walk.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Επισκεφθείτε 12:30–15:00—η υπόγεια κάβα 8 μ. κάτω από τη γη παραμένει δροσερή.' },
+      { label: 'Mobile Είσοδος:', text: 'Σκανάρετε το QR στη ρεσεψιόν για να παραλάβετε τα ακουστικά ηχητικής ξενάγησης.' },
+      { label: 'Να Ξέρετε:', text: 'Στο τέλος της διαδρομής σας περιμένει δοκιμή Ασύρτικου, Νυχτεριού και Βινσάντο.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Visita entre las 12:30 y las 15:00: la bodega subterránea se mantiene muy fresca.' },
+      { label: 'Acceso Móvil:', text: 'Escanea tu QR en recepción para recoger la audioguía incluida.' },
+      { label: 'Consejo:', text: 'Al final del recorrido te espera una cata de Assyrtiko, Nykteri y Vinsanto.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Zwischen 12:30 und 15:00 Uhr besuchen – 8 Meter unter der Erde bleibt es angenehm kühl.' },
+      { label: 'Mobile-Einlass:', text: 'QR-Voucher an der Kasse vorzeigen und den inkludierten Audioguide abholen.' },
+      { label: 'Gut zu wissen:', text: 'Zum Abschluss folgt die Verkostung von Assyrtiko, Nykteri und edlem Vinsanto.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'De 12h30 à 15h00 : la cave à 8 mètres sous terre reste naturellement fraîche.' },
+      { label: 'E-Billet QR :', text: 'Scannez votre QR à l’accueil pour récupérer votre audioguide inclus.' },
+      { label: 'À Savoir :', text: 'Dégustation d’Assyrtiko, Nykteri et Vinsanto incluse en fin de parcours.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Tra le 12:30 e le 15:00: la cantina a 8 metri sottoterra resta fresca.' },
+      { label: 'Ingresso QR:', text: 'Mostra il QR in reception per ritirare l’audioguida inclusa.' },
+      { label: 'Da Sapere:', text: 'Al termine assaggerai Assyrtiko, Nykteri e Vinsanto invecchiato.' },
+    ],
+  },
+  'santorini-santorini-of-the-past': {
+    en: [
+      { label: 'Best Time:', text: 'Midday is ideal—the air-conditioned Megalochori museum offers cool relief from summer sun.' },
+      { label: 'Mobile Entry:', text: 'Show your mobile QR code directly at the Lost Atlantis Experience desk—no printing required.' },
+      { label: 'Good to Know:', text: 'Allow ~45–60 minutes for the interactive caldera diorama and the 9D volcanic eruption film.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Το μεσημέρι είναι ιδανικό—το κλιματιζόμενο μουσείο στο Μεγαλοχώρι προσφέρει δροσιά.' },
+      { label: 'Mobile Είσοδος:', text: 'Δείξτε το QR στη ρεσεψιόν του Lost Atlantis Experience χωρίς εκτύπωση.' },
+      { label: 'Να Ξέρετε:', text: 'Υπολογίστε ~45–60 λεπτά για το διαδραστικό διόραμα και την εμπειρία 9D.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Al mediodía es ideal: el museo climatizado en Megalochori ofrece respiro del calor.' },
+      { label: 'Acceso Móvil:', text: 'Muestra tu QR en la recepción de Lost Atlantis Experience sin imprimir nada.' },
+      { label: 'Consejo:', text: 'Reserva ~45–60 minutos para el diorama interactivo y la película 9D de la erupción.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Ideal zur Mittagszeit – das klimatisierte Museum in Megalochori bietet angenehme Kühle.' },
+      { label: 'Mobile-Einlass:', text: 'QR-Code direkt an der Kasse von Lost Atlantis Experience vorzeigen – kein Ausdruck nötig.' },
+      { label: 'Gut zu wissen:', text: 'Rund 45–60 Minuten für das interaktive Diorama und den 9D-Vulkanausbruch einplanen.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'En milieu de journée : le musée climatisé de Megalochori est parfait face à la chaleur.' },
+      { label: 'E-Billet QR :', text: 'Présentez votre QR mobile à l’accueil du Lost Atlantis Experience sans billet papier.' },
+      { label: 'À Savoir :', text: 'Prévoyez 45–60 min pour le diorama interactif et le film 9D sur l’éruption.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Perfetto a mezzogiorno: il museo climatizzato di Megalochori ripara dal caldo estivo.' },
+      { label: 'Ingresso QR:', text: 'Mostra il QR direttamente alla reception del Lost Atlantis Experience senza stampare.' },
+      { label: 'Da Sapere:', text: 'Calcola circa 45–60 minuti per il diorama interattivo e il filmato 9D.' },
+    ],
+  },
+  'santorini-volcano-springs-thirassia-cruise': {
+    en: [
+      { label: 'Best Time:', text: 'Morning boats encounter calmer caldera waters for the Nea Kameni crater hike and Thirassia lunch.' },
+      { label: 'Bags & Rules:', text: 'Wear a dark swimsuit for the sulfur springs and sturdy sneakers for black lava gravel.' },
+      { label: 'Good to Know:', text: 'Carry small cash euros for the optional volcanic park fee and harbor tavernas.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Τα πρωινά δρομολόγια έχουν πιο ήρεμη θάλασσα για τον κρατήρα και τη Θηρασιά.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Προτιμήστε σκούρο μαγιό για τις θειούχες πηγές και αθλητικά για τη λάβα.' },
+      { label: 'Να Ξέρετε:', text: 'Έχετε μαζί λίγα μετρητά για το προαιρετικό τέλος του ηφαιστείου και φαγητό.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Las salidas matutinas encuentran mar más calmo para subir al cráter y comer en Thirassia.' },
+      { label: 'Seguridad:', text: 'Lleva bañador oscuro para las aguas sulfurosas y zapatillas para la lava.' },
+      { label: 'Consejo:', text: 'Lleva algo de efectivo para la tasa del parque volcánico y tabernas.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Morgendliche Boote haben ruhigere See für die Kraterwanderung und Thirassia.' },
+      { label: 'Taschen & Regeln:', text: 'Dunkle Badesachen für die Schwefelquellen und festes Schuhwerk für Lavafelsen.' },
+      { label: 'Gut zu wissen:', text: 'Etwas Bargeld für den optionalen Vulkan-Eintritt und Tavernen einstecken.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Les départs du matin profitent d’une mer calme pour le volcan et Thirassia.' },
+      { label: 'Sacs & Sécurité :', text: 'Maillot sombre pour les sources soufrées et baskets pour le sol volcanique.' },
+      { label: 'À Savoir :', text: 'Prévoyez un peu d’espèces pour l’entrée optionnelle du parc volcanique.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Le partenze mattutine trovano mare più calmo per il cratere e Thirassia.' },
+      { label: 'Borse e Regole:', text: 'Costume scuro per le sorgenti sulfuree e scarpe da ginnastica per la lava.' },
+      { label: 'Da Sapere:', text: 'Porta qualche euro in contanti per il biglietto opzionale del vulcano.' },
+    ],
+  },
+  'santorini-volcano-oia-sunset-cruise': {
+    en: [
+      { label: 'Best Time:', text: 'Confirm seasonal sail times—sunset shifts from ~19:15 in April to ~20:40 in June.' },
+      { label: 'Bags & Rules:', text: 'Bring a light windbreaker for the twilight return below Oia and sneakers for Nea Kameni.' },
+      { label: 'Mobile Entry:', text: 'Check in at the designated pier (Athinios or Fira Old Port) 20 minutes before boarding.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Επιβεβαιώστε την ώρα αναχώρησης ανά μήνα—το ηλιοβασίλεμα αλλάζει από ~19:15 έως ~20:40.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Πάρτε ελαφρύ αντιανεμικό για τη βραδινή επιστροφή και αθλητικά για τον κρατήρα.' },
+      { label: 'Mobile Είσοδος:', text: 'Παρουσιαστείτε στην προβλήτα (Αθηνιός ή Παλιό Λιμάνι) 20 λεπτά νωρίτερα.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Confirma el horario mensual: el atardecer varía de ~19:15 en abril a ~20:40 en junio.' },
+      { label: 'Seguridad:', text: 'Lleva cortavientos ligero para el regreso al anochecer y zapatillas para el volcán.' },
+      { label: 'Acceso Móvil:', text: 'Llega al muelle asignado (Athinios o Fira Viejo) 20 minutos antes.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Saisonale Zeiten prüfen: Sonnenuntergang wandert von ~19:15 bis ~20:40 Uhr.' },
+      { label: 'Taschen & Regeln:', text: 'Leichte Windjacke für die Abendfahrt und feste Schuhe für den Krater mitbringen.' },
+      { label: 'Mobile-Einlass:', text: '20 Minuten vor Abfahrt am Hafen (Athinios oder Alter Hafen Fira) einchecken.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Vérifiez l’horaire mensuel : le coucher de soleil varie de ~19h15 à ~20h40.' },
+      { label: 'Sacs & Sécurité :', text: 'Coupe-vent léger pour le retour sous Oia et baskets pour le volcan.' },
+      { label: 'E-Billet QR :', text: 'Présentez-vous au port indiqué 20 min avant l’embarquement.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Controlla gli orari stagionali: il tramonto varia da ~19:15 a ~20:40.' },
+      { label: 'Borse e Regole:', text: 'Giacca antivento leggera per il rientro serale e scarpe sportive per il vulcano.' },
+      { label: 'Ingresso QR:', text: 'Arriva al molo indicato (Athinios o Vecchio Porto) 20 minuti prima.' },
+    ],
+  },
+  'santorini-luxury-catamaran-day-bbq': {
+    en: [
+      { label: 'Best Time:', text: 'Daytime cruises give maximum turquoise clarity for snorkeling along Red and White Beach.' },
+      { label: 'Bags & Rules:', text: 'Pack reef-safe sunscreen, sunglasses, and a dark swimsuit for the Palea Kameni springs.' },
+      { label: 'Mobile Entry:', text: 'Reconfirm pickup address and BBQ dietary preferences at least 24 hours ahead.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Οι πρωινές κρουαζιέρες έχουν την καλύτερη διαύγεια νερών για snorkeling.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Πάρτε αντηλιακό, γυαλιά ηλίου και σκούρο μαγιό για τις θερμές πηγές.' },
+      { label: 'Mobile Είσοδος:', text: 'Επιβεβαιώστε σημείο παραλαβής και επιλογές BBQ τουλάχιστον 24 ώρες πριν.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'El turno de día ofrece agua más luminosa para hacer snorkel en Playa Roja y Blanca.' },
+      { label: 'Seguridad:', text: 'Trae protector solar, gafas y bañador oscuro para las aguas termales.' },
+      { label: 'Acceso Móvil:', text: 'Confirma recogida y menú BBQ con 24 horas de antelación.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Tagestouren bieten klarstes türkises Wasser zum Schnorcheln vor den Stränden.' },
+      { label: 'Taschen & Regeln:', text: 'Sonnenschutz, Sonnenbrille und dunkle Badesachen für die Thermalquellen mitnehmen.' },
+      { label: 'Mobile-Einlass:', text: 'Abholort und BBQ-Wünsche mindestens 24 Stunden vorab rückbestätigen.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Le départ de jour offre une eau turquoise idéale pour le snorkeling.' },
+      { label: 'Sacs & Sécurité :', text: 'Crème solaire, lunettes et maillot sombre pour les sources chaudes.' },
+      { label: 'E-Billet QR :', text: 'Confirmez la prise en charge et le menu BBQ 24 h avant le départ.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Le uscite diurne offrono massima limpidezza per snorkeling tra le scogliere.' },
+      { label: 'Borse e Regole:', text: 'Porta crema solare, occhiali e costume scuro per le sorgenti termali.' },
+      { label: 'Ingresso QR:', text: 'Conferma pickup e preferenze BBQ almeno 24 ore prima.' },
+    ],
+  },
+  'santorini-luxury-catamaran-sunset-dinner': {
+    en: [
+      { label: 'Best Time:', text: 'Book 2–3 weeks early for May–September dates—sunset catamarans sell out first in 2027.' },
+      { label: 'Bags & Rules:', text: 'Bring a light sweater or linen layer as caldera winds cool right after sundown.' },
+      { label: 'Mobile Entry:', text: 'Shoes are stored in a deck basket upon boarding; wear easy sandals and keep QR ready.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Κλείστε 2–3 εβδομάδες νωρίτερα για Μάιο–Σεπτέμβριο—τα sunset catamarans γεμίζουν πρώτα.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Έχετε μαζί μια ελαφριά ζακέτα για το αεράκι μετά τη δύση του ηλίου.' },
+      { label: 'Mobile Είσοδος:', text: 'Τα παπούτσια μένουν στο κατάστρωμα κατά την επιβίβαση—φορέστε άνετα σανδάλια.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Reserva con 2–3 semanas de antelación entre mayo y septiembre: se agotan rápido.' },
+      { label: 'Seguridad:', text: 'Lleva chaqueta fina o camisa de lino para la brisa tras la puesta de sol.' },
+      { label: 'Acceso Móvil:', text: 'El calzado se guarda en la cubierta al embarcar; usa sandalias cómodas.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Für Mai–September 2–3 Wochen vorab buchen – Sonnenuntergangstouren sind zuerst voll.' },
+      { label: 'Taschen & Regeln:', text: 'Leichten Pullover für die kühlere Brise nach Sonnenuntergang einpacken.' },
+      { label: 'Mobile-Einlass:', text: 'Schuhe bleiben an Bord im Korb; bequeme Sandalen und QR-Code bereithalten.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Réservez 2–3 semaines à l’avance de mai à septembre : complets très vite.' },
+      { label: 'Sacs & Sécurité :', text: 'Emportez un pull léger pour la brise fraîche après le coucher du soleil.' },
+      { label: 'E-Billet QR :', text: 'Les chaussures sont rangées à l’embarquement ; privilégiez des sandales simples.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Prenota 2–3 settimane prima da maggio a settembre: vanno esauriti per primi.' },
+      { label: 'Borse e Regole:', text: 'Porta un maglioncino leggero per la brezza fresca dopo il tramonto.' },
+      { label: 'Ingresso QR:', text: 'Le scarpe si lasciano in un cesto a bordo: usa sandali comodi.' },
+    ],
+  },
+  'santorini-semi-private-red-white-beach-sail': {
+    en: [
+      { label: 'Best Time:', text: 'Morning sails enjoy glassy south-coast coves and quiet anchorages beneath Red Beach cliffs.' },
+      { label: 'Bags & Rules:', text: 'Use a dry pouch for phones and cameras when swimming; masks and towels are included.' },
+      { label: 'Good to Know:', text: 'Capped guest count keeps lounging spacious and crew service personal throughout.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Οι πρωινές πλεύσεις βρίσκουν πιο ήρεμους όρμους κάτω από την Κόκκινη Παραλία.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Κρατήστε αδιάβροχη θήκη για κινητό· μάσκες και πετσέτες συνήθως παρέχονται.' },
+      { label: 'Να Ξέρετε:', text: 'Ο περιορισμένος αριθμός ατόμων προσφέρει άνετο κατάστρωμα και προσωπική εξυπηρέτηση.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Las mañanas ofrecen calas calmadas y fondeos tranquilos bajo Playa Roja.' },
+      { label: 'Seguridad:', text: 'Usa funda estanca para el móvil; suelen incluir máscaras y toallas.' },
+      { label: 'Consejo:', text: 'El grupo reducido garantiza espacio en cubierta y trato cercano.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Morgendliche Törns genießen ruhige Buchten direkt unter dem Red Beach.' },
+      { label: 'Taschen & Regeln:', text: 'Wasserdichte Hülle fürs Handy mitnehmen; Schnorchel und Handtücher sind an Bord.' },
+      { label: 'Gut zu wissen:', text: 'Die kleine Gruppengröße sorgt für entspannten Platz und persönlichen Service.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Le matin offre des criques calmes et peu fréquentées sous la Plage Rouge.' },
+      { label: 'Sacs & Sécurité :', text: 'Pochette étanche utile pour le téléphone ; masques et serviettes fournis.' },
+      { label: 'À Savoir :', text: 'Petit groupe limité garantissant espace et attention personnalisée.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Al mattino le calette sotto Spiaggia Rossa sono calme e poco affollate.' },
+      { label: 'Borse e Regole:', text: 'Custodia impermeabile utile per il telefono; maschere e teli inclusi.' },
+      { label: 'Da Sapere:', text: 'Piccolo gruppo a numero chiuso per spazio e servizio curato.' },
+    ],
+  },
+  'santorini-wine-tasting-3-wineries': {
+    en: [
+      { label: 'Best Time:', text: 'Afternoon departures catch golden vineyard light; morning slots stay cooler inside cellars.' },
+      { label: 'Good to Know:', text: 'Eat a light meal before starting—expect roughly 12 pours including Assyrtiko and Vinsanto.' },
+      { label: 'Mobile Entry:', text: 'Confirm hotel pickup and dietary requests when redeeming your booking voucher.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Το απόγευμα χαρίζει χρυσό φως στους αμπελώνες· το πρωί είναι πιο δροσερό στα κελάρια.' },
+      { label: 'Να Ξέρετε:', text: 'Φάτε ελαφρά πριν ξεκινήσετε—η δοκιμή περιλαμβάνει ~12 κρασιά όπως Ασύρτικο και Βινσάντο.' },
+      { label: 'Mobile Είσοδος:', text: 'Επιβεβαιώστε σημείο παραλαβής και διατροφικές προτιμήσεις κατά την κράτηση.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'La tarde brinda luz dorada en viñedos; la mañana resulta más fresca en bodegas.' },
+      { label: 'Consejo:', text: 'Come algo antes: se catan unos 12 vinos volcánicos incluyendo Assyrtiko y Vinsanto.' },
+      { label: 'Acceso Móvil:', text: 'Indica dirección de hotel y alergias al confirmar tu reserva.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Nachmittags goldenes Licht in den Weinbergen; vormittags kühler in den Kellern.' },
+      { label: 'Gut zu wissen:', text: 'Vorher leicht essen – rund 12 Proben inklusive Assyrtiko und Vinsanto.' },
+      { label: 'Mobile-Einlass:', text: 'Hotelabholung und Ernährungswünsche bei Bestätigung angeben.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Lumière dorée l’après-midi dans les vignes ; caves plus fraîches le matin.' },
+      { label: 'À Savoir :', text: 'Mangez légèrement avant : environ 12 verres dégustés dont Assyrtiko et Vinsanto.' },
+      { label: 'E-Billet QR :', text: 'Confirmez l’hôtel de prise en charge et vos régimes alimentaires.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Luce dorata nei vigneti il pomeriggio; cantine più fresche al mattino.' },
+      { label: 'Da Sapere:', text: 'Fai un pasto leggero prima: circa 12 assaggi tra cui Assyrtiko e Vinsanto.' },
+      { label: 'Ingresso QR:', text: 'Conferma indirizzo dell’hotel ed esigenze alimentari al riscatto.' },
+    ],
+  },
+  'santorini-sunset-wine-tasting-caldera': {
+    en: [
+      { label: 'Best Time:', text: 'Reserve caldera sunset tables early for May–October and arrive on time for terrace views.' },
+      { label: 'Good to Know:', text: 'Included roundtrip transport lets you enjoy full wine flights safely without driving.' },
+      { label: 'Bags & Rules:', text: 'Carry a light wrap for breezy cliffside terraces right after twilight.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Κλείστε νωρίς για Μάιο–Οκτώβριο και φτάστε στην ώρα σας για τα τραπέζια στη βεράντα.' },
+      { label: 'Να Ξέρετε:', text: 'Η μεταφορά μετ’ επιστροφής σας επιτρέπει να απολαύσετε τα κρασιά χωρίς οδήγηση.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Φέρτε ελαφριά ζακέτα ή εσάρπα για το αεράκι στην καλντέρα μετά τη δύση.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Reserva temprano de mayo a octubre y llega puntual para las mesas con vista.' },
+      { label: 'Consejo:', text: 'El traslado incluido permite disfrutar las catas con total seguridad.' },
+      { label: 'Seguridad:', text: 'Lleva un pañuelo o chaqueta ligera para el viento en el acantilado.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Für Mai–Oktober früh reservieren und pünktlich für Terrassenplätze erscheinen.' },
+      { label: 'Gut zu wissen:', text: 'Dank inkludiertem Transfer genießen Sie die Weinprobe ganz entspannt ohne Auto.' },
+      { label: 'Taschen & Regeln:', text: 'Leichtes Tuch oder Jacke für die Brise auf den Klippen mitnehmen.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Réservez tôt de mai à octobre et arrivez à l’heure pour la terrasse panoramique.' },
+      { label: 'À Savoir :', text: 'Le transfert aller-retour vous permet de déguster sans prendre le volant.' },
+      { label: 'Sacs & Sécurité :', text: 'Prévoyez une étole légère pour la brise marine en soirée.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Prenota presto da maggio a ottobre e arriva puntuale per i tavoli panoramici.' },
+      { label: 'Da Sapere:', text: 'Il transfer incluso consente di degustare in sicurezza senza guidare.' },
+      { label: 'Borse e Regole:', text: 'Porta uno scialle leggero per la brezza sulla scogliera dopo il tramonto.' },
+    ],
+  },
+  'santorini-villages-bus-oia-sunset': {
+    en: [
+      { label: 'Best Time:', text: 'Walk toward Oia Castle at least 45 minutes before sunset for unobstructed views.' },
+      { label: 'Bags & Rules:', text: 'Wear grippy flat shoes for polished marble alleys across Pyrgos, Megalochori, and Oia.' },
+      { label: 'Mobile Entry:', text: 'Snap a photo of the coach plate and meeting pin to rejoin easily after dark.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Περπατήστε προς το Κάστρο της Οίας 45 λεπτά πριν τη δύση για καθαρή θέα.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Φορέστε άνετα παπούτσια για τα μαρμάρινα σοκάκια σε Πύργο, Μεγαλοχώρι και Οία.' },
+      { label: 'Mobile Είσοδος:', text: 'Φωτογραφίστε την πινακίδα του λεωφορείου για εύκολη συνάντηση μετά το ηλιοβασίλεμα.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Camina al Castillo de Oia 45 minutos antes del atardecer para buena vista.' },
+      { label: 'Seguridad:', text: 'Calzado plano con agarre para los callejones de mármol en Pyrgos y Oia.' },
+      { label: 'Acceso Móvil:', text: 'Haz foto a la matrícula del bus y punto de encuentro antes del anochecer.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: '45 Minuten vor Sonnenuntergang zur Burg von Oia gehen für freie Sicht.' },
+      { label: 'Taschen & Regeln:', text: 'Rutschfeste flache Schuhe für glatte Marmorgassen in Pyrgos und Oia.' },
+      { label: 'Mobile-Einlass:', text: 'Kennzeichen des Busses und Treffpunkt fotografieren für entspannte Rückfahrt.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Rejoignez le château d’Oia 45 min avant le coucher du soleil.' },
+      { label: 'Sacs & Sécurité :', text: 'Chaussures plates adhérentes pour les ruelles en marbre de Pyrgos et Oia.' },
+      { label: 'E-Billet QR :', text: 'Photographiez la plaque du car pour le retrouver facilement la nuit.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Raggiungi il Castello di Oia 45 minuti prima del tramonto per la vista migliore.' },
+      { label: 'Borse e Regole:', text: 'Scarpe basse antiscivolo per i vicoli in marmo di Pyrgos e Oia.' },
+      { label: 'Ingresso QR:', text: 'Scatta una foto alla targa del bus per ritrovarlo facilmente al buio.' },
+    ],
+  },
+  'santorini-akrotiri-red-beach-oia-tour': {
+    en: [
+      { label: 'Best Time:', text: 'Tour order puts Akrotiri in cooler morning hours, Red Beach midday, and Oia at sunset.' },
+      { label: 'Bags & Rules:', text: 'Bring swimwear, towel, water, and hat; verify if site admission is paid onsite.' },
+      { label: 'Mobile Entry:', text: 'Confirm hotel pickup timing by message the evening before departure.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Το πρόγραμμα πιάνει Ακρωτήρι πρωί, Κόκκινη Παραλία μεσημέρι και Οία στο ηλιοβασίλεμα.' },
+      { label: 'Τσάντες & Κανόνες:', text: 'Πάρτε μαγιό, πετσέτα, νερό και καπέλο· ελέγξτε αν το εισιτήριο χώρου πληρώνεται επί τόπου.' },
+      { label: 'Mobile Είσοδος:', text: 'Επιβεβαιώστε την ώρα παραλαβής από το ξενοδοχείο το προηγούμενο βράδυ.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'La ruta visita Akrotiri por la mañana, Playa Roja al mediodía y Oia al ocaso.' },
+      { label: 'Seguridad:', text: 'Lleva bañador, toalla, agua y gorra; revisa si la entrada al sitio va aparte.' },
+      { label: 'Acceso Móvil:', text: 'Confirma la hora de recogida en hotel la tarde anterior.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Die Route legt Akrotiri in den kühlen Morgen, Red Beach mittags und Oia in den Abend.' },
+      { label: 'Taschen & Regeln:', text: 'Badesachen, Handtuch, Wasser und Hut einpacken; Eintrittskonditionen prüfen.' },
+      { label: 'Mobile-Einlass:', text: 'Hotel-Abholzeit am Vorabend kurz rückbestätigen.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Le circuit place Akrotiri le matin, Plage Rouge à midi et Oia au coucher du soleil.' },
+      { label: 'Sacs & Sécurité :', text: 'Maillot, serviette, eau et chapeau ; vérifiez l’inclusion du billet archéologique.' },
+      { label: 'E-Billet QR :', text: 'Confirmez l’heure de prise en charge la veille au soir.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'L’itinerario tocca Akrotiri al mattino, Spiaggia Rossa a pranzo e Oia al tramonto.' },
+      { label: 'Borse e Regole:', text: 'Porta costume, telo, acqua e cappello; controlla se l’ingresso al sito è incluso.' },
+      { label: 'Ingresso QR:', text: 'Conferma l’orario di pickup in hotel la sera precedente.' },
+    ],
+  },
+  'santorini-traditional-cooking-class-wine': {
+    en: [
+      { label: 'Best Time:', text: 'Morning sessions end with terrace lunch; afternoon classes pair dinner with sunset wine.' },
+      { label: 'Good to Know:', text: 'Arrive hungry—menus feature tomato fritters, yellow fava, and fresh Aegean dishes.' },
+      { label: 'Mobile Entry:', text: 'Share dietary needs 24 hours ahead so fresh local ingredients are prepped for you.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Τα πρωινά μαθήματα κλείνουν με γεύμα· τα απογευματινά με κρασί στο ηλιοβασίλεμα.' },
+      { label: 'Να Ξέρετε:', text: 'Ελάτε πεινασμένοι—φτιάχνετε ντοματοκεφτέδες, φάβα και παραδοσιακά πιάτα.' },
+      { label: 'Mobile Είσοδος:', text: 'Ενημερώστε 24 ώρες πριν για αλλεργίες ή χορτοφαγικό μενού.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Las clases matinales terminan con almuerzo; las de tarde con vino al atardecer.' },
+      { label: 'Consejo:', text: 'Llega con apetito: prepararás buñuelos de tomate, fava y platos del Egeo.' },
+      { label: 'Acceso Móvil:', text: 'Avisa de alergias o dieta vegetariana 24 horas antes.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: 'Morgenkurse enden mit Mittagessen, Nachmittagskurse mit Wein bei Sonnenuntergang.' },
+      { label: 'Gut zu wissen:', text: 'Hungrig kommen: Es gibt Tomatenpuffer, Fava und frische ägäische Küche.' },
+      { label: 'Mobile-Einlass:', text: 'Allergien oder vegetarische Wünsche 24 Stunden vorab melden.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Le matin finit par un déjeuner ; l’après-midi s’achève au coucher du soleil.' },
+      { label: 'À Savoir :', text: 'Venez avec appétit : beignets de tomate, fava et recettes égéennes au menu.' },
+      { label: 'E-Billet QR :', text: 'Signalez allergies ou régimes 24 h avant pour préparer les ingrédients.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Il mattino termina con pranzo in terrazza; il pomeriggio con vino al tramonto.' },
+      { label: 'Da Sapere:', text: 'Arriva affamato: frittelle di pomodoro, fava e piatti egei fatti in casa.' },
+      { label: 'Ingresso QR:', text: 'Comunica allergie o dieta vegetariana con 24 ore di anticipo.' },
+    ],
+  },
+  'santorini-greek-wedding-show-ticket-fira': {
+    en: [
+      { label: 'Best Time:', text: 'Arrive 25–30 minutes early for prime open-air courtyard tables in central Fira.' },
+      { label: 'Mobile Entry:', text: 'Keep your QR ticket downloaded offline for fast entry at the White Door Theater.' },
+      { label: 'Good to Know:', text: 'Wear comfortable shoes—guests are invited onstage for dancing and joyful plate smashing.' },
+    ],
+    el: [
+      { label: 'Ιδανική Ώρα:', text: 'Φτάστε 25–30 λεπτά νωρίτερα για καλύτερα τραπέζια στην υπαίθρια αυλή στα Φηρά.' },
+      { label: 'Mobile Είσοδος:', text: 'Έχετε το QR offline για άμεση είσοδο στο White Door Theater.' },
+      { label: 'Να Ξέρετε:', text: 'Φορέστε άνετα παπούτσια—το κοινό ανεβαίνει στη σκηνή για χορό και σπάσιμο πιάτων.' },
+    ],
+    es: [
+      { label: 'Mejor Hora:', text: 'Llega 25–30 minutos antes para elegir buenas mesas en la terraza de Fira.' },
+      { label: 'Acceso Móvil:', text: 'Lleva el QR guardado sin conexión para entrar rápido al White Door Theater.' },
+      { label: 'Consejo:', text: 'Usa calzado cómodo: el público participa bailando y rompiendo platos.' },
+    ],
+    de: [
+      { label: 'Beste Zeit:', text: '25–30 Minuten früher kommen für beste Plätze im Innenhof in Fira.' },
+      { label: 'Mobile-Einlass:', text: 'QR-Ticket offline bereithalten für schnellen Einlass ins White Door Theater.' },
+      { label: 'Gut zu wissen:', text: 'Bequeme Schuhe tragen – Gäste tanzen mit auf der Bühne und werfen Teller.' },
+    ],
+    fr: [
+      { label: 'Meilleur Horaire :', text: 'Arrivez 25–30 min avant pour de bonnes tables en terrasse à Fira.' },
+      { label: 'E-Billet QR :', text: 'Gardez votre QR hors ligne pour un accès fluide au White Door Theater.' },
+      { label: 'À Savoir :', text: 'Chaussures confortables conseillées : danses et lancer d’assiettes participatifs.' },
+    ],
+    it: [
+      { label: 'Orario Ideale:', text: 'Arriva 25–30 minuti prima per scegliere i tavoli migliori a Fira.' },
+      { label: 'Ingresso QR:', text: 'Salva il QR offline per entrare rapidamente al White Door Theater.' },
+      { label: 'Da Sapere:', text: 'Scarpe comode consigliate: gli ospiti salgono sul palco per ballare.' },
+    ],
+  },
 };
 
 function shortAttractionName(title: string): string {

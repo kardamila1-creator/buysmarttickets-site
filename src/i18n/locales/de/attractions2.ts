@@ -736,6 +736,91 @@ export const DE_ATTRACTIONS_2: Record<string, [string, string, string]> = {
     'Interaktive Musik-Theater-Feier unter freiem Himmel',
     'Lebendiger Abend in Fira mit Bouzouki-Musik, traditionellen Tänzen und griechischem Meze-Menü',
   ],
+  'santorini-akrotiri-site-audio': [
+    'Akrotiri Santorin: Skip-the-Line & Audioguide',
+    'Überdachte Bronzezeitstadt mit Audioguide',
+    'Spazieren Sie über erhöhte Holzstege entlang antiker Straßen und minoischer Freskenhäuser unter Vulkanasche',
+  ],
+  'santorini-prehistoric-thera-entry': [
+    'Museum des Prähistorischen Thera – Eintritt',
+    'Originale Akrotiri-Fresken & Goldener Steinbock',
+    'Bewundern Sie die berühmten Blauen-Affen-Fresken und kykladische Keramik mitten im Zentrum von Fira',
+  ],
+  'santorini-ancient-thera-entry': [
+    'Antikes Thera – Eintrittskarte Ausgrabungsstätte',
+    'Hellenistische Bergruinen hoch über Kamari & Perissa',
+    'Erkunden Sie antike Tempel, Märkte und das Klippentheater auf dem Mesa Vouno mit Blick auf die Ägäis',
+  ],
+  'santorini-archaeological-combo-pass': [
+    'Kombi Akrotiri + Vulkan & Heiße Quellen Santorin',
+    'Ausgrabung Akrotiri und Caldera-Bootstour im Paket',
+    'Kombinieren Sie das minoische Akrotiri mit der Caldera-Bootsfahrt zum Vulkan Nea Kameni und heißen Quellen',
+  ],
+  'santorini-koutsogiannopoulos-wine-museum': [
+    'Weinmuseum Koutsogiannopoulos & Verkostung',
+    'Unterirdisches Höhlenmuseum mit 4er-Weinprobe',
+    'Durchwandern Sie das acht Meter tiefe Weingewölbe und kosten Sie Assyrtiko, Nykteri und Vinsanto',
+  ],
+  'santorini-santorini-of-the-past': [
+    'Lost Atlantis Experience Museum & Santorin der Vergangenheit (Megalochori)',
+    'Interaktives 9D-Erlebnis & Caldera-Diorama',
+    'Entdecken Sie den Mythos von Atlantis in Megalochori mit dem riesigen Insel-Diorama und 9D-Ausbruchskino',
+  ],
+  'santorini-volcano-springs-thirassia-cruise': [
+    'Bootsfahrt Vulkan, Heiße Quellen & Thirassia',
+    'Kraterwanderung Nea Kameni, Bad & Thirassia',
+    'Schippern Sie im Holzboot durch die Caldera zu aktiven Lavafeldern, Thermalquellen und nach Thirassia',
+  ],
+  'santorini-volcano-oia-sunset-cruise': [
+    'Kreuzfahrt Vulkan, Heiße Quellen & Oia-Sonnenuntergang',
+    'Caldera-Ausflug mit Abendlicht unter den Klippen Oias',
+    'Verbinden Sie die Vulkanwanderung und heiße Quellen mit bester Aussicht auf den Sonnenuntergang in Oia',
+  ],
+  'santorini-luxury-catamaran-day-bbq': [
+    'Luxus-Katamaran-Tagestour mit BBQ & Getränken',
+    'Red Beach, White Beach & griechisches Bord-BBQ',
+    'Entspannen Sie auf breiten Sonnendecks mit Schnorchelausrüstung, Grillbuffet und unbegrenztem Wein',
+  ],
+  'santorini-luxury-catamaran-sunset-dinner': [
+    'Sonnenuntergangs-Katamaran mit Dinner & Open Bar',
+    'Exklusive Abendfahrt durch die Caldera mit Menü',
+    'Schwimmen Sie in vulkanischen Buchten und genießen Sie Dinner mit Open Bar beim Sonnenuntergang vor Oia',
+  ],
+  'santorini-semi-private-red-white-beach-sail': [
+    'Halbprivater Segeltörn Red & White Beach',
+    'Kleingruppentour entlang der Klippen & Buchten',
+    'Segeln Sie in kleiner Runde an Santorins Südküste vorbei und baden Sie in türkisfarbenen Buchten',
+  ],
+  'santorini-wine-tasting-3-wineries': [
+    'Weinverkostungstour zu 3 Weingütern auf Santorin',
+    '12 Vulkanweine & lokale Tapas auf drei Gütern',
+    'Entdecken Sie uralte Korb-Rebstöcke auf drei renommierten Weingütern mit Assyrtiko und Inselkäse',
+  ],
+  'santorini-sunset-wine-tasting-caldera': [
+    'Weinprobe bei Sonnenuntergang (Santo Wines)',
+    'Panoramaterrassen über der Caldera & dem Vulkan',
+    'Probieren Sie Vulkanweine bei Santo Wines und auf Caldera-Terrassen mit Meze beim Sonnenuntergang',
+  ],
+  'santorini-villages-bus-oia-sunset': [
+    'Bustour Santorin-Dörfer & Sonnenuntergang in Oia',
+    'Profitis Ilias, Pyrgos, Megalochori & Oia',
+    'Erleben Sie weiße Bergdörfer, blaue Kuppeln und schwarze Strände bequem im Reisebus bis nach Oia',
+  ],
+  'santorini-akrotiri-red-beach-oia-tour': [
+    'Tour Red Beach, Megalochori & Oia-Sonnenuntergang',
+    'Vulkanstrand, traditionelles Dorf & Abendlicht',
+    'Kombinieren Sie die roten Klippen, die Gassen von Megalochori und den legendären Sonnenuntergang in Oia',
+  ],
+  'santorini-traditional-cooking-class-wine': [
+    'Traditioneller Kochkurs & Weinprobe auf Santorin',
+    'Kykladische Küche mit lokalem Koch & Weingut',
+    'Bereiten Sie Tomatenpuffer, Fava und ägäische Gerichte zu und genießen Sie alles mit Inselweinen',
+  ],
+  'santorini-greek-wedding-show-ticket-fira': [
+    'Abendshow „Der Griechische Hochzeitstag“ (White Door Theatro, Fira)',
+    'Open-Air-Musiktheater, Tanz & Meze-Fest',
+    'Feiern Sie eine mitreißende griechische Hochzeit im White Door Theatro mit Bouzouki, Tanz und Tellerwerfen',
+  ],
 
   // Dubrovnik
   'dubrovnik-dubrovnik-walls-pass': [
